@@ -187,7 +187,8 @@ export class GameplayScene extends BaseScene {
   }
 
   // ---------------------------------------------------------------- pieces
-  private pieceScale() { return (this.pitch * 0.8) / 256; }
+  /** scale so a texture's longest side fills 80% of a tile (sources are 256-512px) */
+  private pieceScale(key: string) { const src = this.textures.get(key).getSourceImage(); return (this.pitch * 0.8) / Math.max(src.width, src.height); }
 
   private makePiece(p: Piece): Phaser.GameObjects.Container {
     const c = this.add.container(0, 0);
@@ -197,7 +198,7 @@ export class GameplayScene extends BaseScene {
       this.tweens.add({ targets: g, alpha: 0.35, duration: 600, yoyo: true, repeat: -1 });
     }
     const img = this.add.image(0, 0, p.kind === 'gold' ? 'ing_cheese' : INGREDIENT_TEX[p.kind]);
-    img.setScale(this.pieceScale() * (p.kind === 'key' ? 0.95 : 1));
+    img.setScale(this.pieceScale(img.texture.key) * (p.kind === 'key' ? 0.95 : 1));
     if (p.kind === 'gold') img.setTint(0xffe27a, 0xffd23a, 0xffb81a, 0xff9a0a);
     c.add(img);
     if (p.special?.startsWith('cutter')) {
@@ -207,7 +208,7 @@ export class GameplayScene extends BaseScene {
       const arrow = this.add.image(0, 0, 'shine').setAlpha(0.35).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(this.pitch * 0.9, 24).setAngle(p.special === 'cutter_v' ? 90 : 0);
       c.addAt(arrow, 0);
     }
-    if (p.special === 'cheese') c.add(this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'ing_cheese').setScale(this.pieceScale() * 0.42));
+    if (p.special === 'cheese') c.add(this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'ing_cheese').setScale(this.pieceScale('ing_cheese') * 0.42));
     if (p.kind === 'gold') {
       const s = this.add.image(this.pitch * 0.25, -this.pitch * 0.25, 'star').setScale(0.32);
       c.add(s);
@@ -449,7 +450,7 @@ export class GameplayScene extends BaseScene {
     const ang = i * 2.399963, rad = Math.sqrt((i + 0.6) / 18) * 0.82;
     const rx = 140 * this.k, ry = 46 * this.k;
     const img = this.add.image(Math.cos(ang) * rad * rx, Math.sin(ang) * rad * ry - 4, INGREDIENT_TEX[kind]);
-    const sc = (this.pitch * 0.42) / 256;
+    const sc = (this.pieceScale(INGREDIENT_TEX[kind]) * 0.42) / 0.8;
     img.setScale(sc * 1.6, sc * 1.25).setAngle((i * 47) % 360 - 180).setAlpha(0);
     this.pizza.add(img);
     this.tweens.add({ targets: img, scaleX: sc, scaleY: sc * 0.78, alpha: 1, duration: 220, ease: 'Back.out' });

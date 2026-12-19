@@ -1,0 +1,9 @@
+Use your image generation tool. Create FIVE separate brand-new original game assets for the mobile puzzle game "Bite Route".
+Style anchor: match ingredients/mushroom.png in this folder EXACTLY (same glossy stylized 3D cartoon look, same thin dark-brown outline, same soft warm key light from top-left, same saturation, same slight top-down 3/4 view, same scale filling ~85% of the canvas). The attached board screenshot is only a general style reference; do not copy or crop it.
+Every asset: one object only, centered, fully visible, square 1:1, TRANSPARENT background (no tile, no plate, no shadow, no text).
+1. ingredients/olive.png - one black olive ring (sliced, hole in the middle), glossy black with blue-grey highlights
+2. ingredients/pepperoni.png - one round pepperoni slice, deep red with lighter fat specks, slightly curled edge
+3. ingredients/basil.png - a small cluster of four bright green basil leaves with visible veins
+4. ingredients/cheese.png - one yellow cheese wedge with round holes
+5. ingredients/tomato.png - one ripe red tomato with a green star-shaped calyx and short stem
+Save each file at exactly the path given (relative to the current directory), check each PNG has an alpha channel, then reply only with the five saved paths.

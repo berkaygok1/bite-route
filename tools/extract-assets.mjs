@@ -140,13 +140,7 @@ async function save(img, file, { maxSide, scale, format = 'png' }) {
 const manifest = [];
 // [panel, x, y, w, h, mode, outFile, opts]
 const JOBS = [
-  // ingredients (board tiles of the 4x4 gameplay refs)
-  ['s01_p2', 55, 408, 100, 86, 'tile', 'ingredients/pepperoni.png'],
-  ['s01_p2', 172, 408, 100, 86, 'tile', 'ingredients/mushroom.png'],
-  ['s01_p2', 290, 404, 100, 86, 'tile', 'ingredients/cheese.png'],
-  ['s01_p2', 405, 406, 100, 86, 'tile', 'ingredients/olive.png'],
-  ['s01_p2', 55, 503, 100, 86, 'tile', 'ingredients/basil.png'],
-  ['s09_p1', 62, 358, 100, 88, 'tile', 'ingredients/tomato.png'],
+  // ingredients: generated from scratch, see art/generated + art/prompts
   // obstacles
   ['s09_p2', 186, 452, 80, 94, 'goldGlow', 'obstacles/lock.png'],
   ['s09_p2', 296, 462, 82, 78, 'goldGlow', 'obstacles/key.png'],
