@@ -41,11 +41,11 @@ export const RENOVATION: RenovationTask[] = [
 export interface CountryDef { id: string; name: string; levels: [number, number]; restaurant: string; bg: string; playable: boolean; accent: number }
 export const COUNTRIES: CountryDef[] = [
   { id: 'italy', name: 'country_italy', levels: [1, 50], restaurant: 'pizza', bg: 'bg_italy', playable: true, accent: 0x13c832 },
-  { id: 'usa', name: 'country_usa', levels: [51, 100], restaurant: 'burger', bg: 'bg_usa', playable: false, accent: 0xf52b21 },
-  { id: 'japan', name: 'country_japan', levels: [101, 150], restaurant: 'sushi', bg: 'bg_japan', playable: false, accent: 0xf31fc9 },
-  { id: 'turkey', name: 'country_turkey', levels: [151, 200], restaurant: 'doner', bg: 'bg_turkey', playable: false, accent: 0xf52b21 },
-  { id: 'mexico', name: 'country_mexico', levels: [201, 250], restaurant: 'taco', bg: 'bg_mexico', playable: false, accent: 0x13c832 },
-  { id: 'france', name: 'country_france', levels: [251, 300], restaurant: 'bakery', bg: 'bg_france', playable: false, accent: 0x1689f8 },
+  { id: 'usa', name: 'country_usa', levels: [51, 100], restaurant: 'burger', bg: 'bg_usa', playable: true, accent: 0xf52b21 },
+  { id: 'japan', name: 'country_japan', levels: [101, 150], restaurant: 'sushi', bg: 'bg_japan', playable: true, accent: 0xf31fc9 },
+  { id: 'turkey', name: 'country_turkey', levels: [151, 200], restaurant: 'doner', bg: 'bg_turkey', playable: true, accent: 0xf52b21 },
+  { id: 'mexico', name: 'country_mexico', levels: [201, 250], restaurant: 'taco', bg: 'bg_mexico', playable: true, accent: 0x13c832 },
+  { id: 'france', name: 'country_france', levels: [251, 300], restaurant: 'bakery', bg: 'bg_france', playable: true, accent: 0x1689f8 },
 ];
 
 export interface AchievementDef { id: string; stat: 'levelsWon' | 'pizzas' | 'longestChain' | 'renovations' | 'stars'; goal: number; coins: number }

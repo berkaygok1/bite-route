@@ -1,19 +1,12 @@
 import Phaser from 'phaser';
-import '@fontsource/lilita-one/400.css';
-import '@fontsource/fredoka/600.css';
-import '@fontsource/fredoka/700.css';
 import { audio } from './systems/AudioManager';
+import { loadFonts } from './systems/fonts';
 import { computeLayout, DESIGN_W } from './utils/responsiveLayout';
 import { SCENES } from './scenes';
 
 async function boot() {
   // make sure the display fonts (incl. Turkish glyphs) are ready before any text is rasterized
-  try {
-    await Promise.all([
-      document.fonts.load('64px "Lilita One"', 'ÇĞİÖŞÜçğıöşü'),
-      document.fonts.load('600 64px "Fredoka"', '0123456789'),
-    ]);
-  } catch { /* fall back to system fonts */ }
+  try { await loadFonts(); } catch { /* fall back to system fonts */ }
   const { height } = computeLayout();
   const game = new Phaser.Game({
     type: Phaser.AUTO,
@@ -22,9 +15,10 @@ async function boot() {
     width: DESIGN_W,
     height,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-    render: { antialias: true, mipmapFilter: 'LINEAR_MIPMAP_LINEAR', roundPixels: false },
+    render: { antialias: true, mipmapFilter: 'LINEAR_MIPMAP_LINEAR', roundPixels: false, powerPreference: 'low-power' },
     input: { activePointers: 1 },
     disableContextMenu: true,
+    fps: { limit: 60 }, // stepLimitFPS mode: scenes lower it to save battery (see setFrameRate)
     scene: SCENES,
   });
   const unlock = () => audio.unlock();

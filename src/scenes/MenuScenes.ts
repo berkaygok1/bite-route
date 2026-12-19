@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { BoosterId } from '../core/types';
 import { getLevel, LAST_PLAYABLE } from '../data/levels';
 import MAP_NODES from '../data/mapNodes.json';
-import { MAP_SEGMENTS } from '../systems/assets';
+import { COUNTRIES } from '../data/gameData';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
@@ -26,81 +26,62 @@ export function dot(scene: Phaser.Scene, x: number, y: number, text = '!') {
   return c;
 }
 
-/** 03 Main menu */
-export class MainMenuScene extends BaseScene {
-  constructor() { super('MainMenu'); }
-  create() {
-    this.bg('bg_main_menu');
-    const lp = this.P(280, 228);
-    const logo = this.add.image(lp.x, lp.y, 'logo');
-    logo.setScale(this.S(450) / logo.width);
-    this.tweens.add({ targets: logo, scale: logo.scale * 1.03, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    const piko = this.actor(this.ck('vehicle'), 270, 690, 300, false);
-    this.tweens.add({ targets: piko, y: piko.y - 10, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    this.addHud('menu');
-    const p = this.P(283, 758);
-    new Button(this, p.x, p.y, this.S(372), this.S(118), t('play'), 'green', () => this.go('Home'), { primary: true, size: this.S(56) });
-    const nav: [number, string, () => void][] = [
-      [86, 'nav_shop', () => this.go('Shop')],
-      [216, 'nav_trophy', () => this.go('Profile', { tab: 'achievements' })],
-      [345, 'nav_friends', () => this.go('Couriers')],
-      [471, 'nav_tasks', () => this.go('Restaurant')],
-    ];
-    for (const [x, key, fn] of nav) { const q = this.P(x, 872); imgButton(this, q.x, q.y, key, this.S(116), fn); }
-    if (save().canClaimDaily()) { const q = this.P(126, 845); dot(this, q.x, q.y); }
-    // gentle idle life on the scene
-    const sparkle = () => { const q = this.P(80 + Math.random() * 400, 120 + Math.random() * 200); this.burst(q.x, q.y, 0xfff2a4, 3, 40); };
-    this.time.addEvent({ delay: 900, loop: true, callback: sparkle });
-  }
+/** uniform bottom-navigation button: blue sculpted square, icon and caption (same format everywhere) */
+export function navButton(scene: BaseScene, x: number, y: number, size: number, icon: string, caption: string, onClick: () => void) {
+  const c = scene.add.container(x, y);
+  c.add(nine(scene, 0, 0, 'btn_sq_blue', size, size, 50));
+  c.add(fit(scene.add.image(0, -size * 0.09, icon), size * 0.58));
+  const t2 = label(scene, 0, size * 0.3, caption, size * 0.15, '#FFFFFF');
+  if (t2.width > size * 0.92) t2.setScale((size * 0.92) / t2.width);
+  c.add(t2);
+  c.setSize(size, size);
+  pressFx(scene, c, onClick);
+  return c;
 }
 
-/** 04 Restaurant home */
+/** 03/04 Home hub: the single main screen (logo, courier on the street, level button, uniform bottom nav) */
 export class HomeScene extends BaseScene {
   constructor() { super('Home'); }
   create() {
-    this.bg('bg_home');
-    this.actor(this.ck('happy'), 150, 560, 300);
-    const pzp = this.P(330, 500);
-    const pz = this.add.image(pzp.x, pzp.y, 'pizza_base');
-    pz.setScale(this.S(330) / pz.width);
-    (['mushroom', 'olive', 'pepperoni', 'basil', 'olive', 'pepperoni', 'mushroom'] as const).forEach((k, i) => {
-      const a = i * 0.9, r = i ? this.S(70) : 0;
-      const tp = this.add.image(pzp.x + Math.cos(a) * r * 1.6, pzp.y + Math.sin(a) * r * 0.55 - this.S(4), 'ing_' + k);
-      tp.setScale(this.S(52) / tp.width, (this.S(52) / tp.width) * 0.78);
-    });
+    const art = this.bg('bg_home');
+    const at = (fx: number, fy: number) => ({ x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight });
     this.addHud('menu');
     const d = save().data;
+    const W = this.W, bottom = this.H - this.safeBottom;
+    // logo
+    const logo = this.add.image(W / 2, this.safeTop + 330, 'logo');
+    logo.setScale((W * 0.62) / logo.width);
+    this.tweens.add({ targets: logo, scale: logo.scale * 1.03, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    // selected courier on its vehicle, standing on the cobblestone street
+    const road = at(0.48, 0.8);
+    const rider = this.add.image(road.x, road.y, this.ck('vehicle')).setOrigin(0.5, 0.96);
+    rider.setScale((this.H * 0.2) / rider.height);
+    this.tweens.add({ targets: rider, y: rider.y - 8, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    // floating shortcuts under the HUD: daily gift (left), world tour (right)
+    const gift = imgButton(this, 110, this.safeTop + 220, 'icon_gift', 120, () => this.go('Daily'), null);
+    if (save().canClaimDaily()) { this.tweens.add({ targets: gift, angle: { from: -8, to: 8 }, duration: 160, yoyo: true, repeat: -1, repeatDelay: 1400 }); dot(this, 160, this.safeTop + 170); }
+    imgButton(this, W - 110, this.safeTop + 220, 'nav_world', 120, () => this.go('WorldTour'), null);
+    // level button
     const lvl = Math.min(d.currentLevel, LAST_PLAYABLE);
-    const p = this.P(275, 612);
-    const b = new Button(this, p.x, p.y, this.S(456), this.S(110), t('level_n', { n: lvl }), 'green', () => this.go('LevelIntro', { levelId: lvl }), { primary: true, size: this.S(52) });
-    b.add(this.add.image(-this.S(456) / 2 + 70, -10, 'laurel').setScale(0.55));
-    b.add(this.add.image(this.S(456) / 2 - 70, -10, 'laurel').setScale(0.55).setFlipX(true));
-    const g = this.P(497, 555);
-    const gift = imgButton(this, g.x, g.y, 'icon_gift', this.S(84), () => this.go('Daily'), null);
-    if (save().canClaimDaily()) { this.tweens.add({ targets: gift, angle: { from: -8, to: 8 }, duration: 160, yoyo: true, repeat: -1, repeatDelay: 1400 }); dot(this, g.x + 40, g.y - 40); }
-    const card = (x: number, icon: string, text: string, fn: () => void, badge = false) => {
-      const q = this.P(x, 739);
-      const c = this.add.container(q.x, q.y);
-      c.add(nine(this, 0, 0, 'btn_sq_ivory', this.S(210), this.S(116), 50));
-      const im = this.add.image(0, -this.S(18), icon); im.setScale(this.S(80) / im.height);
-      c.add([im, ink(this, 0, this.S(32), text, this.S(21), '#0A2A66')]);
-      c.setSize(this.S(210), this.S(116));
-      pressFx(this, c, fn);
-      if (badge) c.add(dot(this, this.S(90), -this.S(46)));
-    };
-    card(165, 'icon_calendar', t('event'), () => this.go('Events'), true);
-    card(393, 'icon_tasks', t('tasks'), () => this.go('Restaurant'));
-    const nav: [number, string, number, () => void][] = [
-      [107, 'nav_map', 172, () => this.go('LevelMap')],
-      [280, 'nav_kitchen', 166, () => this.go('Restaurant')],
-      [450, 'nav_couriers', 172, () => this.go('Couriers')],
+    const bw = W * 0.78;
+    const b = new Button(this, W / 2, bottom - 330, bw, 170, t('level_n', { n: lvl }), 'green', () => this.go('LevelIntro', { levelId: lvl }), { primary: true, size: 76 });
+    b.add(fit(this.add.image(-bw / 2 + 80, -8, 'laurel'), 120));
+    b.add(fit(this.add.image(bw / 2 - 80, -8, 'laurel'), 120).setFlipX(true));
+    // uniform bottom nav
+    const items: [string, string, () => void, boolean?][] = [
+      ['nav_shop', t('shop'), () => this.go('Shop')],
+      ['nav_couriers', t('couriers'), () => this.go('Couriers')],
+      ['nav_map', t('map'), () => this.go('LevelMap')],
+      ['nav_restaurant', t('restaurant'), () => this.go('Restaurant')],
+      ['icon_calendar', t('event'), () => this.go('Events'), true],
+      ['nav_profile', t('profile'), () => this.go('Profile')],
     ];
-    for (const [x, key, w, fn] of nav) { const q = this.P(x, x === 280 ? 868 : 871); imgButton(this, q.x, q.y, key, this.S(w), fn, x === 280 ? 'btn_sq_ivory' : 'btn_sq_blue'); }
-    // world tour shortcut + shop above the nav
-    const wt = new Button(this, this.W - 150, this.safeTop + 230, 250, 100, t('world_tour'), 'blue', () => this.go('WorldTour'), { size: 30 });
-    wt.setDepth(10);
-    const sh = new Button(this, 150, this.safeTop + 230, 250, 100, t('shop'), 'gold', () => this.go('Shop'), { size: 34, textColor: '#7A3E05' });
-    sh.text.setStroke('#FFF2A4', 6);
+    const slot = (W - 40) / items.length, size = Math.min(160, slot - 12);
+    items.forEach(([icon, cap, fn, badge], i) => {
+      const x = 20 + slot * (i + 0.5), y = bottom - 110;
+      navButton(this, x, y, size, icon, cap, fn);
+      if (badge) dot(this, x + size * 0.4, y - size * 0.42);
+    });
   }
 }
 
@@ -108,31 +89,33 @@ export class HomeScene extends BaseScene {
 export class LevelMapScene extends BaseScene {
   constructor() { super('LevelMap'); }
   private dragY = 0; private vel = 0; private dragging = false; private lastY = 0;
+  country = 'italy';
+  /** level map tiles are loaded only when that country's map is opened */
+  preload() {
+    for (let t = 1; t <= 10; t++) {
+      const k = `map_${this.country}_t${String(t).padStart(2, '0')}`;
+      if (!this.textures.exists(k)) this.load.image(k, `assets/backgrounds/v2/maps/${this.country}/t${String(t).padStart(2, '0')}.webp`);
+    }
+  }
+  init(data: { country?: string } = {}) {
+    super.init();
+    const cur = save().data.currentLevel;
+    this.country = data.country ?? (COUNTRIES.find((c) => cur >= c.levels[0] && cur <= c.levels[1]) ?? COUNTRIES[0]).id;
+  }
   create() {
     const W = this.W;
     const tileS = 2; // node art scale
-    // 10 hand-painted, non-repeating segments stacked bottom (seg01) to top (seg10); 5 levels per segment
-    const segS = W / this.textures.get('map_seg01').getSourceImage().width;
-    const segH = this.textures.get('map_seg01').getSourceImage().height * segS;
-    const EDGE = 0.07; // plain grass strip at the top/bottom of every segment: cropped so segments join road-to-road
-    const step = segH * (1 - 2 * EDGE);
-    const worldH = step * MAP_SEGMENTS;
-    const top = (si: number) => worldH - (si + 1) * step - EDGE * segH;
+    const info = (MAP_NODES as Record<string, { tiles: number; tileH: number; total: number; nodes: { x: number; y: number }[] }>)[this.country];
+    const scale = W / 1080;
+    const worldH = info.total * scale;
     const cam = this.cameras.main;
     cam.setBounds(0, 0, W, worldH);
     const d = save().data;
+    const first = COUNTRIES.find((c) => c.id === this.country)!.levels[0];
     let currentY = worldH - 400;
-    const key = (si: number) => `map_seg${String(si + 1).padStart(2, '0')}`;
-    const posOf = (i: number) => {
-      const si = Math.min(MAP_SEGMENTS - 1, Math.floor((i - 1) / 5));
-      const n = (MAP_NODES as Record<string, { x: number; y: number }[]>)[key(si)][(i - 1) % 5];
-      return { x: n.x * W, y: top(si) + n.y * segH };
-    };
-    for (let si = 0; si < MAP_SEGMENTS; si++) {
-      const img = this.add.image(0, top(si), key(si)).setOrigin(0, 0).setScale(segS);
-      img.setCrop(0, img.height * EDGE, img.width, img.height * (1 - 2 * EDGE));
-    }
-    for (let i = 1; i <= LAST_PLAYABLE; i++) {
+    for (let t = 0; t < info.tiles; t++) this.add.image(0, t * info.tileH * scale, `map_${this.country}_t${String(t + 1).padStart(2, '0')}`).setOrigin(0, 0).setScale(scale);
+    const posOf = (i: number) => { const n = info.nodes[i - first]; return { x: n.x * W, y: n.y * worldH }; };
+    for (let i = first; i < first + info.nodes.length; i++) {
       const { x, y } = posOf(i);
       const done = d.completed[String(i)];
       const current = i === Math.min(d.currentLevel, LAST_PLAYABLE);
@@ -167,7 +150,7 @@ export class LevelMapScene extends BaseScene {
     const hud = this.addHud('menu');
     hud.setScrollFactor(0);
     hud.each((o: any) => o.setScrollFactor?.(0));
-    const b = banner(this, W / 2, this.safeTop + 250, W - 120, t('level_n', { n: Math.min(d.currentLevel, LAST_PLAYABLE) }), 80).setScrollFactor(0).setDepth(400);
+    const b = banner(this, W / 2, this.safeTop + 250, W - 120, `${t(COUNTRIES.find((c) => c.id === this.country)!.name)} · ${t('level_n', { n: Math.min(d.currentLevel, LAST_PLAYABLE) })}`, 64).setScrollFactor(0).setDepth(400);
     b.each((o: any) => o.setScrollFactor?.(0));
     const back = this.backButton(); back.setScrollFactor(0); back.each((o: any) => o.setScrollFactor?.(0));
     // drag scrolling with inertia

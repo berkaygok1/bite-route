@@ -130,8 +130,8 @@ export function banner(scene: Phaser.Scene, x: number, y: number, w: number, tex
   const bg = nine(scene, 0, 0, 'banner', w, h, 84);
   const t = label(scene, 0, -10, upper(text), size, '#FFF8E6');
   if (t.width > w - 220) t.setScale((w - 220) / t.width);
-  const l = scene.add.image(-w / 2 + 72, -6, 'laurel').setScale(0.75);
-  const r = scene.add.image(w / 2 - 72, -6, 'laurel').setScale(0.75).setFlipX(true);
+  const l = fit(scene.add.image(-w / 2 + 72, -6, 'laurel'), h * 0.68);
+  const r = fit(scene.add.image(w / 2 - 72, -6, 'laurel'), h * 0.68).setFlipX(true);
   c.add([bg, l, r, t]);
   c.setData('text', t);
   return c;
@@ -148,3 +148,32 @@ export function valuePill(scene: Phaser.Scene, x: number, y: number, w: number, 
   c.setData('text', t);
   return c;
 }
+
+/**
+ * Progress bar: navy gold-rimmed track with a gold fill that exactly fills the inner channel.
+ * Returns a setter so loading screens can animate it.
+ */
+export function progressBar(scene: Phaser.Scene, x: number, y: number, w: number, h: number, frac: number, label?: string) {
+  const c = scene.add.container(x, y);
+  c.add(nine(scene, 0, 0, 'hud_pill', w, h, 40));
+  const pad = Math.round(h * 0.2);
+  const iw = w - pad * 2, ih = h - pad * 2, r = ih / 2;
+  const g = scene.add.graphics();
+  c.add(g);
+  const text = label === undefined ? null : label_(scene, 0, 0, label, Math.round(h * 0.52));
+  if (text) c.add(text);
+  const set = (f: number, txt?: string) => {
+    const fw = Math.max(0, Math.min(1, f)) * iw;
+    g.clear();
+    if (fw > 0) {
+      const ww = Math.max(fw, ih); // keep the rounded ends round even when almost empty
+      g.fillGradientStyle(0xfff2a4, 0xfff2a4, 0xf0a81c, 0xf0a81c, 1);
+      g.fillRoundedRect(-w / 2 + pad, -ih / 2, ww, ih, r);
+      g.fillStyle(0xffffff, 0.35).fillRoundedRect(-w / 2 + pad + r * 0.6, -ih / 2 + ih * 0.14, Math.max(0, ww - r * 1.2), ih * 0.22, ih * 0.11);
+    }
+    if (text && txt !== undefined) text.setText(txt);
+  };
+  set(frac);
+  return { container: c, set };
+}
+const label_ = (scene: Phaser.Scene, x: number, y: number, t: string, size: number) => label(scene, x, y, t, size, '#FFFFFF', { font: NUMFONT });

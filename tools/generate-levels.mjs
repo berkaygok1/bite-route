@@ -87,3 +87,19 @@ for (let id = 1; id <= 50; id++) {
 const out = path.resolve(import.meta.dirname, '../src/data/levels/chapter1.json');
 fs.writeFileSync(out, JSON.stringify({ chapter: 1, country: 'italy', levels }, null, 1));
 console.log('wrote', levels.length, 'levels ->', out);
+
+// chapters 2-6: same 50-level structure per country (no tutorials), new seeds, slightly tighter move budgets
+const COUNTRIES = ['usa', 'japan', 'turkey', 'mexico', 'france'];
+COUNTRIES.forEach((country, ci) => {
+  const ch = ci + 2;
+  const tight = 1 - 0.012 * (ci + 1);
+  const list = levels.map((l) => {
+    const id = l.id + 50 * (ch - 1);
+    const { tutorial, layout, ...rest } = l;
+    const lv = { ...rest, id, country, seed: 1000 + id * 7919, moves: Math.max(8, Math.round(l.moves * tight)), coins: l.coins + 10 * (ci + 1), difficulty: Math.min(10, l.difficulty + ci + 1) };
+    return lv;
+  });
+  const file = path.resolve(import.meta.dirname, `../src/data/levels/chapter${ch}.json`);
+  fs.writeFileSync(file, JSON.stringify({ chapter: ch, country, levels: list }, null, 1));
+  console.log('wrote', list.length, 'levels ->', file);
+});

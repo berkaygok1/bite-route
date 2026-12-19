@@ -19,3 +19,9 @@ export function computeLayout() {
   layout.safeBottom = Math.max(layout.safeBottom, 16);
   return layout;
 }
+
+/** battery: menus redraw at 30 fps, gameplay at 60 (game must be created with fps.limit so the limited stepper runs) */
+export function setFrameRate(game: { loop: { fpsLimit: number; _limitRate?: number } }, fps: number) {
+  game.loop.fpsLimit = fps;
+  (game.loop as { _limitRate: number })._limitRate = 1000 / fps;
+}

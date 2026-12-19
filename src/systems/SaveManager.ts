@@ -1,6 +1,6 @@
 import { CHEST_CONTENTS, ECONOMY, RewardItem } from '../config/economyConfig';
 import { BoosterId } from '../core/types';
-import { ACHIEVEMENTS, COURIERS, RENOVATION } from '../data/gameData';
+import { ACHIEVEMENTS, COUNTRIES, COURIERS, RENOVATION } from '../data/gameData';
 
 export const SAVE_VERSION = 2;
 const KEY = 'biteroute.save';
@@ -146,7 +146,8 @@ export class SaveManager {
     this.data.events.chef = Math.min(ECONOMY.chefSteps, this.data.events.chef + 1);
     this.data.events.race++;
     this.data.events.raceAi = this.data.events.raceAi.map((v, i) => v + ((id * 7 + i * 3) % 10 < 4 + i ? 1 : 0));
-    if (id >= 50 && !this.data.countries.includes('usa')) this.data.countries.push('usa');
+    // finishing a country's last level opens the next country
+    for (const c of COUNTRIES) if (id >= c.levels[0] - 1 && !this.data.countries.includes(c.id)) this.data.countries.push(c.id);
     this.save();
     return { coinReward, stars, first, unlocked };
   }

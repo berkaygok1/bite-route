@@ -1,4 +1,4 @@
-name: Android APK
+name: Build (Android APK + Web)
 
 # Every push to main: run tests, build the web game, package the Android APK and
 # publish it to the "latest" release so the download link always points to the newest build.
@@ -52,3 +52,27 @@ jobs:
           gh release view latest >/dev/null 2>&1 || gh release create latest --title "Bite Route (son sürüm)" --notes "$NOTES" --latest
           gh release edit latest --notes "$NOTES"
           gh release upload latest bite-route.apk --clobber
+
+  # web build on GitHub Pages: playable on iPhone (Safari -> Share -> Add to Home Screen)
+  web:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

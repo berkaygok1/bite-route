@@ -61,9 +61,16 @@ $env:JAVA_HOME="C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot"; cd android;
 
 Çıktı: `android/app/build/outputs/apk/debug/app-debug.apk`. Play Store için imzalı sürüm (`bundleRelease`) ayrıca bir imza anahtarı ister.
 
-## Otomatik APK (GitHub Actions)
+## Oyna
+
+- **iPhone / tarayıcı:** https://berkaygok1.github.io/bite-route/ (Safari → Paylaş → Ana Ekrana Ekle)
+- **Android APK:** https://github.com/berkaygok1/bite-route/releases/download/latest/bite-route.apk
+
+## Otomatik APK + web (GitHub Actions)
 
 `main` dalına her push: testler → web derlemesi → APK. Yeni APK, deponun **Releases → latest** sayfasında `bite-route.apk` adıyla aynı bağlantıda güncellenir. Sürüm kodu derleme numarasıdır; tüm derlemeler aynı debug anahtarıyla (`android/app/debug.keystore`) imzalandığı için telefondaki uygulamanın üstüne güncelleme olarak kurulur.
+
+Sanat hattı: `node tools/gen-prompts.mjs` (Codex istemleri) → Codex üretimi → `node tools/install-art.mjs` → `node tools/build-maps.mjs` (harmanlanmış ülke haritaları + düğümler).
 
 İkon/açılış görselleri: `node tools/android-assets.mjs` (logo: `public/assets/ui/logo.png`).
 

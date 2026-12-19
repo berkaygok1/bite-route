@@ -1,0 +1,12 @@
+Use your image generation tool. Create 9 separate brand-new decoration props for the restaurant renovation screen of the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/, couriers/ and backgrounds/ in this folder. Same eye-level storefront perspective and lighting as backgrounds/restaurant_new.png so they can be placed in front of that building.
+Each: one object, fully visible, TRANSPARENT background, no ground plate, no cast shadow, NO characters, NO text. Square 1:1 unless noted.
+1. props/plants_0.png - a terracotta pot overflowing with pink bougainvillea
+2. props/plants_1.png - a tall blue ceramic pot with a small lemon tree
+3. props/plants_2.png - a wooden planter box with red geraniums
+4. props/tables_0.png - a café table with a red-white checkered cloth and two wicker chairs
+5. props/tables_1.png - a round blue mosaic table with two wrought-iron chairs
+6. props/tables_2.png - a small wooden bistro table with two green chairs and a candle
+7. props/lights_0.png - a long garland of warm glowing round bulbs hanging in a gentle curve (very wide landscape)
+8. props/lights_1.png - a pair of glowing wrought-iron wall lanterns side by side
+9. props/lights_2.png - a vintage glowing street lamp post
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

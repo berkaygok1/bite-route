@@ -1,0 +1,11 @@
+Use your image generation tool. Create NINE separate brand-new icons for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/, couriers/ and backgrounds/ in this folder. One subject, centered, TRANSPARENT background, no text, no numbers, square 1:1.
+1. shop/coins_s.png - a small stack of gold star coins
+2. shop/coins_m.png - a bigger pile of gold star coins
+3. shop/coins_l.png - an overflowing sack of gold star coins
+4. shop/gems_s.png - three pink gems
+5. shop/gems_m.png - a heap of pink gems
+6. shop/gems_l.png - an open treasure chest full of pink gems
+7. nav/restaurant.png - a tiny pizzeria storefront with a red-white awning
+8. nav/profile.png - a golden medal with a star on a red ribbon
+9. nav/world.png - a glossy globe with a small red airplane
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

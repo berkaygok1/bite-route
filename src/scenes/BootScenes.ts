@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { IMAGES } from '../systems/assets';
 import { generateUiTextures } from '../ui/textures';
-import { label, nine } from '../ui/components';
+import { progressBar } from '../ui/components';
 import { BaseScene } from './BaseScene';
 
 /** 01 Splash: brand logo reveal (logo art comes from the main menu reference) */
@@ -31,15 +31,15 @@ export class PreloadScene extends BaseScene {
     generateUiTextures(this);
     this.W = W; this.H = H;
     this.bg('bg_main_menu').setTint(0x7788aa);
-    const barW = W * 0.7;
-    nine(this, W / 2, H * 0.82, 'hud_pill', barW + 30, 90, 44);
-    const fill = this.add.nineslice(W / 2 - barW / 2, H * 0.82 - 4, 'btn_green', undefined, 80, 64, 30, 30, 30, 30).setOrigin(0, 0.5);
-    const txt = label(this, W / 2, H * 0.76, '0%', 60);
-    this.load.on('progress', (p: number) => { fill.width = Math.max(80, barW * p); txt.setText(`${Math.round(p * 100)}%`); });
+    const logo = this.add.image(W / 2, H * 0.3, 'logo');
+    logo.setScale((W * 0.78) / logo.width);
+    // loading bar: gold fill that exactly fills the navy channel (scene update/tweens do not run while loading)
+    const bar = progressBar(this, W / 2, H * 0.8, W * 0.74, 96, 0, '0%');
+    this.load.on('progress', (p: number) => bar.set(p, `${Math.round(p * 100)}%`));
     for (const [k, p] of Object.entries(IMAGES)) if (!this.textures.exists(k)) this.load.image(k, 'assets/' + p);
   }
   create() {
     for (const k of Object.keys(IMAGES)) this.textures.get(k).setFilter(Phaser.Textures.FilterMode.LINEAR);
-    this.go('MainMenu');
+    this.go('Home');
   }
 }

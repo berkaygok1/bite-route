@@ -61,16 +61,7 @@ export function generateUiTextures(scene: Phaser.Scene) {
     c.fillStyle = vgrad(c, 0, 200, [[0, '#0A3C9E'], [0.8, '#062B75'], [1, '#041C52']]); c.fillRect(0, 0, 64, 200);
     c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, 194, 64, 6);
   });
-  make(scene, 'laurel', 120, 150, (c) => {
-    for (let i = 0; i < 5; i++) {
-      const a = Math.PI * 0.62 + i * 0.32, cx = 95 + Math.cos(a) * 70, cy = 128 + Math.sin(a) * -100 * 0.95;
-      c.save(); c.translate(cx, cy); c.rotate(a + Math.PI * 0.75);
-      c.fillStyle = vgrad(c, -18, 18, [[0, '#FFF2A4'], [0.5, '#FFC52B'], [1, '#B75C05']]);
-      c.beginPath(); c.ellipse(0, 0, 26, 12, 0, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = '#8A4A06'; c.lineWidth = 2.5; c.stroke(); c.restore();
-    }
-    c.strokeStyle = '#B75C05'; c.lineWidth = 6; c.beginPath(); c.arc(95, 128, 90, Math.PI * 1.05, Math.PI * 1.6); c.stroke();
-  });
+
 
   make(scene, 'tile_glow', 220, 220, (c) => {
     c.shadowColor = '#FFD84A'; c.shadowBlur = 22; c.lineWidth = 10; c.strokeStyle = '#FFE680';

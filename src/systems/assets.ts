@@ -1,29 +1,31 @@
 /** Runtime texture keys -> files in public/assets. Art is generated into art/generated and installed by tools/install-art.mjs. */
 export const COURIER_IDS = ['piko', 'miso', 'turbo', 'bruno', 'foxy', 'vip'] as const;
 export const POSES = ['idle', 'happy', 'sad', 'vehicle'] as const;
-export const MAP_SEGMENTS = 10;
 
 export const IMAGES: Record<string, string> = {
-  ing_mushroom: 'ingredients/mushroom.png', ing_olive: 'ingredients/olive.png', ing_pepperoni: 'ingredients/pepperoni.png',
-  ing_basil: 'ingredients/basil.png', ing_cheese: 'ingredients/cheese.png', ing_tomato: 'ingredients/tomato.png',
-  obs_lock: 'obstacles/lock.png', obs_key: 'obstacles/key.png', obs_sauce: 'obstacles/sauce.png', obs_box: 'obstacles/box.png', obs_burnt: 'obstacles/burnt.png', ice: 'obstacles/ice.png',
-  booster_cutter: 'boosters/cutter.png', booster_magnet: 'boosters/magnet.png', booster_mixer: 'boosters/mixer.png', booster_oven: 'boosters/oven.png',
-  coin: 'currencies/coin.png', gem: 'currencies/gem.png', star: 'currencies/star.png', star_empty: 'currencies/star_empty.png', stopwatch: 'ui/navigation/stopwatch.png', gear: 'ui/navigation/gear.png',
-  chest_red: 'rewards/chest.png', chest_gold: 'rewards/chest.png', chest_blue: 'rewards/chest.png', chest_purple: 'rewards/chest.png',
-  sign_red: 'decorations/sign_red.png', sign_wood: 'decorations/sign_wood.png', sign_blue: 'decorations/sign_blue.png',
-  nav_shop: 'ui/nav/shop.png', nav_trophy: 'ui/nav/trophy.png', nav_friends: 'ui/nav/friends.png', nav_tasks: 'ui/nav/tasks.png',
-  nav_map: 'ui/nav/map.png', nav_kitchen: 'ui/nav/kitchen.png', nav_couriers: 'ui/nav/helmet.png',
-  icon_calendar: 'ui/nav/calendar.png', icon_tasks: 'ui/nav/tasks.png', icon_gift: 'ui/nav/gift.png',
-  btn_green: 'ui/kit/btn_green.png', btn_blue: 'ui/kit/btn_blue.png', btn_gold: 'ui/kit/btn_gold.png', btn_red: 'ui/kit/btn_red.png', btn_pink: 'ui/kit/btn_pink.png', btn_gray: 'ui/kit/btn_gray.png',
-  panel_ivory: 'ui/kit/panel_ivory.png', banner: 'ui/kit/banner.png', panel_blue: 'ui/kit/panel_blue.png', panel_board: 'ui/kit/panel_board.png', tile: 'ui/kit/tile.png',
-  hud_pill: 'ui/kit/hud_pill.png', hud_pill_ivory: 'ui/kit/hud_pill_ivory.png', btn_sq_green: 'ui/kit/btn_sq_green.png', btn_sq_blue: 'ui/kit/btn_sq_blue.png', btn_sq_ivory: 'ui/kit/btn_sq_ivory.png',
-  logo: 'ui/logo.png', pizza_base: 'food/pizza/pizza_base.png',
+  ing_mushroom: 'ingredients/mushroom.webp', ing_olive: 'ingredients/olive.webp', ing_pepperoni: 'ingredients/pepperoni.webp',
+  ing_basil: 'ingredients/basil.webp', ing_cheese: 'ingredients/cheese.webp', ing_tomato: 'ingredients/tomato.webp',
+  obs_lock: 'obstacles/lock.webp', obs_key: 'obstacles/key.webp', obs_sauce: 'obstacles/sauce.webp', obs_box: 'obstacles/box.webp', obs_burnt: 'obstacles/burnt.webp', ice: 'obstacles/ice.webp',
+  booster_cutter: 'boosters/cutter.webp', booster_magnet: 'boosters/magnet.webp', booster_mixer: 'boosters/mixer.webp', booster_oven: 'boosters/oven.webp',
+  coin: 'currencies/coin.webp', gem: 'currencies/gem.webp', star: 'currencies/star.webp', star_empty: 'currencies/star_empty.webp', stopwatch: 'ui/navigation/stopwatch.webp', gear: 'ui/navigation/gear.webp',
+  chest_red: 'rewards/chest.webp', chest_gold: 'rewards/chest.webp', chest_blue: 'rewards/chest.webp', chest_purple: 'rewards/chest.webp',
+  sign_red: 'decorations/sign_red.webp', sign_wood: 'decorations/sign_wood.webp', sign_blue: 'decorations/sign_blue.webp',
+  nav_shop: 'ui/nav/shop.webp', nav_trophy: 'ui/nav/trophy.webp', nav_friends: 'ui/nav/friends.webp', nav_tasks: 'ui/nav/tasks.webp',
+  nav_map: 'ui/nav/map.webp', nav_kitchen: 'ui/nav/kitchen.webp', nav_couriers: 'ui/nav/helmet.webp',
+  icon_calendar: 'ui/nav/calendar.webp', icon_tasks: 'ui/nav/tasks.webp', icon_gift: 'ui/nav/gift.webp',
+  nav_restaurant: 'ui/nav/restaurant.webp', nav_profile: 'ui/nav/profile.webp', nav_world: 'ui/nav/world.webp', laurel: 'ui/laurel.webp',
+  coins_s: 'shop/coins_s.webp', coins_m: 'shop/coins_m.webp', coins_l: 'shop/coins_l.webp', gems_s: 'shop/gems_s.webp', gems_m: 'shop/gems_m.webp', gems_l: 'shop/gems_l.webp',
+  bg_gameplay: 'backgrounds/v2/gameplay.webp',
+  btn_green: 'ui/kit/btn_green.webp', btn_blue: 'ui/kit/btn_blue.webp', btn_gold: 'ui/kit/btn_gold.webp', btn_red: 'ui/kit/btn_red.webp', btn_pink: 'ui/kit/btn_pink.webp', btn_gray: 'ui/kit/btn_gray.webp',
+  panel_ivory: 'ui/kit/panel_ivory.webp', banner: 'ui/kit/banner.webp', panel_blue: 'ui/kit/panel_blue.webp', panel_board: 'ui/kit/panel_board.webp', tile: 'ui/kit/tile.webp',
+  hud_pill: 'ui/kit/hud_pill.webp', hud_pill_ivory: 'ui/kit/hud_pill_ivory.webp', btn_sq_green: 'ui/kit/btn_sq_green.webp', btn_sq_blue: 'ui/kit/btn_sq_blue.webp', btn_sq_ivory: 'ui/kit/btn_sq_ivory.webp',
+  logo: 'ui/logo.webp', pizza_base: 'food/pizza/pizza_base.webp',
   // clean, UI-free backgrounds
   bg_gameplay_header: 'backgrounds/v2/header.webp',
   bg_main_menu: 'backgrounds/v2/menu.webp', bg_home: 'backgrounds/v2/menu.webp', bg_level_intro: 'backgrounds/v2/menu.webp',
   bg_level_fail: 'backgrounds/v2/menu.webp', bg_level_win: 'backgrounds/v2/menu.webp', bg_shop: 'backgrounds/v2/menu.webp',
   bg_daily: 'backgrounds/v2/menu.webp', bg_settings: 'backgrounds/v2/menu.webp', bg_collection: 'backgrounds/v2/menu.webp',
-  bg_rush_hour: 'backgrounds/v2/menu.webp', bg_courier_race: 'backgrounds/v2/map.webp', bg_giant_order: 'backgrounds/v2/menu.webp',
+  bg_rush_hour: 'backgrounds/v2/menu.webp', bg_courier_race: 'backgrounds/v2/maps/italy/t06.webp', bg_giant_order: 'backgrounds/v2/menu.webp',
   bg_chef_challenge: 'backgrounds/v2/restaurant_new.webp', bg_vip_order: 'backgrounds/v2/restaurant_new.webp',
   rest_stage0: 'backgrounds/v2/restaurant_old.webp', rest_stage1: 'backgrounds/v2/restaurant_old.webp', rest_stage2: 'backgrounds/v2/restaurant_new.webp',
   bg_world_tour: 'backgrounds/v2/world.webp', bg_italy: 'backgrounds/v2/menu.webp',
@@ -31,5 +33,8 @@ export const IMAGES: Record<string, string> = {
   bg_mexico: 'backgrounds/v2/countries/mexico.webp', bg_france: 'backgrounds/v2/countries/france.webp',
 };
 // every courier has the same pose set: <id>_idle / _happy / _sad / _vehicle
-for (const id of COURIER_IDS) for (const p of POSES) IMAGES[`${id}_${p}`] = `characters/${id}/${id}_${p}.png`;
-for (let i = 1; i <= MAP_SEGMENTS; i++) { const s = String(i).padStart(2, '0'); IMAGES[`map_seg${s}`] = `backgrounds/v2/map/seg${s}.webp`; }
+for (const id of COURIER_IDS) for (const p of POSES) IMAGES[`${id}_${p}`] = `characters/${id}/${id}_${p}.webp`;
+for (const k of ['mushroom', 'olive', 'pepperoni', 'basil', 'cheese', 'tomato']) IMAGES[`top_${k}`] = `toppings/${k}.webp`;
+/** renovation props: prop_<task>_<option> (see RENOVATION in data/gameData.ts) */
+export const PROP_TASKS = ['plants', 'tables', 'lights', 'fountain', 'kitchen', 'counter', 'oven', 'garden', 'grand'] as const;
+for (const k of PROP_TASKS) for (let i = 0; i < 3; i++) IMAGES[`prop_${k}_${i}`] = `props/${k}_${i}.webp`;

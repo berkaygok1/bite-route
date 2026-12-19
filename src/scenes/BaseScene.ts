@@ -4,7 +4,7 @@ import { audio } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { Button, IconButton, banner, fit, ink, label, nine, NUMFONT } from '../ui/components';
-import { layout } from '../utils/responsiveLayout';
+import { layout, setFrameRate } from '../utils/responsiveLayout';
 
 export const REF_W = 557, REF_H = 941;
 
@@ -20,6 +20,7 @@ export class BaseScene extends Phaser.Scene {
   init() {
     this.W = this.scale.width; this.H = this.scale.height;
     this.cameras.main.fadeIn(260, 6, 32, 75);
+    setFrameRate(this.game, this.scene.key === 'Gameplay' ? 60 : 30);
   }
 
   bgY0 = 0;

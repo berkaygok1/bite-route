@@ -1,5 +1,5 @@
 // Regenerates Android launcher icons + splash images, keeping each existing file's size
-// (as created by `npx cap add android`). Icon: art/generated/brand/app_icon.png, splash: public/assets/ui/logo.png.
+// (as created by `npx cap add android`). Icon: art/generated/brand/app_icon.png, splash: public/assets/ui/logo.webp.
 import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +7,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const RES = path.join(ROOT, 'android/app/src/main/res');
 const ICON = path.join(ROOT, 'art/generated/brand/app_icon.png');
-const LOGO = path.join(ROOT, 'public/assets/ui/logo.png');
+const LOGO = path.join(ROOT, 'public/assets/ui/logo.webp');
 
 const splashBg = (w, h) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
   <defs><radialGradient id="g" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1F7BEA"/><stop offset="0.6" stop-color="#0755C8"/><stop offset="1" stop-color="#062B75"/></radialGradient></defs>

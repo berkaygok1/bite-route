@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { LevelRunner } from '../core/LevelRunner';
 import { LevelData } from '../core/types';
-import chapter from '../data/levels/chapter1.json';
+import { LEVELS } from '../data/levels';
 
-const levels = chapter.levels as unknown as LevelData[];
+const levels = LEVELS;
 
 /** Greedy bot: prefers the longest chain of an ingredient the current pizza still needs. No boosters. */
 export function botPlay(level: LevelData, seed: number): boolean {
@@ -18,9 +18,9 @@ export function botPlay(level: LevelData, seed: number): boolean {
   return run.state === 'deliver' || run.state === 'won';
 }
 
-describe('chapter 1 data', () => {
-  it('has 50 well-formed levels', () => {
-    expect(levels.length).toBe(50);
+describe('level data (6 countries)', () => {
+  it('has 300 well-formed levels', () => {
+    expect(levels.length).toBe(300);
     levels.forEach((l, i) => {
       expect(l.id).toBe(i + 1);
       expect(l.orders.length).toBeGreaterThan(0);
@@ -29,7 +29,7 @@ describe('chapter 1 data', () => {
     expect(levels.some((l) => l.size === 5)).toBe(true);
   });
 
-  it('every level is completable by a simple bot (simulation)', () => {
+  it('every level is completable by a simple bot (simulation)', { timeout: 120000 }, () => {
     const report: string[] = [];
     const failed: number[] = [];
     for (const l of levels) {

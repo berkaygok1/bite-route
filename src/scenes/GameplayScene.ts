@@ -11,9 +11,11 @@ import { audio, haptic } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
+import { setFrameRate } from '../utils/responsiveLayout';
 import { BaseScene } from './BaseScene';
 
-const HDR_W = 557, HDR_Y0 = 58; // header art = reference panel s01_p1 rows 58..344
+const HDR_W = 557, HDR_Y0 = 58;
+const PIZZA_W = 470; // pizza on the counter, sized to stay clear of the order ticket // header art = reference panel s01_p1 rows 58..344
 
 export interface GameplayData { levelId?: number; level?: LevelData; preBoosters?: BoosterId[]; event?: string }
 
@@ -40,6 +42,7 @@ export class GameplayScene extends BaseScene {
   ordersText!: Phaser.GameObjects.Text;
   pikoHappy!: Phaser.GameObjects.Image;
   pikoIdle!: Phaser.GameObjects.Image;
+  pz = { x: 0, y: 0 }; badge = { x: 0, y: 0 }; ordersPos = { x: 0, y: 0 };
   ovenGlow!: Phaser.GameObjects.Image;
   boosterBtns: Partial<Record<BoosterId, { c: Phaser.GameObjects.Container; badge: Phaser.GameObjects.Text }>> = {};
   targeting: BoosterId | null = null;
@@ -66,7 +69,8 @@ export class GameplayScene extends BaseScene {
     this.toppingCount = 0; this.completedShown = 0; this.deliverBtn = undefined;
     this.applyPreBoosters(data.preBoosters ?? []);
 
-    this.add.image(this.W / 2, this.H / 2, 'hud_bar').setDisplaySize(this.W, this.H).setTint(0x3a6fd0);
+    const back = this.add.image(this.W / 2, this.H / 2, 'bg_gameplay'); // covers any aspect ratio, no empty bands
+    back.setScale(Math.max(this.W / back.width, this.H / back.height));
     this.drawHeader();
     this.drawBoard();
     this.drawBoosters();
@@ -109,23 +113,27 @@ export class GameplayScene extends BaseScene {
     this.pikoHappy = pose(this.ck('happy')).setAlpha(0);
     this.tweens.add({ targets: this.pikoIdle, scaleY: this.pikoIdle.scaleY * 1.025, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
-    this.ovenGlow = this.add.image(this.hx(288), this.hyp(283), 'glow').setTint(0xff9a2a).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setScale(3, 1.4);
+    const hh = head.displayHeight;
+    this.pz = { x: this.W * 0.52, y: this.hy + hh * 0.84 };
+    this.badge = { x: this.W * 0.885, y: this.hy + hh * 0.27 };
+    this.ordersPos = { x: this.W * 0.885, y: this.hy + hh * 0.27 + 128 };
+    this.ovenGlow = this.add.image(this.pz.x, this.pz.y, 'glow').setTint(0xff9a2a).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setScale(3, 1.4);
     // pizza (sprite over the baked base pizza so it can travel into the box)
-    this.pizza = this.add.container(this.hx(288), this.hyp(283));
+    this.pizza = this.add.container(this.pz.x, this.pz.y);
     const base = this.add.image(0, 0, 'pizza_base');
-    base.setScale((312 * this.k) / base.width);
+    base.setScale(PIZZA_W / base.width);
     this.pizza.add(base);
 
     // order ticket (covers the baked mockup ticket)
-    this.ticket = this.add.container(this.hx(328), this.hyp(172));
+    this.ticket = this.add.container(this.W * 0.6, this.hy + hh * 0.29);
     // moves badge
-    const mb = this.add.container(this.hx(487), this.hyp(190));
-    mb.add(nine(this, 0, 0, 'panel_ivory', 222, 182, 56));
+    const mb = this.add.container(this.badge.x, this.badge.y);
+    mb.add(nine(this, 0, 0, 'panel_ivory', 196, 164, 56));
     this.movesText = ink(this, 0, -22, '', 78, '#0A2A66').setFontFamily(NUMFONT);
     this.movesCaption = ink(this, 0, 46, t('moves'), 34, '#0A2A66');
     mb.add([this.movesText, this.movesCaption]);
-    const op = this.add.container(this.hx(487), this.hyp(258));
-    op.add(nine(this, 0, 0, 'hud_pill', 200, 76, 38));
+    const op = this.add.container(this.ordersPos.x, this.ordersPos.y);
+    op.add(nine(this, 0, 0, 'hud_pill', 186, 70, 38));
     const box = this.add.image(-60, -2, 'obs_box'); box.setScale(64 / box.width);
     this.ordersText = label(this, 22, 0, '', 40, '#FFFFFF', { font: NUMFONT });
     op.add([box, this.ordersText]);
@@ -398,7 +406,8 @@ export class GameplayScene extends BaseScene {
       this.burst(x, y, h.type === 'ice' ? 0xbfefff : h.type === 'sauce' ? 0xff4a3a : h.type === 'lock' ? 0xffd84a : 0xd9b07a, 12, 110);
     }
     // collected pieces fly to the pizza
-    const flights = res.collected.map((cl, i) => this.flyToPizza(cl.piece, cl.from, i * 35));
+    const wanted = new Set<string>(Object.keys(before.recipe ?? {}));
+    const flights = res.collected.map((cl, i) => this.flyToPizza(cl.piece, cl.from, i * 35, wanted));
     if (res.sauceSpread) { const { x, y } = this.cellXY(res.sauceSpread); this.burst(x, y, 0xff3a2a, 16, 90); }
     // created special: remove from sprite map so it is (re)created with its look
     if (res.created) this.sprites.get(res.created.piece.id)?.destroy(), this.sprites.delete(res.created.piece.id);
@@ -430,44 +439,69 @@ export class GameplayScene extends BaseScene {
     else if (this.level.mode === 'rush' && this.run.orders.done) this.endRush();
   }
 
-  private flyToPizza(piece: Piece, from: Pos, delay: number): Promise<void> {
+  /**
+   * Ingredients the current pizza asks for fly to the pizza, get sliced mid-air and the slices drop onto it.
+   * Everything else goes to the pantry (the order ticket) and is not drawn on the pizza.
+   */
+  private flyToPizza(piece: Piece, from: Pos, delay: number, wanted: Set<string>): Promise<void> {
     return new Promise((resolve) => {
       const s = this.sprites.get(piece.id);
       this.sprites.delete(piece.id);
       if (!s) return resolve();
-      s.setDepth(20);
       this.pieceLayer.remove(s);
       this.add.existing(s);
       s.setDepth(30);
+      const kind = (piece.kind === 'gold' ? [...wanted][0] ?? 'cheese' : piece.kind) as IngredientId;
+      const onPizza = piece.kind !== 'key' && wanted.has(kind);
       const start = this.cellXY(from);
-      const end = { x: this.pizza.x + (Math.random() - 0.5) * 200 * this.k * 0.6, y: this.pizza.y + (Math.random() - 0.5) * 50 };
+      const end = onPizza
+        ? { x: this.pz.x + (Math.random() - 0.5) * PIZZA_W * 0.4, y: this.pz.y - 110 }
+        : { x: this.ticket.x, y: this.ticket.y };
       const ctrl = { x: (start.x + end.x) / 2 + (start.x < this.W / 2 ? -160 : 160), y: Math.min(start.y, end.y) - 160 };
       const curve = new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(start.x, start.y), new Phaser.Math.Vector2(ctrl.x, ctrl.y), new Phaser.Math.Vector2(end.x, end.y));
       const o = { t: 0 };
       this.tweens.add({
-        targets: o, t: 1, delay, duration: 520, ease: 'Sine.inOut',
+        targets: o, t: 1, delay, duration: 480, ease: 'Sine.inOut',
         onStart: () => audio.play('collect'),
-        onUpdate: () => { const v = curve.getPoint(o.t); s.setPosition(v.x, v.y).setScale(1.1 - o.t * 0.55).setAngle(o.t * 220); },
+        onUpdate: () => { const v = curve.getPoint(o.t); s.setPosition(v.x, v.y).setScale(1.05 - o.t * (onPizza ? 0.35 : 0.6)).setAngle(o.t * (onPizza ? 90 : 220)); },
         onComplete: () => {
+          if (!onPizza) {
+            this.tweens.add({ targets: s, scale: 0, alpha: 0, duration: 160, onComplete: () => s.destroy() });
+            this.tweens.add({ targets: this.ticket, scale: { from: 1.05, to: 1 }, duration: 140 });
+            return resolve();
+          }
+          this.sliceFx(s.x, s.y);
           s.destroy();
-          if (piece.kind !== 'key') this.addTopping(piece.kind === 'gold' ? (this.run.orders.neededTypes()[0] ?? 'cheese') : (piece.kind as IngredientId));
+          this.addTopping(kind, s.x, s.y);
           resolve();
         },
       });
     });
   }
 
-  private addTopping(kind: IngredientId) {
-    if (this.toppingCount >= 18) return;
+  /** quick knife slash where an ingredient gets cut */
+  private sliceFx(x: number, y: number) {
+    audio.play('cut');
+    const slash = this.add.image(x, y, 'shine').setBlendMode(Phaser.BlendModes.ADD).setAngle(-35).setDepth(31);
+    slash.setDisplaySize(26, 150).setAlpha(0.95);
+    this.tweens.add({ targets: slash, displayWidth: 4, alpha: 0, duration: 200, onComplete: () => slash.destroy() });
+    this.burst(x, y, 0xffffff, 4, 40);
+  }
+
+  /** sliced topping pieces drop from (fromX, fromY) onto a free spot of the pizza */
+  private addTopping(kind: IngredientId, fromX: number, fromY: number) {
+    if (this.toppingCount >= 20) return;
     const i = this.toppingCount++;
-    const ang = i * 2.399963, rad = Math.sqrt((i + 0.6) / 18) * 0.82;
-    const rx = 140 * this.k, ry = 46 * this.k;
-    const img = this.add.image(Math.cos(ang) * rad * rx, Math.sin(ang) * rad * ry - 4, INGREDIENT_TEX[kind]);
-    const sc = (this.pieceScale(INGREDIENT_TEX[kind]) * 0.42) / 0.8;
-    img.setScale(sc * 1.6, sc * 1.25).setAngle((i * 47) % 360 - 180).setAlpha(0);
+    const ang = i * 2.399963, rad = Math.sqrt((i + 0.6) / 20) * 0.9;
+    const rx = PIZZA_W * 0.34, ry = PIZZA_W * 0.15;
+    const key = this.textures.exists(`top_${kind}`) ? `top_${kind}` : INGREDIENT_TEX[kind];
+    const img = this.add.image(fromX - this.pizza.x, fromY - this.pizza.y, key);
+    const sc = (PIZZA_W * 0.2) / Math.max(img.width, img.height);
+    img.setScale(sc * 1.2).setAngle((i * 47) % 360 - 180);
     this.pizza.add(img);
-    this.tweens.add({ targets: img, scaleX: sc, scaleY: sc * 0.78, alpha: 1, duration: 220, ease: 'Back.out' });
-    this.tweens.add({ targets: this.pizza, scaleY: 0.97, duration: 70, yoyo: true });
+    const tx = Math.cos(ang) * rad * rx, ty = Math.sin(ang) * rad * ry - 6;
+    this.tweens.add({ targets: img, x: tx, y: ty, scaleX: sc, scaleY: sc * 0.62, duration: 300, ease: 'Bounce.out' });
+    this.tweens.add({ targets: this.pizza, scaleY: 0.97, duration: 70, delay: 260, yoyo: true });
   }
 
   /** order completion: sparkle, oven glow, pizza into box, box closes, counter, next pizza */
@@ -483,7 +517,7 @@ export class GameplayScene extends BaseScene {
     }
     await this.wait(fast ? 150 : 420);
     // pizza shrinks into a box that closes
-    const bx = this.hx(487), byy = this.hyp(258);
+    const bx = this.ordersPos.x, byy = this.ordersPos.y;
     const box = this.add.image(this.pizza.x, this.pizza.y - 10, 'obs_box').setDepth(45);
     const boxS = fit(box, 220).scale;
     box.setScale(0);
@@ -496,11 +530,11 @@ export class GameplayScene extends BaseScene {
     // new base pizza slides in
     old.destroy();
     this.toppingCount = 0;
-    this.pizza = this.add.container(-300, this.hyp(283));
+    this.pizza = this.add.container(-300, this.pz.y);
     const base = this.add.image(0, 0, 'pizza_base');
-    base.setScale((312 * this.k) / base.width);
+    base.setScale(PIZZA_W / base.width);
     this.pizza.add(base);
-    this.tweens.add({ targets: this.pizza, x: this.hx(288), duration: fast ? 220 : 380, ease: 'Back.out' });
+    this.tweens.add({ targets: this.pizza, x: this.pz.x, duration: fast ? 220 : 380, ease: 'Back.out' });
     await this.wait(fast ? 240 : 400);
   }
 
@@ -550,21 +584,21 @@ export class GameplayScene extends BaseScene {
   private renderTicket(recipe: Recipe, progress: Recipe, allDone: boolean) {
     this.ticket.removeAll(true);
     const entries = Object.entries(recipe) as [IngredientId, number][];
-    const w = 396, h = 270;
+    const w = 340, h = 232;
     this.ticket.add(nine(this, 0, 0, 'panel_ivory', w, h, 56));
     this.ticket.add(this.add.image(0, -h / 2 + 6, 'clip').setScale(0.9));
     const n = entries.length;
     entries.forEach(([ing, need], i) => {
-      const x = n === 1 ? 0 : (i - (n - 1) / 2) * 170;
-      const icon = this.add.image(x, -28, INGREDIENT_TEX[ing]);
-      icon.setScale(118 / Math.max(icon.width, icon.height));
+      const x = n === 1 ? 0 : (i - (n - 1) / 2) * 150;
+      const icon = this.add.image(x, -22, INGREDIENT_TEX[ing]);
+      icon.setScale(100 / Math.max(icon.width, icon.height));
       const left = allDone ? 0 : Math.max(0, need - (progress[ing] ?? 0));
       this.ticket.add(icon);
-      this.ticket.add(nine(this, x, 72, 'hud_pill_ivory', 130, 72, 34));
+      this.ticket.add(nine(this, x, 62, 'hud_pill_ivory', 118, 62, 34));
       if (left === 0) {
-        this.ticket.add(this.add.image(x, 72, 'check').setScale(0.62));
-        this.ticket.add(this.add.image(x + 44, 2, 'check').setScale(0.42));
-      } else this.ticket.add(ink(this, x, 72, String(left), 48));
+        this.ticket.add(this.add.image(x, 62, 'check').setScale(0.55));
+        this.ticket.add(this.add.image(x + 40, 0, "check").setScale(0.38));
+      } else this.ticket.add(ink(this, x, 62, String(left), 44));
     });
     if (n === 2) this.ticket.add(ink(this, 0, -30, '+', 40, '#B75C05'));
     if (this.run.orders.ovenFrozen && this.level.frozenOven) {
@@ -719,9 +753,9 @@ export class GameplayScene extends BaseScene {
     this.run.deliver();
     this.deliverBtn?.setVisible(false);
     const n = Math.min(this.run.orders.orders.length, 6);
-    const pk = { x: this.hx(110), y: this.hyp(180) };
+    const pk = { x: this.hx(92), y: this.hy + 200 };
     for (let i = 0; i < n; i++) {
-      const b = fit(this.add.image(this.hx(487), this.hyp(258), 'obs_box'), 80).setDepth(60);
+      const b = fit(this.add.image(this.ordersPos.x, this.ordersPos.y, 'obs_box'), 80).setDepth(60);
       this.tweens.add({ targets: b, x: pk.x, y: pk.y - i * 18, scale: b.scale * 1.4, delay: i * 90, duration: 420, ease: 'Cubic.out', onComplete: () => { audio.play('box'); this.time.delayedCall(250, () => b.destroy()); } });
     }
     this.tweens.add({ targets: this.pikoHappy, alpha: 1, duration: 200 });
@@ -780,10 +814,11 @@ export class GameplayScene extends BaseScene {
 
   /** called by Result scene after buying extra moves */
   continueWithMoves(n: number) {
+    setFrameRate(this.game, 60);
     this.run.addMoves(n);
     this.paused = false;
     this.updateMoves();
-    this.burst(this.hx(487), this.hyp(190), 0x13c832, 20, 140);
+    this.burst(this.badge.x, this.badge.y, 0x13c832, 20, 140);
   }
 
   private pauseMenu() {

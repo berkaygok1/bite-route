@@ -1,0 +1,11 @@
+Use your image generation tool. Create EIGHT separate brand-new assets for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/, couriers/ and backgrounds/ in this folder. TRANSPARENT background unless noted, no text.
+Pizza toppings, seen straight from ABOVE (top-down), as they lie on a pizza, small group of cut pieces, square 1:1:
+1. toppings/mushroom.png - three thin cut mushroom slices
+2. toppings/olive.png - three black olive rings
+3. toppings/pepperoni.png - two pepperoni slices
+4. toppings/basil.png - two fresh basil leaves
+5. toppings/cheese.png - a small pile of shredded yellow cheese
+6. toppings/tomato.png - two round tomato slices with seeds
+7. ui/laurel.png - ONE golden laurel branch curving upward (the left branch of a pair), polished gold, portrait 2:3
+8. backgrounds/gameplay.png - NOT transparent, portrait 2:3: a calm royal-blue backdrop of glossy kitchen wall tiles with a soft vignette and gentle light from the top; no objects, very low detail so a game board reads clearly on top
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

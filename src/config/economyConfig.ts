@@ -33,3 +33,14 @@ export const CHEST_CONTENTS: Record<'premium' | 'normal', RewardItem[]> = {
   normal: [{ coins: 120 }, { gems: 3 }, { booster: 'mixer', boosterCount: 1 }],
   premium: [{ coins: 300 }, { gems: 10 }, { booster: 'oven', boosterCount: 1 }, { booster: 'magnet', boosterCount: 1 }],
 };
+
+/** real-money packs: listed in the shop, purchasing stays disabled until store billing is integrated */
+export const IAP_ENABLED = false;
+export const PACKS: { id: string; icon: string; coins?: number; gems?: number; price: string }[] = [
+  { id: 'coins_s', icon: 'coins_s', coins: 500, price: '₺29,99' },
+  { id: 'coins_m', icon: 'coins_m', coins: 1500, price: '₺79,99' },
+  { id: 'coins_l', icon: 'coins_l', coins: 5000, price: '₺199,99' },
+  { id: 'gems_s', icon: 'gems_s', gems: 50, price: '₺39,99' },
+  { id: 'gems_m', icon: 'gems_m', gems: 150, price: '₺99,99' },
+  { id: 'gems_l', icon: 'gems_l', gems: 500, price: '₺249,99' },
+];
