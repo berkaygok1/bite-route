@@ -1,0 +1,56 @@
+name: Android APK
+
+# Every push to main: run tests, build the web game, package the Android APK and
+# publish it to the "latest" release so the download link always points to the newest build.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx cap sync android
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon -PversionCode=${{ github.run_number }}
+          cp app/build/outputs/apk/debug/app-debug.apk ../bite-route.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bite-route-apk
+          path: bite-route.apk
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="Build ${{ github.run_number }} · commit ${GITHUB_SHA::7}"
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Bite Route (son sürüm)" --notes "$NOTES" --latest
+          gh release edit latest --notes "$NOTES"
+          gh release upload latest bite-route.apk --clobber

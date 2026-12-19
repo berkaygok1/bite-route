@@ -1,0 +1,2578 @@
+{
+ "chapter": 1,
+ "country": "italy",
+ "levels": [
+  {
+   "id": 1,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil"
+   ],
+   "moves": 15,
+   "orders": [
+    {
+     "mushroom": 3
+    }
+   ],
+   "seed": 8919,
+   "boosters": [],
+   "coins": 52,
+   "difficulty": 1,
+   "layout": [
+    "MMMO",
+    "PBCP",
+    "OCPB",
+    "BMOC"
+   ],
+   "tutorial": "connect"
+  },
+  {
+   "id": 2,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "olive",
+    "cheese",
+    "pepperoni",
+    "basil",
+    "mushroom"
+   ],
+   "moves": 9,
+   "orders": [
+    {
+     "olive": 3
+    },
+    {
+     "cheese": 3
+    }
+   ],
+   "seed": 16838,
+   "boosters": [],
+   "coins": 54,
+   "difficulty": 1,
+   "layout": [
+    "OOCM",
+    "PBOC",
+    "CBPM",
+    "BCMO"
+   ],
+   "tutorial": "diagonal"
+  },
+  {
+   "id": 3,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil"
+   ],
+   "moves": 7,
+   "orders": [
+    {
+     "mushroom": 4
+    },
+    {
+     "mushroom": 4
+    }
+   ],
+   "seed": 24757,
+   "boosters": [],
+   "coins": 56,
+   "difficulty": 1
+  },
+  {
+   "id": 4,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 7,
+   "orders": [
+    {
+     "basil": 4
+    },
+    {
+     "cheese": 4
+    }
+   ],
+   "seed": 32676,
+   "boosters": [],
+   "coins": 58,
+   "difficulty": 1
+  },
+  {
+   "id": 5,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 9,
+   "orders": [
+    {
+     "olive": 3
+    },
+    {
+     "pepperoni": 3
+    },
+    {
+     "mushroom": 4
+    }
+   ],
+   "seed": 40595,
+   "boosters": [],
+   "coins": 60,
+   "difficulty": 1
+  },
+  {
+   "id": 6,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 10,
+   "orders": [
+    {
+     "basil": 3,
+     "mushroom": 4
+    },
+    {
+     "mushroom": 3
+    },
+    {
+     "cheese": 4
+    }
+   ],
+   "seed": 48514,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 62,
+   "difficulty": 2,
+   "tutorial": "boosters"
+  },
+  {
+   "id": 7,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 10,
+   "orders": [
+    {
+     "basil": 4
+    },
+    {
+     "basil": 3
+    },
+    {
+     "mushroom": 4,
+     "basil": 4
+    }
+   ],
+   "seed": 56433,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 64,
+   "difficulty": 2
+  },
+  {
+   "id": 8,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 12,
+   "orders": [
+    {
+     "pepperoni": 3,
+     "basil": 3
+    },
+    {
+     "mushroom": 4,
+     "olive": 3
+    },
+    {
+     "pepperoni": 4
+    }
+   ],
+   "seed": 64352,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 66,
+   "difficulty": 2
+  },
+  {
+   "id": 9,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 13,
+   "orders": [
+    {
+     "mushroom": 4,
+     "olive": 4
+    },
+    {
+     "pepperoni": 4,
+     "mushroom": 4
+    },
+    {
+     "mushroom": 3
+    }
+   ],
+   "seed": 72271,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 68,
+   "difficulty": 2
+  },
+  {
+   "id": 10,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 14,
+   "orders": [
+    {
+     "pepperoni": 4
+    },
+    {
+     "mushroom": 4,
+     "olive": 3
+    },
+    {
+     "cheese": 4,
+     "basil": 4
+    },
+    {
+     "basil": 3
+    }
+   ],
+   "seed": 80190,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 70,
+   "difficulty": 2
+  },
+  {
+   "id": 11,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 14,
+   "orders": [
+    {
+     "mushroom": 5,
+     "cheese": 4
+    }
+   ],
+   "seed": 88109,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 72,
+   "difficulty": 3,
+   "layout": [
+    "CCBT",
+    "CIIT",
+    "OBIT",
+    "MMCB"
+   ],
+   "tutorial": "ice"
+  },
+  {
+   "id": 12,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 11,
+   "orders": [
+    {
+     "cheese": 5
+    },
+    {
+     "basil": 3,
+     "mushroom": 4
+    },
+    {
+     "olive": 3
+    }
+   ],
+   "seed": 96028,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 74,
+   "difficulty": 4,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 15,
+   "orders": [
+    {
+     "pepperoni": 5,
+     "basil": 3
+    },
+    {
+     "cheese": 5,
+     "basil": 3
+    },
+    {
+     "cheese": 5
+    }
+   ],
+   "seed": 103947,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 76,
+   "difficulty": 4,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 17,
+   "orders": [
+    {
+     "basil": 3,
+     "pepperoni": 5
+    },
+    {
+     "mushroom": 3,
+     "pepperoni": 4
+    },
+    {
+     "olive": 5,
+     "mushroom": 5
+    }
+   ],
+   "seed": 111866,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 78,
+   "difficulty": 4,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 14,
+   "orders": [
+    {
+     "pepperoni": 3
+    },
+    {
+     "cheese": 4
+    },
+    {
+     "mushroom": 4,
+     "olive": 4
+    },
+    {
+     "cheese": 3,
+     "mushroom": 3
+    }
+   ],
+   "seed": 119785,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 80,
+   "difficulty": 4,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 17,
+   "orders": [
+    {
+     "tomato": 6,
+     "olive": 4
+    }
+   ],
+   "seed": 127704,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 82,
+   "difficulty": 4,
+   "layout": [
+    "TTTO",
+    "CLKL",
+    "OOBC",
+    "MCMT"
+   ],
+   "tutorial": "lock"
+  },
+  {
+   "id": 17,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 17,
+   "orders": [
+    {
+     "mushroom": 4
+    },
+    {
+     "basil": 5,
+     "pepperoni": 3
+    },
+    {
+     "mushroom": 5
+    },
+    {
+     "cheese": 4,
+     "mushroom": 5
+    }
+   ],
+   "seed": 135623,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 84,
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "lock",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "type": "lock",
+     "r": 0,
+     "c": 1
+    }
+   ],
+   "keys": 2
+  },
+  {
+   "id": 18,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 14,
+   "orders": [
+    {
+     "olive": 4
+    },
+    {
+     "pepperoni": 5
+    },
+    {
+     "olive": 5,
+     "basil": 5
+    },
+    {
+     "mushroom": 3
+    }
+   ],
+   "seed": 143542,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 86,
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "lock",
+     "r": 3,
+     "c": 3
+    }
+   ],
+   "keys": 1
+  },
+  {
+   "id": 19,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 14,
+   "orders": [
+    {
+     "olive": 5
+    },
+    {
+     "olive": 4
+    },
+    {
+     "basil": 3,
+     "mushroom": 5
+    },
+    {
+     "pepperoni": 3
+    }
+   ],
+   "seed": 151461,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 88,
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "lock",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "lock",
+     "r": 1,
+     "c": 1
+    }
+   ],
+   "keys": 2
+  },
+  {
+   "id": 20,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 20,
+   "orders": [
+    {
+     "olive": 5
+    },
+    {
+     "basil": 3,
+     "mushroom": 3
+    },
+    {
+     "basil": 5,
+     "mushroom": 5
+    },
+    {
+     "olive": 4
+    },
+    {
+     "mushroom": 4,
+     "olive": 5
+    }
+   ],
+   "seed": 159380,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 90,
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "lock",
+     "r": 0,
+     "c": 0
+    }
+   ],
+   "keys": 1
+  },
+  {
+   "id": 21,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 16,
+   "orders": [
+    {
+     "mushroom": 5,
+     "basil": 5
+    }
+   ],
+   "seed": 167299,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 92,
+   "difficulty": 5,
+   "layout": [
+    "SBBB",
+    "MQSO",
+    "MMQC",
+    "TCOS"
+   ],
+   "tutorial": "sauce"
+  },
+  {
+   "id": 22,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 11,
+   "orders": [
+    {
+     "mushroom": 3
+    },
+    {
+     "mushroom": 3
+    },
+    {
+     "mushroom": 5
+    },
+    {
+     "mushroom": 5
+    }
+   ],
+   "seed": 175218,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 94,
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 1
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 19,
+   "orders": [
+    {
+     "pepperoni": 4
+    },
+    {
+     "basil": 5,
+     "mushroom": 4
+    },
+    {
+     "cheese": 5,
+     "pepperoni": 4
+    },
+    {
+     "olive": 4,
+     "basil": 5
+    }
+   ],
+   "seed": 183137,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 96,
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 2
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 12,
+   "orders": [
+    {
+     "cheese": 5
+    },
+    {
+     "mushroom": 4
+    },
+    {
+     "olive": 4
+    },
+    {
+     "pepperoni": 5
+    }
+   ],
+   "seed": 191056,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 98,
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 2,
+     "c": 0
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 3
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 13,
+   "orders": [
+    {
+     "pepperoni": 4
+    },
+    {
+     "cheese": 3
+    },
+    {
+     "mushroom": 4
+    },
+    {
+     "basil": 5
+    },
+    {
+     "cheese": 3
+    }
+   ],
+   "seed": 198975,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 100,
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 2
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 0
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 23,
+   "orders": [
+    {
+     "pepperoni": 4,
+     "olive": 4
+    },
+    {
+     "olive": 4,
+     "basil": 5
+    },
+    {
+     "mushroom": 5,
+     "olive": 4
+    },
+    {
+     "olive": 5
+    },
+    {
+     "olive": 4,
+     "basil": 3
+    }
+   ],
+   "seed": 206894,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 102,
+   "difficulty": 7,
+   "tutorial": "box",
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 1,
+     "c": 1,
+     "hp": 1
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 2,
+     "hp": 1
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 1,
+     "hp": 1
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 0,
+     "hp": 1
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 21,
+   "orders": [
+    {
+     "basil": 4,
+     "olive": 4
+    },
+    {
+     "mushroom": 3,
+     "basil": 5
+    },
+    {
+     "olive": 4,
+     "pepperoni": 4
+    },
+    {
+     "mushroom": 3
+    },
+    {
+     "olive": 4,
+     "pepperoni": 5
+    }
+   ],
+   "seed": 214813,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 104,
+   "difficulty": 7,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 3,
+     "c": 1,
+     "hp": 1
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 2,
+     "hp": 1
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 18,
+   "orders": [
+    {
+     "mushroom": 5,
+     "cheese": 4
+    },
+    {
+     "basil": 3,
+     "cheese": 5
+    },
+    {
+     "olive": 3
+    },
+    {
+     "basil": 4
+    },
+    {
+     "cheese": 5
+    }
+   ],
+   "seed": 222732,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 106,
+   "difficulty": 7,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 2,
+     "hp": 2
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 1,
+     "hp": 2
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 24,
+   "orders": [
+    {
+     "mushroom": 5,
+     "basil": 4
+    },
+    {
+     "pepperoni": 5
+    },
+    {
+     "basil": 4,
+     "olive": 5
+    },
+    {
+     "pepperoni": 3,
+     "cheese": 5
+    },
+    {
+     "pepperoni": 4,
+     "olive": 5
+    }
+   ],
+   "seed": 230651,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 108,
+   "difficulty": 7,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 1,
+     "c": 1,
+     "hp": 2
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 1,
+     "hp": 2
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 3,
+     "hp": 2
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 3,
+     "hp": 2
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 4,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese"
+   ],
+   "moves": 14,
+   "orders": [
+    {
+     "basil": 4
+    },
+    {
+     "cheese": 3
+    },
+    {
+     "olive": 4
+    },
+    {
+     "mushroom": 4,
+     "basil": 3
+    },
+    {
+     "mushroom": 4
+    }
+   ],
+   "seed": 238570,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 110,
+   "difficulty": 7,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 0,
+     "c": 2,
+     "hp": 2
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 2,
+     "hp": 2
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 16,
+   "orders": [
+    {
+     "tomato": 6
+    },
+    {
+     "basil": 6,
+     "olive": 6
+    },
+    {
+     "olive": 4
+    },
+    {
+     "tomato": 3,
+     "olive": 4
+    },
+    {
+     "olive": 4
+    }
+   ],
+   "seed": 246489,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 112,
+   "difficulty": 7,
+   "tutorial": "big"
+  },
+  {
+   "id": 32,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 20,
+   "orders": [
+    {
+     "cheese": 5,
+     "tomato": 4
+    },
+    {
+     "mushroom": 3
+    },
+    {
+     "tomato": 4,
+     "basil": 6
+    },
+    {
+     "tomato": 6
+    },
+    {
+     "tomato": 6,
+     "mushroom": 6
+    }
+   ],
+   "seed": 254408,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 114,
+   "difficulty": 8,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 21,
+   "orders": [
+    {
+     "cheese": 3,
+     "mushroom": 3
+    },
+    {
+     "basil": 4,
+     "mushroom": 5
+    },
+    {
+     "basil": 5,
+     "olive": 5
+    },
+    {
+     "mushroom": 6
+    },
+    {
+     "olive": 4,
+     "cheese": 6
+    }
+   ],
+   "seed": 262327,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 116,
+   "difficulty": 8,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 15,
+   "orders": [
+    {
+     "cheese": 6
+    },
+    {
+     "tomato": 3
+    },
+    {
+     "tomato": 3
+    },
+    {
+     "mushroom": 4,
+     "olive": 6
+    },
+    {
+     "basil": 4
+    }
+   ],
+   "seed": 270246,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 118,
+   "difficulty": 8,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 23,
+   "orders": [
+    {
+     "pepperoni": 5,
+     "olive": 5
+    },
+    {
+     "cheese": 4,
+     "basil": 4
+    },
+    {
+     "mushroom": 5,
+     "basil": 5
+    },
+    {
+     "mushroom": 3,
+     "cheese": 6
+    },
+    {
+     "basil": 4,
+     "olive": 6
+    }
+   ],
+   "seed": 278165,
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
+   "coins": 120,
+   "difficulty": 8,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 4
+    },
+    {
+     "type": "ice",
+     "r": 4,
+     "c": 4
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 12,
+   "orders": [
+    {
+     "mushroom": 5
+    },
+    {
+     "olive": 6
+    },
+    {
+     "mushroom": 3
+    },
+    {
+     "mushroom": 4,
+     "basil": 3
+    },
+    {
+     "mushroom": 3
+    }
+   ],
+   "seed": 286084,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 8,
+   "tutorial": "conveyor",
+   "conveyorRows": [
+    4
+   ]
+  },
+  {
+   "id": 37,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 15,
+   "orders": [
+    {
+     "mushroom": 5,
+     "basil": 3
+    },
+    {
+     "olive": 6,
+     "tomato": 4
+    },
+    {
+     "cheese": 5
+    },
+    {
+     "cheese": 4
+    },
+    {
+     "olive": 4
+    }
+   ],
+   "seed": 294003,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 8,
+   "conveyorRows": [
+    4
+   ]
+  },
+  {
+   "id": 38,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 17,
+   "orders": [
+    {
+     "pepperoni": 4,
+     "cheese": 6
+    },
+    {
+     "basil": 6
+    },
+    {
+     "olive": 4
+    },
+    {
+     "mushroom": 5,
+     "pepperoni": 6
+    },
+    {
+     "basil": 3,
+     "pepperoni": 3
+    }
+   ],
+   "seed": 301922,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 8,
+   "tutorial": "oven",
+   "conveyorRows": [
+    4
+   ],
+   "frozenOven": {
+    "ingredient": "mushroom",
+    "count": 4
+   }
+  },
+  {
+   "id": 39,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 11,
+   "orders": [
+    {
+     "mushroom": 6
+    },
+    {
+     "tomato": 3
+    },
+    {
+     "basil": 4
+    },
+    {
+     "olive": 4
+    },
+    {
+     "tomato": 3
+    }
+   ],
+   "seed": 309841,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 8,
+   "conveyorRows": [
+    4
+   ],
+   "frozenOven": {
+    "ingredient": "pepperoni",
+    "count": 4
+   }
+  },
+  {
+   "id": 40,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 15,
+   "orders": [
+    {
+     "basil": 5
+    },
+    {
+     "mushroom": 3
+    },
+    {
+     "tomato": 6
+    },
+    {
+     "basil": 6,
+     "pepperoni": 4
+    },
+    {
+     "basil": 6
+    }
+   ],
+   "seed": 317760,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 8,
+   "conveyorRows": [
+    4
+   ],
+   "frozenOven": {
+    "ingredient": "tomato",
+    "count": 4
+   }
+  },
+  {
+   "id": 41,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "vip",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 17,
+   "orders": [
+    {
+     "mushroom": 3,
+     "olive": 4
+    },
+    {
+     "basil": 3,
+     "olive": 6
+    },
+    {
+     "basil": 3
+    },
+    {
+     "pepperoni": 4,
+     "basil": 3
+    },
+    {
+     "mushroom": 3
+    }
+   ],
+   "seed": 325679,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 9,
+   "tutorial": "vip",
+   "mode": "vip"
+  },
+  {
+   "id": 42,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "vip",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 15,
+   "orders": [
+    {
+     "mushroom": 3
+    },
+    {
+     "tomato": 6,
+     "olive": 3
+    },
+    {
+     "mushroom": 5
+    },
+    {
+     "pepperoni": 5
+    },
+    {
+     "pepperoni": 6
+    }
+   ],
+   "seed": 333598,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 10,
+   "obstacles": [
+    {
+     "type": "burnt",
+     "r": 3,
+     "c": 4
+    },
+    {
+     "type": "burnt",
+     "r": 1,
+     "c": 3
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "vip",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 19,
+   "orders": [
+    {
+     "olive": 6
+    },
+    {
+     "tomato": 5
+    },
+    {
+     "tomato": 4
+    },
+    {
+     "tomato": 6
+    },
+    {
+     "mushroom": 5,
+     "pepperoni": 4
+    }
+   ],
+   "seed": 341517,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 10,
+   "obstacles": [
+    {
+     "type": "burnt",
+     "r": 3,
+     "c": 1
+    },
+    {
+     "type": "burnt",
+     "r": 4,
+     "c": 2
+    }
+   ],
+   "mode": "vip"
+  },
+  {
+   "id": 44,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "vip",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 16,
+   "orders": [
+    {
+     "cheese": 3
+    },
+    {
+     "olive": 4
+    },
+    {
+     "basil": 6
+    },
+    {
+     "mushroom": 5,
+     "basil": 4
+    },
+    {
+     "basil": 4,
+     "mushroom": 4
+    }
+   ],
+   "seed": 349436,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 10,
+   "obstacles": [
+    {
+     "type": "burnt",
+     "r": 4,
+     "c": 1
+    },
+    {
+     "type": "burnt",
+     "r": 4,
+     "c": 4
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "vip",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 22,
+   "orders": [
+    {
+     "pepperoni": 3
+    },
+    {
+     "mushroom": 4,
+     "tomato": 4
+    },
+    {
+     "olive": 6,
+     "mushroom": 4
+    },
+    {
+     "pepperoni": 3,
+     "cheese": 5
+    },
+    {
+     "basil": 6,
+     "mushroom": 3
+    }
+   ],
+   "seed": 357355,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 10,
+   "obstacles": [
+    {
+     "type": "burnt",
+     "r": 4,
+     "c": 0
+    },
+    {
+     "type": "burnt",
+     "r": 4,
+     "c": 4
+    }
+   ],
+   "mode": "vip"
+  },
+  {
+   "id": 46,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 17,
+   "orders": [
+    {
+     "olive": 4,
+     "basil": 5
+    },
+    {
+     "olive": 5,
+     "tomato": 3
+    },
+    {
+     "basil": 4
+    },
+    {
+     "olive": 4
+    },
+    {
+     "pepperoni": 3
+    }
+   ],
+   "seed": 365274,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 10,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 0,
+     "hp": 1
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 3,
+     "hp": 1
+    },
+    {
+     "type": "sauce",
+     "r": 4,
+     "c": 0
+    },
+    {
+     "type": "lock",
+     "r": 4,
+     "c": 2
+    }
+   ],
+   "keys": 1
+  },
+  {
+   "id": 47,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 19,
+   "orders": [
+    {
+     "basil": 6,
+     "tomato": 5
+    },
+    {
+     "tomato": 5
+    },
+    {
+     "olive": 3,
+     "basil": 6
+    },
+    {
+     "pepperoni": 3,
+     "tomato": 3
+    },
+    {
+     "olive": 3
+    }
+   ],
+   "seed": 373193,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 10,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 4
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 4,
+     "hp": 1
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 0,
+     "hp": 1
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 3
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 18,
+   "orders": [
+    {
+     "mushroom": 3,
+     "basil": 3
+    },
+    {
+     "mushroom": 3
+    },
+    {
+     "tomato": 5,
+     "basil": 4
+    },
+    {
+     "mushroom": 5
+    },
+    {
+     "basil": 5
+    }
+   ],
+   "seed": 381112,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 10,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 4,
+     "c": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 1,
+     "hp": 1
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 1
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "sauce",
+     "r": 4,
+     "c": 1
+    },
+    {
+     "type": "lock",
+     "r": 4,
+     "c": 0
+    }
+   ],
+   "keys": 1
+  },
+  {
+   "id": 49,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 19,
+   "orders": [
+    {
+     "olive": 4,
+     "mushroom": 3
+    },
+    {
+     "olive": 4,
+     "mushroom": 3
+    },
+    {
+     "cheese": 6,
+     "basil": 3
+    },
+    {
+     "basil": 4
+    },
+    {
+     "basil": 6
+    }
+   ],
+   "seed": 389031,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 10,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 4,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 3,
+     "hp": 1
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 2,
+     "hp": 1
+    },
+    {
+     "type": "sauce",
+     "r": 2,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 3
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "country": "italy",
+   "restaurant": "pizza",
+   "courier": "piko",
+   "size": 5,
+   "ingredients": [
+    "mushroom",
+    "olive",
+    "pepperoni",
+    "basil",
+    "cheese",
+    "tomato"
+   ],
+   "moves": 25,
+   "orders": [
+    {
+     "pepperoni": 4
+    },
+    {
+     "basil": 6,
+     "olive": 4
+    },
+    {
+     "mushroom": 3
+    },
+    {
+     "tomato": 3
+    },
+    {
+     "olive": 4
+    },
+    {
+     "pepperoni": 6,
+     "mushroom": 6
+    }
+   ],
+   "seed": 396950,
+   "boosters": [
+    "cutter",
+    "magnet",
+    "mixer"
+   ],
+   "coins": 120,
+   "difficulty": 10,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 4,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 4
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 1,
+     "hp": 1
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 3,
+     "hp": 1
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 2
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "lock",
+     "r": 1,
+     "c": 1
+    }
+   ],
+   "keys": 1,
+   "tutorial": "finale"
+  }
+ ]
+}

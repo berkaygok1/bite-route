@@ -1,0 +1,1743 @@
+{
+  "generated": "2026-12-19",
+  "assets": [
+    {
+      "id": "pepperoni",
+      "path": "assets/ingredients/pepperoni.png",
+      "width": 256,
+      "height": 227,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "mushroom",
+      "path": "assets/ingredients/mushroom.png",
+      "width": 256,
+      "height": 223,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "cheese",
+      "path": "assets/ingredients/cheese.png",
+      "width": 256,
+      "height": 225,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "olive",
+      "path": "assets/ingredients/olive.png",
+      "width": 256,
+      "height": 232,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "basil",
+      "path": "assets/ingredients/basil.png",
+      "width": 256,
+      "height": 213,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "tomato",
+      "path": "assets/ingredients/tomato.png",
+      "width": 256,
+      "height": 239,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "lock",
+      "path": "assets/obstacles/lock.png",
+      "width": 167,
+      "height": 194,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "key",
+      "path": "assets/obstacles/key.png",
+      "width": 176,
+      "height": 165,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "sauce",
+      "path": "assets/obstacles/sauce.png",
+      "width": 256,
+      "height": 225,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "box",
+      "path": "assets/obstacles/box.png",
+      "width": 256,
+      "height": 233,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "hammer",
+      "path": "assets/boosters/hammer.png",
+      "width": 185,
+      "height": 174,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "oven",
+      "path": "assets/boosters/oven.png",
+      "width": 231,
+      "height": 172,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "rocket",
+      "path": "assets/boosters/rocket.png",
+      "width": 233,
+      "height": 185,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "cutter",
+      "path": "assets/boosters/cutter.png",
+      "width": 334,
+      "height": 312,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "magnet",
+      "path": "assets/boosters/magnet.png",
+      "width": 312,
+      "height": 288,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "mixer",
+      "path": "assets/boosters/mixer.png",
+      "width": 339,
+      "height": 326,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "coin",
+      "path": "assets/currencies/coin.png",
+      "width": 123,
+      "height": 119,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "stopwatch",
+      "path": "assets/ui/navigation/stopwatch.png",
+      "width": 130,
+      "height": 136,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "gear",
+      "path": "assets/ui/navigation/gear.png",
+      "width": 128,
+      "height": 119,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "chest_red",
+      "path": "assets/rewards/chest_red.png",
+      "width": 220,
+      "height": 196,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "daily/chest",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "chest_gold",
+      "path": "assets/rewards/chest_gold.png",
+      "width": 222,
+      "height": 198,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "daily/chest",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "chest_blue",
+      "path": "assets/rewards/chest_blue.png",
+      "width": 213,
+      "height": 196,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "daily/chest",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "chest_purple",
+      "path": "assets/rewards/chest_purple.png",
+      "width": 220,
+      "height": 196,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "daily/chest",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "piko",
+      "path": "assets/characters/portraits/piko.png",
+      "width": 227,
+      "height": 326,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "couriers",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "miso",
+      "path": "assets/characters/portraits/miso.png",
+      "width": 213,
+      "height": 326,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "couriers",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "turbo",
+      "path": "assets/characters/portraits/turbo.png",
+      "width": 213,
+      "height": 326,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "couriers",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "bruno",
+      "path": "assets/characters/portraits/bruno.png",
+      "width": 213,
+      "height": 326,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "couriers",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "foxy",
+      "path": "assets/characters/portraits/foxy.png",
+      "width": 216,
+      "height": 326,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "couriers",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "sign_red",
+      "path": "assets/decorations/sign_red.png",
+      "width": 334,
+      "height": 348,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "restaurant",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "sign_wood",
+      "path": "assets/decorations/sign_wood.png",
+      "width": 308,
+      "height": 348,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "restaurant",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "sign_blue",
+      "path": "assets/decorations/sign_blue.png",
+      "width": 308,
+      "height": 348,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "restaurant",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "nav_shop",
+      "path": "assets/ui/navigation/nav_shop.png",
+      "width": 246,
+      "height": 202,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "nav_trophy",
+      "path": "assets/ui/navigation/nav_trophy.png",
+      "width": 246,
+      "height": 202,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "nav_friends",
+      "path": "assets/ui/navigation/nav_friends.png",
+      "width": 249,
+      "height": 202,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "nav_tasks",
+      "path": "assets/ui/navigation/nav_tasks.png",
+      "width": 246,
+      "height": 202,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "nav_map",
+      "path": "assets/ui/navigation/nav_map.png",
+      "width": 378,
+      "height": 242,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "nav_kitchen",
+      "path": "assets/ui/navigation/nav_kitchen.png",
+      "width": 365,
+      "height": 273,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "nav_couriers",
+      "path": "assets/ui/navigation/nav_couriers.png",
+      "width": 378,
+      "height": 242,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "icon_calendar",
+      "path": "assets/ui/navigation/icon_calendar.png",
+      "width": 216,
+      "height": 158,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "icon_tasks",
+      "path": "assets/ui/navigation/icon_tasks.png",
+      "width": 202,
+      "height": 165,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "icon_gift",
+      "path": "assets/ui/navigation/icon_gift.png",
+      "width": 185,
+      "height": 180,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "hud/navigation",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "pizza_base",
+      "path": "assets/food/pizza/pizza_base.png",
+      "width": 686,
+      "height": 251,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "gameplay_header",
+      "path": "assets/backgrounds/italy/gameplay_header.webp",
+      "width": 1123,
+      "height": 577,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "gameplay",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "piko_header_celebrate",
+      "path": "assets/characters/piko/piko_header_celebrate.png",
+      "width": 539,
+      "height": 451,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "main_menu",
+      "path": "assets/backgrounds/italy/main_menu.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "main_menu",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "home",
+      "path": "assets/backgrounds/italy/home.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "home",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "map_tile",
+      "path": "assets/backgrounds/italy/map_tile.webp",
+      "width": 1123,
+      "height": 1502,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "map_tile",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "level_intro",
+      "path": "assets/backgrounds/italy/level_intro.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "level_intro",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "level_fail",
+      "path": "assets/backgrounds/italy/level_fail.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "level_fail",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "level_win",
+      "path": "assets/backgrounds/italy/level_win.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "level_win",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "italy_stage0",
+      "path": "assets/restaurant/italy_stage0.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "restaurant",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "italy_stage1",
+      "path": "assets/restaurant/italy_stage1.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "restaurant",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "italy_stage2",
+      "path": "assets/restaurant/italy_stage2.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "restaurant",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "world_tour",
+      "path": "assets/backgrounds/world/world_tour.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "world_tour",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "usa_preview",
+      "path": "assets/backgrounds/usa/usa_preview.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "usa_preview",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "japan_preview",
+      "path": "assets/backgrounds/japan/japan_preview.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "japan_preview",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "rush_hour",
+      "path": "assets/backgrounds/events/rush_hour.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "rush_hour",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "courier_race",
+      "path": "assets/backgrounds/events/courier_race.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "courier_race",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "chef_challenge",
+      "path": "assets/backgrounds/events/chef_challenge.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "chef_challenge",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "collection",
+      "path": "assets/backgrounds/couriers/collection.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "collection",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "vip_order",
+      "path": "assets/backgrounds/events/vip_order.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "vip_order",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "giant_order",
+      "path": "assets/backgrounds/events/giant_order.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "giant_order",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "shop",
+      "path": "assets/backgrounds/italy/shop.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "shop",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "daily",
+      "path": "assets/backgrounds/italy/daily.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "daily",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "settings",
+      "path": "assets/backgrounds/italy/settings.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "settings",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "street",
+      "path": "assets/backgrounds/italy/street.webp",
+      "width": 1123,
+      "height": 1898,
+      "anchor": [
+        0.5,
+        0
+      ],
+      "screen": "street",
+      "state": "normal",
+      "atlas": null,
+      "source": "Extracted from the user-supplied Bite Route reference sheets (reference/*.webp) by tools/extract-assets.mjs",
+      "license": "Owned by the project (user-supplied original artwork)",
+      "status": "placeholder-extract: upscaled ~2x from mockup, replace with a high-res master (512px sprites / 1080x1920+ backgrounds)"
+    },
+    {
+      "id": "btn_green",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "btn_blue",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "btn_gold",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "btn_red",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "btn_gray",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "btn_pink",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "btn_sq_green",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "btn_sq_blue",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "btn_sq_ivory",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "panel_ivory",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "panel_blue",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "panel_board",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "hud_pill",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "hud_pill_ivory",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "hud_bar",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "banner",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "laurel",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "tile",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "tile_glow",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "star",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "procedural-placeholder: needs illustrated art"
+    },
+    {
+      "id": "star_empty",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "procedural-placeholder: needs illustrated art"
+    },
+    {
+      "id": "gem",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "procedural-placeholder: needs illustrated art"
+    },
+    {
+      "id": "check",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "glow",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "spark",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "dot",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "confetti",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "shine",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "node_green",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "node_gray",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "node_gold",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "clip",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "ice",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "procedural-placeholder: needs illustrated art"
+    },
+    {
+      "id": "ice_crack",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "procedural-placeholder: needs illustrated art"
+    },
+    {
+      "id": "obs_burnt",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "procedural-placeholder: needs illustrated art"
+    },
+    {
+      "id": "arrow",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    },
+    {
+      "id": "hand",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "procedural-placeholder: needs illustrated art"
+    },
+    {
+      "id": "lock_small",
+      "path": null,
+      "width": null,
+      "height": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "screen": "shared",
+      "state": "normal",
+      "atlas": "runtime-canvas",
+      "source": "Procedurally rendered at load (src/ui/textures.ts), nine-slice capable",
+      "license": "Original (project code)",
+      "status": "final-procedural"
+    }
+  ],
+  "missing": [
+    {
+      "id": "piko_rig",
+      "folder": "characters/piko",
+      "description": "Piko as a transparent rigged/sprite-sheet character (idle, blink, happy, waiting, excited, celebrate, surprised, sad, thinking, wave, riding, receive pizza, carry box, chef, victory, fail) 1024px",
+      "status": "missing"
+    },
+    {
+      "id": "couriers_full",
+      "folder": "characters/{miso,turbo,bruno,foxy,vip}",
+      "description": "Full-body transparent courier sprites + vehicles (yellow scooter, racing scooter, 3-wheeler, green scooter, golden VIP) matching Piko proportions",
+      "status": "missing"
+    },
+    {
+      "id": "ingredients_master",
+      "folder": "ingredients/*",
+      "description": "512px masters for the 6 base ingredients + 8 unlockables (green pepper, onion, corn, garlic, mozzarella, pineapple, chicken, sausage)",
+      "status": "missing"
+    },
+    {
+      "id": "ingredient_states",
+      "folder": "ingredients/*",
+      "description": "Selected/highlighted/collected/frozen/locked/special/disabled variants (currently runtime glow/tint)",
+      "status": "missing"
+    },
+    {
+      "id": "powerups",
+      "folder": "boosters/",
+      "description": "Cheese explosion and golden ingredient tile art (currently tinted cheese + glow); super oven shop art",
+      "status": "missing"
+    },
+    {
+      "id": "obstacles",
+      "folder": "obstacles/",
+      "description": "Ice cube with 2 crack stages, burnt ingredient, conveyor belt tile, frozen oven, box damage stage",
+      "status": "missing"
+    },
+    {
+      "id": "pizza_layers",
+      "folder": "food/pizza/",
+      "description": "Top-down topping decals per ingredient for the pizza, cooking/steam frames, pizza box open/close frames",
+      "status": "missing"
+    },
+    {
+      "id": "restaurant_layers",
+      "folder": "restaurant/italy/",
+      "description": "Aligned layered restaurant (base, walls x3, door x3, windows x3, awning x3, plants x3, tables x3, oven x3, counter x3, lights x3, kitchen x3, garden x3, fountain x3, grand opening x3)",
+      "status": "missing"
+    },
+    {
+      "id": "map_master",
+      "folder": "backgrounds/italy/map",
+      "description": "Tall seamless coastal-road map art WITHOUT baked level numbers/pins",
+      "status": "missing"
+    },
+    {
+      "id": "clean_backgrounds",
+      "folder": "backgrounds/*",
+      "description": "All screen backgrounds without baked UI/text (current extracts are covered by live UI)",
+      "status": "missing"
+    },
+    {
+      "id": "chapters_2_6",
+      "folder": "backgrounds/{usa,japan,turkey,mexico,france}",
+      "description": "Environments, restaurants, food visuals, ingredients for chapters 2-6 (Türkiye, Mexico, France have no art yet)",
+      "status": "missing"
+    },
+    {
+      "id": "icons",
+      "folder": "ui/navigation",
+      "description": "Gem currency icon, star currency icon, renovation task icons (15), achievement icons (7)",
+      "status": "missing"
+    }
+  ]
+}

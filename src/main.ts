@@ -1,0 +1,37 @@
+import Phaser from 'phaser';
+import '@fontsource/lilita-one/400.css';
+import '@fontsource/fredoka/600.css';
+import '@fontsource/fredoka/700.css';
+import { audio } from './systems/AudioManager';
+import { computeLayout, DESIGN_W } from './utils/responsiveLayout';
+import { SCENES } from './scenes';
+
+async function boot() {
+  // make sure the display fonts (incl. Turkish glyphs) are ready before any text is rasterized
+  try {
+    await Promise.all([
+      document.fonts.load('64px "Lilita One"', 'ÇĞİÖŞÜçğıöşü'),
+      document.fonts.load('600 64px "Fredoka"', '0123456789'),
+    ]);
+  } catch { /* fall back to system fonts */ }
+  const { height } = computeLayout();
+  const game = new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: 'game',
+    backgroundColor: '#062B75',
+    width: DESIGN_W,
+    height,
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    render: { antialias: true, mipmapFilter: 'LINEAR_MIPMAP_LINEAR', roundPixels: false },
+    input: { activePointers: 1 },
+    disableContextMenu: true,
+    scene: SCENES,
+  });
+  const unlock = () => audio.unlock();
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { game.loop.sleep(); audio.suspend(); } else { game.loop.wake(); audio.resume(); }
+  });
+  (window as any).__game = game;
+}
+boot();

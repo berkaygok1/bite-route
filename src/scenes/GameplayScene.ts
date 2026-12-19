@@ -1,0 +1,798 @@
+import Phaser from 'phaser';
+import { ECONOMY } from '../config/economyConfig';
+import { Board } from '../core/Board';
+import { ConnectionManager } from '../core/ConnectionManager';
+import { LevelRunner, MoveResult } from '../core/LevelRunner';
+import { SeededRandom } from '../core/seededRandom';
+import { BoosterId, IngredientId, LevelData, Piece, Pos, Recipe } from '../core/types';
+import { INGREDIENT_TEX } from '../data/gameData';
+import { getLevel } from '../data/levels';
+import { audio, haptic } from '../systems/AudioManager';
+import { t } from '../systems/Localization';
+import { save } from '../systems/SaveManager';
+import { Button, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
+import { BaseScene } from './BaseScene';
+
+const HDR_W = 557, HDR_Y0 = 58; // header art = reference panel s01_p1 rows 58..344
+
+export interface GameplayData { levelId?: number; level?: LevelData; preBoosters?: BoosterId[]; event?: string }
+
+/** Screens 08-16: tutorial / 4x4 / 5x5 / combo / obstacle gameplay, order completion and courier handoff. */
+export class GameplayScene extends BaseScene {
+  run!: LevelRunner;
+  level!: LevelData;
+  data0!: GameplayData;
+  conn!: ConnectionManager;
+  // layout
+  k = 1; hy = 0; pitch = 200; bx = 0; by = 0; size = 4;
+  // view state
+  sprites = new Map<number, Phaser.GameObjects.Container>();
+  obsLayer!: Phaser.GameObjects.Container;
+  pieceLayer!: Phaser.GameObjects.Container;
+  fxLayer!: Phaser.GameObjects.Container;
+  line!: Phaser.GameObjects.Graphics;
+  glows: Phaser.GameObjects.Image[] = [];
+  pizza!: Phaser.GameObjects.Container;
+  toppingCount = 0;
+  ticket!: Phaser.GameObjects.Container;
+  movesText!: Phaser.GameObjects.Text;
+  movesCaption!: Phaser.GameObjects.Text;
+  ordersText!: Phaser.GameObjects.Text;
+  pikoHappy!: Phaser.GameObjects.Image;
+  ovenGlow!: Phaser.GameObjects.Image;
+  boosterBtns: Partial<Record<BoosterId, { c: Phaser.GameObjects.Container; badge: Phaser.GameObjects.Text }>> = {};
+  targeting: BoosterId | null = null;
+  hint?: Phaser.GameObjects.Container;
+  busy = false;
+  paused = false;
+  pointerPos?: { x: number; y: number };
+  deliverBtn?: Button;
+  tutorialHand?: Phaser.GameObjects.Image;
+  completedShown = 0;
+
+  constructor() { super('Gameplay'); }
+
+  create(data: GameplayData) {
+    this.data0 = data;
+    this.level = data.level ?? getLevel(data.levelId ?? save().data.currentLevel);
+    this.run = new LevelRunner(this.level);
+    this.conn = new ConnectionManager(this.run.board);
+    this.size = this.level.size;
+    this.sprites.clear(); this.glows = []; this.busy = false; this.paused = false; this.targeting = null;
+    this.toppingCount = 0; this.completedShown = 0; this.deliverBtn = undefined;
+    this.applyPreBoosters(data.preBoosters ?? []);
+
+    this.add.image(this.W / 2, this.H / 2, 'hud_bar').setDisplaySize(this.W, this.H).setTint(0x3a6fd0);
+    this.drawHeader();
+    this.drawBoard();
+    this.drawBoosters();
+    this.addHud('game', () => this.pauseMenu());
+    this.updateHudLeft();
+    this.syncBoard(false);
+    this.refreshTicket();
+    this.input.on('pointerdown', this.onDown, this);
+    this.input.on('pointermove', this.onMove, this);
+    this.input.on('pointerup', this.onUp, this);
+    this.input.on('pointerupoutside', this.onUp, this);
+    this.events.once('shutdown', () => { this.input.off('pointerdown', this.onDown, this); this.input.off('pointermove', this.onMove, this); this.input.off('pointerup', this.onUp, this); this.input.off('pointerupoutside', this.onUp, this); });
+    if (this.level.timer) this.time.addEvent({ delay: 250, loop: true, callback: this.tickTimer, callbackScope: this });
+    this.time.delayedCall(350, () => this.startTutorial());
+  }
+
+  // ---------------------------------------------------------------- layout
+  private hx(px: number) { return px * this.k; }
+  private hyp(py: number) { return this.hy + (py - HDR_Y0) * this.k; }
+
+  private drawHeader() {
+    this.k = this.W / HDR_W;
+    this.hy = this.safeTop + 110;
+    const head = this.add.image(0, this.hy, 'bg_gameplay_header').setOrigin(0, 0);
+    head.setScale(this.W / head.width);
+    // counter front edge (continues the wooden counter below the art)
+    const counterBottom = this.hyp(344);
+    const g = this.add.graphics();
+    g.fillGradientStyle(0xa0652e, 0xa0652e, 0x6b3d17, 0x6b3d17, 1); g.fillRect(0, counterBottom - 4, this.W, 34);
+    g.fillStyle(0x3a1f0a, 0.6); g.fillRect(0, counterBottom + 30, this.W, 8);
+
+    this.pikoHappy = this.add.image(this.hx(122.5), this.hyp(60 + 102.5), 'piko_celebrate').setAlpha(0);
+    this.pikoHappy.setScale((245 * this.k) / this.pikoHappy.width);
+
+    this.ovenGlow = this.add.image(this.hx(288), this.hyp(290), 'glow').setTint(0xff9a2a).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setScale(3, 1.4);
+    // pizza (sprite over the baked base pizza so it can travel into the box)
+    this.pizza = this.add.container(this.hx(288), this.hyp(290));
+    const base = this.add.image(0, 0, 'pizza_base');
+    base.setScale((312 * this.k) / base.width);
+    this.pizza.add(base);
+
+    // order ticket (covers the baked mockup ticket)
+    this.ticket = this.add.container(this.hx(328), this.hyp(172));
+    // moves badge
+    const mb = this.add.container(this.hx(487), this.hyp(190));
+    mb.add(nine(this, 0, 0, 'panel_ivory', 222, 182, 56));
+    this.movesText = ink(this, 0, -22, '', 78, '#0A2A66').setFontFamily(NUMFONT);
+    this.movesCaption = ink(this, 0, 46, t('moves'), 34, '#0A2A66');
+    mb.add([this.movesText, this.movesCaption]);
+    const op = this.add.container(this.hx(487), this.hyp(258));
+    op.add(nine(this, 0, 0, 'hud_pill', 200, 76, 38));
+    const box = this.add.image(-60, -2, 'obs_box'); box.setScale(64 / box.width);
+    this.ordersText = label(this, 22, 0, '', 40, '#FFFFFF', { font: NUMFONT });
+    op.add([box, this.ordersText]);
+    this.updateMoves();
+  }
+
+  private drawBoard() {
+    const top = this.hyp(344) + 50;
+    const boosterTop = this.H - this.safeBottom - 220;
+    const avail = Math.min(boosterTop - top - 20, this.W - 70);
+    this.pitch = Math.floor(Math.min(this.size === 4 ? 236 : 190, (avail - 70) / this.size));
+    const bw = this.pitch * this.size;
+    this.bx = this.W / 2 - bw / 2;
+    this.by = top + (boosterTop - top - bw) / 2;
+    nine(this, this.W / 2, this.by + bw / 2, 'panel_board', bw + 64, bw + 64, 70);
+    for (let r = 0; r < this.size; r++) for (let c = 0; c < this.size; c++) {
+      const { x, y } = this.cellXY({ r, c });
+      this.add.image(x, y, 'tile').setDisplaySize(this.pitch - 8, this.pitch - 8);
+    }
+    for (const r of this.level.conveyorRows ?? []) {
+      const { y } = this.cellXY({ r, c: 0 });
+      const a = this.add.image(this.bx - 22, y, 'arrow').setScale(0.6);
+      this.tweens.add({ targets: a, x: a.x + 10, duration: 500, yoyo: true, repeat: -1 });
+    }
+    this.obsLayer = this.add.container(0, 0);
+    this.pieceLayer = this.add.container(0, 0);
+    this.line = this.add.graphics();
+    this.fxLayer = this.add.container(0, 0);
+    // obstacles that sit above pieces live in a second layer
+    this.obsTop = this.add.container(0, 0);
+    this.pieceLayer.setDepth(2); this.obsLayer.setDepth(1); this.line.setDepth(3); this.obsTop.setDepth(4); this.fxLayer.setDepth(5);
+  }
+  obsTop!: Phaser.GameObjects.Container;
+
+  private drawBoosters() {
+    const ids = this.level.boosters.length ? this.level.boosters : (['cutter', 'oven', 'magnet'] as BoosterId[]);
+    const y = this.H - this.safeBottom - 110, w = (this.W - 120) / 3;
+    ids.slice(0, 3).forEach((id, i) => {
+      const x = 60 + w / 2 + i * (w + 0) ;
+      const c = this.add.container(x, y).setDepth(10);
+      const bg = nine(this, 0, 0, 'btn_sq_green', w - 24, 172, 50);
+      const icon = this.add.image(0, -8, `booster_${id}`);
+      icon.setScale(130 / Math.max(icon.width, icon.height));
+      const badgeBg = this.add.circle(w / 2 - 44, 52, 34, 0x13c832).setStrokeStyle(6, 0xffffff);
+      const badge = label(this, w / 2 - 44, 50, '', 40, '#FFFFFF', { stroke: '#0C3A12', font: NUMFONT });
+      c.add([bg, icon, badgeBg, badge]);
+      c.setSize(w - 24, 172);
+      if (!this.level.boosters.length) c.setAlpha(0.5);
+      pressFx(this, c, () => this.onBooster(id));
+      this.boosterBtns[id] = { c, badge };
+    });
+    this.refreshBoosters();
+  }
+
+  private refreshBoosters() {
+    for (const [id, b] of Object.entries(this.boosterBtns) as [BoosterId, { c: Phaser.GameObjects.Container; badge: Phaser.GameObjects.Text }][]) {
+      const n = save().data.boosters[id];
+      b.badge.setText(n > 0 ? String(n) : '+');
+    }
+  }
+
+  cellXY(p: Pos) { return { x: this.bx + (p.c + 0.5) * this.pitch, y: this.by + (p.r + 0.5) * this.pitch }; }
+  cellAt(x: number, y: number, strict: boolean): Pos | null {
+    const c = Math.floor((x - this.bx) / this.pitch), r = Math.floor((y - this.by) / this.pitch);
+    if (r < 0 || c < 0 || r >= this.size || c >= this.size) return null;
+    if (strict) {
+      const ctr = this.cellXY({ r, c });
+      if (Math.hypot(x - ctr.x, y - ctr.y) > this.pitch * 0.44) return null; // forgiving diagonal crossing
+    }
+    return { r, c };
+  }
+
+  // ---------------------------------------------------------------- pieces
+  private pieceScale() { return (this.pitch * 0.8) / 256; }
+
+  private makePiece(p: Piece): Phaser.GameObjects.Container {
+    const c = this.add.container(0, 0);
+    if (p.special || p.kind === 'gold') {
+      const g = this.add.image(0, 0, 'glow').setTint(p.kind === 'gold' ? 0xffd84a : p.special === 'cheese' ? 0xffe14d : 0xffffff).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.8).setScale(this.pitch / 210);
+      c.add(g);
+      this.tweens.add({ targets: g, alpha: 0.35, duration: 600, yoyo: true, repeat: -1 });
+    }
+    const img = this.add.image(0, 0, p.kind === 'gold' ? 'ing_cheese' : INGREDIENT_TEX[p.kind]);
+    img.setScale(this.pieceScale() * (p.kind === 'key' ? 0.95 : 1));
+    if (p.kind === 'gold') img.setTint(0xffe27a, 0xffd23a, 0xffb81a, 0xff9a0a);
+    c.add(img);
+    if (p.special?.startsWith('cutter')) {
+      const b = this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'booster_cutter').setScale((this.pitch * 0.42) / 300);
+      if (p.special === 'cutter_v') b.setAngle(90);
+      c.add(b);
+      const arrow = this.add.image(0, 0, 'shine').setAlpha(0.35).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(this.pitch * 0.9, 24).setAngle(p.special === 'cutter_v' ? 90 : 0);
+      c.addAt(arrow, 0);
+    }
+    if (p.special === 'cheese') c.add(this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'ing_cheese').setScale(this.pieceScale() * 0.42));
+    if (p.kind === 'gold') {
+      const s = this.add.image(this.pitch * 0.25, -this.pitch * 0.25, 'star').setScale(0.32);
+      c.add(s);
+      this.tweens.add({ targets: s, angle: 360, duration: 3000, repeat: -1 });
+    }
+    c.setData('img', img);
+    this.pieceLayer.add(c);
+    return c;
+  }
+
+  /** Bring sprites in line with the model; new pieces drop in, specials pop in. */
+  syncBoard(animate: boolean, spawned: MoveResult['spawned'] = [], longer = false): number {
+    const b = this.run.board;
+    const present = new Set<number>();
+    const spawnOff = new Map(spawned.map((s) => [s.piece.id, s.spawnOffset]));
+    let maxT = 0;
+    for (let r = 0; r < this.size; r++) for (let c = 0; c < this.size; c++) {
+      const cell = b.cells[r][c];
+      const p = cell.piece;
+      if (!p) continue;
+      present.add(p.id);
+      const { x, y } = this.cellXY({ r, c });
+      let s = this.sprites.get(p.id);
+      const hidden = cell.obstacle?.type === 'box';
+      if (!s) {
+        s = this.makePiece(p);
+        this.sprites.set(p.id, s);
+        const off = spawnOff.get(p.id);
+        if (animate && off !== undefined) {
+          s.setPosition(x, this.by - off * this.pitch + this.pitch * 0.5 - 40).setAlpha(0);
+          const d = 220 + (r + off) * 55, delay = c * 25;
+          this.tweens.add({ targets: s, alpha: 1, duration: 120, delay });
+          this.tweens.add({ targets: s, y, duration: d, delay, ease: 'Bounce.out', onComplete: () => audio.play('land') });
+          maxT = Math.max(maxT, d + delay);
+        } else if (animate) {
+          s.setPosition(x, y).setScale(0);
+          this.tweens.add({ targets: s, scale: 1, duration: 320, ease: 'Back.out' });
+        } else s.setPosition(x, y);
+      } else if (s.x !== x || s.y !== y) {
+        if (animate) {
+          const dist = Math.hypot(s.x - x, s.y - y) / this.pitch;
+          const d = (longer ? 420 : 160) + dist * 70, delay = c * 20;
+          this.tweens.add({ targets: s, x, y, duration: d, delay, ease: longer ? 'Cubic.inOut' : 'Bounce.out' });
+          maxT = Math.max(maxT, d + delay);
+        } else s.setPosition(x, y);
+      }
+      s.setVisible(!hidden);
+      (s.getData('img') as Phaser.GameObjects.Image).setAlpha(cell.obstacle?.type === 'lock' ? 0.55 : 1);
+    }
+    for (const [id, s] of this.sprites) if (!present.has(id)) { s.destroy(); this.sprites.delete(id); }
+    this.drawObstacles();
+    return maxT;
+  }
+
+  private drawObstacles() {
+    this.obsLayer.removeAll(true); this.obsTop.removeAll(true);
+    const b = this.run.board;
+    for (let r = 0; r < this.size; r++) for (let c = 0; c < this.size; c++) {
+      const o = b.cells[r][c].obstacle;
+      if (!o) continue;
+      const { x, y } = this.cellXY({ r, c });
+      const P = this.pitch;
+      if (o.type === 'ice') {
+        this.obsTop.add(this.add.image(x, y, 'ice').setDisplaySize(P * 0.94, P * 0.94));
+        if (o.hp <= 1) this.obsTop.add(this.add.image(x, y, 'ice_crack').setDisplaySize(P * 0.8, P * 0.8));
+      } else if (o.type === 'lock') {
+        this.obsTop.add(this.add.image(x, y, 'tile_glow').setDisplaySize(P, P).setTint(0xffb020).setAlpha(0.8));
+        const l = this.add.image(x, y + 4, 'obs_lock'); l.setScale((P * 0.72) / l.height);
+        this.obsTop.add(l);
+      } else {
+        const tex = o.type === 'box' ? 'obs_box' : o.type === 'sauce' ? 'obs_sauce' : 'obs_burnt';
+        const img = this.add.image(x, y, tex);
+        img.setScale((P * 0.84) / Math.max(img.width, img.height));
+        if (o.type === 'box' && o.hp <= 1) img.setTint(0xd9c3a0);
+        this.obsTop.add(img);
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------- input
+  private onDown(p: Phaser.Input.Pointer) {
+    if (this.busy || this.paused || this.run.state !== 'playing') return;
+    const cell = this.cellAt(p.x, p.y, false);
+    if (!cell) return;
+    if (this.targeting) { this.applyTargetBooster(cell); return; }
+    if (this.conn.start(cell)) {
+      audio.play('select', 0); haptic(6);
+      this.pointerPos = { x: p.x, y: p.y };
+      this.renderSelection();
+    }
+  }
+
+  private onMove(p: Phaser.Input.Pointer) {
+    if (!this.conn.path.length || !p.isDown) return;
+    this.pointerPos = { x: p.x, y: p.y };
+    const cell = this.cellAt(p.x, p.y, true);
+    if (cell) {
+      const r = this.conn.extend(cell);
+      if (r === 'added') { audio.play('select', this.conn.path.length - 1); haptic(6); this.hideTutorialHand(); }
+      if (r === 'removed') audio.play('land');
+    }
+    this.renderSelection();
+  }
+
+  private onUp() {
+    if (!this.conn.path.length) return;
+    const path = [...this.conn.path];
+    this.conn.clear();
+    this.pointerPos = undefined;
+    this.renderSelection();
+    if (path.length < 2) return;
+    const before = this.snapshotOrder();
+    const res = this.run.release(path);
+    if (!res.valid) {
+      audio.play('invalid');
+      for (const p of path) { const s = this.sprites.get(this.run.board.at(p).piece?.id ?? -1); if (s) this.tweens.add({ targets: s, x: s.x + 8, duration: 50, yoyo: true, repeat: 2 }); }
+      if (this.run.state === 'lost') this.time.delayedCall(400, () => this.onLost());
+      return;
+    }
+    if (this.level.tutorial && !save().data.tutorials.includes(this.level.tutorial)) {
+      save().data.tutorials.push(this.level.tutorial); save().save();
+    }
+    void this.playResult(res, before);
+  }
+
+  private renderSelection() {
+    const g = this.line;
+    g.clear();
+    this.glows.forEach((x) => x.destroy());
+    this.glows = [];
+    const path = this.conn.path;
+    for (const s of this.sprites.values()) if (s.scale > 1.05 && !path.length) this.tweens.add({ targets: s, scale: 1, duration: 100 });
+    if (!path.length) return;
+    const pts = path.map((p) => this.cellXY(p));
+    const draw = (w: number, color: number, a: number) => {
+      g.lineStyle(w, color, a);
+      g.beginPath(); g.moveTo(pts[0].x, pts[0].y);
+      for (const q of pts.slice(1)) g.lineTo(q.x, q.y);
+      if (this.pointerPos) g.lineTo(this.pointerPos.x, this.pointerPos.y);
+      g.strokePath();
+    };
+    draw(44, 0xfff2a4, 0.35);
+    draw(24, 0xffc52b, 1);
+    draw(8, 0xfffbe0, 1);
+    for (const q of pts) g.fillStyle(0xfff2a4, 1).fillCircle(q.x, q.y, 18);
+    const inPath = new Set(path.map((p) => this.run.board.at(p).piece!.id));
+    for (const [id, s] of this.sprites) {
+      const sel = inPath.has(id);
+      if (sel && s.scale < 1.1) this.tweens.add({ targets: s, scale: 1.12, duration: 90, ease: 'Back.out' });
+      if (!sel && s.scale > 1.01) this.tweens.add({ targets: s, scale: 1, duration: 90 });
+    }
+    for (const q of pts) {
+      const glow = this.add.image(q.x, q.y, 'tile_glow').setDisplaySize(this.pitch * 1.02, this.pitch * 1.02).setDepth(1.5);
+      this.glows.push(glow);
+    }
+    const last = pts[pts.length - 1];
+    if (Math.random() < 0.5) this.burst(last.x, last.y, 0xffe680, 2, 50);
+  }
+
+  // ---------------------------------------------------------------- move playback
+  private snapshotOrder() {
+    return { index: this.run.orders.index, recipe: this.run.orders.current ? { ...this.run.orders.current } : undefined };
+  }
+
+  private async playResult(res: MoveResult, before: { index: number; recipe?: Recipe }) {
+    this.busy = true;
+    this.updateMoves();
+    if (res.chain.length >= 4) this.showCombo(res.chain.length);
+    // effect visuals
+    for (const e of res.effects) this.effectFx(e.kind, e.origin, e.cells);
+    for (const h of res.hits) {
+      const { x, y } = this.cellXY(h.at);
+      audio.play(h.type === 'ice' ? 'ice' : h.type === 'lock' ? 'lock' : h.type === 'box' ? 'box' : 'collect');
+      this.burst(x, y, h.type === 'ice' ? 0xbfefff : h.type === 'sauce' ? 0xff4a3a : h.type === 'lock' ? 0xffd84a : 0xd9b07a, 12, 110);
+    }
+    // collected pieces fly to the pizza
+    const flights = res.collected.map((cl, i) => this.flyToPizza(cl.piece, cl.from, i * 35));
+    if (res.sauceSpread) { const { x, y } = this.cellXY(res.sauceSpread); this.burst(x, y, 0xff3a2a, 16, 90); }
+    // created special: remove from sprite map so it is (re)created with its look
+    if (res.created) this.sprites.get(res.created.piece.id)?.destroy(), this.sprites.delete(res.created.piece.id);
+    await this.wait(180);
+    const dropT = this.syncBoard(true, res.spawned, res.shuffled || res.conveyor);
+    if (res.created) {
+      const { x, y } = this.cellXY(res.created.at);
+      this.burst(x, y, 0xffd84a, 20, 160);
+      this.toast(t(res.created.piece.kind === 'gold' ? 'power_gold' : res.created.piece.special === 'cheese' ? 'power_cheese' : 'booster_cutter'), '#FFE680');
+    }
+    await Promise.all(flights);
+    if (res.coins) this.flyCoins(this.W / 2, this.by, Math.min(6, Math.ceil(res.coins / 5)));
+    if (res.thawed) this.toast(t('great'), '#FFB04A');
+    // pizza completions (one at a time, quick)
+    for (let i = 0; i < res.pizzasCompleted; i++) {
+      if (i === 0 && before.recipe) this.renderTicket(before.recipe, before.recipe, true);
+      await this.completePizza();
+    }
+    this.refreshTicket();
+    await this.wait(Math.max(0, dropT - 300));
+    if (res.shuffled) this.toast(t('shuffle'));
+    this.busy = false;
+    this.afterMove();
+  }
+
+  private afterMove() {
+    if (this.run.state === 'deliver') this.showDeliver();
+    else if (this.run.state === 'lost') this.onLost();
+    else if (this.level.mode === 'rush' && this.run.orders.done) this.endRush();
+  }
+
+  private flyToPizza(piece: Piece, from: Pos, delay: number): Promise<void> {
+    return new Promise((resolve) => {
+      const s = this.sprites.get(piece.id);
+      this.sprites.delete(piece.id);
+      if (!s) return resolve();
+      s.setDepth(20);
+      this.pieceLayer.remove(s);
+      this.add.existing(s);
+      s.setDepth(30);
+      const start = this.cellXY(from);
+      const end = { x: this.pizza.x + (Math.random() - 0.5) * 200 * this.k * 0.6, y: this.pizza.y + (Math.random() - 0.5) * 50 };
+      const ctrl = { x: (start.x + end.x) / 2 + (start.x < this.W / 2 ? -160 : 160), y: Math.min(start.y, end.y) - 160 };
+      const curve = new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(start.x, start.y), new Phaser.Math.Vector2(ctrl.x, ctrl.y), new Phaser.Math.Vector2(end.x, end.y));
+      const o = { t: 0 };
+      this.tweens.add({
+        targets: o, t: 1, delay, duration: 520, ease: 'Sine.inOut',
+        onStart: () => audio.play('collect'),
+        onUpdate: () => { const v = curve.getPoint(o.t); s.setPosition(v.x, v.y).setScale(1.1 - o.t * 0.55).setAngle(o.t * 220); },
+        onComplete: () => {
+          s.destroy();
+          if (piece.kind !== 'key') this.addTopping(piece.kind === 'gold' ? (this.run.orders.neededTypes()[0] ?? 'cheese') : (piece.kind as IngredientId));
+          resolve();
+        },
+      });
+    });
+  }
+
+  private addTopping(kind: IngredientId) {
+    if (this.toppingCount >= 18) return;
+    const i = this.toppingCount++;
+    const ang = i * 2.399963, rad = Math.sqrt((i + 0.6) / 18) * 0.82;
+    const rx = 140 * this.k, ry = 46 * this.k;
+    const img = this.add.image(Math.cos(ang) * rad * rx, Math.sin(ang) * rad * ry - 4, INGREDIENT_TEX[kind]);
+    const sc = (this.pitch * 0.42) / 256;
+    img.setScale(sc * 1.6, sc * 1.25).setAngle((i * 47) % 360 - 180).setAlpha(0);
+    this.pizza.add(img);
+    this.tweens.add({ targets: img, scaleX: sc, scaleY: sc * 0.78, alpha: 1, duration: 220, ease: 'Back.out' });
+    this.tweens.add({ targets: this.pizza, scaleY: 0.97, duration: 70, yoyo: true });
+  }
+
+  /** order completion: sparkle, oven glow, pizza into box, box closes, counter, next pizza */
+  private async completePizza() {
+    const fast = this.level.mode === 'rush';
+    audio.play('oven');
+    this.burst(this.pizza.x, this.pizza.y, 0xffe680, 26, 260);
+    this.tweens.add({ targets: this.ovenGlow, alpha: 0.9, duration: 180, yoyo: true, hold: fast ? 100 : 300 });
+    this.tweens.add({ targets: this.pikoHappy, alpha: 1, duration: 160, yoyo: true, hold: fast ? 500 : 1100 });
+    for (let i = 0; i < 6; i++) {
+      const st = this.add.image(this.pizza.x + (Math.random() - 0.5) * 300, this.pizza.y - 20, 'glow').setScale(0.25).setAlpha(0.5).setDepth(40);
+      this.tweens.add({ targets: st, y: st.y - 180, alpha: 0, scale: 0.6, duration: 900, delay: i * 80, onComplete: () => st.destroy() });
+    }
+    await this.wait(fast ? 150 : 420);
+    // pizza shrinks into a box that closes
+    const bx = this.hx(487), byy = this.hyp(258);
+    const box = this.add.image(this.pizza.x, this.pizza.y - 10, 'obs_box').setScale(0).setDepth(45);
+    const old = this.pizza;
+    this.tweens.add({ targets: old, scale: 0.35, alpha: 0.9, duration: fast ? 160 : 260, ease: 'Quad.in' });
+    this.tweens.add({ targets: box, scale: 0.85, duration: fast ? 160 : 260, delay: fast ? 80 : 160, ease: 'Back.out', onComplete: () => audio.play('box') });
+    await this.wait(fast ? 260 : 460);
+    old.setVisible(false);
+    this.tweens.add({ targets: box, x: bx, y: byy, scale: 0.25, duration: fast ? 220 : 380, ease: 'Cubic.in', onComplete: () => { box.destroy(); this.completedShown++; this.updateMoves(); this.burst(bx, byy, 0xffe680, 10, 80); } });
+    // new base pizza slides in
+    old.destroy();
+    this.toppingCount = 0;
+    this.pizza = this.add.container(-300, this.hyp(290));
+    const base = this.add.image(0, 0, 'pizza_base');
+    base.setScale((312 * this.k) / base.width);
+    this.pizza.add(base);
+    this.tweens.add({ targets: this.pizza, x: this.hx(288), duration: fast ? 220 : 380, ease: 'Back.out' });
+    await this.wait(fast ? 240 : 400);
+  }
+
+  private effectFx(kind: string, origin: Pos, cells: Pos[]) {
+    const o = this.cellXY(origin);
+    if (kind.startsWith('cutter') || kind === 'cross' || kind === 'bigcross') {
+      audio.play('cut');
+      const horiz = kind === 'cutter_h' || kind === 'cutter' || kind !== 'cutter_v';
+      const vert = kind === 'cutter_v' || kind === 'cross' || kind === 'bigcross';
+      const bw = this.pitch * this.size;
+      const mk = (angle: number) => {
+        const s = this.add.image(o.x, o.y, 'shine').setBlendMode(Phaser.BlendModes.ADD).setTint(0xffe680).setDepth(50).setAngle(angle);
+        s.setDisplaySize(40, bw + 40);
+        this.tweens.add({ targets: s, displayWidth: 140, alpha: 0, duration: 450, onComplete: () => s.destroy() });
+        const cutter = this.add.image(angle === 90 ? this.bx : o.x, angle === 90 ? o.y : this.by, 'booster_cutter').setScale(0.5).setDepth(51);
+        this.tweens.add({ targets: cutter, x: angle === 90 ? this.bx + bw : o.x, y: angle === 90 ? o.y : this.by + bw, angle: 720, duration: 380, onComplete: () => cutter.destroy() });
+      };
+      if (horiz) mk(90);
+      if (vert) mk(0);
+    } else {
+      audio.play(kind === 'magnet' ? 'lock' : 'box');
+      this.cameras.main.shake(save().data.settings.reducedFx ? 0 : 120, 0.004);
+      const ring = this.add.image(o.x, o.y, 'glow').setTint(kind === 'magnet' ? 0xff4a4a : 0xffe14d).setBlendMode(Phaser.BlendModes.ADD).setDepth(50).setScale(0.3);
+      this.tweens.add({ targets: ring, scale: kind === 'cheese' ? 2.4 : 4, alpha: 0, duration: 450, onComplete: () => ring.destroy() });
+    }
+    for (const c of cells) { const p = this.cellXY(c); this.burst(p.x, p.y, 0xffffff, 3, 50); }
+  }
+
+  private showCombo(len: number) {
+    const tx = label(this, this.W / 2 + 180, this.by - 10, t('combo', { n: len - 2 }), 74, '#FFE680', { stroke: '#8A1A0A' }).setDepth(60).setAngle(-6).setScale(0.3);
+    this.tweens.add({ targets: tx, scale: 1, duration: 260, ease: 'Back.out' });
+    this.tweens.add({ targets: tx, alpha: 0, y: tx.y - 60, delay: 800, duration: 300, onComplete: () => tx.destroy() });
+    this.burst(tx.x, tx.y, 0xffc52b, 16, 160);
+  }
+
+  // ---------------------------------------------------------------- ticket / hud
+  private refreshTicket() {
+    const om = this.run.orders;
+    if (om.done) { this.renderTicket(om.orders[om.orders.length - 1], om.orders[om.orders.length - 1], true); return; }
+    const cur = om.current!;
+    const prog: Recipe = {};
+    for (const k of Object.keys(cur) as IngredientId[]) prog[k] = cur[k]! - om.remaining(k);
+    this.renderTicket(cur, prog, false);
+  }
+
+  private renderTicket(recipe: Recipe, progress: Recipe, allDone: boolean) {
+    this.ticket.removeAll(true);
+    const entries = Object.entries(recipe) as [IngredientId, number][];
+    const w = 396, h = 270;
+    this.ticket.add(nine(this, 0, 0, 'panel_ivory', w, h, 56));
+    this.ticket.add(this.add.image(0, -h / 2 + 6, 'clip').setScale(0.9));
+    const n = entries.length;
+    entries.forEach(([ing, need], i) => {
+      const x = n === 1 ? 0 : (i - (n - 1) / 2) * 170;
+      const icon = this.add.image(x, -28, INGREDIENT_TEX[ing]);
+      icon.setScale(118 / Math.max(icon.width, icon.height));
+      const left = allDone ? 0 : Math.max(0, need - (progress[ing] ?? 0));
+      this.ticket.add(icon);
+      this.ticket.add(nine(this, x, 72, 'hud_pill_ivory', 130, 72, 34));
+      if (left === 0) {
+        this.ticket.add(this.add.image(x, 72, 'check').setScale(0.62));
+        this.ticket.add(this.add.image(x + 44, 2, 'check').setScale(0.42));
+      } else this.ticket.add(ink(this, x, 72, String(left), 48));
+    });
+    if (n === 2) this.ticket.add(ink(this, 0, -30, '+', 40, '#B75C05'));
+    if (this.run.orders.ovenFrozen && this.level.frozenOven) {
+      const f = this.add.container(-w / 2 - 10, h / 2 - 10);
+      f.add(this.add.circle(0, 0, 50, 0x9ad8ff).setStrokeStyle(6, 0xffffff));
+      const ov = this.add.image(0, -4, 'booster_oven'); ov.setScale(70 / ov.width).setTint(0x9adfff);
+      f.add([ov, label(this, 26, 30, String(this.run.orders.frozenNeed), 34, '#FFFFFF', { font: NUMFONT })]);
+      const ic = this.add.image(-30, 30, INGREDIENT_TEX[this.level.frozenOven.ingredient]); ic.setScale(40 / ic.width);
+      f.add(ic);
+      this.ticket.add(f);
+    }
+    this.tweens.add({ targets: this.ticket, scale: { from: 1.06, to: 1 }, duration: 160 });
+  }
+
+  private updateMoves() {
+    const timed = this.level.timer !== undefined;
+    this.movesText.setText(timed ? String(Math.ceil(this.run.timeLeft ?? 0)) : String(this.run.movesLeft));
+    this.movesCaption.setText(timed ? 'SN' : t('moves'));
+    this.movesText.setColor(!timed && this.run.movesLeft <= 3 ? '#D11F18' : '#0A2A66');
+    const total = this.level.mode === 'rush' ? '∞' : String(this.run.orders.orders.length);
+    this.ordersText.setText(`${this.completedShown}/${total}`);
+  }
+
+  private updateHudLeft() { this.hud?.setLeft(this.level.mode === 'rush' ? '60' : String(this.level.id)); }
+
+  private tickTimer() {
+    if (this.paused || this.run.state !== 'playing') return;
+    this.run.tick(0.25);
+    this.updateMoves();
+    this.hud?.setLeft(String(Math.ceil(this.run.timeLeft ?? 0)));
+    if (this.run.state !== 'playing' && !this.busy) {
+      if (this.level.mode === 'rush') this.endRush(); else this.onLost();
+    }
+  }
+
+  // ---------------------------------------------------------------- boosters
+  private applyPreBoosters(list: BoosterId[]) {
+    const rng = new SeededRandom(this.level.seed + 99);
+    const b = this.run.board;
+    for (const id of list) {
+      if (!save().useBooster(id)) continue;
+      const free: Pos[] = [];
+      b.cells.forEach((row, r) => row.forEach((cell, c) => { if (!cell.obstacle && cell.piece && !cell.piece.special && cell.piece.kind !== 'key' && cell.piece.kind !== 'gold') free.push({ r, c }); }));
+      if (!free.length) continue;
+      const p = rng.pick(free);
+      const old = b.at(p).piece!;
+      b.at(p).piece = id === 'mixer' ? b.make('gold') : b.make(old.kind, id === 'cutter' ? 'cutter_h' : 'cheese');
+    }
+  }
+
+  private onBooster(id: BoosterId) {
+    if (this.busy || this.run.state !== 'playing' || !this.level.boosters.length) return;
+    if (save().data.boosters[id] <= 0) { this.quickBuy(id); return; }
+    if (id === 'cutter' || id === 'magnet') {
+      this.targeting = this.targeting === id ? null : id;
+      this.showHint(this.targeting ? t(`booster_hint_${id}`) : '');
+      for (const [bid, b] of Object.entries(this.boosterBtns)) b!.c.setAlpha(this.targeting && bid !== this.targeting ? 0.5 : 1);
+      return;
+    }
+    if (!save().useBooster(id)) return;
+    this.refreshBoosters();
+    const before = this.snapshotOrder();
+    const res = this.run.useBooster(id);
+    if (!res) return;
+    if (id === 'mixer') {
+      audio.play('cut');
+      this.busy = true;
+      const t2 = this.syncBoard(true, [], true);
+      this.time.delayedCall(t2 + 50, () => { this.busy = false; });
+    } else void this.playResult(res, before);
+  }
+
+  private applyTargetBooster(cell: Pos) {
+    const id = this.targeting!;
+    this.targeting = null;
+    this.showHint('');
+    for (const b of Object.values(this.boosterBtns)) b!.c.setAlpha(1);
+    const before = this.snapshotOrder();
+    const res = this.run.useBooster(id, cell);
+    if (!res) return;
+    save().useBooster(id);
+    this.refreshBoosters();
+    void this.playResult(res, before);
+  }
+
+  private quickBuy(id: BoosterId) {
+    const price = ECONOMY.boosterPrices[id];
+    this.paused = true;
+    this.popup(820, 640, t(`booster_${id}`), (c, close) => {
+      const icon = this.add.image(0, -60, `booster_${id}`); icon.setScale(220 / Math.max(icon.width, icon.height));
+      c.add(icon);
+      c.add(new Button(this, 0, 180, 480, 150, String(price), 'green', () => {
+        if (save().buyBooster(id)) { this.refreshBoosters(); close(); }
+        else this.toast(t('not_enough_coins'), '#FF8A7C');
+      }, { icon: 'coin', iconScale: 0.45 }));
+    }, { onClose: () => (this.paused = false) });
+  }
+
+  private showHint(text: string) {
+    this.hint?.destroy();
+    this.hint = undefined;
+    if (!text) return;
+    const c = this.add.container(this.W / 2, this.by - 46).setDepth(70);
+    c.add(nine(this, 0, 0, 'hud_pill_ivory', Math.max(420, text.length * 26), 84, 40));
+    c.add(ink(this, 0, 0, text, 40));
+    this.hint = c;
+    this.tweens.add({ targets: c, scale: { from: 0.8, to: 1 }, duration: 200, ease: 'Back.out' });
+  }
+
+  // ---------------------------------------------------------------- tutorial
+  private startTutorial() {
+    const tut = this.level.tutorial;
+    if (!tut || save().data.tutorials.includes(tut)) return;
+    const bubble = this.add.container(this.W / 2, this.by - 70).setDepth(80);
+    const txt = ink(this, 0, 0, t(`tut_${tut}`), 40, '#0A2A66').setWordWrapWidth(this.W - 220);
+    bubble.add([nine(this, 0, 0, 'panel_ivory', this.W - 140, txt.height + 70, 50), txt]);
+    bubble.setScale(0);
+    this.tweens.add({ targets: bubble, scale: 1, duration: 300, ease: 'Back.out' });
+    this.time.delayedCall(tut === 'connect' || tut === 'diagonal' ? 9000 : 4500, () => this.tweens.add({ targets: bubble, alpha: 0, duration: 300, onComplete: () => bubble.destroy() }));
+    if (tut === 'connect' || tut === 'diagonal') {
+      const path = tut === 'connect' ? [{ r: 0, c: 0 }, { r: 0, c: 1 }, { r: 0, c: 2 }] : this.run.board.findMove(3) ?? [];
+      if (!path.length) return;
+      const hand = this.add.image(0, 0, 'hand').setOrigin(0.3, 0.05).setDepth(90).setScale(0.9);
+      this.tutorialHand = hand;
+      const pts = path.map((p) => this.cellXY(p));
+      const loop = () => {
+        if (!this.tutorialHand) return;
+        hand.setPosition(pts[0].x, pts[0].y).setAlpha(0);
+        this.tweens.chain({
+          targets: hand,
+          tweens: [{ alpha: 1, duration: 200 }, ...pts.slice(1).map((q) => ({ x: q.x, y: q.y, duration: 420, ease: 'Sine.inOut' })), { alpha: 0, duration: 250, delay: 200 }],
+          onComplete: () => this.time.delayedCall(300, loop),
+        });
+      };
+      loop();
+    }
+  }
+  private hideTutorialHand() { if (this.tutorialHand) { this.tweens.killTweensOf(this.tutorialHand); this.tutorialHand.destroy(); this.tutorialHand = undefined; } }
+
+  // ---------------------------------------------------------------- end states
+  private showDeliver() {
+    if (this.deliverBtn) return;
+    for (const b of Object.values(this.boosterBtns)) b!.c.setVisible(false);
+    this.deliverBtn = new Button(this, this.W / 2, this.H - this.safeBottom - 110, this.W - 160, 180, t('deliver'), 'green', () => this.deliver(), { primary: true, size: 84 }).setDepth(100);
+    this.deliverBtn.setAlpha(0).y += 80;
+    this.tweens.add({ targets: this.deliverBtn, alpha: 1, y: this.deliverBtn.y - 80, duration: 320, ease: 'Back.out' });
+  }
+
+  /** 16 Courier handoff: boxes go to the courier, celebration, scooter drives away */
+  private async deliver() {
+    if (this.run.state !== 'deliver') return;
+    this.run.deliver();
+    this.deliverBtn?.setVisible(false);
+    const n = Math.min(this.run.orders.orders.length, 6);
+    const pk = { x: this.hx(110), y: this.hyp(180) };
+    for (let i = 0; i < n; i++) {
+      const b = this.add.image(this.hx(487), this.hyp(258), 'obs_box').setScale(0.3).setDepth(60);
+      this.tweens.add({ targets: b, x: pk.x, y: pk.y - i * 18, scale: 0.42, delay: i * 90, duration: 420, ease: 'Cubic.out', onComplete: () => { audio.play('box'); this.time.delayedCall(250, () => b.destroy()); } });
+    }
+    this.tweens.add({ targets: this.pikoHappy, alpha: 1, duration: 200 });
+    await this.wait(n * 90 + 600);
+    // scooter departure overlay (courier art from the level intro reference)
+    const card = this.add.container(this.W / 2, this.H * 0.45).setDepth(200);
+    const art = this.add.image(0, 0, 'bg_level_intro');
+    const kk = art.width / 557;
+    art.setCrop(40 * kk, 200 * kk, 430 * kk, 270 * kk);
+    art.setScale(this.W / (430 * kk)).setOrigin((40 + 215) / 557, (200 + 135) / 941);
+    const frame = nine(this, 0, 0, 'panel_blue', this.W * 0.96, (270 / 430) * this.W + 40, 60);
+    card.add([frame, art]);
+    card.setScale(0.6).setAlpha(0);
+    this.tweens.add({ targets: card, scale: 1, alpha: 1, duration: 300, ease: 'Back.out' });
+    await this.wait(700);
+    audio.play('scooter');
+    for (let i = 0; i < 8; i++) {
+      const d = this.add.image(this.W / 2 - 140, this.H * 0.5 + 60, 'glow').setScale(0.3).setAlpha(0.8).setDepth(201);
+      this.tweens.add({ targets: d, x: d.x - 220 - i * 30, y: d.y + (Math.random() - 0.5) * 60, scale: 0.9, alpha: 0, delay: i * 70, duration: 700, onComplete: () => d.destroy() });
+    }
+    this.tweens.add({ targets: art, x: this.W * 1.3, duration: 900, ease: 'Cubic.in' });
+    await this.wait(950);
+    this.finishLevel(true);
+  }
+
+  private onLost() {
+    if (this.paused) return;
+    this.paused = true;
+    this.scene.launch('Result', { win: false, levelId: this.level.id, progress: this.run.orders.index, total: this.run.orders.orders.length, mode: this.level.mode, event: this.data0.event });
+    this.scene.pause();
+  }
+
+  private endRush() {
+    if (this.paused) return;
+    this.paused = true;
+    const done = this.run.orders.index;
+    const d = save().data;
+    const coins = done * ECONOMY.rushCoinsPerOrder;
+    d.events.rushBest = Math.max(d.events.rushBest, done);
+    save().grant({ coins });
+    this.scene.launch('Result', { win: true, rush: true, levelId: 0, progress: done, total: done, coins, mode: 'rush', event: 'rush' });
+    this.scene.pause();
+  }
+
+  private finishLevel(win: boolean) {
+    const r = this.run;
+    const ev = this.data0.event;
+    let coins = this.level.coins + r.coinsEarned;
+    if (save().data.couriers.selected === 'miso') coins = Math.round(coins * 1.1);
+    let reward: { coinReward: number; stars: number; first: boolean; unlocked: string[] } = { coinReward: coins, stars: 0, first: false, unlocked: [] };
+    if (ev === 'vip') { save().data.events.vipDone = true; save().grant({ coins: ECONOMY.vipChestCoins }); reward.coinReward = ECONOMY.vipChestCoins; }
+    else if (ev === 'giant') { save().data.events.giantDone = true; save().grant({ coins: ECONOMY.giantCoins }); reward.coinReward = ECONOMY.giantCoins; }
+    else reward = save().completeLevel(this.level.id, r.rating(), coins, r.orders.orders.length, r.longestChain);
+    this.paused = true;
+    this.scene.launch('Result', { win, levelId: this.level.id, rating: r.rating(), coins: reward.coinReward, stars: reward.stars, first: reward.first, unlocked: reward.unlocked, progress: r.orders.orders.length, total: r.orders.orders.length, event: ev });
+    this.scene.pause();
+  }
+
+  /** called by Result scene after buying extra moves */
+  continueWithMoves(n: number) {
+    this.run.addMoves(n);
+    this.paused = false;
+    this.updateMoves();
+    this.burst(this.hx(487), this.hyp(190), 0x13c832, 20, 140);
+  }
+
+  private pauseMenu() {
+    if (this.paused) return;
+    this.paused = true;
+    this.popup(820, 900, t('pause'), (c, closeFn) => {
+      const d = save().data;
+      const toggles: [string, 'sound' | 'vibration' | 'reducedFx'][] = [['sound', 'sound'], ['vibration', 'vibration'], ['reduced_fx', 'reducedFx']];
+      toggles.forEach(([k, f], i) => {
+        const y = -200 + i * 120;
+        c.add(ink(this, -150, y, t(k), 48));
+        const b = new Button(this, 210, y, 200, 100, d.settings[f] ? 'ON' : 'OFF', d.settings[f] ? 'green' : 'gray', () => {
+          d.settings[f] = !d.settings[f]; save().save();
+          b.setLabel(d.settings[f] ? 'ON' : 'OFF');
+          b.bg.setTexture(`btn_${d.settings[f] ? 'green' : 'gray'}`);
+        }, { size: 40 });
+        c.add(b);
+      });
+      c.add(new Button(this, 0, 190, 560, 150, t('resume'), 'green', () => closeFn()));
+      c.add(new Button(this, 0, 340, 560, 130, t('quit'), 'red', () => { closeFn(); this.go('LevelMap'); }));
+    }, { onClose: () => (this.paused = false) });
+  }
+
+  private wait(ms: number) { return new Promise<void>((r) => this.time.delayedCall(ms, r)); }
+}
+
+export { Board };

@@ -1,0 +1,404 @@
+[
+  {
+    "id": "pepperoni",
+    "path": "assets/ingredients/pepperoni.png",
+    "width": 256,
+    "height": 227
+  },
+  {
+    "id": "mushroom",
+    "path": "assets/ingredients/mushroom.png",
+    "width": 256,
+    "height": 223
+  },
+  {
+    "id": "cheese",
+    "path": "assets/ingredients/cheese.png",
+    "width": 256,
+    "height": 225
+  },
+  {
+    "id": "olive",
+    "path": "assets/ingredients/olive.png",
+    "width": 256,
+    "height": 232
+  },
+  {
+    "id": "basil",
+    "path": "assets/ingredients/basil.png",
+    "width": 256,
+    "height": 213
+  },
+  {
+    "id": "tomato",
+    "path": "assets/ingredients/tomato.png",
+    "width": 256,
+    "height": 239
+  },
+  {
+    "id": "lock",
+    "path": "assets/obstacles/lock.png",
+    "width": 167,
+    "height": 194
+  },
+  {
+    "id": "key",
+    "path": "assets/obstacles/key.png",
+    "width": 176,
+    "height": 165
+  },
+  {
+    "id": "sauce",
+    "path": "assets/obstacles/sauce.png",
+    "width": 256,
+    "height": 225
+  },
+  {
+    "id": "box",
+    "path": "assets/obstacles/box.png",
+    "width": 256,
+    "height": 233
+  },
+  {
+    "id": "hammer",
+    "path": "assets/boosters/hammer.png",
+    "width": 185,
+    "height": 174
+  },
+  {
+    "id": "oven",
+    "path": "assets/boosters/oven.png",
+    "width": 231,
+    "height": 172
+  },
+  {
+    "id": "rocket",
+    "path": "assets/boosters/rocket.png",
+    "width": 233,
+    "height": 185
+  },
+  {
+    "id": "cutter",
+    "path": "assets/boosters/cutter.png",
+    "width": 334,
+    "height": 312
+  },
+  {
+    "id": "magnet",
+    "path": "assets/boosters/magnet.png",
+    "width": 312,
+    "height": 288
+  },
+  {
+    "id": "mixer",
+    "path": "assets/boosters/mixer.png",
+    "width": 339,
+    "height": 326
+  },
+  {
+    "id": "coin",
+    "path": "assets/currencies/coin.png",
+    "width": 123,
+    "height": 119
+  },
+  {
+    "id": "stopwatch",
+    "path": "assets/ui/navigation/stopwatch.png",
+    "width": 130,
+    "height": 136
+  },
+  {
+    "id": "gear",
+    "path": "assets/ui/navigation/gear.png",
+    "width": 128,
+    "height": 119
+  },
+  {
+    "id": "chest_red",
+    "path": "assets/rewards/chest_red.png",
+    "width": 220,
+    "height": 196
+  },
+  {
+    "id": "chest_gold",
+    "path": "assets/rewards/chest_gold.png",
+    "width": 222,
+    "height": 198
+  },
+  {
+    "id": "chest_blue",
+    "path": "assets/rewards/chest_blue.png",
+    "width": 213,
+    "height": 196
+  },
+  {
+    "id": "chest_purple",
+    "path": "assets/rewards/chest_purple.png",
+    "width": 220,
+    "height": 196
+  },
+  {
+    "id": "piko",
+    "path": "assets/characters/portraits/piko.png",
+    "width": 227,
+    "height": 326
+  },
+  {
+    "id": "miso",
+    "path": "assets/characters/portraits/miso.png",
+    "width": 213,
+    "height": 326
+  },
+  {
+    "id": "turbo",
+    "path": "assets/characters/portraits/turbo.png",
+    "width": 213,
+    "height": 326
+  },
+  {
+    "id": "bruno",
+    "path": "assets/characters/portraits/bruno.png",
+    "width": 213,
+    "height": 326
+  },
+  {
+    "id": "foxy",
+    "path": "assets/characters/portraits/foxy.png",
+    "width": 216,
+    "height": 326
+  },
+  {
+    "id": "sign_red",
+    "path": "assets/decorations/sign_red.png",
+    "width": 334,
+    "height": 348
+  },
+  {
+    "id": "sign_wood",
+    "path": "assets/decorations/sign_wood.png",
+    "width": 308,
+    "height": 348
+  },
+  {
+    "id": "sign_blue",
+    "path": "assets/decorations/sign_blue.png",
+    "width": 308,
+    "height": 348
+  },
+  {
+    "id": "nav_shop",
+    "path": "assets/ui/navigation/nav_shop.png",
+    "width": 246,
+    "height": 202
+  },
+  {
+    "id": "nav_trophy",
+    "path": "assets/ui/navigation/nav_trophy.png",
+    "width": 246,
+    "height": 202
+  },
+  {
+    "id": "nav_friends",
+    "path": "assets/ui/navigation/nav_friends.png",
+    "width": 249,
+    "height": 202
+  },
+  {
+    "id": "nav_tasks",
+    "path": "assets/ui/navigation/nav_tasks.png",
+    "width": 246,
+    "height": 202
+  },
+  {
+    "id": "nav_map",
+    "path": "assets/ui/navigation/nav_map.png",
+    "width": 378,
+    "height": 242
+  },
+  {
+    "id": "nav_kitchen",
+    "path": "assets/ui/navigation/nav_kitchen.png",
+    "width": 365,
+    "height": 273
+  },
+  {
+    "id": "nav_couriers",
+    "path": "assets/ui/navigation/nav_couriers.png",
+    "width": 378,
+    "height": 242
+  },
+  {
+    "id": "icon_calendar",
+    "path": "assets/ui/navigation/icon_calendar.png",
+    "width": 216,
+    "height": 158
+  },
+  {
+    "id": "icon_tasks",
+    "path": "assets/ui/navigation/icon_tasks.png",
+    "width": 202,
+    "height": 165
+  },
+  {
+    "id": "icon_gift",
+    "path": "assets/ui/navigation/icon_gift.png",
+    "width": 185,
+    "height": 180
+  },
+  {
+    "id": "logo",
+    "path": "assets/ui/logo.png",
+    "width": 915,
+    "height": 631
+  },
+  {
+    "id": "pizza_base",
+    "path": "assets/food/pizza/pizza_base.png",
+    "width": 686,
+    "height": 251
+  },
+  {
+    "id": "gameplay_header",
+    "path": "assets/backgrounds/italy/gameplay_header.webp",
+    "width": 1123,
+    "height": 577
+  },
+  {
+    "id": "piko_header_celebrate",
+    "path": "assets/characters/piko/piko_header_celebrate.png",
+    "width": 539,
+    "height": 451
+  },
+  {
+    "id": "main_menu",
+    "path": "assets/backgrounds/italy/main_menu.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "home",
+    "path": "assets/backgrounds/italy/home.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "map_tile",
+    "path": "assets/backgrounds/italy/map_tile.webp",
+    "width": 1123,
+    "height": 1502
+  },
+  {
+    "id": "level_intro",
+    "path": "assets/backgrounds/italy/level_intro.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "level_fail",
+    "path": "assets/backgrounds/italy/level_fail.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "level_win",
+    "path": "assets/backgrounds/italy/level_win.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "italy_stage0",
+    "path": "assets/restaurant/italy_stage0.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "italy_stage1",
+    "path": "assets/restaurant/italy_stage1.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "italy_stage2",
+    "path": "assets/restaurant/italy_stage2.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "world_tour",
+    "path": "assets/backgrounds/world/world_tour.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "usa_preview",
+    "path": "assets/backgrounds/usa/usa_preview.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "japan_preview",
+    "path": "assets/backgrounds/japan/japan_preview.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "rush_hour",
+    "path": "assets/backgrounds/events/rush_hour.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "courier_race",
+    "path": "assets/backgrounds/events/courier_race.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "chef_challenge",
+    "path": "assets/backgrounds/events/chef_challenge.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "collection",
+    "path": "assets/backgrounds/couriers/collection.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "vip_order",
+    "path": "assets/backgrounds/events/vip_order.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "giant_order",
+    "path": "assets/backgrounds/events/giant_order.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "shop",
+    "path": "assets/backgrounds/italy/shop.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "daily",
+    "path": "assets/backgrounds/italy/daily.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "settings",
+    "path": "assets/backgrounds/italy/settings.webp",
+    "width": 1123,
+    "height": 1898
+  },
+  {
+    "id": "street",
+    "path": "assets/backgrounds/italy/street.webp",
+    "width": 1123,
+    "height": 1898
+  }
+]

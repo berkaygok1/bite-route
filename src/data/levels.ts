@@ -1,0 +1,32 @@
+import { SeededRandom } from '../core/seededRandom';
+import { BASE_INGREDIENTS, LevelData, Recipe } from '../core/types';
+import chapter1 from './levels/chapter1.json';
+
+export const LEVELS = chapter1.levels as unknown as LevelData[];
+export const LAST_PLAYABLE = LEVELS.length;
+
+export const getLevel = (id: number): LevelData => LEVELS[Math.min(Math.max(id, 1), LEVELS.length) - 1];
+
+function recipes(seed: number, n: number, lo: number, hi: number): Recipe[] {
+  const rng = new SeededRandom(seed);
+  return Array.from({ length: n }, () => {
+    const a = rng.pick(BASE_INGREDIENTS);
+    const r: Recipe = { [a]: lo + rng.int(hi - lo + 1) };
+    if (rng.next() < 0.5) { const b = rng.pick(BASE_INGREDIENTS.filter((x) => x !== a)); r[b] = lo + rng.int(hi - lo + 1); }
+    return r;
+  });
+}
+
+const day = () => Math.floor(Date.now() / 86400000);
+
+/** Event levels are generated from the same data schema. */
+export function eventLevel(kind: 'rush' | 'vip' | 'giant'): LevelData {
+  const seed = 50000 + day() * 13 + kind.length;
+  const base: LevelData = {
+    id: 0, country: 'italy', restaurant: 'pizza', courier: 'piko', size: 5, ingredients: [...BASE_INGREDIENTS], moves: 30,
+    orders: [], seed, boosters: ['cutter', 'magnet', 'mixer'], coins: 0, difficulty: 6,
+  };
+  if (kind === 'rush') return { ...base, courier: 'turbo', size: 4, ingredients: [...BASE_INGREDIENTS.slice(0, 5)], moves: 999, timer: 60, mode: 'rush', orders: recipes(seed, 40, 3, 3).map((r) => Object.fromEntries(Object.entries(r).slice(0, 1))) };
+  if (kind === 'vip') return { ...base, courier: 'vip', mode: 'vip', moves: 26, orders: recipes(seed, 5, 4, 5), obstacles: [{ type: 'ice', r: 2, c: 2 }, { type: 'box', r: 1, c: 3, hp: 1 }] };
+  return { ...base, courier: 'bruno', mode: 'giant', moves: 52, orders: recipes(seed, 10, 3, 4) };
+}

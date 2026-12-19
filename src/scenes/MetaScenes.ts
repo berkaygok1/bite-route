@@ -1,0 +1,512 @@
+import Phaser from 'phaser';
+import { DAILY_REWARDS, ECONOMY } from '../config/economyConfig';
+import { BoosterId } from '../core/types';
+import { ACHIEVEMENTS, COUNTRIES, COURIERS, RENOVATION } from '../data/gameData';
+import { eventLevel, LAST_PLAYABLE } from '../data/levels';
+import { audio } from '../systems/AudioManager';
+import { t } from '../systems/Localization';
+import { save } from '../systems/SaveManager';
+import { banner, Button, ink, label, nine, NUMFONT, pressFx, valuePill } from '../ui/components';
+import { BaseScene } from './BaseScene';
+import { dot } from './MenuScenes';
+
+const starPill = (s: BaseScene, x: number, y: number) => valuePill(s, x, y, 230, 84, 'star', String(save().data.stars), { size: 44 });
+
+// ===================================================================== 29-32 Restaurant renovation
+export class RestaurantScene extends BaseScene {
+  constructor() { super('Restaurant'); }
+  private stage() {
+    const done = save().data.renovation.done;
+    if (['clean', 'walls', 'door', 'windows', 'awning'].every((x) => done.includes(x))) return 2;
+    if (['clean', 'walls'].every((x) => done.includes(x))) return 1;
+    return 0;
+  }
+  create(data: { celebrate?: string } = {}) {
+    const st = this.stage();
+    this.bg(`rest_stage${st}`);
+    this.drawLayers(st);
+    this.addHud('menu');
+    let p = this.P(278, 130);
+    banner(this, p.x, p.y, this.S(430), t('tasks'), this.S(40));
+    const rowY = Math.max(this.safeTop + 230, this.P(0, 228).y);
+    starPill(this, 290, rowY).setDepth(20);
+    // task list (covers the baked list): next 3 open tasks
+    const d = save().data;
+    p = this.P(278, 760);
+    const panel = this.add.container(p.x, p.y);
+    const pw = this.S(500), ph = this.S(310);
+    panel.add(nine(this, 0, 0, 'panel_ivory', pw, ph, 60));
+    const open = RENOVATION.filter((x) => !d.renovation.done.includes(x.id)).slice(0, 3);
+    panel.add(ink(this, pw / 2 - 90, -ph / 2 + 4, `${d.renovation.done.length}/${RENOVATION.length}`, 34, '#B75C05'));
+    if (!open.length) panel.add(ink(this, 0, 0, t('restaurant_done'), this.S(28)));
+    open.forEach((task, i) => {
+      const y = -ph / 2 + this.S(62) + i * this.S(88);
+      const row = this.add.container(0, y);
+      row.add(nine(this, 0, 0, 'btn_sq_ivory', pw - this.S(36), this.S(80), 40));
+      const tex = task.id === 'sign' ? 'sign_red' : task.id === 'plants' || task.id === 'garden' ? 'icon_gift' : task.id === 'oven' ? 'booster_oven' : task.id === 'lights' ? 'glow' : 'icon_tasks';
+      const ic = this.add.image(-pw / 2 + this.S(70), -4, tex); ic.setScale(this.S(60) / Math.max(ic.width, ic.height));
+      if (tex === 'glow') ic.setTint(0xffc52b);
+      row.add([ic, ink(this, -this.S(40), -4, t(`task_${task.id}`), this.S(30)).setOrigin(0, 0.5)]);
+      const can = d.stars >= task.cost;
+      const btn = new Button(this, pw / 2 - this.S(90), -4, this.S(130), this.S(64), String(task.cost), can ? 'green' : 'gray', () => {
+        if (!can) { this.toast(t('not_enough_stars'), '#FF8A7C'); return; }
+        this.chooseDecoration(task.id);
+      }, { size: this.S(28), icon: 'star', iconScale: this.S(0.2) });
+      row.add(btn);
+      panel.add(row);
+    });
+    this.backButton().setY(rowY);
+    new Button(this, this.W - 170, rowY, 260, 100, t('play'), 'green', () => this.go('LevelIntro', { levelId: Math.min(d.currentLevel, LAST_PLAYABLE) }), { size: 44 }).setDepth(50);
+    if (data.celebrate) this.time.delayedCall(250, () => this.celebrate(data.celebrate!));
+  }
+
+  /** procedural layers for renovation tasks without dedicated art (see ASSET_MANIFEST: needs-art) */
+  private drawLayers(stage: number) {
+    const d = save().data;
+    const has = (id: string) => d.renovation.done.includes(id);
+    const choice = (id: string) => RENOVATION.find((x) => x.id === id)!.options[d.renovation.choices[id] ?? 0];
+    if (has('sign')) {
+      const pos = stage === 0 ? [380, 286, 235] : stage === 1 ? [395, 280, 200] : [346, 332, 215];
+      const q = this.P(pos[0], pos[1]);
+      const s = this.add.image(q.x, q.y, choice('sign').texture!);
+      s.setScale(this.S(pos[2]) / s.width);
+      this.tweens.add({ targets: s, angle: { from: -1.5, to: 1.5 }, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
+    if (has('lights')) for (const [x, y] of stage === 2 ? [[215, 335], [486, 345], [140, 420]] : [[160, 300], [470, 300]]) {
+      const q = this.P(x, y);
+      const g = this.add.image(q.x, q.y, 'glow').setTint(choice('lights').tint).setBlendMode(Phaser.BlendModes.ADD).setScale(this.S(0.5)).setAlpha(0.8);
+      this.tweens.add({ targets: g, alpha: 0.45, duration: 900 + x, yoyo: true, repeat: -1 });
+    }
+    if (has('plants') || has('garden')) {
+      const tint = choice(has('garden') ? 'garden' : 'plants').tint;
+      for (let i = 0; i < (has('garden') ? 26 : 12); i++) {
+        const q = this.P(20 + ((i * 97) % 520), 520 + ((i * 53) % 70));
+        this.add.image(q.x, q.y, 'spark').setTint(tint).setScale(this.S(0.18 + (i % 3) * 0.05)).setAlpha(0.9);
+      }
+    }
+    if (has('grand')) this.time.addEvent({ delay: 2500, loop: true, callback: () => this.confetti(20) });
+    if (has('fountain')) {
+      const q = this.P(80, 560);
+      this.time.addEvent({ delay: 120, loop: true, callback: () => {
+        const dd = this.add.image(q.x, q.y, 'dot').setTint(0x9adfff).setScale(0.4).setAlpha(0.8);
+        this.tweens.add({ targets: dd, y: q.y - 80 - Math.random() * 40, x: q.x + (Math.random() - 0.5) * 60, alpha: 0, duration: 700, onComplete: () => dd.destroy() });
+      } });
+    }
+  }
+
+  /** 31 decoration selection: three visual choices */
+  private chooseDecoration(taskId: string) {
+    const task = RENOVATION.find((x) => x.id === taskId)!;
+    let sel = 0;
+    this.popup(980, 1000, task.id === 'sign' ? t('choose_sign') : t(`task_${task.id}`), (c, close) => {
+      const cards: Phaser.GameObjects.Container[] = [];
+      task.options.forEach((o, i) => {
+        const card = this.add.container((i - 1) * 300, -60);
+        const bgc = nine(this, 0, 0, 'btn_sq_ivory', 280, 380, 50);
+        card.add(bgc);
+        if (o.texture) { const im = this.add.image(0, -30, o.texture); im.setScale(220 / Math.max(im.width, im.height)); card.add(im); }
+        else {
+          const sw = this.add.container(0, -30);
+          sw.add([this.add.circle(0, 0, 90, o.tint).setStrokeStyle(10, 0xffc52b), this.add.image(0, 0, 'glow').setScale(0.6).setAlpha(0.5)]);
+          card.add(sw);
+        }
+        card.add(ink(this, 0, 140, t(o.label), 36));
+        const check = this.add.image(110, -165, 'check').setScale(0.7).setVisible(i === 0);
+        card.add(check);
+        card.setSize(280, 380);
+        pressFx(this, card, () => {
+          sel = i;
+          cards.forEach((cc, j) => { (cc.list[cc.list.length - 1] as Phaser.GameObjects.Image).setVisible(j === i); (cc.list[0] as Phaser.GameObjects.NineSlice).setTint(j === i ? 0xfff2a4 : 0xffffff); });
+        });
+        cards.push(card);
+        c.add(card);
+      });
+      (cards[0].list[0] as Phaser.GameObjects.NineSlice).setTint(0xfff2a4);
+      c.add(new Button(this, 0, 330, 560, 150, t('confirm'), 'green', () => {
+        if (!save().renovate(taskId, sel)) { this.toast(t('not_enough_stars'), '#FF8A7C'); return; }
+        close();
+        audio.play('box');
+        this.burst(this.W / 2, this.H * 0.3, 0xd9b07a, 40, 400);
+        this.time.delayedCall(350, () => this.scene.restart({ celebrate: taskId }));
+      }, { primary: true }));
+    });
+  }
+
+  /** 32 renovation complete */
+  private celebrate(taskId: string) {
+    audio.play('chest');
+    this.confetti(60);
+    for (let i = 0; i < 4; i++) this.time.delayedCall(i * 150, () => this.burst(this.W * (0.2 + Math.random() * 0.6), this.H * (0.15 + Math.random() * 0.2), 0xfff2a4, 18, 220));
+    const all = save().data.renovation.done.length === RENOVATION.length;
+    const b = banner(this, this.W / 2, this.H * 0.47, 760, all ? t('restaurant_done') : t('great'), 84).setDepth(600).setScale(0);
+    this.tweens.add({ targets: b, scale: 1, duration: 350, ease: 'Back.out' });
+    this.tweens.add({ targets: b, alpha: 0, delay: 1800, duration: 300, onComplete: () => b.destroy() });
+    void taskId;
+  }
+}
+
+// ===================================================================== 24-26 Couriers
+export class CouriersScene extends BaseScene {
+  constructor() { super('Couriers'); }
+  create() {
+    this.bg('bg_collection');
+    this.addHud('menu');
+    let p = this.P(278, 545);
+    banner(this, p.x, p.y, this.S(480), t('couriers'), this.S(40));
+    const d = save().data;
+    const xs = [75, 183, 286, 388, 491];
+    COURIERS.filter((c) => c.portrait).forEach((c, i) => {
+      const q = this.P(xs[i], 701);
+      const card = this.add.container(q.x, q.y);
+      const im = this.add.image(0, 0, c.portrait);
+      im.setScale(this.S(100) / im.width);
+      card.add(im);
+      const unlocked = d.couriers.unlocked.includes(c.id);
+      if (!unlocked) {
+        im.setTint(0x555a66);
+        card.add(this.add.image(0, -this.S(10), 'lock_small').setScale(this.S(0.5)));
+        card.add(label(this, 0, this.S(50), `${t('level')} ${c.unlock}`, this.S(15), '#FFFFFF'));
+      }
+      if (d.couriers.selected === c.id) {
+        const g = this.add.image(0, 0, 'tile_glow').setDisplaySize(this.S(112), this.S(160));
+        card.addAt(g, 0);
+        card.add(this.add.image(this.S(38), -this.S(60), 'check').setScale(this.S(0.3)));
+      }
+      card.setSize(this.S(100), this.S(148));
+      pressFx(this, card, () => this.details(c.id));
+    });
+    p = this.P(278, 857);
+    const sel = COURIERS.find((c) => c.id === d.couriers.selected)!;
+    new Button(this, p.x, p.y, this.S(480), this.S(102), sel.name, 'green', () => this.details(sel.id), { size: this.S(52) });
+    this.backButton().setPosition(80, this.safeTop + 250);
+  }
+  /** 25 courier details */
+  private details(id: string) {
+    const c = COURIERS.find((x) => x.id === id)!;
+    const d = save().data;
+    const unlocked = d.couriers.unlocked.includes(id);
+    this.popup(900, 1150, c.name, (box, close) => {
+      const art = this.add.image(0, -170, c.scene);
+      const k = art.width / 557;
+      art.setCrop(0, 60 * k, 557 * k, 440 * k).setScale(820 / art.width).setOrigin(0.5, (60 + 220) / 941);
+      box.add(art);
+      if (!unlocked) art.setTint(0x666b77);
+      box.add(ink(this, 0, 220, t(c.ability), 44, '#0A2A66'));
+      box.add(ink(this, 0, 290, unlocked ? '' : t('requires_level', { n: c.unlock }), 38, '#B75C05'));
+      if (unlocked) box.add(new Button(this, 0, 420, 500, 150, d.couriers.selected === id ? t('selected') : t('select'), d.couriers.selected === id ? 'gold' : 'green', () => {
+        d.couriers.selected = id; save().save(); close(); this.scene.restart();
+      }));
+    });
+  }
+}
+
+// ===================================================================== 23 Booster shop
+export class ShopScene extends BaseScene {
+  constructor() { super('Shop'); }
+  create(data: { back?: string; levelId?: number } = {}) {
+    this.bg('bg_shop');
+    this.addHud('menu');
+    let p = this.P(278, 350);
+    banner(this, p.x, p.y, this.S(470), t('shop'), this.S(42));
+    p = this.P(278, 650);
+    const pw = this.S(500), ph = this.S(470);
+    const panel = this.add.container(p.x, p.y);
+    panel.add(nine(this, 0, 0, 'panel_ivory', pw, ph, 60));
+    const ids: BoosterId[] = ['cutter', 'magnet', 'mixer', 'oven'];
+    ids.forEach((id, i) => {
+      const y = -ph / 2 + this.S(62) + i * this.S(112);
+      const row = this.add.container(0, y);
+      row.add(nine(this, 0, 0, 'btn_sq_ivory', pw - this.S(30), this.S(104), 46));
+      const ic = this.add.image(-pw / 2 + this.S(75), -4, `booster_${id}`); ic.setScale(this.S(86) / Math.max(ic.width, ic.height));
+      const own = ink(this, -pw / 2 + this.S(118), this.S(28), `x${save().data.boosters[id]}`, this.S(22), '#B75C05');
+      row.add([ic, own, ink(this, -this.S(20), -this.S(18), t(`booster_${id}`), this.S(26)).setOrigin(0.5, 0.5)]);
+      const btn = new Button(this, pw / 2 - this.S(105), this.S(14), this.S(170), this.S(64), String(ECONOMY.boosterPrices[id]), 'green', () => {
+        if (save().buyBooster(id)) { own.setText(`x${save().data.boosters[id]}`); this.burst(btn.x + p.x, y + p.y, 0xffe680, 10, 90); audio.play('coin'); }
+        else this.toast(t('not_enough_coins'), '#FF8A7C');
+      }, { size: this.S(28), icon: 'coin', iconScale: this.S(0.22) });
+      row.add(btn);
+      panel.add(row);
+    });
+    this.backButton(() => this.go(data.back ?? 'Home', data.levelId ? { levelId: data.levelId } : undefined));
+  }
+}
+
+// ===================================================================== 22 Daily rewards
+export class DailyScene extends BaseScene {
+  constructor() { super('Daily'); }
+  create() {
+    this.bg('bg_daily');
+    this.addHud('menu');
+    let p = this.P(278, 345);
+    banner(this, p.x, p.y, this.S(480), t('daily'), this.S(40));
+    const d = save().data;
+    const can = save().canClaimDaily();
+    const cur = d.daily.next;
+    const chests = ['chest_gold', 'chest_red', 'chest_gold', 'chest_blue', 'chest_gold', 'chest_purple', 'chest_gold'];
+    const cell = (i: number, x: number, y: number, w: number, h: number) => {
+      const q = this.P(x, y);
+      const c = this.add.container(q.x, q.y);
+      const claimed = i < cur || (i === cur && !can && false);
+      const isCur = i === cur && can;
+      c.add(nine(this, 0, 0, isCur ? 'btn_sq_ivory' : 'panel_ivory', this.S(w), this.S(h), 40));
+      const head = this.add.container(0, -this.S(h) / 2 + this.S(16));
+      head.add([nine(this, 0, 0, 'hud_pill', this.S(w - 14), this.S(34), 30), label(this, 0, 0, t('day_n', { n: i + 1 }), this.S(17), '#FFFFFF')]);
+      const im = this.add.image(0, this.S(10), chests[i]); im.setScale(this.S(i === 6 ? 120 : 82) / im.width);
+      const r = DAILY_REWARDS[i];
+      const val = r.coins ? `+${r.coins}` : r.gems ? `+${r.gems}` : r.booster ? t(`booster_${r.booster}`) : '★';
+      c.add([head, im, ink(this, 0, this.S(h / 2 - 20), val, this.S(r.booster ? 13 : 19), '#B75C05')]);
+      if (claimed) c.add(this.add.image(0, this.S(18), 'check').setScale(this.S(0.42)));
+      if (isCur) { const g = this.add.image(0, 0, 'glow').setTint(0xffd84a).setScale(this.S(0.75)).setAlpha(0.5).setBlendMode(Phaser.BlendModes.ADD); c.addAt(g, 0); this.tweens.add({ targets: g, alpha: 0.2, duration: 700, yoyo: true, repeat: -1 }); }
+      if (i > cur) c.setAlpha(0.72);
+    };
+    [0, 1, 2, 3].forEach((i) => cell(i, 98 + i * 120, 513, 112, 165));
+    [4, 5].forEach((i) => cell(i, 98 + (i - 4) * 120, 700, 112, 165));
+    cell(6, 400, 700, 225, 165);
+    p = this.P(278, 862);
+    const btn = new Button(this, p.x, p.y, this.S(480), this.S(102), can ? t('claim') : t('done'), can ? 'green' : 'gray', () => {
+      if (!save().canClaimDaily()) { this.go('Home'); return; }
+      const r = DAILY_REWARDS[cur];
+      if (r.chest) {
+        save().claimDaily({});
+        this.openChest('chest_gold', [{ coins: 300 }, { gems: 10 }, { booster: 'oven', boosterCount: 1 }, { booster: 'magnet', boosterCount: 1 }], () => { save().grant({ chest: 'premium' }); this.scene.restart(); });
+        return;
+      }
+      save().claimDaily(r);
+      audio.play('coin');
+      this.flyCoins(p.x, p.y - 300, r.coins ? 8 : 0);
+      this.burst(p.x, p.y - 300, 0xffe680, 20, 200);
+      this.time.delayedCall(900, () => this.scene.restart());
+    }, { primary: can, size: this.S(50) });
+    void btn;
+    this.backButton();
+  }
+}
+
+// ===================================================================== 21 Settings
+export class SettingsScene extends BaseScene {
+  constructor() { super('Settings'); }
+  create(data: { from?: string } = {}) {
+    this.bg('bg_settings');
+    this.addHud('menu');
+    const d = save().data;
+    let p = this.P(278, 290);
+    banner(this, p.x, p.y, this.S(470), t('settings'), this.S(44));
+    p = this.P(278, 556);
+    const panel = this.add.container(p.x, p.y);
+    const pw = this.S(500), ph = this.S(392);
+    panel.add(nine(this, 0, 0, 'panel_ivory', pw, ph, 60));
+    const prof = this.add.container(0, -ph / 2 + this.S(58));
+    const pic = this.add.image(-pw / 2 + this.S(85), 0, 'portrait_piko'); pic.setScale(this.S(84) / pic.height);
+    prof.add([nine(this, this.S(40), 0, 'btn_sq_ivory', pw - this.S(150), this.S(80), 40), pic, ink(this, this.S(40), 0, d.settings.name, this.S(32))]);
+    prof.setSize(pw, this.S(90));
+    pressFx(this, prof, () => this.go('Profile'));
+    panel.add(prof);
+    const rows: [string, () => string, () => void][] = [
+      ['sound', () => (d.settings.sound ? 'ON' : 'OFF'), () => (d.settings.sound = !d.settings.sound)],
+      ['vibration', () => (d.settings.vibration ? 'ON' : 'OFF'), () => (d.settings.vibration = !d.settings.vibration)],
+      ['language', () => (d.settings.lang === 'tr' ? t('turkish') : t('english')), () => (d.settings.lang = d.settings.lang === 'tr' ? 'en' : 'tr')],
+      ['reduced_fx', () => (d.settings.reducedFx ? 'ON' : 'OFF'), () => (d.settings.reducedFx = !d.settings.reducedFx)],
+    ];
+    rows.forEach(([k, val, toggle], i) => {
+      const y = -ph / 2 + this.S(136) + i * this.S(66);
+      panel.add(nine(this, 0, y, 'btn_sq_ivory', pw - this.S(30), this.S(68), 36));
+      panel.add(ink(this, -pw / 2 + this.S(40), y - 3, t(k), this.S(26)).setOrigin(0, 0.5));
+      const on = val() !== 'OFF';
+      const b = new Button(this, pw / 2 - this.S(90), y - 3, this.S(150), this.S(58), val(), on ? 'green' : 'gray', () => {
+        toggle(); save().save(); this.scene.restart(data);
+      }, { size: this.S(22) });
+      panel.add(b);
+    });
+    p = this.P(278, 820);
+    new Button(this, p.x, p.y, this.S(480), this.S(102), t('continue'), 'green', () => this.go(data.from && data.from !== 'Settings' ? data.from : 'Home'), { size: this.S(50) });
+  }
+}
+
+// ===================================================================== 33-34 World tour + country unlock
+export class WorldTourScene extends BaseScene {
+  constructor() { super('WorldTour'); }
+  create(data: { country?: string } = {}) {
+    const d = save().data;
+    const c = COUNTRIES.find((x) => x.id === data.country);
+    if (c && c.id !== 'italy') return this.preview(c.id);
+    this.bg('bg_world_tour');
+    this.addHud('menu');
+    let p = this.P(278, 270);
+    banner(this, p.x, p.y, this.S(500), t('world_tour'), this.S(42));
+    p = this.P(278, 855);
+    new Button(this, p.x, p.y, this.S(460), this.S(112), t('country_italy'), 'green', () => this.go('LevelMap'), { primary: true, size: this.S(50) });
+    this.backButton().setY(Math.max(this.safeTop + 230, this.P(0, 350).y));
+    const others = COUNTRIES.filter((x) => x.id !== 'italy');
+    others.forEach((x, i) => {
+      const bx = 110 + i * ((this.W - 220) / (others.length - 1));
+      const by = p.y - this.S(105);
+      const b = new Button(this, bx, by, 200, 90, t(x.name), d.countries.includes(x.id) ? 'blue' : 'gray', () => this.go('WorldTour', { country: x.id }), { size: 24 });
+      b.add(this.add.image(80, -30, 'lock_small').setScale(0.45));
+    });
+  }
+  private preview(id: string) {
+    const c = COUNTRIES.find((x) => x.id === id)!;
+    this.bg(c.bg);
+    this.addHud('menu');
+    let p = this.P(278, 262);
+    banner(this, p.x, p.y, this.S(480), t(c.name), this.S(44));
+    p = this.P(395, 852);
+    const lock = new Button(this, p.x, p.y, this.S(470), this.S(112), t('level_n', { n: c.levels[0] }), 'gray', () => this.toast(t('coming_soon')), { size: this.S(42), icon: 'lock_small', iconScale: 0.9 });
+    lock.setPosition(this.W / 2, p.y);
+    const info = this.add.container(this.W / 2, p.y - this.S(100));
+    info.add([nine(this, 0, 0, 'hud_pill_ivory', 620, 90, 44), ink(this, 0, 0, `${t('coming_soon')} · ${t('requires_level', { n: c.levels[0] })}`, 32)]);
+    this.backButton(() => this.go('WorldTour'));
+  }
+}
+
+// ===================================================================== 35-37, 27, 28 Events
+type EventKind = 'rush' | 'race' | 'chef' | 'vip' | 'giant';
+const EVENTS: { id: EventKind; title: string; bg: string; info: string; icon: string; unlock: number }[] = [
+  { id: 'rush', title: 'rush_hour', bg: 'bg_rush_hour', info: 'rush_info', icon: 'stopwatch', unlock: 1 },
+  { id: 'race', title: 'courier_race', bg: 'bg_courier_race', info: 'race_info', icon: 'portrait_turbo', unlock: 1 },
+  { id: 'chef', title: 'chef_challenge', bg: 'bg_chef_challenge', info: 'chef_info', icon: 'chest_gold', unlock: 1 },
+  { id: 'vip', title: 'vip_order', bg: 'bg_vip_order', info: 'vip_info', icon: 'chest_purple', unlock: 41 },
+  { id: 'giant', title: 'giant_order', bg: 'bg_giant_order', info: 'giant_info', icon: 'portrait_bruno', unlock: 30 },
+];
+
+export class EventsScene extends BaseScene {
+  constructor() { super('Events'); }
+  create(data: { kind?: EventKind } = {}) {
+    if (data.kind) return this.detail(data.kind);
+    this.bg('bg_home');
+    this.add.rectangle(this.W / 2, this.H / 2, this.W, this.H, 0x06204b, 0.78);
+    this.addHud('menu');
+    banner(this, this.W / 2, this.safeTop + 290, this.W - 120, t('events'), 80);
+    const d = save().data;
+    EVENTS.forEach((e, i) => {
+      const y = this.safeTop + 500 + i * 230;
+      const row = this.add.container(this.W / 2, y);
+      row.add(nine(this, 0, 0, 'panel_ivory', this.W - 120, 210, 56));
+      const ic = this.add.image(-this.W / 2 + 170, 0, e.icon); ic.setScale(150 / Math.max(ic.width, ic.height));
+      const locked = d.currentLevel < e.unlock;
+      row.add([ic, ink(this, -this.W / 2 + 270, -34, t(e.title), 48).setOrigin(0, 0.5), ink(this, -this.W / 2 + 270, 34, locked ? t('requires_level', { n: e.unlock }) : this.status(e.id), 30, '#B75C05').setOrigin(0, 0.5)]);
+      if (locked) { ic.setTint(0x777777); row.add(this.add.image(this.W / 2 - 130, 0, 'lock_small').setScale(0.9)); }
+      else if (this.ready(e.id)) row.add(dot(this, this.W / 2 - 110, -60));
+      row.setSize(this.W - 120, 210);
+      pressFx(this, row, () => (locked ? this.toast(t('locked')) : this.go('Events', { kind: e.id })));
+    });
+    this.backButton();
+  }
+  private status(id: EventKind) {
+    const e = save().data.events;
+    if (id === 'rush') return t('best', { n: e.rushBest });
+    if (id === 'race') return `${Math.min(e.race, ECONOMY.raceFinish)}/${ECONOMY.raceFinish}`;
+    if (id === 'chef') return `${e.chef}/${ECONOMY.chefSteps}`;
+    if (id === 'vip') return e.vipDone ? t('done') : t('vip_info');
+    return e.giantDone ? t('done') : t('pizza_n', { n: 10 });
+  }
+  private ready(id: EventKind) {
+    const e = save().data.events;
+    return (id === 'chef' && e.chef >= ECONOMY.chefSteps) || (id === 'race' && e.race >= ECONOMY.raceFinish && !e.raceClaimed);
+  }
+
+  private detail(kind: EventKind) {
+    const ev = EVENTS.find((x) => x.id === kind)!;
+    const e = save().data.events;
+    this.bg(ev.bg);
+    this.addHud('menu');
+    const bannerY = kind === 'vip' || kind === 'giant' ? 545 : 130;
+    let p = this.P(278, bannerY);
+    banner(this, p.x, p.y, this.S(480), t(ev.title), this.S(38));
+    const info = this.add.container(this.W / 2, kind === 'vip' || kind === 'giant' ? this.P(0, 470).y : this.P(0, 205).y);
+    info.add([nine(this, 0, 0, 'hud_pill_ivory', 760, 84, 40), ink(this, 0, 0, t(ev.info), 32)]);
+    p = this.P(278, 857);
+    const btn = (text: string, fn: () => void) => new Button(this, p.x, p.y, this.S(480), this.S(102), text, 'green', fn, { primary: true, size: this.S(50) });
+    if (kind === 'rush') {
+      btn(t('start'), () => this.go('Gameplay', { level: eventLevel('rush'), event: 'rush' }));
+      const q = this.P(278, 740);
+      valuePill(this, q.x, q.y, 420, 90, 'obs_box', t('best', { n: e.rushBest }), { size: 40 });
+    }
+    if (kind === 'race') {
+      // track progress overlay: you vs three computer couriers (clearly labeled)
+      const q = this.P(278, 690);
+      const panel = this.add.container(q.x, q.y);
+      panel.add(nine(this, 0, 0, 'panel_ivory', this.W - 100, 470, 56));
+      const racers = [{ n: t('you'), v: e.race, pic: `portrait_${save().data.couriers.selected === 'vip' ? 'piko' : save().data.couriers.selected}` }, ...e.raceAi.map((v, i) => ({ n: `${t('cpu')} ${i + 1}`, v, pic: ['portrait_miso', 'portrait_turbo', 'portrait_bruno'][i] }))];
+      racers.forEach((r, i) => {
+        const y = -170 + i * 112;
+        const im = this.add.image(-this.W / 2 + 130, y, r.pic); im.setScale(90 / im.height);
+        const trackW = this.W - 470;
+        panel.add([im, ink(this, -this.W / 2 + 200, y, r.n, 28).setOrigin(0, 0.5), nine(this, 120, y, 'hud_pill', trackW, 44, 22)]);
+        const frac = Math.min(1, r.v / ECONOMY.raceFinish);
+        if (frac > 0) panel.add(this.add.nineslice(120 - trackW / 2 + 6, y - 2, 'btn_green', undefined, Math.max(60, (trackW - 12) * frac), 34, 26, 26, 16, 16).setOrigin(0, 0.5));
+        panel.add(label(this, 120 + trackW / 2 + 40, y, `${Math.min(r.v, ECONOMY.raceFinish)}`, 32, '#FFFFFF', { font: NUMFONT }));
+      });
+      const playerWon = e.race >= ECONOMY.raceFinish && e.raceAi.every((v) => v < e.race || v < ECONOMY.raceFinish);
+      const someoneDone = e.race >= ECONOMY.raceFinish || e.raceAi.some((v) => v >= ECONOMY.raceFinish);
+      if (someoneDone && !e.raceClaimed) btn(playerWon ? t('winner') : t('retry'), () => {
+        e.raceClaimed = true;
+        const reset = () => { e.race = 0; e.raceAi = [0, 0, 0]; e.raceClaimed = false; save().save(); this.scene.restart({ kind }); };
+        if (playerWon) this.openChest('chest_gold', [{ coins: 200 }, { gems: 5 }], () => { save().grant({ coins: 200, gems: 5 }); reset(); });
+        else reset();
+      });
+      else btn(t('race'), () => this.go('LevelIntro', { levelId: Math.min(save().data.currentLevel, LAST_PLAYABLE) }));
+    }
+    if (kind === 'chef') {
+      for (let i = 0; i < ECONOMY.chefSteps; i++) {
+        const q = this.P(91 + i * 94, 577);
+        this.add.circle(q.x, q.y, this.S(33), i < e.chef ? 0x13c832 : 0xd9dee6).setStrokeStyle(this.S(6), 0xffc52b);
+        if (i < e.chef) this.add.image(q.x, q.y, 'check').setScale(this.S(0.5));
+      }
+      const q = this.P(395, 692);
+      valuePill(this, q.x, q.y, this.S(330), this.S(92), 'chest_gold', `${e.chef}/${ECONOMY.chefSteps}`, { size: this.S(48) });
+      if (e.chef >= ECONOMY.chefSteps) btn(t('chest_open'), () => this.openChest('chest_gold', [{ coins: 250 }, { booster: 'magnet', boosterCount: 1 }], () => {
+        save().grant({ coins: 250, booster: 'magnet', boosterCount: 1 }); e.chef = 0; e.chefClaimed++; save().save(); this.scene.restart({ kind });
+      }));
+      else btn(t('continue'), () => this.go('LevelIntro', { levelId: Math.min(save().data.currentLevel, LAST_PLAYABLE) }));
+    }
+    if (kind === 'vip' || kind === 'giant') {
+      const q = this.P(kind === 'vip' ? 418 : 438, kind === 'vip' ? 690 : 690);
+      const pill = this.add.container(q.x, q.y);
+      pill.add([nine(this, 0, 0, 'panel_ivory', this.S(kind === 'vip' ? 240 : 200), this.S(150), 50), ink(this, 0, 0, t('pizza_n', { n: kind === 'vip' ? 5 : 10 }), this.S(30))]);
+      btn(kind === 'vip' ? t('start') : t('prepare'), () => this.go('Gameplay', { level: eventLevel(kind), event: kind }));
+    }
+    this.backButton(() => this.go('Events')).setPosition(80, this.safeTop + 250);
+  }
+}
+
+// ===================================================================== 39-40 Profile + achievements
+export class ProfileScene extends BaseScene {
+  constructor() { super('Profile'); }
+  create() {
+    this.bg('bg_settings');
+    this.add.rectangle(this.W / 2, this.H / 2, this.W, this.H, 0x06204b, 0.35);
+    this.addHud('menu');
+    const d = save().data;
+    banner(this, this.W / 2, this.safeTop + 280, this.W - 160, t('profile'), 76);
+    const top = this.safeTop + 400;
+    const stats = this.add.container(this.W / 2, top + 170);
+    stats.add(nine(this, 0, 0, 'panel_ivory', this.W - 100, 340, 56));
+    const sel = COURIERS.find((c) => c.id === d.couriers.selected)!;
+    const pic = this.add.image(-this.W / 2 + 190, 0, sel.portrait || 'portrait_piko'); pic.setScale(250 / pic.height);
+    stats.add(pic);
+    const rows: [string, number][] = [['stat_levels', d.stats.levelsWon], ['stat_pizzas', d.stats.pizzas], ['stat_chain', d.stats.longestChain], ['stat_stars', save().totalRatingStars()]];
+    rows.forEach(([k, v], i) => {
+      stats.add(ink(this, -60, -110 + i * 72, t(k), 34).setOrigin(0, 0.5));
+      stats.add(ink(this, this.W / 2 - 110, -110 + i * 72, String(v), 40, '#B75C05'));
+    });
+    banner(this, this.W / 2, top + 430, this.W - 260, t('achievements'), 60).setScale(0.85);
+    ACHIEVEMENTS.forEach((a, i) => {
+      const y = top + 560 + i * 150;
+      const row = this.add.container(this.W / 2, y);
+      row.add(nine(this, 0, 0, 'btn_sq_ivory', this.W - 110, 138, 46));
+      const v = Math.min(save().statValue(a.stat), a.goal);
+      const claimed = d.achievements.includes(a.id);
+      row.add(ink(this, -this.W / 2 + 90, -28, t(a.id), 36).setOrigin(0, 0.5));
+      const bw = 420;
+      row.add(nine(this, -this.W / 2 + 90 + bw / 2, 30, 'hud_pill', bw, 40, 20));
+      if (v > 0) row.add(this.add.nineslice(-this.W / 2 + 96, 28, 'btn_green', undefined, Math.max(56, (bw - 12) * (v / a.goal)), 30, 24, 24, 14, 14).setOrigin(0, 0.5));
+      row.add(label(this, -this.W / 2 + 90 + bw / 2, 30, `${v}/${a.goal}`, 26, '#FFFFFF', { font: NUMFONT }));
+      if (claimed) row.add(this.add.image(this.W / 2 - 150, 0, 'check').setScale(0.8));
+      else row.add(new Button(this, this.W / 2 - 170, 0, 240, 100, `+${a.coins}`, v >= a.goal ? 'green' : 'gray', () => {
+        if (save().claimAchievement(a.id)) { this.flyCoins(this.W - 170, y, 6); this.time.delayedCall(700, () => this.scene.restart()); }
+      }, { size: 34, icon: 'coin', iconScale: 0.28 }));
+    });
+    this.backButton();
+  }
+}

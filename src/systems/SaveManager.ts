@@ -1,0 +1,198 @@
+import { CHEST_CONTENTS, ECONOMY, RewardItem } from '../config/economyConfig';
+import { BoosterId } from '../core/types';
+import { ACHIEVEMENTS, COURIERS, RENOVATION } from '../data/gameData';
+
+export const SAVE_VERSION = 2;
+const KEY = 'biteroute.save';
+
+export interface SaveData {
+  version: number;
+  currentLevel: number;
+  completed: Record<string, number>;
+  stars: number;
+  coins: number;
+  gems: number;
+  boosters: Record<BoosterId, number>;
+  couriers: { unlocked: string[]; selected: string };
+  renovation: { done: string[]; choices: Record<string, number> };
+  countries: string[];
+  daily: { next: number; last: string };
+  events: { race: number; raceAi: number[]; raceClaimed: boolean; chef: number; chefClaimed: number; rushBest: number; vipDone: boolean; giantDone: boolean };
+  settings: { lang: 'tr' | 'en'; sound: boolean; vibration: boolean; reducedFx: boolean; name: string };
+  tutorials: string[];
+  achievements: string[];
+  stats: { levelsWon: number; pizzas: number; longestChain: number; renovations: number };
+}
+
+export function defaults(): SaveData {
+  return {
+    version: SAVE_VERSION,
+    currentLevel: 1,
+    completed: {},
+    stars: ECONOMY.startStars,
+    coins: ECONOMY.startCoins,
+    gems: ECONOMY.startGems,
+    boosters: { ...ECONOMY.startBoosters },
+    couriers: { unlocked: ['piko'], selected: 'piko' },
+    renovation: { done: [], choices: {} },
+    countries: ['italy'],
+    daily: { next: 0, last: '' },
+    events: { race: 0, raceAi: [0, 0, 0], raceClaimed: false, chef: 0, chefClaimed: 0, rushBest: 0, vipDone: false, giantDone: false },
+    settings: { lang: 'tr', sound: true, vibration: true, reducedFx: false, name: 'PİKO' },
+    tutorials: [],
+    achievements: [],
+    stats: { levelsWon: 0, pizzas: 0, longestChain: 0, renovations: 0 },
+  };
+}
+
+/** v1 -> v2: v1 stored `starsTotal` and `selectedCourier` at top level */
+const MIGRATIONS: Record<number, (d: any) => any> = {
+  1: (d) => ({ ...d, stars: d.starsTotal ?? 0, couriers: { unlocked: ['piko'], selected: d.selectedCourier ?? 'piko' }, version: 2 }),
+};
+
+const num = (v: unknown, d: number, min = 0, max = 1e9) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, Math.floor(v))) : d);
+
+/** Merge untrusted stored JSON into safe defaults (type-checked, clamped, no negatives). */
+export function validate(raw: any): SaveData {
+  const d = defaults();
+  if (!raw || typeof raw !== 'object') return d;
+  let v = raw;
+  while (typeof v.version === 'number' && v.version < SAVE_VERSION && MIGRATIONS[v.version]) v = MIGRATIONS[v.version](v);
+  d.currentLevel = num(v.currentLevel, 1, 1, 300);
+  if (v.completed && typeof v.completed === 'object') for (const [k, s] of Object.entries(v.completed)) if (/^\d+$/.test(k)) d.completed[k] = num(s, 1, 1, 3);
+  d.stars = num(v.stars, d.stars);
+  d.coins = num(v.coins, d.coins);
+  d.gems = num(v.gems, d.gems);
+  for (const b of Object.keys(d.boosters) as BoosterId[]) d.boosters[b] = num(v.boosters?.[b], d.boosters[b], 0, 999);
+  const ids = COURIERS.map((c) => c.id);
+  if (Array.isArray(v.couriers?.unlocked)) d.couriers.unlocked = [...new Set(['piko', ...v.couriers.unlocked.filter((x: string) => ids.includes(x))])];
+  if (d.couriers.unlocked.includes(v.couriers?.selected)) d.couriers.selected = v.couriers.selected;
+  const tasks = RENOVATION.map((t) => t.id);
+  if (Array.isArray(v.renovation?.done)) d.renovation.done = v.renovation.done.filter((x: string) => tasks.includes(x));
+  if (v.renovation?.choices) for (const t of tasks) if (v.renovation.choices[t] !== undefined) d.renovation.choices[t] = num(v.renovation.choices[t], 0, 0, 2);
+  if (Array.isArray(v.countries)) d.countries = [...new Set(['italy', ...v.countries.filter((x: unknown) => typeof x === 'string')])];
+  d.daily = { next: num(v.daily?.next, 0, 0, 6), last: typeof v.daily?.last === 'string' ? v.daily.last : '' };
+  const e = v.events ?? {};
+  d.events = {
+    race: num(e.race, 0, 0, 99), raceAi: Array.isArray(e.raceAi) ? [0, 1, 2].map((i) => num(e.raceAi[i], 0, 0, 99)) : [0, 0, 0],
+    raceClaimed: !!e.raceClaimed, chef: num(e.chef, 0, 0, 5), chefClaimed: num(e.chefClaimed, 0), rushBest: num(e.rushBest, 0),
+    vipDone: !!e.vipDone, giantDone: !!e.giantDone,
+  };
+  const s = v.settings ?? {};
+  d.settings = { lang: s.lang === 'en' ? 'en' : 'tr', sound: s.sound !== false, vibration: s.vibration !== false, reducedFx: !!s.reducedFx, name: typeof s.name === 'string' ? s.name.slice(0, 16) : 'PİKO' };
+  if (Array.isArray(v.tutorials)) d.tutorials = v.tutorials.filter((x: unknown) => typeof x === 'string');
+  if (Array.isArray(v.achievements)) d.achievements = v.achievements.filter((x: string) => ACHIEVEMENTS.some((a) => a.id === x));
+  const st = v.stats ?? {};
+  d.stats = { levelsWon: num(st.levelsWon, 0), pizzas: num(st.pizzas, 0), longestChain: num(st.longestChain, 0, 0, 99), renovations: num(st.renovations, 0) };
+  return d;
+}
+
+export interface Storage { getItem(k: string): string | null; setItem(k: string, v: string): void }
+
+/** Single source of truth for persistent state + all currency transactions (no negative balances, no duplicate rewards). */
+export class SaveManager {
+  data: SaveData;
+  private listeners: (() => void)[] = [];
+  constructor(private store: Storage = localStorage) { this.data = this.load(); }
+
+  load(): SaveData {
+    try {
+      const raw = this.store.getItem(KEY);
+      return raw ? validate(JSON.parse(raw)) : defaults();
+    } catch {
+      try { const bad = this.store.getItem(KEY); if (bad) this.store.setItem(KEY + '.corrupt', bad); } catch { /* ignore */ }
+      return defaults();
+    }
+  }
+
+  save() {
+    try { this.store.setItem(KEY, JSON.stringify(this.data)); } catch { /* storage full/blocked: keep playing in memory */ }
+    this.listeners.forEach((f) => f());
+  }
+  onChange(f: () => void) { this.listeners.push(f); return () => (this.listeners = this.listeners.filter((x) => x !== f)); }
+
+  spendCoins(n: number): boolean { if (n < 0 || this.data.coins < n) return false; this.data.coins -= n; this.save(); return true; }
+  spendGems(n: number): boolean { if (n < 0 || this.data.gems < n) return false; this.data.gems -= n; this.save(); return true; }
+  spendStars(n: number): boolean { if (n < 0 || this.data.stars < n) return false; this.data.stars -= n; this.save(); return true; }
+  useBooster(b: BoosterId): boolean { if (this.data.boosters[b] <= 0) return false; this.data.boosters[b]--; this.save(); return true; }
+  buyBooster(b: BoosterId): boolean {
+    if (!this.spendCoins(ECONOMY.boosterPrices[b])) return false;
+    this.data.boosters[b]++; this.save(); return true;
+  }
+
+  grant(r: RewardItem) {
+    if (r.coins) this.data.coins += r.coins;
+    if (r.gems) this.data.gems += r.gems;
+    if (r.booster) this.data.boosters[r.booster] += r.boosterCount ?? 1;
+    if (r.chest) for (const x of CHEST_CONTENTS[r.chest]) this.grant(x);
+    this.save();
+  }
+
+  /** Level finished: first clear gives renovation stars once; replays give reduced coins and never stars. */
+  completeLevel(id: number, rating: number, coins: number, pizzas: number, longestChain: number) {
+    const key = String(id);
+    const first = !this.data.completed[key];
+    this.data.completed[key] = Math.max(this.data.completed[key] ?? 0, rating);
+    const coinReward = first ? coins : Math.round(coins * ECONOMY.replayCoinFactor);
+    this.data.coins += coinReward;
+    let stars = 0;
+    if (first) { stars = ECONOMY.firstClearStars; this.data.stars += stars; this.data.stats.levelsWon++; }
+    this.data.currentLevel = Math.max(this.data.currentLevel, id + 1);
+    this.data.stats.pizzas += pizzas;
+    this.data.stats.longestChain = Math.max(this.data.stats.longestChain, longestChain);
+    const unlocked = COURIERS.filter((c) => c.unlock > 0 && c.unlock <= id && !this.data.couriers.unlocked.includes(c.id)).map((c) => c.id);
+    this.data.couriers.unlocked.push(...unlocked);
+    // events progress on any win
+    this.data.events.chef = Math.min(ECONOMY.chefSteps, this.data.events.chef + 1);
+    this.data.events.race++;
+    this.data.events.raceAi = this.data.events.raceAi.map((v, i) => v + ((id * 7 + i * 3) % 10 < 4 + i ? 1 : 0));
+    if (id >= 50 && !this.data.countries.includes('usa')) this.data.countries.push('usa');
+    this.save();
+    return { coinReward, stars, first, unlocked };
+  }
+
+  failLevel() { this.data.events.chef = 0; this.save(); }
+
+  totalRatingStars() { return Object.values(this.data.completed).reduce((a, b) => a + b, 0); }
+
+  statValue(stat: string): number {
+    if (stat === 'stars') return this.totalRatingStars();
+    if (stat === 'renovations') return this.data.renovation.done.length;
+    return (this.data.stats as any)[stat] ?? 0;
+  }
+
+  /** daily: one claim per calendar day, 7-day cycle */
+  canClaimDaily(today = new Date().toISOString().slice(0, 10)) { return this.data.daily.last !== today; }
+  claimDaily(reward: RewardItem, today = new Date().toISOString().slice(0, 10)): boolean {
+    if (!this.canClaimDaily(today)) return false;
+    this.data.daily.last = today;
+    this.data.daily.next = (this.data.daily.next + 1) % 7;
+    this.grant(reward);
+    return true;
+  }
+
+  claimAchievement(id: string): boolean {
+    const a = ACHIEVEMENTS.find((x) => x.id === id);
+    if (!a || this.data.achievements.includes(id) || this.statValue(a.stat) < a.goal) return false;
+    this.data.achievements.push(id);
+    this.data.coins += a.coins;
+    this.save();
+    return true;
+  }
+
+  renovate(taskId: string, option: number): boolean {
+    const t = RENOVATION.find((x) => x.id === taskId);
+    if (!t || this.data.renovation.done.includes(taskId)) return false;
+    if (!this.spendStars(t.cost)) return false;
+    this.data.renovation.done.push(taskId);
+    this.data.renovation.choices[taskId] = option;
+    this.data.stats.renovations = this.data.renovation.done.length;
+    this.save();
+    return true;
+  }
+
+  reset() { this.data = defaults(); this.save(); }
+}
+
+let instance: SaveManager | null = null;
+export const save = () => (instance ??= new SaveManager());
