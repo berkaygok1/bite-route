@@ -16,6 +16,7 @@ export const IMAGES: Record<string, string> = {
   btn_green: 'ui/kit/btn_green.png', btn_blue: 'ui/kit/btn_blue.png', btn_gold: 'ui/kit/btn_gold.png', btn_red: 'ui/kit/btn_red.png', btn_pink: 'ui/kit/btn_pink.png', btn_gray: 'ui/kit/btn_gray.png',
   panel_ivory: 'ui/kit/panel_ivory.png', banner: 'ui/kit/banner.png', panel_blue: 'ui/kit/panel_blue.png', panel_board: 'ui/kit/panel_board.png', tile: 'ui/kit/tile.png',
   hud_pill: 'ui/kit/hud_pill.png', hud_pill_ivory: 'ui/kit/hud_pill_ivory.png', btn_sq_green: 'ui/kit/btn_sq_green.png', btn_sq_blue: 'ui/kit/btn_sq_blue.png', btn_sq_ivory: 'ui/kit/btn_sq_ivory.png',
+  logo: 'ui/logo.png', piko_idle: 'characters/piko/piko_idle.png', piko_happy: 'characters/piko/piko_happy.png', piko_sad: 'characters/piko/piko_sad.png', piko_scooter: 'characters/piko/piko_scooter.png',
   pizza_base: 'food/pizza/pizza_base.png',
   piko_celebrate: 'characters/piko/piko_header_celebrate.png',
   bg_gameplay_header: 'backgrounds/italy/gameplay_header.webp',

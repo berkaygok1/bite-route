@@ -170,7 +170,6 @@ const JOBS = [
   ['s07_p2', 350, 685, 92, 77, 'ivory', 'ui/navigation/icon_tasks.png'],
   ['s07_p2', 456, 515, 84, 82, 'round', 'ui/navigation/icon_gift.png', { radius: 40, feather: 6 }],
   // brand logo (app icon / splash)
-  ['s07_p1', 58, 78, 416, 288, 'sky', 'ui/logo.png'],
   // food
   ['s01_p1', 132, 233, 312, 114, 'ellipse', 'food/pizza/pizza_base.png', { feather: 4 }],
   // gameplay header pieces

@@ -1,0 +1,10 @@
+Use your image generation tool. Create SIX separate brand-new original assets for the premium mobile puzzle game "Bite Route". The attached images show the owner's existing character design and brand mood: keep the SAME character identity (design, colours, outfit) and the same glossy stylized 3D cartoon render style as ingredients/ and ui/ in this folder, but draw completely new images (do not copy, trace or crop the attachments).
+Character "Piko": a small chubby round pigeon, soft blue-grey/lavender feathers, big glossy brown eyes, orange beak, rosy cheeks, red delivery helmet with a white star and small white feather wings on the sides, red scarf/bandana around the neck. Friendly, energetic, expressive.
+Characters: full body, centered, fully visible, TRANSPARENT background, no ground, no shadow, no text.
+1. brand/logo.png - the game logo: the words "BITE" (big, glossy golden-yellow letters) above "ROUTE" (cream-white letters) on a dark red rounded plaque with a thick gold rim, a melting cheesy pizza slice on top, small golden laurel branches on both sides. Wide landscape 3:2, TRANSPARENT background. The text must read exactly BITE ROUTE.
+2. brand/app_icon.png - square app icon 1:1, NOT transparent: Piko's head and helmet, happy, on a royal-blue radial background, with a small pizza slice; no text; rounded composition that survives circle cropping.
+3. characters/piko_idle.png - Piko standing, smiling, one wing waving hello (portrait canvas 2:3)
+4. characters/piko_happy.png - Piko celebrating, both wings raised, eyes closed with joy, beak open (portrait 2:3)
+5. characters/piko_sad.png - Piko sad, droopy eyes, a single small tear, wings hanging (portrait 2:3)
+6. characters/piko_scooter.png - Piko riding a mint-green retro scooter with a red pizza delivery box on the back, 3/4 side view facing right (landscape 3:2)
+Save each file at exactly the path given (relative to the current directory), check alpha where required, then reply only with the saved paths.
