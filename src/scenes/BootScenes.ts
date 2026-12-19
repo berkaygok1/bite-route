@@ -7,7 +7,8 @@ import { BaseScene } from './BaseScene';
 /** 01 Splash: brand logo reveal (logo art comes from the main menu reference) */
 export class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
-  preload() { this.load.image('bg_main_menu', 'assets/' + IMAGES.bg_main_menu); }
+  // the loading screen (next scene) draws with these, so fetch them before it starts
+  preload() { for (const k of ['bg_main_menu', 'hud_pill', 'btn_green']) this.load.image(k, 'assets/' + IMAGES[k]); }
   create() {
     const W = this.scale.width, H = this.scale.height;
     this.add.rectangle(W / 2, H / 2, W, H, 0x062b75);

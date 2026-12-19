@@ -41,41 +41,7 @@ function make(scene: Phaser.Scene, key: string, w: number, h: number, draw: (ctx
 
 const goldRim: [number, string][] = [[0, '#FFF6B8'], [0.35, '#FFD84A'], [0.7, '#F0A81C'], [1, '#B75C05']];
 
-function pill(ctx: Ctx, w: number, h: number, colors: string[], r: number) {
-  // drop shadow
-  ctx.fillStyle = 'rgba(3,18,60,0.45)';
-  rr(ctx, 4, 12, w - 8, h - 14, r); ctx.fill();
-  // gold rim
-  ctx.fillStyle = vgrad(ctx, 0, h - 10, goldRim);
-  rr(ctx, 2, 2, w - 4, h - 12, r); ctx.fill();
-  // dark inner edge
-  ctx.fillStyle = colors[3];
-  rr(ctx, 9, 9, w - 18, h - 26, r - 7); ctx.fill();
-  // body with bottom extrusion
-  ctx.fillStyle = vgrad(ctx, 11, h - 22, [[0, colors[0]], [0.35, colors[1]], [0.72, colors[2]], [1, colors[2]]]);
-  rr(ctx, 11, 11, w - 22, h - 36, r - 9); ctx.fill();
-  // gloss
-  ctx.fillStyle = vgrad(ctx, 14, h * 0.5, [[0, 'rgba(255,255,255,0.65)'], [1, 'rgba(255,255,255,0.02)']]);
-  rr(ctx, 22, 15, w - 44, (h - 36) * 0.42, (r - 14) * 0.8); ctx.fill();
-}
 
-function panelTex(ctx: Ctx, w: number, h: number, r: number, inner: [number, string][], recess = false) {
-  ctx.fillStyle = 'rgba(3,18,60,0.5)';
-  rr(ctx, 4, 10, w - 8, h - 12, r); ctx.fill();
-  ctx.fillStyle = vgrad(ctx, 0, h - 8, goldRim);
-  rr(ctx, 2, 2, w - 4, h - 10, r); ctx.fill();
-  ctx.fillStyle = '#8A4A06';
-  rr(ctx, 10, 10, w - 20, h - 26, r - 8); ctx.fill();
-  ctx.fillStyle = vgrad(ctx, 12, h - 18, inner);
-  rr(ctx, 12, 12, w - 24, h - 30, r - 10); ctx.fill();
-  if (recess) {
-    ctx.fillStyle = vgrad(ctx, 12, 60, [[0, 'rgba(0,10,40,0.55)'], [1, 'rgba(0,10,40,0)']]);
-    rr(ctx, 12, 12, w - 24, 50, r - 10); ctx.fill();
-  } else {
-    ctx.fillStyle = vgrad(ctx, 12, 50, [[0, 'rgba(255,255,255,0.7)'], [1, 'rgba(255,255,255,0)']]);
-    rr(ctx, 18, 14, w - 36, 34, r - 14); ctx.fill();
-  }
-}
 
 function star(ctx: Ctx, cx: number, cy: number, R: number, r: number, points = 5) {
   ctx.beginPath();
@@ -88,21 +54,9 @@ function star(ctx: Ctx, cx: number, cy: number, R: number, r: number, points = 5
 }
 
 export function generateUiTextures(scene: Phaser.Scene) {
-  make(scene, 'btn_sq_green', 200, 200, (c) => pill(c, 200, 200, PALETTE.green, 46));
-  make(scene, 'btn_sq_blue', 200, 200, (c) => pill(c, 200, 200, PALETTE.blue, 46));
-  make(scene, 'btn_sq_ivory', 200, 200, (c) => pill(c, 200, 200, ['#FFFFFF', '#FFF7E4', '#FFEDC4', '#D9B676'], 46));
 
-  make(scene, 'panel_blue', 240, 240, (c) => panelTex(c, 240, 240, 52, [[0, '#1F6FDE'], [0.5, '#0B47B0'], [1, '#062B75']], true));
-  make(scene, 'panel_board', 240, 240, (c) => panelTex(c, 240, 240, 52, [[0, '#0E3A92'], [0.5, '#0A2E7A'], [1, '#07235F']], true));
-  make(scene, 'hud_pill', 240, 100, (c) => {
-    c.fillStyle = vgrad(c, 0, 100, goldRim); rr(c, 2, 4, 236, 92, 46); c.fill();
-    c.fillStyle = vgrad(c, 10, 90, [[0, '#0B3A8F'], [1, '#05205A']]); rr(c, 8, 10, 224, 80, 40); c.fill();
-    c.fillStyle = 'rgba(255,255,255,0.12)'; rr(c, 16, 14, 208, 28, 14); c.fill();
-  });
-  make(scene, 'hud_pill_ivory', 240, 100, (c) => {
-    c.fillStyle = vgrad(c, 0, 100, goldRim); rr(c, 2, 4, 236, 92, 46); c.fill();
-    c.fillStyle = vgrad(c, 10, 90, [[0, '#FFFDF2'], [1, '#F3DCA8']]); rr(c, 8, 10, 224, 80, 40); c.fill();
-  });
+
+
   make(scene, 'hud_bar', 64, 200, (c) => {
     c.fillStyle = vgrad(c, 0, 200, [[0, '#0A3C9E'], [0.8, '#062B75'], [1, '#041C52']]); c.fillRect(0, 0, 64, 200);
     c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, 194, 64, 6);
@@ -117,12 +71,7 @@ export function generateUiTextures(scene: Phaser.Scene) {
     }
     c.strokeStyle = '#B75C05'; c.lineWidth = 6; c.beginPath(); c.arc(95, 128, 90, Math.PI * 1.05, Math.PI * 1.6); c.stroke();
   });
-  make(scene, 'tile', 200, 200, (c) => {
-    c.fillStyle = '#041640'; rr(c, 4, 6, 192, 192, 38); c.fill();
-    c.fillStyle = vgrad(c, 6, 190, [[0, '#3A73DA'], [0.12, '#245CC4'], [0.6, '#16449E'], [1, '#0D3080']]); rr(c, 6, 6, 188, 184, 36); c.fill();
-    c.fillStyle = vgrad(c, 14, 185, [[0, '#1E55B8'], [1, '#0E347F']]); rr(c, 14, 16, 172, 166, 30); c.fill();
-    c.fillStyle = 'rgba(255,255,255,0.10)'; rr(c, 22, 20, 156, 40, 20); c.fill();
-  });
+
   make(scene, 'tile_glow', 220, 220, (c) => {
     c.shadowColor = '#FFD84A'; c.shadowBlur = 22; c.lineWidth = 10; c.strokeStyle = '#FFE680';
     rr(c, 14, 14, 192, 192, 40); c.stroke();

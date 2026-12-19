@@ -26,7 +26,8 @@ export const ink = (scene: Phaser.Scene, x: number, y: number, text: string, siz
 export const fit = <T extends Phaser.GameObjects.Image>(img: T, px: number): T => img.setScale(px / Math.max(img.width, img.height));
 
 /** corner size of each nine-slice texture as a fraction of its shorter side (pills: half the height) */
-const SLICE: Record<string, number> = { panel_ivory: 0.26, banner: 0.49, btn_green: 0.49, btn_blue: 0.49, btn_gold: 0.49, btn_red: 0.49, btn_pink: 0.49, btn_gray: 0.49 };
+const SLICE: Record<string, number> = { panel_ivory: 0.26, banner: 0.49, btn_green: 0.49, btn_blue: 0.49, btn_gold: 0.49, btn_red: 0.49, btn_pink: 0.49, btn_gray: 0.49,
+  panel_blue: 0.26, panel_board: 0.18, hud_pill: 0.49, hud_pill_ivory: 0.49, btn_sq_green: 0.3, btn_sq_blue: 0.3, btn_sq_ivory: 0.3 };
 
 /** nine-slice that keeps corner proportions: built at texture resolution, then scaled to the requested size */
 export function nine(scene: Phaser.Scene, x: number, y: number, key: string, w: number, h: number, slice = 70) {
