@@ -1,0 +1,8 @@
+Use your image generation tool. Create 5 separate brand-new match-puzzle ingredient tiles for the mobile game "Bite Route" (TURKEY level set), in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/ and couriers/ in this folder. They must look like the same family as ingredients/mushroom.png and ingredients/tomato.png: same scale filling ~85% of the canvas, same slight top-down 3/4 view, strong readable silhouette at small size.
+Each: one subject, centered, fully visible, square 1:1, TRANSPARENT background, no plate, no shadow, no text.
+1. ingredients/lavash.png - a folded round lavash flatbread
+2. ingredients/doner.png - a pile of sliced döner kebab meat
+3. ingredients/parsley.png - a bunch of fresh parsley
+4. ingredients/green_pepper.png - a long green Turkish pepper
+5. ingredients/lemon.png - a lemon wedge
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

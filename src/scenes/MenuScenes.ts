@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { BoosterId } from '../core/types';
 import { getLevel, LAST_PLAYABLE } from '../data/levels';
 import MAP_NODES from '../data/mapNodes.json';
-import { COUNTRIES } from '../data/gameData';
+import { COUNTRIES, COUNTRY_ART } from '../data/gameData';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
@@ -26,48 +26,56 @@ export function dot(scene: Phaser.Scene, x: number, y: number, text = '!') {
   return c;
 }
 
-/** uniform bottom-navigation button: blue sculpted square, icon and caption (same format everywhere) */
-export function navButton(scene: BaseScene, x: number, y: number, size: number, icon: string, caption: string, onClick: () => void) {
+/** uniform navigation button: blue sculpted plate, icon left, caption right (same format everywhere) */
+export function navButton(scene: BaseScene, x: number, y: number, w: number, h: number, icon: string, caption: string, onClick: () => void) {
   const c = scene.add.container(x, y);
-  c.add(nine(scene, 0, 0, 'btn_sq_blue', size, size, 50));
-  c.add(fit(scene.add.image(0, -size * 0.09, icon), size * 0.58));
-  const t2 = label(scene, 0, size * 0.3, caption, size * 0.15, '#FFFFFF');
-  if (t2.width > size * 0.92) t2.setScale((size * 0.92) / t2.width);
+  c.add(nine(scene, 0, 0, 'btn_sq_blue', w, h, 50));
+  c.add(fit(scene.add.image(-w / 2 + h * 0.52, -h * 0.04, icon), h * 0.68));
+  const t2 = label(scene, -w / 2 + h * 0.98, -h * 0.05, caption, h * 0.24, '#FFFFFF').setOrigin(0, 0.5);
+  const room = w - h * 1.08;
+  if (t2.width > room) t2.setScale(room / t2.width);
   c.add(t2);
-  c.setSize(size, size);
+  c.setSize(w, h);
   pressFx(scene, c, onClick);
   return c;
 }
 
-/** 03/04 Home hub: the single main screen (logo, courier on the street, level button, uniform bottom nav) */
+/** 03/04 Home hub: the single main screen (logo, courier on the street, level button, uniform navigation) */
 export class HomeScene extends BaseScene {
   constructor() { super('Home'); }
   create() {
-    const art = this.bg('bg_home');
-    const at = (fx: number, fy: number) => ({ x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight });
+    this.bg('bg_home');
     this.addHud('menu');
     const d = save().data;
     const W = this.W, bottom = this.H - this.safeBottom;
-    // logo
-    const logo = this.add.image(W / 2, this.safeTop + 330, 'logo');
-    logo.setScale((W * 0.62) / logo.width);
-    this.tweens.add({ targets: logo, scale: logo.scale * 1.03, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    // selected courier on its vehicle, standing on the cobblestone street
-    const road = at(0.48, 0.8);
-    const rider = this.add.image(road.x, road.y, this.ck('vehicle')).setOrigin(0.5, 0.96);
-    rider.setScale((this.H * 0.2) / rider.height);
+    // layout from the bottom up so nothing overlaps on any screen height
+    const navH = 150, gap = 16, cols = 3, rows = 2;
+    const navW = (W - 60 - gap * (cols - 1)) / cols;
+    const navTop = bottom - 24 - rows * navH - (rows - 1) * gap;
+    const btnY = navTop - 40 - 85; // level button (170 tall)
+    const logoTop = this.safeTop + 150;
+    // logo: centred, never wider than 72% of the screen nor taller than the space above the courier
+    const logo = this.add.image(W / 2, 0, 'logo').setOrigin(0.5, 0);
+    logo.setScale(Math.min((W * 0.72) / logo.width, (this.H * 0.24) / logo.height));
+    logo.y = logoTop;
+    this.tweens.add({ targets: logo, scale: logo.scale * 1.02, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    // selected courier on its vehicle, big, standing on the street just above the level button
+    const riderH = Math.min(this.H * 0.3, btnY - 85 - 20 - (logo.y + logo.displayHeight) - 30);
+    const rider = this.add.image(W * 0.5, btnY - 85 - 20, this.ck('vehicle')).setOrigin(0.5, 1);
+    rider.setScale(riderH / rider.height);
     this.tweens.add({ targets: rider, y: rider.y - 8, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    // floating shortcuts under the HUD: daily gift (left), world tour (right)
-    const gift = imgButton(this, 110, this.safeTop + 220, 'icon_gift', 120, () => this.go('Daily'), null);
-    if (save().canClaimDaily()) { this.tweens.add({ targets: gift, angle: { from: -8, to: 8 }, duration: 160, yoyo: true, repeat: -1, repeatDelay: 1400 }); dot(this, 160, this.safeTop + 170); }
-    imgButton(this, W - 110, this.safeTop + 220, 'nav_world', 120, () => this.go('WorldTour'), null);
+    // daily gift (left) and world tour (right) beside the logo
+    const iconY = logoTop + 70;
+    const gift = imgButton(this, 85, iconY, 'icon_gift', 110, () => this.go('Daily'), null);
+    if (save().canClaimDaily()) { this.tweens.add({ targets: gift, angle: { from: -8, to: 8 }, duration: 160, yoyo: true, repeat: -1, repeatDelay: 1400 }); dot(this, 128, iconY - 45); }
+    imgButton(this, W - 85, iconY, 'nav_world', 110, () => this.go('WorldTour'), null);
     // level button
     const lvl = Math.min(d.currentLevel, LAST_PLAYABLE);
-    const bw = W * 0.78;
-    const b = new Button(this, W / 2, bottom - 330, bw, 170, t('level_n', { n: lvl }), 'green', () => this.go('LevelIntro', { levelId: lvl }), { primary: true, size: 76 });
+    const bw = W * 0.8;
+    const b = new Button(this, W / 2, btnY, bw, 170, t('level_n', { n: lvl }), 'green', () => this.go('LevelIntro', { levelId: lvl }), { primary: true, size: 76 });
     b.add(fit(this.add.image(-bw / 2 + 80, -8, 'laurel'), 120));
     b.add(fit(this.add.image(bw / 2 - 80, -8, 'laurel'), 120).setFlipX(true));
-    // uniform bottom nav
+    // uniform navigation: 3 x 2 large plates
     const items: [string, string, () => void, boolean?][] = [
       ['nav_shop', t('shop'), () => this.go('Shop')],
       ['nav_couriers', t('couriers'), () => this.go('Couriers')],
@@ -76,11 +84,10 @@ export class HomeScene extends BaseScene {
       ['icon_calendar', t('event'), () => this.go('Events'), true],
       ['nav_profile', t('profile'), () => this.go('Profile')],
     ];
-    const slot = (W - 40) / items.length, size = Math.min(160, slot - 12);
     items.forEach(([icon, cap, fn, badge], i) => {
-      const x = 20 + slot * (i + 0.5), y = bottom - 110;
-      navButton(this, x, y, size, icon, cap, fn);
-      if (badge) dot(this, x + size * 0.4, y - size * 0.42);
+      const x = 30 + navW / 2 + (i % cols) * (navW + gap), y = navTop + navH / 2 + Math.floor(i / cols) * (navH + gap);
+      navButton(this, x, y, navW, navH, icon, cap, fn);
+      if (badge) dot(this, x + navW / 2 - 18, y - navH / 2 + 12);
     });
   }
 }
@@ -104,7 +111,7 @@ export class LevelMapScene extends BaseScene {
   }
   create() {
     const W = this.W;
-    const tileS = 2; // node art scale
+    const tileS = 1.35; // node art scale: nodes stay smaller than the ~230 px spacing between levels
     const info = (MAP_NODES as Record<string, { tiles: number; tileH: number; total: number; nodes: { x: number; y: number }[] }>)[this.country];
     const scale = W / 1080;
     const worldH = info.total * scale;
@@ -141,7 +148,7 @@ export class LevelMapScene extends BaseScene {
         this.tweens.add({ targets: pin, y: pin.y - 18, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       }
       if (!locked) {
-        c.setSize(150 * tileS, 120 * tileS).setInteractive({ useHandCursor: true });
+        c.setSize(140 * tileS, 120 * tileS).setInteractive({ useHandCursor: true });
         c.on('pointerup', () => { if (Math.abs(this.vel) < 4 && !this.moved) this.go('LevelIntro', { levelId: i }); });
       }
     }
@@ -177,6 +184,7 @@ export class LevelMapScene extends BaseScene {
 /** 06 Level introduction + 07 booster selection */
 export class LevelIntroScene extends BaseScene {
   constructor() { super('LevelIntro'); }
+  preload() { const d = this.sys.settings.data as { levelId: number }; this.loadLazy([COUNTRY_ART(getLevel(d?.levelId ?? 1).country).dish]); }
   create(data: { levelId: number }) {
     const level = getLevel(data.levelId);
     this.bg('bg_level_intro');
@@ -188,8 +196,8 @@ export class LevelIntroScene extends BaseScene {
     p = this.P(278, 563);
     const goal = this.add.container(p.x, p.y);
     goal.add(nine(this, 0, 0, 'panel_ivory', this.S(495), this.S(140), 60));
-    const pz = this.add.image(-this.S(120), this.S(4), 'pizza_base'); pz.setScale(this.S(190) / pz.width);
-    goal.add([pz, ink(this, this.S(90), 0, t('pizza_n', { n: level.orders.length }), this.S(44))]);
+    const pz = this.add.image(-this.S(120), this.S(4), COUNTRY_ART(level.country).dish); pz.setScale(Math.min(this.S(190) / pz.width, this.S(110) / pz.height));
+    goal.add([pz, ink(this, this.S(90), 0, t('dish_n', { n: level.orders.length, dish: t(`dish_${level.country}`) }), this.S(40))]);
     const tagP = this.P(278, 488);
     const tag = this.add.container(tagP.x, tagP.y);
     tag.add([nine(this, 0, 0, 'hud_pill', this.S(190), this.S(44), 40), label(this, 0, 0, t('goal'), this.S(24))]);

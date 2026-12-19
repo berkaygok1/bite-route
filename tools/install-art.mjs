@@ -7,7 +7,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'art/generated');
 const OUT = path.join(ROOT, 'public/assets');
-const COURIERS = ['piko', 'miso', 'turbo', 'bruno', 'foxy', 'vip'];
+const COURIERS = ['gigi', 'piko', 'miso', 'turbo', 'bruno', 'foxy', 'vip'];
 
 const jobs = []; // [src, dst, maxSide, format]
 for (const id of COURIERS) {
@@ -24,6 +24,9 @@ for (const k of ['mushroom', 'olive', 'pepperoni', 'basil', 'cheese', 'tomato'])
 for (const k of ['coins_s', 'coins_m', 'coins_l', 'gems_s', 'gems_m', 'gems_l']) jobs.push([`shop/${k}.png`, `shop/${k}.png`, 300, 'png']);
 for (const k of ['plants', 'tables', 'lights', 'fountain', 'kitchen', 'counter', 'oven', 'garden', 'grand']) for (let i = 0; i < 3; i++) jobs.push([`props/${k}_${i}.png`, `props/${k}_${i}.png`, 600, 'png']);
 for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france']) jobs.push([`backgrounds/countries/${c}.png`, `backgrounds/v2/countries/${c}.webp`, 1080, 'webp']);
+
+for (const id of ['bun', 'patty', 'lettuce', 'cheddar', 'onion', 'pickle', 'rice', 'salmon', 'tuna', 'nori', 'cucumber', 'shrimp', 'lavash', 'doner', 'parsley', 'green_pepper', 'lemon', 'tortilla', 'beans', 'chicken', 'avocado', 'chili', 'corn', 'crepe', 'strawberry', 'chocolate', 'banana', 'cream', 'blueberry']) jobs.push([`ingredients/${id}.png`, `ingredients/${id}.png`, 512, 'png']);
+for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france']) jobs.push([`dishes/${c}.png`, `food/${c}/dish.png`, 700, 'png'], [`packs/${c}.png`, `food/${c}/pack.png`, 512, 'png'], [`headers/${c}.png`, `backgrounds/v2/headers/${c}.webp`, 1080, 'webp']);
 
 let done = 0, missing = [];
 for (const [src, dst, max, fmt] of jobs) {

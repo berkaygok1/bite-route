@@ -5,7 +5,7 @@ import { ConnectionManager } from '../core/ConnectionManager';
 import { LevelRunner, MoveResult } from '../core/LevelRunner';
 import { SeededRandom } from '../core/seededRandom';
 import { BoosterId, IngredientId, LevelData, Piece, Pos, Recipe } from '../core/types';
-import { INGREDIENT_TEX } from '../data/gameData';
+import { COUNTRY_ART, INGREDIENT_TEX } from '../data/gameData';
 import { getLevel } from '../data/levels';
 import { audio, haptic } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
@@ -43,6 +43,7 @@ export class GameplayScene extends BaseScene {
   pikoHappy!: Phaser.GameObjects.Image;
   pikoIdle!: Phaser.GameObjects.Image;
   pz = { x: 0, y: 0 }; badge = { x: 0, y: 0 }; ordersPos = { x: 0, y: 0 };
+  art = COUNTRY_ART('italy');
   ovenGlow!: Phaser.GameObjects.Image;
   boosterBtns: Partial<Record<BoosterId, { c: Phaser.GameObjects.Container; badge: Phaser.GameObjects.Text }>> = {};
   targeting: BoosterId | null = null;
@@ -50,11 +51,18 @@ export class GameplayScene extends BaseScene {
   busy = false;
   paused = false;
   pointerPos?: { x: number; y: number };
-  deliverBtn?: Button;
   tutorialHand?: Phaser.GameObjects.Image;
   completedShown = 0;
 
   constructor() { super('Gameplay'); }
+
+  /** this level's country art (ingredients, dish, package, counter) is fetched only when it is played */
+  preload() {
+    const d = this.sys.settings.data as GameplayData;
+    const lv = d?.level ?? getLevel(d?.levelId ?? save().data.currentLevel);
+    const art = COUNTRY_ART(lv.country);
+    this.loadLazy([...lv.ingredients.map((i) => INGREDIENT_TEX[i]), art.dish, art.pack, art.header]);
+  }
 
   /** cross-fade between Piko poses: the idle pose hides while the happy pose shows */
   update() { if (this.pikoIdle) this.pikoIdle.setAlpha(1 - this.pikoHappy.alpha); }
@@ -62,11 +70,12 @@ export class GameplayScene extends BaseScene {
   create(data: GameplayData) {
     this.data0 = data;
     this.level = data.level ?? getLevel(data.levelId ?? save().data.currentLevel);
+    this.art = COUNTRY_ART(this.level.country); // header, dish and package of this country's food
     this.run = new LevelRunner(this.level);
     this.conn = new ConnectionManager(this.run.board);
     this.size = this.level.size;
     this.sprites.clear(); this.glows = []; this.busy = false; this.paused = false; this.targeting = null;
-    this.toppingCount = 0; this.completedShown = 0; this.deliverBtn = undefined;
+    this.toppingCount = 0; this.completedShown = 0;
     this.applyPreBoosters(data.preBoosters ?? []);
 
     const back = this.add.image(this.W / 2, this.H / 2, 'bg_gameplay'); // covers any aspect ratio, no empty bands
@@ -94,7 +103,7 @@ export class GameplayScene extends BaseScene {
   private drawHeader() {
     this.k = this.W / HDR_W;
     this.hy = this.safeTop + 110;
-    const head = this.add.image(0, this.hy, 'bg_gameplay_header').setOrigin(0, 0);
+    const head = this.add.image(0, this.hy, this.art.header).setOrigin(0, 0);
     head.setScale(this.W / head.width);
     // counter front edge (continues the wooden counter below the art)
     const counterBottom = this.hy + head.displayHeight;
@@ -120,7 +129,7 @@ export class GameplayScene extends BaseScene {
     this.ovenGlow = this.add.image(this.pz.x, this.pz.y, 'glow').setTint(0xff9a2a).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setScale(3, 1.4);
     // pizza (sprite over the baked base pizza so it can travel into the box)
     this.pizza = this.add.container(this.pz.x, this.pz.y);
-    const base = this.add.image(0, 0, 'pizza_base');
+    const base = this.add.image(0, 0, this.art.dish);
     base.setScale(PIZZA_W / base.width);
     this.pizza.add(base);
 
@@ -134,7 +143,7 @@ export class GameplayScene extends BaseScene {
     mb.add([this.movesText, this.movesCaption]);
     const op = this.add.container(this.ordersPos.x, this.ordersPos.y);
     op.add(nine(this, 0, 0, 'hud_pill', 186, 70, 38));
-    const box = this.add.image(-60, -2, 'obs_box'); box.setScale(64 / box.width);
+    const box = fit(this.add.image(-60, -2, this.art.pack), 64);
     this.ordersText = label(this, 22, 0, '', 40, '#FFFFFF', { font: NUMFONT });
     op.add([box, this.ordersText]);
     this.updateMoves();
@@ -434,7 +443,8 @@ export class GameplayScene extends BaseScene {
   }
 
   private afterMove() {
-    if (this.run.state === 'deliver') this.showDeliver();
+    // order finished: hand the boxes to the courier automatically (no extra tap)
+    if (this.run.state === 'deliver') this.time.delayedCall(450, () => void this.deliver());
     else if (this.run.state === 'lost') this.onLost();
     else if (this.level.mode === 'rush' && this.run.orders.done) this.endRush();
   }
@@ -518,7 +528,7 @@ export class GameplayScene extends BaseScene {
     await this.wait(fast ? 150 : 420);
     // pizza shrinks into a box that closes
     const bx = this.ordersPos.x, byy = this.ordersPos.y;
-    const box = this.add.image(this.pizza.x, this.pizza.y - 10, 'obs_box').setDepth(45);
+    const box = this.add.image(this.pizza.x, this.pizza.y - 10, this.art.pack).setDepth(45);
     const boxS = fit(box, 220).scale;
     box.setScale(0);
     const old = this.pizza;
@@ -531,7 +541,7 @@ export class GameplayScene extends BaseScene {
     old.destroy();
     this.toppingCount = 0;
     this.pizza = this.add.container(-300, this.pz.y);
-    const base = this.add.image(0, 0, 'pizza_base');
+    const base = this.add.image(0, 0, this.art.dish);
     base.setScale(PIZZA_W / base.width);
     this.pizza.add(base);
     this.tweens.add({ targets: this.pizza, x: this.pz.x, duration: fast ? 220 : 380, ease: 'Back.out' });
@@ -622,7 +632,11 @@ export class GameplayScene extends BaseScene {
     this.ordersText.setText(`${this.completedShown}/${total}`);
   }
 
-  private updateHudLeft() { this.hud?.setLeft(this.level.mode === 'rush' ? '60' : String(this.level.id)); }
+  /** top-left badge: the level number (a stopwatch only in timed modes, so it no longer reads like a timer) */
+  private updateHudLeft() {
+    if (this.level.timer) this.hud?.setLeft(String(this.level.timer));
+    else this.hud?.setBadge(t('level_n', { n: this.level.id }));
+  }
 
   private tickTimer() {
     if (this.paused || this.run.state !== 'playing') return;
@@ -739,23 +753,16 @@ export class GameplayScene extends BaseScene {
   private hideTutorialHand() { if (this.tutorialHand) { this.tweens.killTweensOf(this.tutorialHand); this.tutorialHand.destroy(); this.tutorialHand = undefined; } }
 
   // ---------------------------------------------------------------- end states
-  private showDeliver() {
-    if (this.deliverBtn) return;
-    for (const b of Object.values(this.boosterBtns)) b!.c.setVisible(false);
-    this.deliverBtn = new Button(this, this.W / 2, this.H - this.safeBottom - 110, this.W - 160, 180, t('deliver'), 'green', () => this.deliver(), { primary: true, size: 84 }).setDepth(100);
-    this.deliverBtn.setAlpha(0).y += 80;
-    this.tweens.add({ targets: this.deliverBtn, alpha: 1, y: this.deliverBtn.y - 80, duration: 320, ease: 'Back.out' });
-  }
+
 
   /** 16 Courier handoff: boxes go to the courier, celebration, scooter drives away */
   private async deliver() {
     if (this.run.state !== 'deliver') return;
     this.run.deliver();
-    this.deliverBtn?.setVisible(false);
     const n = Math.min(this.run.orders.orders.length, 6);
     const pk = { x: this.hx(92), y: this.hy + 200 };
     for (let i = 0; i < n; i++) {
-      const b = fit(this.add.image(this.ordersPos.x, this.ordersPos.y, 'obs_box'), 80).setDepth(60);
+      const b = fit(this.add.image(this.ordersPos.x, this.ordersPos.y, this.art.pack), 80).setDepth(60);
       this.tweens.add({ targets: b, x: pk.x, y: pk.y - i * 18, scale: b.scale * 1.4, delay: i * 90, duration: 420, ease: 'Cubic.out', onComplete: () => { audio.play('box'); this.time.delayedCall(250, () => b.destroy()); } });
     }
     this.tweens.add({ targets: this.pikoHappy, alpha: 1, duration: 200 });
@@ -775,7 +782,11 @@ export class GameplayScene extends BaseScene {
       this.tweens.add({ targets: d, x: d.x - 220 - i * 30, y: d.y + (Math.random() - 0.5) * 60, scale: 0.9, alpha: 0, delay: i * 70, duration: 700, onComplete: () => d.destroy() });
     }
     this.tweens.add({ targets: art, x: this.W * 1.3, duration: 900, ease: 'Cubic.in' });
-    await this.wait(950);
+    // "KAZANDIN!" swooshes in behind the departing scooter
+    const win = label(this, -this.W * 0.4, this.H * 0.45, t('winner'), 120, '#FFE680', { stroke: '#8A1A0A' }).setDepth(202).setAngle(-6);
+    this.tweens.add({ targets: win, x: this.W / 2, duration: 520, delay: 380, ease: 'Back.out', onStart: () => audio.play('star', 3) });
+    this.time.delayedCall(900, () => { this.burst(this.W / 2, this.H * 0.45, 0xffe680, 30, 320); this.confetti(40); });
+    await this.wait(1900);
     this.finishLevel(true);
   }
 

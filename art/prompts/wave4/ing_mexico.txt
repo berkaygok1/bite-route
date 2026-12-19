@@ -1,0 +1,9 @@
+Use your image generation tool. Create 6 separate brand-new match-puzzle ingredient tiles for the mobile game "Bite Route" (MEXICO level set), in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/ and couriers/ in this folder. They must look like the same family as ingredients/mushroom.png and ingredients/tomato.png: same scale filling ~85% of the canvas, same slight top-down 3/4 view, strong readable silhouette at small size.
+Each: one subject, centered, fully visible, square 1:1, TRANSPARENT background, no plate, no shadow, no text.
+1. ingredients/tortilla.png - a folded flour tortilla
+2. ingredients/beans.png - a small bowl of refried beans
+3. ingredients/chicken.png - grilled chicken strips
+4. ingredients/avocado.png - half an avocado with the pit
+5. ingredients/chili.png - a red chili pepper
+6. ingredients/corn.png - a yellow corn cob
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

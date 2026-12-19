@@ -1,0 +1,8 @@
+Use your image generation tool. Create FIVE separate brand-new LANDSCAPE 2:1 backgrounds for the gameplay header of the mobile game "Bite Route", in the same composition and style as backgrounds/header.png: a warm empty wooden or stone counter top across the bottom third (calm, empty centre where food is placed, calm left third where a character stands), behind it a sunny scene of the country.
+STRICT: NO characters, NO people, NO text, NO letters, NO logos.
+1. headers/usa.png - inside a retro chrome diner with red stools and a city skyline through the window
+2. headers/japan.png - a wooden sushi bar with paper lanterns and cherry blossoms outside
+3. headers/turkey.png - a kebab shop counter with blue tiles and a view of the Bosphorus with domes and minarets
+4. headers/mexico.png - a colourful taqueria counter with papel picado (no letters) and desert hills outside
+5. headers/france.png - a Parisian bakery counter with pastries and the Eiffel Tower outside
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
-import { IMAGES } from '../systems/assets';
+import { IMAGES, isLazy } from '../systems/assets';
 import { generateUiTextures } from '../ui/textures';
-import { progressBar } from '../ui/components';
+import { label } from '../ui/components';
+import { t } from '../systems/Localization';
 import { BaseScene } from './BaseScene';
 
 /** 01 Splash: brand logo reveal (logo art comes from the main menu reference) */
@@ -33,13 +34,12 @@ export class PreloadScene extends BaseScene {
     this.bg('bg_main_menu').setTint(0x7788aa);
     const logo = this.add.image(W / 2, H * 0.3, 'logo');
     logo.setScale((W * 0.78) / logo.width);
-    // loading bar: gold fill that exactly fills the navy channel (scene update/tweens do not run while loading)
-    const bar = progressBar(this, W / 2, H * 0.8, W * 0.74, 96, 0, '0%');
-    this.load.on('progress', (p: number) => bar.set(p, `${Math.round(p * 100)}%`));
-    for (const [k, p] of Object.entries(IMAGES)) if (!this.textures.exists(k)) this.load.image(k, 'assets/' + p);
+    // just a calm "Yükleniyor…" caption (dots advance with real progress; tweens don't run while loading)
+    const txt = label(this, W / 2, H * 0.8, t('loading'), 72);
+    this.load.on('progress', (p: number) => txt.setText(t('loading').replace(/[.…]+$/, '') + '.'.repeat(1 + (Math.floor(p * 12) % 3))));
+    for (const [k, p] of Object.entries(IMAGES)) if (!isLazy(k) && !this.textures.exists(k)) this.load.image(k, 'assets/' + p);
   }
   create() {
-    for (const k of Object.keys(IMAGES)) this.textures.get(k).setFilter(Phaser.Textures.FilterMode.LINEAR);
     this.go('Home');
   }
 }

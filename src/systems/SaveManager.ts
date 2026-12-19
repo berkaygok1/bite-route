@@ -2,7 +2,7 @@ import { CHEST_CONTENTS, ECONOMY, RewardItem } from '../config/economyConfig';
 import { BoosterId } from '../core/types';
 import { ACHIEVEMENTS, COUNTRIES, COURIERS, RENOVATION } from '../data/gameData';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 const KEY = 'biteroute.save';
 
 export interface SaveData {
@@ -33,7 +33,7 @@ export function defaults(): SaveData {
     coins: ECONOMY.startCoins,
     gems: ECONOMY.startGems,
     boosters: { ...ECONOMY.startBoosters },
-    couriers: { unlocked: ['piko'], selected: 'piko' },
+    couriers: { unlocked: ['gigi'], selected: 'gigi' },
     renovation: { done: [], choices: {} },
     countries: ['italy'],
     daily: { next: 0, last: '' },
@@ -48,6 +48,8 @@ export function defaults(): SaveData {
 /** v1 -> v2: v1 stored `starsTotal` and `selectedCourier` at top level */
 const MIGRATIONS: Record<number, (d: any) => any> = {
   1: (d) => ({ ...d, stars: d.starsTotal ?? 0, couriers: { unlocked: ['piko'], selected: d.selectedCourier ?? 'piko' }, version: 2 }),
+  // v2 -> v3: Gigi (white cat) becomes the main character; Piko stays unlocked for existing players
+  2: (d) => ({ ...d, couriers: { unlocked: ['gigi', ...(d.couriers?.unlocked ?? [])], selected: !d.couriers?.selected || d.couriers.selected === 'piko' ? 'gigi' : d.couriers.selected }, version: 3 }),
 };
 
 const num = (v: unknown, d: number, min = 0, max = 1e9) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, Math.floor(v))) : d);
@@ -65,7 +67,7 @@ export function validate(raw: any): SaveData {
   d.gems = num(v.gems, d.gems);
   for (const b of Object.keys(d.boosters) as BoosterId[]) d.boosters[b] = num(v.boosters?.[b], d.boosters[b], 0, 999);
   const ids = COURIERS.map((c) => c.id);
-  if (Array.isArray(v.couriers?.unlocked)) d.couriers.unlocked = [...new Set(['piko', ...v.couriers.unlocked.filter((x: string) => ids.includes(x))])];
+  if (Array.isArray(v.couriers?.unlocked)) d.couriers.unlocked = [...new Set(['gigi', ...v.couriers.unlocked.filter((x: string) => ids.includes(x))])];
   if (d.couriers.unlocked.includes(v.couriers?.selected)) d.couriers.selected = v.couriers.selected;
   const tasks = RENOVATION.map((t) => t.id);
   if (Array.isArray(v.renovation?.done)) d.renovation.done = v.renovation.done.filter((x: string) => tasks.includes(x));

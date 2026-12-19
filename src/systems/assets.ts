@@ -1,5 +1,5 @@
 /** Runtime texture keys -> files in public/assets. Art is generated into art/generated and installed by tools/install-art.mjs. */
-export const COURIER_IDS = ['piko', 'miso', 'turbo', 'bruno', 'foxy', 'vip'] as const;
+export const COURIER_IDS = ['gigi', 'piko', 'miso', 'turbo', 'bruno', 'foxy', 'vip'] as const;
 export const POSES = ['idle', 'happy', 'sad', 'vehicle'] as const;
 
 export const IMAGES: Record<string, string> = {
@@ -38,3 +38,13 @@ for (const k of ['mushroom', 'olive', 'pepperoni', 'basil', 'cheese', 'tomato'])
 /** renovation props: prop_<task>_<option> (see RENOVATION in data/gameData.ts) */
 export const PROP_TASKS = ['plants', 'tables', 'lights', 'fountain', 'kitchen', 'counter', 'oven', 'garden', 'grand'] as const;
 for (const k of PROP_TASKS) for (let i = 0; i < 3; i++) IMAGES[`prop_${k}_${i}`] = `props/${k}_${i}.webp`;
+// per-country board ingredients, dish bases, packaging and counter headers
+for (const id of ['bun', 'patty', 'lettuce', 'cheddar', 'onion', 'pickle', 'rice', 'salmon', 'tuna', 'nori', 'cucumber', 'shrimp', 'lavash', 'doner', 'parsley', 'green_pepper', 'lemon', 'tortilla', 'beans', 'chicken', 'avocado', 'chili', 'corn', 'crepe', 'strawberry', 'chocolate', 'banana', 'cream', 'blueberry']) IMAGES[`ing_${id}`] = `ingredients/${id}.webp`;
+for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france']) {
+  IMAGES[`dish_${c}`] = `food/${c}/dish.webp`;
+  IMAGES[`pack_${c}`] = `food/${c}/pack.webp`;
+  IMAGES[`hdr_${c}`] = `backgrounds/v2/headers/${c}.webp`;
+}
+
+/** loaded on demand by the screen that needs them (keeps start-up fast and memory low) */
+export const isLazy = (k: string) => /^(prop_|dish_|pack_|hdr_|coins_|gems_)/.test(k) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));

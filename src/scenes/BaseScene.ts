@@ -5,6 +5,7 @@ import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { Button, IconButton, banner, fit, ink, label, nine, NUMFONT } from '../ui/components';
 import { layout, setFrameRate } from '../utils/responsiveLayout';
+import { IMAGES } from '../systems/assets';
 
 export const REF_W = 557, REF_H = 941;
 
@@ -37,6 +38,9 @@ export class BaseScene extends Phaser.Scene {
     img.setScale(Math.max(this.W / img.width, this.H / img.height));
     return img;
   }
+  /** queue on-demand textures (call from a scene's preload) */
+  loadLazy(keys: string[]) { for (const k of keys) if (IMAGES[k] && !this.textures.exists(k)) this.load.image(k, 'assets/' + IMAGES[k]); }
+
   /** texture key of the selected courier in a pose */
   ck(pose: 'idle' | 'happy' | 'sad' | 'vehicle') { return `${save().data.couriers.selected}_${pose}`; }
 
@@ -174,6 +178,7 @@ export class Hud extends Phaser.GameObjects.Container {
   coinText: Phaser.GameObjects.Text;
   leftText: Phaser.GameObjects.Text;
   private coinIcon: Phaser.GameObjects.Image;
+  private leftIcon!: Phaser.GameObjects.Image;
   private coinBase = 1;
   private unsub: () => void;
   constructor(scene: BaseScene, public mode: 'menu' | 'game', onGear: () => void) {
@@ -185,7 +190,7 @@ export class Hud extends Phaser.GameObjects.Container {
     // left pill: stopwatch (game: level/time) or gems (menu)
     const left = scene.add.container(190, y);
     left.add(nine(scene, 30, 0, 'hud_pill_ivory', 230, 92, 46));
-    const leftIcon = scene.add.image(-70, -4, mode === 'game' ? 'stopwatch' : 'gem');
+    const leftIcon = (this.leftIcon = scene.add.image(-70, -4, mode === 'game' ? 'stopwatch' : 'gem'));
     leftIcon.setScale(110 / Math.max(leftIcon.width, leftIcon.height));
     this.leftText = ink(scene, 50, 2, '', 54);
     left.add([leftIcon, this.leftText]);
@@ -215,6 +220,11 @@ export class Hud extends Phaser.GameObjects.Container {
     if (this.mode === 'menu') this.leftText.setText(String(d.gems));
   }
   setLeft(s: string) { this.leftText.setText(s); }
+  /** icon-less text badge (e.g. "BÖLÜM 14") centred in the left pill */
+  setBadge(s: string) {
+    this.leftIcon.setVisible(false);
+    this.leftText.setText(s).setX(30).setFontSize(40);
+  }
   coinPos() { return { x: this.coinIcon.parentContainer.x + this.coinIcon.x, y: this.coinIcon.parentContainer.y }; }
   pulse() {
     this.scene.tweens.killTweensOf(this.coinIcon);

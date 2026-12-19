@@ -1,0 +1,14 @@
+Use your image generation tool. Create TEN separate brand-new assets for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/ and couriers/ in this folder. TRANSPARENT background, no text, no letters.
+Dish bases, empty and ready for toppings, seen from a 3/4 top view as on a counter, landscape 2:1 (they replace food/pizza_base.png in other countries):
+1. dishes/usa.png - an open burger: the bottom half of a toasted sesame bun on a small wooden board
+2. dishes/japan.png - an empty long wooden sushi geta board with a dab of wasabi and pickled ginger
+3. dishes/turkey.png - a round thin lahmacun flatbread with spiced minced-meat topping
+4. dishes/mexico.png - a big open flour tortilla laid flat on paper
+5. dishes/france.png - a golden round crêpe on a white plate
+Packaging, closed, square 1:1, 3/4 view (they replace obstacles/box.png for finished orders):
+6. packs/usa.png - a red-white striped burger box with a burger emblem (no letters)
+7. packs/japan.png - a black-red lacquered bento box tied with a ribbon
+8. packs/turkey.png - a wrapped lahmacun roll in paper with a blue tile-pattern band
+9. packs/mexico.png - a burrito wrapped in shiny foil with a colourful band
+10. packs/france.png - a pastel pink pastry box tied with a golden ribbon
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

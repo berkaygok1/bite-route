@@ -2,7 +2,8 @@ import { IngredientId } from '../core/types';
 
 export interface CourierDef { id: string; name: string; species: string; unlock: number; ability: string; portrait: string; scene: string }
 export const COURIERS: CourierDef[] = [
-  { id: 'piko', name: 'PİKO', species: 'pigeon', unlock: 0, ability: 'ability_piko', portrait: 'piko_idle', scene: 'piko_vehicle' },
+  { id: 'gigi', name: 'GİGİ', species: 'white cat', unlock: 0, ability: 'ability_gigi', portrait: 'gigi_idle', scene: 'gigi_vehicle' },
+  { id: 'piko', name: 'PİKO', species: 'pigeon', unlock: 5, ability: 'ability_piko', portrait: 'piko_idle', scene: 'piko_vehicle' },
   { id: 'miso', name: 'MİSO', species: 'cat', unlock: 10, ability: 'ability_miso', portrait: 'miso_idle', scene: 'miso_vehicle' },
   { id: 'turbo', name: 'TURBO', species: 'rabbit', unlock: 20, ability: 'ability_turbo', portrait: 'turbo_idle', scene: 'turbo_vehicle' },
   { id: 'bruno', name: 'BRUNO', species: 'bear', unlock: 30, ability: 'ability_bruno', portrait: 'bruno_idle', scene: 'bruno_vehicle' },
@@ -59,6 +60,21 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'ach_all_stars', stat: 'stars', goal: 120, coins: 300 },
 ];
 
-export const INGREDIENT_TEX: Record<IngredientId | 'gold' | 'key', string> = {
-  mushroom: 'ing_mushroom', olive: 'ing_olive', pepperoni: 'ing_pepperoni', basil: 'ing_basil', cheese: 'ing_cheese', tomato: 'ing_tomato', gold: 'ing_cheese', key: 'obs_key',
+/** texture key for any board piece kind */
+export const INGREDIENT_TEX = new Proxy({} as Record<string, string>, {
+  get: (_, k) => (k === 'key' ? 'obs_key' : k === 'gold' ? 'ing_cheese' : `ing_${String(k)}`),
+});
+
+/** what each country cooks, and its 6 board ingredients (same slot order as Italy's pizza set) */
+export const COUNTRY_INGREDIENTS: Record<string, IngredientId[]> = {
+  italy: ['mushroom', 'olive', 'pepperoni', 'basil', 'cheese', 'tomato'],
+  usa: ['bun', 'patty', 'lettuce', 'cheddar', 'onion', 'pickle'],
+  japan: ['rice', 'salmon', 'tuna', 'nori', 'cucumber', 'shrimp'],
+  turkey: ['lavash', 'doner', 'parsley', 'green_pepper', 'lemon', 'tomato'],
+  mexico: ['tortilla', 'beans', 'chicken', 'avocado', 'chili', 'corn'],
+  france: ['crepe', 'strawberry', 'chocolate', 'banana', 'cream', 'blueberry'],
 };
+/** dish base, finished-order package and counter header per country (Italy uses the pizza art) */
+export const COUNTRY_ART = (c: string) => c === 'italy' || !c
+  ? { dish: 'pizza_base', pack: 'obs_box', header: 'bg_gameplay_header' }
+  : { dish: `dish_${c}`, pack: `pack_${c}`, header: `hdr_${c}` };

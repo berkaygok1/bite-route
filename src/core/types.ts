@@ -1,5 +1,6 @@
 export const BASE_INGREDIENTS = ['mushroom', 'olive', 'pepperoni', 'basil', 'cheese', 'tomato'] as const;
-export type IngredientId = (typeof BASE_INGREDIENTS)[number];
+/** ingredient ids are per-country (see COUNTRY_INGREDIENTS); Italy's pizza set is BASE_INGREDIENTS */
+export type IngredientId = string;
 export type PieceKind = IngredientId | 'gold' | 'key';
 export type SpecialKind = 'cutter_h' | 'cutter_v' | 'cheese';
 export type ObstacleType = 'ice' | 'lock' | 'box' | 'sauce' | 'burnt';

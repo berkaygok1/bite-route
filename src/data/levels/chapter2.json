@@ -9,15 +9,15 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar"
    ],
    "moves": 15,
    "orders": [
     {
-     "mushroom": 3
+     "bun": 3
     }
    ],
    "seed": 404869,
@@ -32,19 +32,19 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "olive",
-    "cheese",
-    "pepperoni",
-    "basil",
-    "mushroom"
+    "patty",
+    "onion",
+    "lettuce",
+    "cheddar",
+    "bun"
    ],
    "moves": 9,
    "orders": [
     {
-     "olive": 3
+     "patty": 3
     },
     {
-     "cheese": 3
+     "onion": 3
     }
    ],
    "seed": 412788,
@@ -59,18 +59,18 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar"
    ],
    "moves": 8,
    "orders": [
     {
-     "mushroom": 4
+     "bun": 4
     },
     {
-     "mushroom": 4
+     "bun": 4
     }
    ],
    "seed": 420707,
@@ -85,19 +85,19 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 8,
    "orders": [
     {
-     "basil": 4
+     "cheddar": 4
     },
     {
-     "cheese": 4
+     "onion": 4
     }
    ],
    "seed": 428626,
@@ -112,22 +112,22 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 9,
    "orders": [
     {
-     "olive": 3
+     "patty": 3
     },
     {
-     "pepperoni": 3
+     "lettuce": 3
     },
     {
-     "mushroom": 4
+     "bun": 4
     }
    ],
    "seed": 436545,
@@ -142,23 +142,23 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 10,
    "orders": [
     {
-     "basil": 3,
-     "mushroom": 4
+     "cheddar": 3,
+     "bun": 4
     },
     {
-     "mushroom": 3
+     "bun": 3
     },
     {
-     "cheese": 4
+     "onion": 4
     }
    ],
    "seed": 444464,
@@ -177,23 +177,23 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 10,
    "orders": [
     {
-     "basil": 4
+     "cheddar": 4
     },
     {
-     "basil": 3
+     "cheddar": 3
     },
     {
-     "mushroom": 4,
-     "basil": 4
+     "bun": 4,
+     "cheddar": 4
     }
    ],
    "seed": 452383,
@@ -212,24 +212,24 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 12,
    "orders": [
     {
-     "pepperoni": 3,
-     "basil": 3
+     "lettuce": 3,
+     "cheddar": 3
     },
     {
-     "mushroom": 4,
-     "olive": 3
+     "bun": 4,
+     "patty": 3
     },
     {
-     "pepperoni": 4
+     "lettuce": 4
     }
    ],
    "seed": 460302,
@@ -248,24 +248,24 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 13,
    "orders": [
     {
-     "mushroom": 4,
-     "olive": 4
+     "bun": 4,
+     "patty": 4
     },
     {
-     "pepperoni": 4,
-     "mushroom": 4
+     "lettuce": 4,
+     "bun": 4
     },
     {
-     "mushroom": 3
+     "bun": 3
     }
    ],
    "seed": 468221,
@@ -284,27 +284,27 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 14,
    "orders": [
     {
-     "pepperoni": 4
+     "lettuce": 4
     },
     {
-     "mushroom": 4,
-     "olive": 3
+     "bun": 4,
+     "patty": 3
     },
     {
-     "cheese": 4,
-     "basil": 4
+     "onion": 4,
+     "cheddar": 4
     },
     {
-     "basil": 3
+     "cheddar": 3
     }
    ],
    "seed": 476140,
@@ -323,17 +323,17 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 14,
    "orders": [
     {
-     "mushroom": 5,
-     "cheese": 4
+     "bun": 5,
+     "onion": 4
     }
    ],
    "seed": 484059,
@@ -352,23 +352,23 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 11,
    "orders": [
     {
-     "cheese": 5
+     "onion": 5
     },
     {
-     "basil": 3,
-     "mushroom": 4
+     "cheddar": 3,
+     "bun": 4
     },
     {
-     "olive": 3
+     "patty": 3
     }
    ],
    "seed": 491978,
@@ -399,24 +399,24 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 15,
    "orders": [
     {
-     "pepperoni": 5,
-     "basil": 3
+     "lettuce": 5,
+     "cheddar": 3
     },
     {
-     "cheese": 5,
-     "basil": 3
+     "onion": 5,
+     "cheddar": 3
     },
     {
-     "cheese": 5
+     "onion": 5
     }
    ],
    "seed": 499897,
@@ -452,25 +452,25 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 17,
    "orders": [
     {
-     "basil": 3,
-     "pepperoni": 5
+     "cheddar": 3,
+     "lettuce": 5
     },
     {
-     "mushroom": 3,
-     "pepperoni": 4
+     "bun": 3,
+     "lettuce": 4
     },
     {
-     "olive": 5,
-     "mushroom": 5
+     "patty": 5,
+     "bun": 5
     }
    ],
    "seed": 507816,
@@ -511,27 +511,27 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 14,
    "orders": [
     {
-     "pepperoni": 3
+     "lettuce": 3
     },
     {
-     "cheese": 4
+     "onion": 4
     },
     {
-     "mushroom": 4,
-     "olive": 4
+     "bun": 4,
+     "patty": 4
     },
     {
-     "cheese": 3,
-     "mushroom": 3
+     "onion": 3,
+     "bun": 3
     }
    ],
    "seed": 515735,
@@ -562,17 +562,17 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 17,
    "orders": [
     {
-     "tomato": 6,
-     "olive": 4
+     "pickle": 6,
+     "patty": 4
     }
    ],
    "seed": 523654,
@@ -591,27 +591,27 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 17,
    "orders": [
     {
-     "mushroom": 4
+     "bun": 4
     },
     {
-     "basil": 5,
-     "pepperoni": 3
+     "cheddar": 5,
+     "lettuce": 3
     },
     {
-     "mushroom": 5
+     "bun": 5
     },
     {
-     "cheese": 4,
-     "mushroom": 5
+     "onion": 4,
+     "bun": 5
     }
    ],
    "seed": 531573,
@@ -643,26 +643,26 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 14,
    "orders": [
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "pepperoni": 5
+     "lettuce": 5
     },
     {
-     "olive": 5,
-     "basil": 5
+     "patty": 5,
+     "cheddar": 5
     },
     {
-     "mushroom": 3
+     "bun": 3
     }
    ],
    "seed": 539492,
@@ -689,26 +689,26 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 14,
    "orders": [
     {
-     "olive": 5
+     "patty": 5
     },
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "basil": 3,
-     "mushroom": 5
+     "cheddar": 3,
+     "bun": 5
     },
     {
-     "pepperoni": 3
+     "lettuce": 3
     }
    ],
    "seed": 547411,
@@ -740,31 +740,31 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 20,
    "orders": [
     {
-     "olive": 5
+     "patty": 5
     },
     {
-     "basil": 3,
-     "mushroom": 3
+     "cheddar": 3,
+     "bun": 3
     },
     {
-     "basil": 5,
-     "mushroom": 5
+     "cheddar": 5,
+     "bun": 5
     },
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "mushroom": 4,
-     "olive": 5
+     "bun": 4,
+     "patty": 5
     }
    ],
    "seed": 555330,
@@ -791,17 +791,17 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 16,
    "orders": [
     {
-     "mushroom": 5,
-     "basil": 5
+     "bun": 5,
+     "cheddar": 5
     }
    ],
    "seed": 563249,
@@ -820,25 +820,25 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 11,
    "orders": [
     {
-     "mushroom": 3
+     "bun": 3
     },
     {
-     "mushroom": 3
+     "bun": 3
     },
     {
-     "mushroom": 5
+     "bun": 5
     },
     {
-     "mushroom": 5
+     "bun": 5
     }
    ],
    "seed": 571168,
@@ -869,28 +869,28 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 19,
    "orders": [
     {
-     "pepperoni": 4
+     "lettuce": 4
     },
     {
-     "basil": 5,
-     "mushroom": 4
+     "cheddar": 5,
+     "bun": 4
     },
     {
-     "cheese": 5,
-     "pepperoni": 4
+     "onion": 5,
+     "lettuce": 4
     },
     {
-     "olive": 4,
-     "basil": 5
+     "patty": 4,
+     "cheddar": 5
     }
    ],
    "seed": 579087,
@@ -926,25 +926,25 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 12,
    "orders": [
     {
-     "cheese": 5
+     "onion": 5
     },
     {
-     "mushroom": 4
+     "bun": 4
     },
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "pepperoni": 5
+     "lettuce": 5
     }
    ],
    "seed": 587006,
@@ -975,28 +975,28 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 13,
    "orders": [
     {
-     "pepperoni": 4
+     "lettuce": 4
     },
     {
-     "cheese": 3
+     "onion": 3
     },
     {
-     "mushroom": 4
+     "bun": 4
     },
     {
-     "basil": 5
+     "cheddar": 5
     },
     {
-     "cheese": 3
+     "onion": 3
     }
    ],
    "seed": 594925,
@@ -1032,32 +1032,32 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 23,
    "orders": [
     {
-     "pepperoni": 4,
-     "olive": 4
+     "lettuce": 4,
+     "patty": 4
     },
     {
-     "olive": 4,
-     "basil": 5
+     "patty": 4,
+     "cheddar": 5
     },
     {
-     "mushroom": 5,
-     "olive": 4
+     "bun": 5,
+     "patty": 4
     },
     {
-     "olive": 5
+     "patty": 5
     },
     {
-     "olive": 4,
-     "basil": 3
+     "patty": 4,
+     "cheddar": 3
     }
    ],
    "seed": 602844,
@@ -1102,32 +1102,32 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 21,
    "orders": [
     {
-     "basil": 4,
-     "olive": 4
+     "cheddar": 4,
+     "patty": 4
     },
     {
-     "mushroom": 3,
-     "basil": 5
+     "bun": 3,
+     "cheddar": 5
     },
     {
-     "olive": 4,
-     "pepperoni": 4
+     "patty": 4,
+     "lettuce": 4
     },
     {
-     "mushroom": 3
+     "bun": 3
     },
     {
-     "olive": 4,
-     "pepperoni": 5
+     "patty": 4,
+     "lettuce": 5
     }
    ],
    "seed": 610763,
@@ -1160,30 +1160,30 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 18,
    "orders": [
     {
-     "mushroom": 5,
-     "cheese": 4
+     "bun": 5,
+     "onion": 4
     },
     {
-     "basil": 3,
-     "cheese": 5
+     "cheddar": 3,
+     "onion": 5
     },
     {
-     "olive": 3
+     "patty": 3
     },
     {
-     "basil": 4
+     "cheddar": 4
     },
     {
-     "cheese": 5
+     "onion": 5
     }
    ],
    "seed": 618682,
@@ -1222,32 +1222,32 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 24,
    "orders": [
     {
-     "mushroom": 5,
-     "basil": 4
+     "bun": 5,
+     "cheddar": 4
     },
     {
-     "pepperoni": 5
+     "lettuce": 5
     },
     {
-     "basil": 4,
-     "olive": 5
+     "cheddar": 4,
+     "patty": 5
     },
     {
-     "pepperoni": 3,
-     "cheese": 5
+     "lettuce": 3,
+     "onion": 5
     },
     {
-     "pepperoni": 4,
-     "olive": 5
+     "lettuce": 4,
+     "patty": 5
     }
    ],
    "seed": 626601,
@@ -1292,29 +1292,29 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion"
    ],
    "moves": 14,
    "orders": [
     {
-     "basil": 4
+     "cheddar": 4
     },
     {
-     "cheese": 3
+     "onion": 3
     },
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "mushroom": 4,
-     "basil": 3
+     "bun": 4,
+     "cheddar": 3
     },
     {
-     "mushroom": 4
+     "bun": 4
     }
    ],
    "seed": 634520,
@@ -1347,31 +1347,31 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 16,
    "orders": [
     {
-     "tomato": 6
+     "pickle": 6
     },
     {
-     "basil": 6,
-     "olive": 6
+     "cheddar": 6,
+     "patty": 6
     },
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "tomato": 3,
-     "olive": 4
+     "pickle": 3,
+     "patty": 4
     },
     {
-     "olive": 4
+     "patty": 4
     }
    ],
    "seed": 642439,
@@ -1390,32 +1390,32 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 20,
    "orders": [
     {
-     "cheese": 5,
-     "tomato": 4
+     "onion": 5,
+     "pickle": 4
     },
     {
-     "mushroom": 3
+     "bun": 3
     },
     {
-     "tomato": 4,
-     "basil": 6
+     "pickle": 4,
+     "cheddar": 6
     },
     {
-     "tomato": 6
+     "pickle": 6
     },
     {
-     "tomato": 6,
-     "mushroom": 6
+     "pickle": 6,
+     "bun": 6
     }
    ],
    "seed": 650358,
@@ -1451,33 +1451,33 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 21,
    "orders": [
     {
-     "cheese": 3,
-     "mushroom": 3
+     "onion": 3,
+     "bun": 3
     },
     {
-     "basil": 4,
-     "mushroom": 5
+     "cheddar": 4,
+     "bun": 5
     },
     {
-     "basil": 5,
-     "olive": 5
+     "cheddar": 5,
+     "patty": 5
     },
     {
-     "mushroom": 6
+     "bun": 6
     },
     {
-     "olive": 4,
-     "cheese": 6
+     "patty": 4,
+     "onion": 6
     }
    ],
    "seed": 658277,
@@ -1513,30 +1513,30 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 15,
    "orders": [
     {
-     "cheese": 6
+     "onion": 6
     },
     {
-     "tomato": 3
+     "pickle": 3
     },
     {
-     "tomato": 3
+     "pickle": 3
     },
     {
-     "mushroom": 4,
-     "olive": 6
+     "bun": 4,
+     "patty": 6
     },
     {
-     "basil": 4
+     "cheddar": 4
     }
    ],
    "seed": 666196,
@@ -1572,34 +1572,34 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 23,
    "orders": [
     {
-     "pepperoni": 5,
-     "olive": 5
+     "lettuce": 5,
+     "patty": 5
     },
     {
-     "cheese": 4,
-     "basil": 4
+     "onion": 4,
+     "cheddar": 4
     },
     {
-     "mushroom": 5,
-     "basil": 5
+     "bun": 5,
+     "cheddar": 5
     },
     {
-     "mushroom": 3,
-     "cheese": 6
+     "bun": 3,
+     "onion": 6
     },
     {
-     "basil": 4,
-     "olive": 6
+     "cheddar": 4,
+     "patty": 6
     }
    ],
    "seed": 674115,
@@ -1635,30 +1635,30 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 12,
    "orders": [
     {
-     "mushroom": 5
+     "bun": 5
     },
     {
-     "olive": 6
+     "patty": 6
     },
     {
-     "mushroom": 3
+     "bun": 3
     },
     {
-     "mushroom": 4,
-     "basil": 3
+     "bun": 4,
+     "cheddar": 3
     },
     {
-     "mushroom": 3
+     "bun": 3
     }
    ],
    "seed": 682034,
@@ -1680,31 +1680,31 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 15,
    "orders": [
     {
-     "mushroom": 5,
-     "basil": 3
+     "bun": 5,
+     "cheddar": 3
     },
     {
-     "olive": 6,
-     "tomato": 4
+     "patty": 6,
+     "pickle": 4
     },
     {
-     "cheese": 5
+     "onion": 5
     },
     {
-     "cheese": 4
+     "onion": 4
     },
     {
-     "olive": 4
+     "patty": 4
     }
    ],
    "seed": 689953,
@@ -1726,32 +1726,32 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 17,
    "orders": [
     {
-     "pepperoni": 4,
-     "cheese": 6
+     "lettuce": 4,
+     "onion": 6
     },
     {
-     "basil": 6
+     "cheddar": 6
     },
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "mushroom": 5,
-     "pepperoni": 6
+     "bun": 5,
+     "lettuce": 6
     },
     {
-     "basil": 3,
-     "pepperoni": 3
+     "cheddar": 3,
+     "lettuce": 3
     }
    ],
    "seed": 697872,
@@ -1766,7 +1766,7 @@
     4
    ],
    "frozenOven": {
-    "ingredient": "mushroom",
+    "ingredient": "bun",
     "count": 4
    }
   },
@@ -1777,29 +1777,29 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 11,
    "orders": [
     {
-     "mushroom": 6
+     "bun": 6
     },
     {
-     "tomato": 3
+     "pickle": 3
     },
     {
-     "basil": 4
+     "cheddar": 4
     },
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "tomato": 3
+     "pickle": 3
     }
    ],
    "seed": 705791,
@@ -1814,7 +1814,7 @@
     4
    ],
    "frozenOven": {
-    "ingredient": "pepperoni",
+    "ingredient": "lettuce",
     "count": 4
    }
   },
@@ -1825,30 +1825,30 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 15,
    "orders": [
     {
-     "basil": 5
+     "cheddar": 5
     },
     {
-     "mushroom": 3
+     "bun": 3
     },
     {
-     "tomato": 6
+     "pickle": 6
     },
     {
-     "basil": 6,
-     "pepperoni": 4
+     "cheddar": 6,
+     "lettuce": 4
     },
     {
-     "basil": 6
+     "cheddar": 6
     }
    ],
    "seed": 713710,
@@ -1863,7 +1863,7 @@
     4
    ],
    "frozenOven": {
-    "ingredient": "tomato",
+    "ingredient": "pickle",
     "count": 4
    }
   },
@@ -1874,32 +1874,32 @@
    "courier": "vip",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 17,
    "orders": [
     {
-     "mushroom": 3,
-     "olive": 4
+     "bun": 3,
+     "patty": 4
     },
     {
-     "basil": 3,
-     "olive": 6
+     "cheddar": 3,
+     "patty": 6
     },
     {
-     "basil": 3
+     "cheddar": 3
     },
     {
-     "pepperoni": 4,
-     "basil": 3
+     "lettuce": 4,
+     "cheddar": 3
     },
     {
-     "mushroom": 3
+     "bun": 3
     }
    ],
    "seed": 721629,
@@ -1919,30 +1919,30 @@
    "courier": "vip",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 15,
    "orders": [
     {
-     "mushroom": 3
+     "bun": 3
     },
     {
-     "tomato": 6,
-     "olive": 3
+     "pickle": 6,
+     "patty": 3
     },
     {
-     "mushroom": 5
+     "bun": 5
     },
     {
-     "pepperoni": 5
+     "lettuce": 5
     },
     {
-     "pepperoni": 6
+     "lettuce": 6
     }
    ],
    "seed": 729548,
@@ -1973,30 +1973,30 @@
    "courier": "vip",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 19,
    "orders": [
     {
-     "olive": 6
+     "patty": 6
     },
     {
-     "tomato": 5
+     "pickle": 5
     },
     {
-     "tomato": 4
+     "pickle": 4
     },
     {
-     "tomato": 6
+     "pickle": 6
     },
     {
-     "mushroom": 5,
-     "pepperoni": 4
+     "bun": 5,
+     "lettuce": 4
     }
    ],
    "seed": 737467,
@@ -2028,31 +2028,31 @@
    "courier": "vip",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 16,
    "orders": [
     {
-     "cheese": 3
+     "onion": 3
     },
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "basil": 6
+     "cheddar": 6
     },
     {
-     "mushroom": 5,
-     "basil": 4
+     "bun": 5,
+     "cheddar": 4
     },
     {
-     "basil": 4,
-     "mushroom": 4
+     "cheddar": 4,
+     "bun": 4
     }
    ],
    "seed": 745386,
@@ -2083,33 +2083,33 @@
    "courier": "vip",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 22,
    "orders": [
     {
-     "pepperoni": 3
+     "lettuce": 3
     },
     {
-     "mushroom": 4,
-     "tomato": 4
+     "bun": 4,
+     "pickle": 4
     },
     {
-     "olive": 6,
-     "mushroom": 4
+     "patty": 6,
+     "bun": 4
     },
     {
-     "pepperoni": 3,
-     "cheese": 5
+     "lettuce": 3,
+     "onion": 5
     },
     {
-     "basil": 6,
-     "mushroom": 3
+     "cheddar": 6,
+     "bun": 3
     }
    ],
    "seed": 753305,
@@ -2141,31 +2141,31 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 17,
    "orders": [
     {
-     "olive": 4,
-     "basil": 5
+     "patty": 4,
+     "cheddar": 5
     },
     {
-     "olive": 5,
-     "tomato": 3
+     "patty": 5,
+     "pickle": 3
     },
     {
-     "basil": 4
+     "cheddar": 4
     },
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "pepperoni": 3
+     "lettuce": 3
     }
    ],
    "seed": 761224,
@@ -2219,32 +2219,32 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 19,
    "orders": [
     {
-     "basil": 6,
-     "tomato": 5
+     "cheddar": 6,
+     "pickle": 5
     },
     {
-     "tomato": 5
+     "pickle": 5
     },
     {
-     "olive": 3,
-     "basil": 6
+     "patty": 3,
+     "cheddar": 6
     },
     {
-     "pepperoni": 3,
-     "tomato": 3
+     "lettuce": 3,
+     "pickle": 3
     },
     {
-     "olive": 3
+     "patty": 3
     }
    ],
    "seed": 769143,
@@ -2292,31 +2292,31 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 18,
    "orders": [
     {
-     "mushroom": 3,
-     "basil": 3
+     "bun": 3,
+     "cheddar": 3
     },
     {
-     "mushroom": 3
+     "bun": 3
     },
     {
-     "tomato": 5,
-     "basil": 4
+     "pickle": 5,
+     "cheddar": 4
     },
     {
-     "mushroom": 5
+     "bun": 5
     },
     {
-     "basil": 5
+     "cheddar": 5
     }
    ],
    "seed": 777062,
@@ -2375,32 +2375,32 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 19,
    "orders": [
     {
-     "olive": 4,
-     "mushroom": 3
+     "patty": 4,
+     "bun": 3
     },
     {
-     "olive": 4,
-     "mushroom": 3
+     "patty": 4,
+     "bun": 3
     },
     {
-     "cheese": 6,
-     "basil": 3
+     "onion": 6,
+     "cheddar": 3
     },
     {
-     "basil": 4
+     "cheddar": 4
     },
     {
-     "basil": 6
+     "cheddar": 6
     }
    ],
    "seed": 784981,
@@ -2453,34 +2453,34 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "bun",
+    "patty",
+    "lettuce",
+    "cheddar",
+    "onion",
+    "pickle"
    ],
    "moves": 25,
    "orders": [
     {
-     "pepperoni": 4
+     "lettuce": 4
     },
     {
-     "basil": 6,
-     "olive": 4
+     "cheddar": 6,
+     "patty": 4
     },
     {
-     "mushroom": 3
+     "bun": 3
     },
     {
-     "tomato": 3
+     "pickle": 3
     },
     {
-     "olive": 4
+     "patty": 4
     },
     {
-     "pepperoni": 6,
-     "mushroom": 6
+     "lettuce": 6,
+     "bun": 6
     }
    ],
    "seed": 792900,

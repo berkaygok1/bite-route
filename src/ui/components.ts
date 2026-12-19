@@ -3,13 +3,13 @@ import { audio, haptic } from '../systems/AudioManager';
 import { upper } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 
-export const FONT = '"Lilita One", "Fredoka", Arial Black, sans-serif';
-export const NUMFONT = '"Fredoka", "Lilita One", sans-serif';
+export const FONT = '"Baloo 2", "Fredoka", Arial Black, sans-serif';
+export const NUMFONT = '"Baloo 2", "Fredoka", sans-serif';
 export const NAVY = '#06204B';
 
 export function label(scene: Phaser.Scene, x: number, y: number, text: string, size = 64, color = '#FFF8E6', opts: { stroke?: string; font?: string; shadow?: boolean; wrap?: number; align?: string } = {}) {
   const t = scene.add.text(x, y, text, {
-    fontFamily: opts.font ?? FONT, fontSize: `${size}px`, color, align: (opts.align as any) ?? 'center',
+    fontFamily: opts.font ?? FONT, fontSize: `${size}px`, fontStyle: '800', color, align: (opts.align as any) ?? 'center',
     stroke: opts.stroke ?? NAVY, strokeThickness: opts.stroke === 'none' ? 0 : Math.max(4, size * 0.14),
     wordWrap: opts.wrap ? { width: opts.wrap, useAdvancedWrap: true } : undefined,
   }).setOrigin(0.5);
@@ -84,11 +84,8 @@ export class Button extends Phaser.GameObjects.Container {
     scene.add.existing(this);
     pressFx(scene, this, () => this.enabled && onClick());
     if (opts.primary && !save().data.settings.reducedFx) {
-      scene.tweens.add({ targets: this, scaleX: 1.03, scaleY: 1.03, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      const shine = scene.add.image(-w / 2, -h * 0.1, 'shine').setAlpha(0.5).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(w * 0.12, h * 0.7).setAngle(18);
-      this.add(shine);
-      scene.tweens.add({ targets: shine, x: w / 2 - 40, duration: 900, repeat: -1, repeatDelay: 2600, ease: 'Sine.inOut', onRepeat: () => (shine.x = -w / 2 + 40) });
-      shine.x = -w / 2 + 40;
+      // calm emphasis only: a slow, barely visible breath (no sweeping shine)
+      scene.tweens.add({ targets: this, scaleX: 1.015, scaleY: 1.015, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     }
   }
   setLabel(s: string) { this.text.setText(upper(s)); return this; }

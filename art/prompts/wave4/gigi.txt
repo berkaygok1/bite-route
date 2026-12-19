@@ -1,0 +1,8 @@
+Use your image generation tool. Create FIVE brand-new images of Gigi, the main character: a small chubby WHITE cat with big glossy YELLOW (golden-amber) eyes, pink nose and inner ears, rosy cheeks, wearing a red delivery helmet with a white star and small white feather wings, and a red scarf; same chubby proportions as couriers/miso.png, in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/ and couriers/ in this folder. Gigi must look identical in all five.
+Characters: full body, centered, fully visible, TRANSPARENT background, no ground, no shadow, no text. Portrait 2:3 except the vehicle (landscape 3:2, facing right).
+1. couriers/gigi.png - standing, smiling, one paw waving hello
+2. couriers/gigi_happy.png - celebrating, both paws raised, eyes closed with joy
+3. couriers/gigi_sad.png - sad, ears down, a small tear
+4. couriers/gigi_vehicle.png - riding a mint-green retro scooter with a red delivery box on the back
+5. brand/app_icon_gigi.png - square 1:1 app icon, NOT transparent: Gigi's head with helmet, happy, on a royal-blue radial background with a small slice of pizza, rounded composition that survives circle cropping
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

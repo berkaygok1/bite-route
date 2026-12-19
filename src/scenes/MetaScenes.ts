@@ -18,6 +18,7 @@ type Spot = { x: number; y: number; h?: number; w?: number; origin?: number };
 
 export class RestaurantScene extends BaseScene {
   constructor() { super('Restaurant'); }
+  preload() { this.loadLazy(PROP_TASKS.flatMap((k) => [0, 1, 2].map((i) => `prop_${k}_${i}`))); }
   private stage() {
     const done = save().data.renovation.done;
     if (['clean', 'walls', 'door', 'windows', 'awning'].every((x) => done.includes(x))) return 2;
@@ -174,26 +175,24 @@ export class CouriersScene extends BaseScene {
     let p = this.P(278, 545);
     banner(this, p.x, p.y, this.S(480), t('couriers'), this.S(40));
     const d = save().data;
-    const xs = [75, 183, 286, 388, 491];
-    COURIERS.filter((c) => c.id !== 'vip').forEach((c, i) => {
-      const q = this.P(xs[i], 701);
-      const card = this.add.container(q.x, q.y);
-      card.add(nine(this, 0, 0, 'btn_sq_ivory', this.S(100), this.S(148), 40));
-      const im = this.add.image(0, this.S(4), c.portrait);
-      im.setScale(Math.min(this.S(86) / im.width, this.S(124) / im.height));
-      card.add(im);
+    // one row of cards sized to the screen width (6 couriers; VIP is an event courier)
+    const list = COURIERS.filter((c) => c.id !== 'vip');
+    const slot = (this.W - 40) / list.length, cw = slot - 10, ch = cw * 1.45, cy = this.P(0, 701).y;
+    list.forEach((c, i) => {
+      const card = this.add.container(20 + slot * (i + 0.5), cy);
       const unlocked = d.couriers.unlocked.includes(c.id);
+      if (d.couriers.selected === c.id) card.add(this.add.image(0, 0, 'tile_glow').setDisplaySize(cw * 1.14, ch * 1.1));
+      card.add(nine(this, 0, 0, 'btn_sq_ivory', cw, ch, 40));
+      const im = this.add.image(0, 2, c.portrait);
+      im.setScale(Math.min((cw * 0.86) / im.width, (ch * 0.84) / im.height));
+      card.add(im);
       if (!unlocked) {
         im.setTint(0x555a66);
-        card.add(this.add.image(0, -this.S(10), 'lock_small').setScale(this.S(0.5)));
-        card.add(label(this, 0, this.S(50), `${t('level')} ${c.unlock}`, this.S(15), '#FFFFFF'));
+        card.add(fit(this.add.image(0, -ch * 0.08, 'lock_small'), cw * 0.4));
+        card.add(label(this, 0, ch * 0.34, `${t('level')} ${c.unlock}`, cw * 0.15, '#FFFFFF'));
       }
-      if (d.couriers.selected === c.id) {
-        const g = this.add.image(0, 0, 'tile_glow').setDisplaySize(this.S(112), this.S(160));
-        card.addAt(g, 0);
-        card.add(this.add.image(this.S(38), -this.S(60), 'check').setScale(this.S(0.3)));
-      }
-      card.setSize(this.S(100), this.S(148));
+      if (d.couriers.selected === c.id) card.add(fit(this.add.image(cw * 0.36, -ch * 0.4, 'check'), cw * 0.32));
+      card.setSize(cw, ch);
       pressFx(this, card, () => this.details(c.id));
     });
     p = this.P(278, 857);
@@ -223,6 +222,7 @@ export class CouriersScene extends BaseScene {
 // ===================================================================== 23 Booster shop
 export class ShopScene extends BaseScene {
   constructor() { super('Shop'); }
+  preload() { this.loadLazy(PACKS.map((p) => p.icon)); }
   create(data: { back?: string; levelId?: number; tab?: 'boosters' | 'packs' } = {}) {
     const tab = data.tab ?? 'boosters';
     this.bg('bg_shop');
@@ -239,36 +239,36 @@ export class ShopScene extends BaseScene {
     const pw = this.S(500), ph = this.S(470);
     const panel = this.add.container(p.x, p.y);
     panel.add(nine(this, 0, 0, 'panel_ivory', pw, ph, 60));
+    // one card style for everything sold here: icon, name, amount, price button
+    const card = (x: number, y: number, w: number, h: number, icon: string, title: string, amount: string, price: string, color: string, priceIcon: string | undefined, onBuy: () => void) => {
+      const c = this.add.container(x, y);
+      c.add(nine(this, 0, 0, 'btn_sq_ivory', w, h, 40));
+      c.add(fit(this.add.image(0, -h * 0.2, icon), Math.min(w, h) * 0.46));
+      c.add(ink(this, 0, h * 0.07, title, Math.round(h * 0.085)));
+      const amt = ink(this, 0, h * 0.18, amount, Math.round(h * 0.075), '#B75C05');
+      c.add(amt);
+      c.add(new Button(this, 0, h * 0.34, w * 0.82, h * 0.2, price, color, onBuy, { size: Math.round(h * 0.075), icon: priceIcon }));
+      panel.add(c);
+      return amt;
+    };
     if (tab === 'boosters') {
       const ids: BoosterId[] = ['cutter', 'magnet', 'mixer', 'oven'];
+      const cw = (pw - this.S(48)) / 2, chh = (ph - this.S(48)) / 2;
       ids.forEach((id, i) => {
-        const y = -ph / 2 + this.S(62) + i * this.S(112);
-        const row = this.add.container(0, y);
-        row.add(nine(this, 0, 0, 'btn_sq_ivory', pw - this.S(30), this.S(104), 46));
-        const ic = this.add.image(-pw / 2 + this.S(75), -4, `booster_${id}`); ic.setScale(this.S(86) / Math.max(ic.width, ic.height));
-        const own = ink(this, -pw / 2 + this.S(118), this.S(28), `x${save().data.boosters[id]}`, this.S(22), '#B75C05');
-        row.add([ic, own, ink(this, -this.S(20), -this.S(18), t(`booster_${id}`), this.S(26)).setOrigin(0.5, 0.5)]);
-        const btn = new Button(this, pw / 2 - this.S(105), this.S(14), this.S(170), this.S(64), String(ECONOMY.boosterPrices[id]), 'green', () => {
-          if (save().buyBooster(id)) { own.setText(`x${save().data.boosters[id]}`); this.burst(btn.x + p.x, y + p.y, 0xffe680, 10, 90); audio.play('coin'); }
+        const x = (i % 2 - 0.5) * (cw + this.S(12)), y = (Math.floor(i / 2) - 0.5) * (chh + this.S(12));
+        const amt = card(x, y, cw, chh, `booster_${id}`, t(`booster_${id}`), `x${save().data.boosters[id]}`, String(ECONOMY.boosterPrices[id]), 'green', 'coin', () => {
+          if (save().buyBooster(id)) { amt.setText(`x${save().data.boosters[id]}`); this.burst(p.x + x, p.y + y, 0xffe680, 10, 90); audio.play('coin'); }
           else this.toast(t('not_enough_coins'), '#FF8A7C');
-        }, { size: this.S(28), icon: 'coin' });
-        row.add(btn);
-        panel.add(row);
+        });
       });
     } else {
-      // coin & gem packs (3 x 2 grid); real-money purchase is disabled for now (IAP_ENABLED)
+      // coin & gem packs (3 x 2); real-money purchase stays disabled until store billing exists (IAP_ENABLED)
+      const cw = (pw - this.S(56)) / 3, chh = (ph - this.S(80)) / 2;
       PACKS.forEach((pk, i) => {
-        const cx = (i % 3 - 1) * this.S(158), cy = -ph / 2 + this.S(118) + Math.floor(i / 3) * this.S(218);
-        const card = this.add.container(cx, cy);
-        card.add(nine(this, 0, 0, 'btn_sq_ivory', this.S(148), this.S(206), 40));
-        card.add(fit(this.add.image(0, -this.S(42), pk.icon), this.S(96)));
-        const amount = pk.coins ? pk.coins : pk.gems!;
-        const cur = fit(this.add.image(-this.S(30), this.S(24), pk.coins ? 'coin' : 'gem'), this.S(26));
-        card.add([cur, ink(this, this.S(14), this.S(24), String(amount), this.S(24))]);
-        card.add(new Button(this, 0, this.S(70), this.S(128), this.S(50), pk.price, IAP_ENABLED ? 'green' : 'gray', () => this.toast(t('coming_soon')), { size: this.S(18) }));
-        panel.add(card);
+        const x = (i % 3 - 1) * (cw + this.S(10)), y = (Math.floor(i / 3) - 0.5) * (chh + this.S(10)) - this.S(12);
+        card(x, y, cw, chh, pk.icon, pk.coins ? t('coins') : t('gems'), String(pk.coins ?? pk.gems), pk.price, IAP_ENABLED ? 'green' : 'gray', undefined, () => this.toast(t('coming_soon')));
       });
-      panel.add(ink(this, 0, ph / 2 - this.S(26), t('iap_soon'), this.S(18), '#B75C05'));
+      panel.add(ink(this, 0, ph / 2 - this.S(24), t('iap_soon'), this.S(18), '#B75C05'));
     }
     this.backButton(() => this.go(data.back ?? 'Home', data.levelId ? { levelId: data.levelId } : undefined));
   }
@@ -380,7 +380,7 @@ export class WorldTourScene extends BaseScene {
     banner(this, p.x, p.y, this.S(500), t('world_tour'), this.S(42));
     p = this.P(278, 855);
     new Button(this, p.x, p.y, this.S(460), this.S(112), t('country_italy'), 'green', () => this.go('LevelMap', { country: 'italy' }), { primary: true, size: this.S(50) });
-    this.backButton().setY(Math.max(this.safeTop + 230, this.P(0, 350).y));
+    this.backButton(); // top-left like every other screen
     const others = COUNTRIES.filter((x) => x.id !== 'italy');
     others.forEach((x, i) => {
       const bx = 110 + i * ((this.W - 220) / (others.length - 1));

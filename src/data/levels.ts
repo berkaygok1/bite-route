@@ -8,7 +8,7 @@ import chapter5 from './levels/chapter5.json';
 import chapter6 from './levels/chapter6.json';
 
 /** all 300 levels, 50 per country (Italy, USA, Japan, Türkiye, Mexico, France) */
-export const LEVELS = [chapter1, chapter2, chapter3, chapter4, chapter5, chapter6].flatMap((c) => c.levels) as unknown as LevelData[];
+export const LEVELS = ([chapter1, chapter2, chapter3, chapter4, chapter5, chapter6] as unknown as { levels: LevelData[] }[]).flatMap((c) => c.levels);
 export const LAST_PLAYABLE = LEVELS.length;
 
 export const getLevel = (id: number): LevelData => LEVELS[Math.min(Math.max(id, 1), LEVELS.length) - 1];

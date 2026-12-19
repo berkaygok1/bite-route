@@ -1,5 +1,6 @@
-import lilitaLatin from '@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2?url';
-import lilitaExt from '@fontsource/lilita-one/files/lilita-one-latin-ext-400-normal.woff2?url';
+// Baloo 2 ExtraBold: chunky rounded display face WITH Turkish capitals (Lilita One has no Ğ/İ/Ş glyphs)
+import balooLatin from '@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2?url';
+import balooExt from '@fontsource/baloo-2/files/baloo-2-latin-ext-800-normal.woff2?url';
 import fredoka600 from '@fontsource/fredoka/files/fredoka-latin-600-normal.woff2?url';
 import fredoka600Ext from '@fontsource/fredoka/files/fredoka-latin-ext-600-normal.woff2?url';
 import fredoka700 from '@fontsource/fredoka/files/fredoka-latin-700-normal.woff2?url';
@@ -15,8 +16,8 @@ const EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-
  */
 export async function loadFonts() {
   const faces = [
-    new FontFace('Lilita One', `url(${lilitaLatin}) format('woff2')`, { unicodeRange: LATIN }),
-    new FontFace('Lilita One', `url(${lilitaExt}) format('woff2')`, { unicodeRange: EXT }),
+    new FontFace('Baloo 2', `url(${balooLatin}) format('woff2')`, { weight: '800', unicodeRange: LATIN }),
+    new FontFace('Baloo 2', `url(${balooExt}) format('woff2')`, { weight: '800', unicodeRange: EXT }),
     new FontFace('Fredoka', `url(${fredoka600}) format('woff2')`, { weight: '600', unicodeRange: LATIN }),
     new FontFace('Fredoka', `url(${fredoka600Ext}) format('woff2')`, { weight: '600', unicodeRange: EXT }),
     new FontFace('Fredoka', `url(${fredoka700}) format('woff2')`, { weight: '700', unicodeRange: LATIN }),

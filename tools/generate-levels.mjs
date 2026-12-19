@@ -90,12 +90,25 @@ console.log('wrote', levels.length, 'levels ->', out);
 
 // chapters 2-6: same 50-level structure per country (no tutorials), new seeds, slightly tighter move budgets
 const COUNTRIES = ['usa', 'japan', 'turkey', 'mexico', 'france'];
+// same slot order as src/data/gameData.ts COUNTRY_INGREDIENTS (italy pizza set -> country set)
+const ITALY = ['mushroom', 'olive', 'pepperoni', 'basil', 'cheese', 'tomato'];
+const SETS = {
+  usa: ['bun', 'patty', 'lettuce', 'cheddar', 'onion', 'pickle'],
+  japan: ['rice', 'salmon', 'tuna', 'nori', 'cucumber', 'shrimp'],
+  turkey: ['lavash', 'doner', 'parsley', 'green_pepper', 'lemon', 'tomato'],
+  mexico: ['tortilla', 'beans', 'chicken', 'avocado', 'chili', 'corn'],
+  france: ['crepe', 'strawberry', 'chocolate', 'banana', 'cream', 'blueberry'],
+};
 COUNTRIES.forEach((country, ci) => {
   const ch = ci + 2;
   const tight = 1 - 0.012 * (ci + 1);
   const list = levels.map((l) => {
     const id = l.id + 50 * (ch - 1);
     const { tutorial, layout, ...rest } = l;
+    const swap = (k) => SETS[country][ITALY.indexOf(k)] ?? k;
+    rest.ingredients = rest.ingredients.map(swap);
+    rest.orders = rest.orders.map((o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [swap(k), v])));
+    if (rest.frozenOven) rest.frozenOven = { ...rest.frozenOven, ingredient: swap(rest.frozenOven.ingredient) };
     const lv = { ...rest, id, country, seed: 1000 + id * 7919, moves: Math.max(8, Math.round(l.moves * tight)), coins: l.coins + 10 * (ci + 1), difficulty: Math.min(10, l.difficulty + ci + 1) };
     return lv;
   });

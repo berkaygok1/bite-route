@@ -185,5 +185,16 @@
  "reset": "SIFIRLA",
  "restaurant": "RESTORAN",
  "packs": "PAKETLER",
- "iap_soon": "Satın alma yakında açılacak"
+ "iap_soon": "Satın alma yakında açılacak",
+ "loading": "Yükleniyor…",
+ "ability_gigi": "Bite Route'un yıldız kuryesi",
+ "dish_n": "{n} {dish}",
+ "dish_italy": "PİZZA",
+ "dish_usa": "BURGER",
+ "dish_japan": "SUŞİ",
+ "dish_turkey": "LAHMACUN",
+ "dish_mexico": "BURRİTO",
+ "dish_france": "KREP",
+ "coins": "ALTIN",
+ "gems": "ELMAS"
 }

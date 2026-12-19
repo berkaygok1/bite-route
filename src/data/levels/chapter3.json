@@ -9,15 +9,15 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori"
    ],
    "moves": 15,
    "orders": [
     {
-     "mushroom": 3
+     "rice": 3
     }
    ],
    "seed": 800819,
@@ -32,19 +32,19 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "olive",
-    "cheese",
-    "pepperoni",
-    "basil",
-    "mushroom"
+    "salmon",
+    "cucumber",
+    "tuna",
+    "nori",
+    "rice"
    ],
    "moves": 9,
    "orders": [
     {
-     "olive": 3
+     "salmon": 3
     },
     {
-     "cheese": 3
+     "cucumber": 3
     }
    ],
    "seed": 808738,
@@ -59,18 +59,18 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori"
    ],
    "moves": 8,
    "orders": [
     {
-     "mushroom": 4
+     "rice": 4
     },
     {
-     "mushroom": 4
+     "rice": 4
     }
    ],
    "seed": 816657,
@@ -85,19 +85,19 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 8,
    "orders": [
     {
-     "basil": 4
+     "nori": 4
     },
     {
-     "cheese": 4
+     "cucumber": 4
     }
    ],
    "seed": 824576,
@@ -112,22 +112,22 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 9,
    "orders": [
     {
-     "olive": 3
+     "salmon": 3
     },
     {
-     "pepperoni": 3
+     "tuna": 3
     },
     {
-     "mushroom": 4
+     "rice": 4
     }
    ],
    "seed": 832495,
@@ -142,23 +142,23 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 10,
    "orders": [
     {
-     "basil": 3,
-     "mushroom": 4
+     "nori": 3,
+     "rice": 4
     },
     {
-     "mushroom": 3
+     "rice": 3
     },
     {
-     "cheese": 4
+     "cucumber": 4
     }
    ],
    "seed": 840414,
@@ -177,23 +177,23 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 10,
    "orders": [
     {
-     "basil": 4
+     "nori": 4
     },
     {
-     "basil": 3
+     "nori": 3
     },
     {
-     "mushroom": 4,
-     "basil": 4
+     "rice": 4,
+     "nori": 4
     }
    ],
    "seed": 848333,
@@ -212,24 +212,24 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 12,
    "orders": [
     {
-     "pepperoni": 3,
-     "basil": 3
+     "tuna": 3,
+     "nori": 3
     },
     {
-     "mushroom": 4,
-     "olive": 3
+     "rice": 4,
+     "salmon": 3
     },
     {
-     "pepperoni": 4
+     "tuna": 4
     }
    ],
    "seed": 856252,
@@ -248,24 +248,24 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 13,
    "orders": [
     {
-     "mushroom": 4,
-     "olive": 4
+     "rice": 4,
+     "salmon": 4
     },
     {
-     "pepperoni": 4,
-     "mushroom": 4
+     "tuna": 4,
+     "rice": 4
     },
     {
-     "mushroom": 3
+     "rice": 3
     }
    ],
    "seed": 864171,
@@ -284,27 +284,27 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 14,
    "orders": [
     {
-     "pepperoni": 4
+     "tuna": 4
     },
     {
-     "mushroom": 4,
-     "olive": 3
+     "rice": 4,
+     "salmon": 3
     },
     {
-     "cheese": 4,
-     "basil": 4
+     "cucumber": 4,
+     "nori": 4
     },
     {
-     "basil": 3
+     "nori": 3
     }
    ],
    "seed": 872090,
@@ -323,17 +323,17 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 14,
    "orders": [
     {
-     "mushroom": 5,
-     "cheese": 4
+     "rice": 5,
+     "cucumber": 4
     }
    ],
    "seed": 880009,
@@ -352,23 +352,23 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 11,
    "orders": [
     {
-     "cheese": 5
+     "cucumber": 5
     },
     {
-     "basil": 3,
-     "mushroom": 4
+     "nori": 3,
+     "rice": 4
     },
     {
-     "olive": 3
+     "salmon": 3
     }
    ],
    "seed": 887928,
@@ -399,24 +399,24 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 15,
    "orders": [
     {
-     "pepperoni": 5,
-     "basil": 3
+     "tuna": 5,
+     "nori": 3
     },
     {
-     "cheese": 5,
-     "basil": 3
+     "cucumber": 5,
+     "nori": 3
     },
     {
-     "cheese": 5
+     "cucumber": 5
     }
    ],
    "seed": 895847,
@@ -452,25 +452,25 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 17,
    "orders": [
     {
-     "basil": 3,
-     "pepperoni": 5
+     "nori": 3,
+     "tuna": 5
     },
     {
-     "mushroom": 3,
-     "pepperoni": 4
+     "rice": 3,
+     "tuna": 4
     },
     {
-     "olive": 5,
-     "mushroom": 5
+     "salmon": 5,
+     "rice": 5
     }
    ],
    "seed": 903766,
@@ -511,27 +511,27 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 14,
    "orders": [
     {
-     "pepperoni": 3
+     "tuna": 3
     },
     {
-     "cheese": 4
+     "cucumber": 4
     },
     {
-     "mushroom": 4,
-     "olive": 4
+     "rice": 4,
+     "salmon": 4
     },
     {
-     "cheese": 3,
-     "mushroom": 3
+     "cucumber": 3,
+     "rice": 3
     }
    ],
    "seed": 911685,
@@ -562,17 +562,17 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 17,
    "orders": [
     {
-     "tomato": 6,
-     "olive": 4
+     "shrimp": 6,
+     "salmon": 4
     }
    ],
    "seed": 919604,
@@ -591,27 +591,27 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 17,
    "orders": [
     {
-     "mushroom": 4
+     "rice": 4
     },
     {
-     "basil": 5,
-     "pepperoni": 3
+     "nori": 5,
+     "tuna": 3
     },
     {
-     "mushroom": 5
+     "rice": 5
     },
     {
-     "cheese": 4,
-     "mushroom": 5
+     "cucumber": 4,
+     "rice": 5
     }
    ],
    "seed": 927523,
@@ -643,26 +643,26 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 14,
    "orders": [
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "pepperoni": 5
+     "tuna": 5
     },
     {
-     "olive": 5,
-     "basil": 5
+     "salmon": 5,
+     "nori": 5
     },
     {
-     "mushroom": 3
+     "rice": 3
     }
    ],
    "seed": 935442,
@@ -689,26 +689,26 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 14,
    "orders": [
     {
-     "olive": 5
+     "salmon": 5
     },
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "basil": 3,
-     "mushroom": 5
+     "nori": 3,
+     "rice": 5
     },
     {
-     "pepperoni": 3
+     "tuna": 3
     }
    ],
    "seed": 943361,
@@ -740,31 +740,31 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 20,
    "orders": [
     {
-     "olive": 5
+     "salmon": 5
     },
     {
-     "basil": 3,
-     "mushroom": 3
+     "nori": 3,
+     "rice": 3
     },
     {
-     "basil": 5,
-     "mushroom": 5
+     "nori": 5,
+     "rice": 5
     },
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "mushroom": 4,
-     "olive": 5
+     "rice": 4,
+     "salmon": 5
     }
    ],
    "seed": 951280,
@@ -791,17 +791,17 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 16,
    "orders": [
     {
-     "mushroom": 5,
-     "basil": 5
+     "rice": 5,
+     "nori": 5
     }
    ],
    "seed": 959199,
@@ -820,25 +820,25 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 11,
    "orders": [
     {
-     "mushroom": 3
+     "rice": 3
     },
     {
-     "mushroom": 3
+     "rice": 3
     },
     {
-     "mushroom": 5
+     "rice": 5
     },
     {
-     "mushroom": 5
+     "rice": 5
     }
    ],
    "seed": 967118,
@@ -869,28 +869,28 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 19,
    "orders": [
     {
-     "pepperoni": 4
+     "tuna": 4
     },
     {
-     "basil": 5,
-     "mushroom": 4
+     "nori": 5,
+     "rice": 4
     },
     {
-     "cheese": 5,
-     "pepperoni": 4
+     "cucumber": 5,
+     "tuna": 4
     },
     {
-     "olive": 4,
-     "basil": 5
+     "salmon": 4,
+     "nori": 5
     }
    ],
    "seed": 975037,
@@ -926,25 +926,25 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 12,
    "orders": [
     {
-     "cheese": 5
+     "cucumber": 5
     },
     {
-     "mushroom": 4
+     "rice": 4
     },
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "pepperoni": 5
+     "tuna": 5
     }
    ],
    "seed": 982956,
@@ -975,28 +975,28 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 13,
    "orders": [
     {
-     "pepperoni": 4
+     "tuna": 4
     },
     {
-     "cheese": 3
+     "cucumber": 3
     },
     {
-     "mushroom": 4
+     "rice": 4
     },
     {
-     "basil": 5
+     "nori": 5
     },
     {
-     "cheese": 3
+     "cucumber": 3
     }
    ],
    "seed": 990875,
@@ -1032,32 +1032,32 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 22,
    "orders": [
     {
-     "pepperoni": 4,
-     "olive": 4
+     "tuna": 4,
+     "salmon": 4
     },
     {
-     "olive": 4,
-     "basil": 5
+     "salmon": 4,
+     "nori": 5
     },
     {
-     "mushroom": 5,
-     "olive": 4
+     "rice": 5,
+     "salmon": 4
     },
     {
-     "olive": 5
+     "salmon": 5
     },
     {
-     "olive": 4,
-     "basil": 3
+     "salmon": 4,
+     "nori": 3
     }
    ],
    "seed": 998794,
@@ -1102,32 +1102,32 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 20,
    "orders": [
     {
-     "basil": 4,
-     "olive": 4
+     "nori": 4,
+     "salmon": 4
     },
     {
-     "mushroom": 3,
-     "basil": 5
+     "rice": 3,
+     "nori": 5
     },
     {
-     "olive": 4,
-     "pepperoni": 4
+     "salmon": 4,
+     "tuna": 4
     },
     {
-     "mushroom": 3
+     "rice": 3
     },
     {
-     "olive": 4,
-     "pepperoni": 5
+     "salmon": 4,
+     "tuna": 5
     }
    ],
    "seed": 1006713,
@@ -1160,30 +1160,30 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 18,
    "orders": [
     {
-     "mushroom": 5,
-     "cheese": 4
+     "rice": 5,
+     "cucumber": 4
     },
     {
-     "basil": 3,
-     "cheese": 5
+     "nori": 3,
+     "cucumber": 5
     },
     {
-     "olive": 3
+     "salmon": 3
     },
     {
-     "basil": 4
+     "nori": 4
     },
     {
-     "cheese": 5
+     "cucumber": 5
     }
    ],
    "seed": 1014632,
@@ -1222,32 +1222,32 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 23,
    "orders": [
     {
-     "mushroom": 5,
-     "basil": 4
+     "rice": 5,
+     "nori": 4
     },
     {
-     "pepperoni": 5
+     "tuna": 5
     },
     {
-     "basil": 4,
-     "olive": 5
+     "nori": 4,
+     "salmon": 5
     },
     {
-     "pepperoni": 3,
-     "cheese": 5
+     "tuna": 3,
+     "cucumber": 5
     },
     {
-     "pepperoni": 4,
-     "olive": 5
+     "tuna": 4,
+     "salmon": 5
     }
    ],
    "seed": 1022551,
@@ -1292,29 +1292,29 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber"
    ],
    "moves": 14,
    "orders": [
     {
-     "basil": 4
+     "nori": 4
     },
     {
-     "cheese": 3
+     "cucumber": 3
     },
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "mushroom": 4,
-     "basil": 3
+     "rice": 4,
+     "nori": 3
     },
     {
-     "mushroom": 4
+     "rice": 4
     }
    ],
    "seed": 1030470,
@@ -1347,31 +1347,31 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 16,
    "orders": [
     {
-     "tomato": 6
+     "shrimp": 6
     },
     {
-     "basil": 6,
-     "olive": 6
+     "nori": 6,
+     "salmon": 6
     },
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "tomato": 3,
-     "olive": 4
+     "shrimp": 3,
+     "salmon": 4
     },
     {
-     "olive": 4
+     "salmon": 4
     }
    ],
    "seed": 1038389,
@@ -1390,32 +1390,32 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 20,
    "orders": [
     {
-     "cheese": 5,
-     "tomato": 4
+     "cucumber": 5,
+     "shrimp": 4
     },
     {
-     "mushroom": 3
+     "rice": 3
     },
     {
-     "tomato": 4,
-     "basil": 6
+     "shrimp": 4,
+     "nori": 6
     },
     {
-     "tomato": 6
+     "shrimp": 6
     },
     {
-     "tomato": 6,
-     "mushroom": 6
+     "shrimp": 6,
+     "rice": 6
     }
    ],
    "seed": 1046308,
@@ -1451,33 +1451,33 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 20,
    "orders": [
     {
-     "cheese": 3,
-     "mushroom": 3
+     "cucumber": 3,
+     "rice": 3
     },
     {
-     "basil": 4,
-     "mushroom": 5
+     "nori": 4,
+     "rice": 5
     },
     {
-     "basil": 5,
-     "olive": 5
+     "nori": 5,
+     "salmon": 5
     },
     {
-     "mushroom": 6
+     "rice": 6
     },
     {
-     "olive": 4,
-     "cheese": 6
+     "salmon": 4,
+     "cucumber": 6
     }
    ],
    "seed": 1054227,
@@ -1513,30 +1513,30 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 15,
    "orders": [
     {
-     "cheese": 6
+     "cucumber": 6
     },
     {
-     "tomato": 3
+     "shrimp": 3
     },
     {
-     "tomato": 3
+     "shrimp": 3
     },
     {
-     "mushroom": 4,
-     "olive": 6
+     "rice": 4,
+     "salmon": 6
     },
     {
-     "basil": 4
+     "nori": 4
     }
    ],
    "seed": 1062146,
@@ -1572,34 +1572,34 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 22,
    "orders": [
     {
-     "pepperoni": 5,
-     "olive": 5
+     "tuna": 5,
+     "salmon": 5
     },
     {
-     "cheese": 4,
-     "basil": 4
+     "cucumber": 4,
+     "nori": 4
     },
     {
-     "mushroom": 5,
-     "basil": 5
+     "rice": 5,
+     "nori": 5
     },
     {
-     "mushroom": 3,
-     "cheese": 6
+     "rice": 3,
+     "cucumber": 6
     },
     {
-     "basil": 4,
-     "olive": 6
+     "nori": 4,
+     "salmon": 6
     }
    ],
    "seed": 1070065,
@@ -1635,30 +1635,30 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 12,
    "orders": [
     {
-     "mushroom": 5
+     "rice": 5
     },
     {
-     "olive": 6
+     "salmon": 6
     },
     {
-     "mushroom": 3
+     "rice": 3
     },
     {
-     "mushroom": 4,
-     "basil": 3
+     "rice": 4,
+     "nori": 3
     },
     {
-     "mushroom": 3
+     "rice": 3
     }
    ],
    "seed": 1077984,
@@ -1680,31 +1680,31 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 15,
    "orders": [
     {
-     "mushroom": 5,
-     "basil": 3
+     "rice": 5,
+     "nori": 3
     },
     {
-     "olive": 6,
-     "tomato": 4
+     "salmon": 6,
+     "shrimp": 4
     },
     {
-     "cheese": 5
+     "cucumber": 5
     },
     {
-     "cheese": 4
+     "cucumber": 4
     },
     {
-     "olive": 4
+     "salmon": 4
     }
    ],
    "seed": 1085903,
@@ -1726,32 +1726,32 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 17,
    "orders": [
     {
-     "pepperoni": 4,
-     "cheese": 6
+     "tuna": 4,
+     "cucumber": 6
     },
     {
-     "basil": 6
+     "nori": 6
     },
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "mushroom": 5,
-     "pepperoni": 6
+     "rice": 5,
+     "tuna": 6
     },
     {
-     "basil": 3,
-     "pepperoni": 3
+     "nori": 3,
+     "tuna": 3
     }
    ],
    "seed": 1093822,
@@ -1766,7 +1766,7 @@
     4
    ],
    "frozenOven": {
-    "ingredient": "mushroom",
+    "ingredient": "rice",
     "count": 4
    }
   },
@@ -1777,29 +1777,29 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 11,
    "orders": [
     {
-     "mushroom": 6
+     "rice": 6
     },
     {
-     "tomato": 3
+     "shrimp": 3
     },
     {
-     "basil": 4
+     "nori": 4
     },
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "tomato": 3
+     "shrimp": 3
     }
    ],
    "seed": 1101741,
@@ -1814,7 +1814,7 @@
     4
    ],
    "frozenOven": {
-    "ingredient": "pepperoni",
+    "ingredient": "tuna",
     "count": 4
    }
   },
@@ -1825,30 +1825,30 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 15,
    "orders": [
     {
-     "basil": 5
+     "nori": 5
     },
     {
-     "mushroom": 3
+     "rice": 3
     },
     {
-     "tomato": 6
+     "shrimp": 6
     },
     {
-     "basil": 6,
-     "pepperoni": 4
+     "nori": 6,
+     "tuna": 4
     },
     {
-     "basil": 6
+     "nori": 6
     }
    ],
    "seed": 1109660,
@@ -1863,7 +1863,7 @@
     4
    ],
    "frozenOven": {
-    "ingredient": "tomato",
+    "ingredient": "shrimp",
     "count": 4
    }
   },
@@ -1874,32 +1874,32 @@
    "courier": "vip",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 17,
    "orders": [
     {
-     "mushroom": 3,
-     "olive": 4
+     "rice": 3,
+     "salmon": 4
     },
     {
-     "basil": 3,
-     "olive": 6
+     "nori": 3,
+     "salmon": 6
     },
     {
-     "basil": 3
+     "nori": 3
     },
     {
-     "pepperoni": 4,
-     "basil": 3
+     "tuna": 4,
+     "nori": 3
     },
     {
-     "mushroom": 3
+     "rice": 3
     }
    ],
    "seed": 1117579,
@@ -1919,30 +1919,30 @@
    "courier": "vip",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 15,
    "orders": [
     {
-     "mushroom": 3
+     "rice": 3
     },
     {
-     "tomato": 6,
-     "olive": 3
+     "shrimp": 6,
+     "salmon": 3
     },
     {
-     "mushroom": 5
+     "rice": 5
     },
     {
-     "pepperoni": 5
+     "tuna": 5
     },
     {
-     "pepperoni": 6
+     "tuna": 6
     }
    ],
    "seed": 1125498,
@@ -1973,30 +1973,30 @@
    "courier": "vip",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 19,
    "orders": [
     {
-     "olive": 6
+     "salmon": 6
     },
     {
-     "tomato": 5
+     "shrimp": 5
     },
     {
-     "tomato": 4
+     "shrimp": 4
     },
     {
-     "tomato": 6
+     "shrimp": 6
     },
     {
-     "mushroom": 5,
-     "pepperoni": 4
+     "rice": 5,
+     "tuna": 4
     }
    ],
    "seed": 1133417,
@@ -2028,31 +2028,31 @@
    "courier": "vip",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 16,
    "orders": [
     {
-     "cheese": 3
+     "cucumber": 3
     },
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "basil": 6
+     "nori": 6
     },
     {
-     "mushroom": 5,
-     "basil": 4
+     "rice": 5,
+     "nori": 4
     },
     {
-     "basil": 4,
-     "mushroom": 4
+     "nori": 4,
+     "rice": 4
     }
    ],
    "seed": 1141336,
@@ -2083,33 +2083,33 @@
    "courier": "vip",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 21,
    "orders": [
     {
-     "pepperoni": 3
+     "tuna": 3
     },
     {
-     "mushroom": 4,
-     "tomato": 4
+     "rice": 4,
+     "shrimp": 4
     },
     {
-     "olive": 6,
-     "mushroom": 4
+     "salmon": 6,
+     "rice": 4
     },
     {
-     "pepperoni": 3,
-     "cheese": 5
+     "tuna": 3,
+     "cucumber": 5
     },
     {
-     "basil": 6,
-     "mushroom": 3
+     "nori": 6,
+     "rice": 3
     }
    ],
    "seed": 1149255,
@@ -2141,31 +2141,31 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 17,
    "orders": [
     {
-     "olive": 4,
-     "basil": 5
+     "salmon": 4,
+     "nori": 5
     },
     {
-     "olive": 5,
-     "tomato": 3
+     "salmon": 5,
+     "shrimp": 3
     },
     {
-     "basil": 4
+     "nori": 4
     },
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "pepperoni": 3
+     "tuna": 3
     }
    ],
    "seed": 1157174,
@@ -2219,32 +2219,32 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 19,
    "orders": [
     {
-     "basil": 6,
-     "tomato": 5
+     "nori": 6,
+     "shrimp": 5
     },
     {
-     "tomato": 5
+     "shrimp": 5
     },
     {
-     "olive": 3,
-     "basil": 6
+     "salmon": 3,
+     "nori": 6
     },
     {
-     "pepperoni": 3,
-     "tomato": 3
+     "tuna": 3,
+     "shrimp": 3
     },
     {
-     "olive": 3
+     "salmon": 3
     }
    ],
    "seed": 1165093,
@@ -2292,31 +2292,31 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 18,
    "orders": [
     {
-     "mushroom": 3,
-     "basil": 3
+     "rice": 3,
+     "nori": 3
     },
     {
-     "mushroom": 3
+     "rice": 3
     },
     {
-     "tomato": 5,
-     "basil": 4
+     "shrimp": 5,
+     "nori": 4
     },
     {
-     "mushroom": 5
+     "rice": 5
     },
     {
-     "basil": 5
+     "nori": 5
     }
    ],
    "seed": 1173012,
@@ -2375,32 +2375,32 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 19,
    "orders": [
     {
-     "olive": 4,
-     "mushroom": 3
+     "salmon": 4,
+     "rice": 3
     },
     {
-     "olive": 4,
-     "mushroom": 3
+     "salmon": 4,
+     "rice": 3
     },
     {
-     "cheese": 6,
-     "basil": 3
+     "cucumber": 6,
+     "nori": 3
     },
     {
-     "basil": 4
+     "nori": 4
     },
     {
-     "basil": 6
+     "nori": 6
     }
    ],
    "seed": 1180931,
@@ -2453,34 +2453,34 @@
    "courier": "piko",
    "size": 5,
    "ingredients": [
-    "mushroom",
-    "olive",
-    "pepperoni",
-    "basil",
-    "cheese",
-    "tomato"
+    "rice",
+    "salmon",
+    "tuna",
+    "nori",
+    "cucumber",
+    "shrimp"
    ],
    "moves": 24,
    "orders": [
     {
-     "pepperoni": 4
+     "tuna": 4
     },
     {
-     "basil": 6,
-     "olive": 4
+     "nori": 6,
+     "salmon": 4
     },
     {
-     "mushroom": 3
+     "rice": 3
     },
     {
-     "tomato": 3
+     "shrimp": 3
     },
     {
-     "olive": 4
+     "salmon": 4
     },
     {
-     "pepperoni": 6,
-     "mushroom": 6
+     "tuna": 6,
+     "rice": 6
     }
    ],
    "seed": 1188850,

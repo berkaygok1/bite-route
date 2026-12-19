@@ -25,8 +25,14 @@ describe('save system and economy', () => {
     expect(d.coins).toBe(0);
     expect(d.gems).toBe(20);
     expect(d.stars).toBe(7);
-    expect(d.couriers.selected).toBe('piko'); // miso not unlocked
+    expect(d.couriers.selected).toBe('gigi'); // miso not unlocked; Gigi is the main character since v3
     expect(d.completed).toEqual({ 3: 3 });
+  });
+  it('v2 saves switch from Piko to Gigi but keep their couriers', () => {
+    const d = validate({ version: 2, couriers: { unlocked: ['piko', 'miso'], selected: 'piko' } });
+    expect(d.couriers.selected).toBe('gigi');
+    expect(d.couriers.unlocked).toEqual(expect.arrayContaining(['gigi', 'piko', 'miso']));
+    expect(validate({ version: 2, couriers: { unlocked: ['piko', 'miso'], selected: 'miso' } }).couriers.selected).toBe('miso');
   });
   it('prevents negative balances', () => {
     const s = new SaveManager(memory());

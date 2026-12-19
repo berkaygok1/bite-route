@@ -1,0 +1,9 @@
+Use your image generation tool. Create 6 separate brand-new match-puzzle ingredient tiles for the mobile game "Bite Route" (JAPAN level set), in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/ and couriers/ in this folder. They must look like the same family as ingredients/mushroom.png and ingredients/tomato.png: same scale filling ~85% of the canvas, same slight top-down 3/4 view, strong readable silhouette at small size.
+Each: one subject, centered, fully visible, square 1:1, TRANSPARENT background, no plate, no shadow, no text.
+1. ingredients/rice.png - a small mound of white sushi rice
+2. ingredients/salmon.png - a slice of fresh salmon
+3. ingredients/tuna.png - a slice of red tuna
+4. ingredients/nori.png - a dark green nori seaweed sheet folded
+5. ingredients/cucumber.png - three cucumber slices
+6. ingredients/shrimp.png - a pink cooked shrimp
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

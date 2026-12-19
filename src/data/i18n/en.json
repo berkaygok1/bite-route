@@ -185,5 +185,16 @@
  "reset": "RESET",
  "restaurant": "RESTAURANT",
  "packs": "PACKS",
- "iap_soon": "Purchases coming soon"
+ "iap_soon": "Purchases coming soon",
+ "loading": "Loading…",
+ "ability_gigi": "Bite Route's star courier",
+ "dish_n": "{n} {dish}",
+ "dish_italy": "PIZZA",
+ "dish_usa": "BURGER",
+ "dish_japan": "SUSHI",
+ "dish_turkey": "LAHMACUN",
+ "dish_mexico": "BURRITO",
+ "dish_france": "CRÊPE",
+ "coins": "COINS",
+ "gems": "GEMS"
 }
