@@ -3,7 +3,7 @@ import { BoosterId } from '../core/types';
 import { getLevel, LAST_PLAYABLE } from '../data/levels';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
-import { banner, Button, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
+import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
 import { BaseScene } from './BaseScene';
 
 export function imgButton(scene: BaseScene, x: number, y: number, key: string, w: number, onClick: () => void) {
@@ -130,7 +130,8 @@ export class LevelMapScene extends BaseScene {
       const num = label(this, 0, -10 * tileS, String(i), 46 * tileS, locked ? '#E6EAF0' : '#FFFFFF', { font: NUMFONT, stroke: locked ? '#3A4250' : '#0C3A12' });
       c.add([node, num]);
       if (done || !locked) for (let s = 0; s < 3; s++) {
-        const st = this.add.image((s - 1) * 30 * tileS, 52 * tileS, s < (done ?? 0) ? 'star' : 'star_empty').setScale(0.24 * tileS);
+        const st = this.add.image((s - 1) * 30 * tileS, 52 * tileS, s < (done ?? 0) ? 'star' : 'star_empty');
+        fit(st, 30 * tileS);
         c.add(st);
       }
       if (locked) c.add(this.add.image(62 * tileS, 8 * tileS, 'lock_small').setScale(0.5 * tileS));

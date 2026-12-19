@@ -10,7 +10,7 @@ import { getLevel } from '../data/levels';
 import { audio, haptic } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
-import { Button, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
+import { Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
 import { BaseScene } from './BaseScene';
 
 const HDR_W = 557, HDR_Y0 = 58; // header art = reference panel s01_p1 rows 58..344
@@ -202,7 +202,7 @@ export class GameplayScene extends BaseScene {
     if (p.kind === 'gold') img.setTint(0xffe27a, 0xffd23a, 0xffb81a, 0xff9a0a);
     c.add(img);
     if (p.special?.startsWith('cutter')) {
-      const b = this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'booster_cutter').setScale((this.pitch * 0.42) / 300);
+      const b = fit(this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'booster_cutter'), this.pitch * 0.42);
       if (p.special === 'cutter_v') b.setAngle(90);
       c.add(b);
       const arrow = this.add.image(0, 0, 'shine').setAlpha(0.35).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(this.pitch * 0.9, 24).setAngle(p.special === 'cutter_v' ? 90 : 0);
@@ -210,7 +210,8 @@ export class GameplayScene extends BaseScene {
     }
     if (p.special === 'cheese') c.add(this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'ing_cheese').setScale(this.pieceScale('ing_cheese') * 0.42));
     if (p.kind === 'gold') {
-      const s = this.add.image(this.pitch * 0.25, -this.pitch * 0.25, 'star').setScale(0.32);
+      const s = this.add.image(this.pitch * 0.25, -this.pitch * 0.25, 'star');
+      fit(s, this.pitch * 0.3);
       c.add(s);
       this.tweens.add({ targets: s, angle: 360, duration: 3000, repeat: -1 });
     }
@@ -471,13 +472,15 @@ export class GameplayScene extends BaseScene {
     await this.wait(fast ? 150 : 420);
     // pizza shrinks into a box that closes
     const bx = this.hx(487), byy = this.hyp(258);
-    const box = this.add.image(this.pizza.x, this.pizza.y - 10, 'obs_box').setScale(0).setDepth(45);
+    const box = this.add.image(this.pizza.x, this.pizza.y - 10, 'obs_box').setDepth(45);
+    const boxS = fit(box, 220).scale;
+    box.setScale(0);
     const old = this.pizza;
     this.tweens.add({ targets: old, scale: 0.35, alpha: 0.9, duration: fast ? 160 : 260, ease: 'Quad.in' });
-    this.tweens.add({ targets: box, scale: 0.85, duration: fast ? 160 : 260, delay: fast ? 80 : 160, ease: 'Back.out', onComplete: () => audio.play('box') });
+    this.tweens.add({ targets: box, scale: boxS, duration: fast ? 160 : 260, delay: fast ? 80 : 160, ease: 'Back.out', onComplete: () => audio.play('box') });
     await this.wait(fast ? 260 : 460);
     old.setVisible(false);
-    this.tweens.add({ targets: box, x: bx, y: byy, scale: 0.25, duration: fast ? 220 : 380, ease: 'Cubic.in', onComplete: () => { box.destroy(); this.completedShown++; this.updateMoves(); this.burst(bx, byy, 0xffe680, 10, 80); } });
+    this.tweens.add({ targets: box, x: bx, y: byy, scale: boxS * 0.3, duration: fast ? 220 : 380, ease: 'Cubic.in', onComplete: () => { box.destroy(); this.completedShown++; this.updateMoves(); this.burst(bx, byy, 0xffe680, 10, 80); } });
     // new base pizza slides in
     old.destroy();
     this.toppingCount = 0;
@@ -500,7 +503,8 @@ export class GameplayScene extends BaseScene {
         const s = this.add.image(o.x, o.y, 'shine').setBlendMode(Phaser.BlendModes.ADD).setTint(0xffe680).setDepth(50).setAngle(angle);
         s.setDisplaySize(40, bw + 40);
         this.tweens.add({ targets: s, displayWidth: 140, alpha: 0, duration: 450, onComplete: () => s.destroy() });
-        const cutter = this.add.image(angle === 90 ? this.bx : o.x, angle === 90 ? o.y : this.by, 'booster_cutter').setScale(0.5).setDepth(51);
+        const cutter = this.add.image(angle === 90 ? this.bx : o.x, angle === 90 ? o.y : this.by, 'booster_cutter').setDepth(51);
+        fit(cutter, 130);
         this.tweens.add({ targets: cutter, x: angle === 90 ? this.bx + bw : o.x, y: angle === 90 ? o.y : this.by + bw, angle: 720, duration: 380, onComplete: () => cutter.destroy() });
       };
       if (horiz) mk(90);
@@ -643,7 +647,7 @@ export class GameplayScene extends BaseScene {
       c.add(new Button(this, 0, 180, 480, 150, String(price), 'green', () => {
         if (save().buyBooster(id)) { this.refreshBoosters(); close(); }
         else this.toast(t('not_enough_coins'), '#FF8A7C');
-      }, { icon: 'coin', iconScale: 0.45 }));
+      }, { icon: 'coin' }));
     }, { onClose: () => (this.paused = false) });
   }
 
@@ -705,8 +709,8 @@ export class GameplayScene extends BaseScene {
     const n = Math.min(this.run.orders.orders.length, 6);
     const pk = { x: this.hx(110), y: this.hyp(180) };
     for (let i = 0; i < n; i++) {
-      const b = this.add.image(this.hx(487), this.hyp(258), 'obs_box').setScale(0.3).setDepth(60);
-      this.tweens.add({ targets: b, x: pk.x, y: pk.y - i * 18, scale: 0.42, delay: i * 90, duration: 420, ease: 'Cubic.out', onComplete: () => { audio.play('box'); this.time.delayedCall(250, () => b.destroy()); } });
+      const b = fit(this.add.image(this.hx(487), this.hyp(258), 'obs_box'), 80).setDepth(60);
+      this.tweens.add({ targets: b, x: pk.x, y: pk.y - i * 18, scale: b.scale * 1.4, delay: i * 90, duration: 420, ease: 'Cubic.out', onComplete: () => { audio.play('box'); this.time.delayedCall(250, () => b.destroy()); } });
     }
     this.tweens.add({ targets: this.pikoHappy, alpha: 1, duration: 200 });
     await this.wait(n * 90 + 600);

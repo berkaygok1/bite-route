@@ -144,14 +144,8 @@ const JOBS = [
   // obstacles
   // boosters
   ['s01_p2', 58, 822, 106, 80, 'green', 'boosters/hammer.png'],
-  ['s01_p2', 228, 824, 106, 78, 'green', 'boosters/oven.png'],
   ['s01_p2', 398, 818, 106, 84, 'green', 'boosters/rocket.png'],
-  ['s12_p2', 72, 318, 168, 150, 'warm', 'boosters/cutter.png'],
-  ['s12_p2', 72, 495, 168, 150, 'warm', 'boosters/magnet.png'],
-  ['s12_p2', 72, 660, 168, 155, 'warm', 'boosters/mixer.png'],
   // currencies / hud icons
-  ['s01_p2', 255, 4, 56, 54, 'blue', 'currencies/coin.png'],
-  ['s01_p2', 25, 0, 60, 62, 'blue', 'ui/navigation/stopwatch.png'],
   ['s01_p2', 478, 4, 58, 54, 'blue', 'ui/navigation/gear.png'],
   // rewards
   // courier portrait cards (rounded masks)

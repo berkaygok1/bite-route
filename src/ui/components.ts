@@ -22,6 +22,9 @@ export function label(scene: Phaser.Scene, x: number, y: number, text: string, s
 export const ink = (scene: Phaser.Scene, x: number, y: number, text: string, size = 48, color = '#0A2A66') =>
   label(scene, x, y, text, size, color, { stroke: 'none' });
 
+/** scale an image so its longest side is px pixels */
+export const fit = <T extends Phaser.GameObjects.Image>(img: T, px: number): T => img.setScale(px / Math.max(img.width, img.height));
+
 export function nine(scene: Phaser.Scene, x: number, y: number, key: string, w: number, h: number, slice = 70) {
   const tex = scene.textures.get(key).getSourceImage() as HTMLCanvasElement;
   const sx = Math.min(slice, Math.floor(tex.width / 2) - 1), sy = Math.min(slice, Math.floor(tex.height / 2) - 1);
@@ -56,7 +59,7 @@ export class Button extends Phaser.GameObjects.Container {
   text: Phaser.GameObjects.Text;
   enabled = true;
   constructor(scene: Phaser.Scene, x: number, y: number, w: number, h: number, text: string, color: string, onClick: () => void,
-    opts: { size?: number; icon?: string; iconScale?: number; primary?: boolean; textColor?: string } = {}) {
+    opts: { size?: number; icon?: string; primary?: boolean; textColor?: string } = {}) {
     super(scene, x, y);
     this.bg = nine(scene, 0, 0, `btn_${color}`, w, h, 72);
     const size = opts.size ?? Math.round(h * 0.42);
@@ -65,7 +68,7 @@ export class Button extends Phaser.GameObjects.Container {
     if (color === 'red') this.text.setStroke('#5A0A08', size * 0.14);
     this.add([this.bg, this.text]);
     if (opts.icon) {
-      const icon = scene.add.image(-w / 2 + h * 0.55, -h * 0.06, opts.icon).setScale(opts.iconScale ?? 0.4);
+      const icon = fit(scene.add.image(-w / 2 + h * 0.55, -h * 0.06, opts.icon), h * 0.6);
       this.add(icon);
       this.text.x += h * 0.25;
     }

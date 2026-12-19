@@ -5,7 +5,7 @@ export const IMAGES: Record<string, string> = {
   obs_lock: 'obstacles/lock.png', obs_key: 'obstacles/key.png', obs_sauce: 'obstacles/sauce.png', obs_box: 'obstacles/box.png', obs_burnt: 'obstacles/burnt.png', ice: 'obstacles/ice.png',
   booster_cutter: 'boosters/cutter.png', booster_magnet: 'boosters/magnet.png', booster_mixer: 'boosters/mixer.png', booster_oven: 'boosters/oven.png',
   booster_hammer: 'boosters/hammer.png', booster_rocket: 'boosters/rocket.png',
-  coin: 'currencies/coin.png', stopwatch: 'ui/navigation/stopwatch.png', gear: 'ui/navigation/gear.png',
+  coin: 'currencies/coin.png', gem: 'currencies/gem.png', star: 'currencies/star.png', star_empty: 'currencies/star_empty.png', stopwatch: 'ui/navigation/stopwatch.png', gear: 'ui/navigation/gear.png',
   chest_red: 'rewards/chest.png', chest_gold: 'rewards/chest.png', chest_blue: 'rewards/chest.png', chest_purple: 'rewards/chest.png',
   portrait_piko: 'characters/portraits/piko.png', portrait_miso: 'characters/portraits/miso.png', portrait_turbo: 'characters/portraits/turbo.png',
   portrait_bruno: 'characters/portraits/bruno.png', portrait_foxy: 'characters/portraits/foxy.png',

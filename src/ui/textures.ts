@@ -136,25 +136,6 @@ export function generateUiTextures(scene: Phaser.Scene) {
     c.shadowColor = '#FFD84A'; c.shadowBlur = 22; c.lineWidth = 10; c.strokeStyle = '#FFE680';
     rr(c, 14, 14, 192, 192, 40); c.stroke();
   });
-  make(scene, 'star', 128, 128, (c) => {
-    c.fillStyle = '#9A4A00'; star(c, 64, 68, 62, 28); c.fill();
-    c.fillStyle = vgrad(c, 6, 120, [[0, '#FFF6B0'], [0.45, '#FFD23A'], [1, '#F29A0E']]); star(c, 64, 64, 56, 25); c.fill();
-    c.fillStyle = 'rgba(255,255,255,0.55)'; star(c, 56, 52, 22, 9); c.fill();
-  });
-  make(scene, 'star_empty', 128, 128, (c) => {
-    c.fillStyle = '#4B5563'; star(c, 64, 68, 62, 28); c.fill();
-    c.fillStyle = vgrad(c, 6, 120, [[0, '#D9DEE6'], [1, '#8C96A4']]); star(c, 64, 64, 56, 25); c.fill();
-  });
-  make(scene, 'gem', 112, 100, (c) => {
-    const pts = [[56, 96], [4, 36], [24, 8], [88, 8], [108, 36]];
-    c.fillStyle = '#7E0866'; c.beginPath(); pts.forEach(([x, y]) => c.lineTo(x, y)); c.closePath(); c.fill();
-    const facets: [number[][], string][] = [
-      [[[24, 12], [88, 12], [76, 34], [36, 34]], '#FFB8F2'], [[[8, 36], [36, 34], [56, 88]], '#E01CB8'], [[[36, 34], [76, 34], [56, 88]], '#F757D8'],
-      [[[76, 34], [104, 36], [56, 88]], '#B10B8E'], [[[8, 36], [24, 12], [36, 34]], '#FF7FE3'], [[[88, 12], [104, 36], [76, 34]], '#D514AF'],
-    ];
-    for (const [poly, col] of facets) { c.fillStyle = col; c.beginPath(); poly.forEach(([x, y]) => c.lineTo(x, y)); c.closePath(); c.fill(); }
-    c.fillStyle = 'rgba(255,255,255,0.8)'; c.beginPath(); c.ellipse(40, 20, 10, 4, -0.3, 0, Math.PI * 2); c.fill();
-  });
   make(scene, 'check', 100, 100, (c) => {
     c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(50, 52, 46, 0, Math.PI * 2); c.fill();
     c.fillStyle = vgrad(c, 8, 92, [[0, '#7CFF62'], [0.5, '#13C832'], [1, '#007B24']]); c.beginPath(); c.arc(50, 50, 40, 0, Math.PI * 2); c.fill();

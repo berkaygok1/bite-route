@@ -3,7 +3,7 @@ import { RewardItem } from '../config/economyConfig';
 import { audio } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
-import { Button, IconButton, banner, ink, label, nine, NUMFONT } from '../ui/components';
+import { Button, IconButton, banner, fit, ink, label, nine, NUMFONT } from '../ui/components';
 import { layout } from '../utils/responsiveLayout';
 
 export const REF_W = 557, REF_H = 941;
@@ -126,9 +126,10 @@ export class BaseScene extends Phaser.Scene {
   flyCoins(fromX: number, fromY: number, n = 8) {
     const target = this.hud?.coinPos() ?? { x: this.W / 2, y: 60 };
     for (let i = 0; i < n; i++) {
-      const c = this.add.image(fromX + (Math.random() - 0.5) * 120, fromY + (Math.random() - 0.5) * 60, 'coin').setScale(0.35).setDepth(990);
+      const c = this.add.image(fromX + (Math.random() - 0.5) * 120, fromY + (Math.random() - 0.5) * 60, 'coin').setDepth(990);
+      fit(c, 80);
       this.tweens.add({
-        targets: c, x: target.x, y: target.y, scale: 0.25, delay: i * 60, duration: 600, ease: 'Cubic.in',
+        targets: c, x: target.x, y: target.y, scale: c.scale * 0.7, delay: i * 60, duration: 600, ease: 'Cubic.in',
         onComplete: () => { c.destroy(); audio.play('coin'); this.hud?.pulse(); },
       });
     }
@@ -138,7 +139,8 @@ export class BaseScene extends Phaser.Scene {
   openChest(chestTex: string, items: RewardItem[], onDone?: () => void) {
     this.popup(860, 900, t('chest_open'), (c, close) => {
       const glow = this.add.image(0, -60, 'glow').setScale(2.6).setTint(0xffd84a).setAlpha(0.6).setBlendMode(Phaser.BlendModes.ADD);
-      const chest = this.add.image(0, -60, chestTex).setScale(1.6);
+      const chest = fit(this.add.image(0, -60, chestTex), 300);
+      const chestS = chest.scale;
       const hint = ink(this, 0, 220, t('tap_to_open'), 46);
       c.add([glow, chest, hint]);
       this.tweens.add({ targets: chest, angle: { from: -4, to: 4 }, duration: 120, yoyo: true, repeat: -1 });
@@ -147,7 +149,7 @@ export class BaseScene extends Phaser.Scene {
         audio.play('chest');
         this.tweens.killTweensOf(chest);
         chest.setAngle(0);
-        this.tweens.add({ targets: chest, scale: 2.0, duration: 200, yoyo: true, ease: 'Quad.out' });
+        this.tweens.add({ targets: chest, scale: chestS * 1.25, duration: 200, yoyo: true, ease: 'Quad.out' });
         this.burst(this.W / 2, c.y - 60, 0xffe680, 30, 300);
         hint.destroy();
         items.forEach((it, i) => {

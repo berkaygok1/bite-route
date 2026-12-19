@@ -1,0 +1,12 @@
+Use your image generation tool. Create EIGHT separate brand-new original game assets for the mobile puzzle game "Bite Route".
+Style anchor: match ingredients/ and obstacles/ in this folder EXACTLY (glossy stylized 3D cartoon look, thin dark outline, soft warm key light from top-left, rich saturation, slight 3/4 view). The attached screenshot is only a general style reference; do not copy or crop it.
+Every asset: one object only, centered, fully visible, square 1:1, TRANSPARENT background (no plate, no cast shadow, no text, no numbers).
+1. boosters/cutter.png - a pizza cutter wheel: shiny steel blade with a red handle that has a small pizza-slice emblem, tilted diagonally
+2. boosters/magnet.png - a red horseshoe magnet with silver tips and two tiny yellow lightning sparks
+3. boosters/mixer.png - a red retro stand mixer with a shiny steel bowl
+4. boosters/oven.png - a small dome brick pizza oven with a glowing fire inside
+5. currencies/coin.png - a thick gold coin with an embossed star, seen slightly from the front
+6. currencies/gem.png - a faceted magenta-pink gem
+7. currencies/star.png - a plump glossy gold star
+8. ui/stopwatch.png - a red stopwatch with a white face and gold top button
+Save each file at exactly the path given (relative to the current directory), check each PNG has an alpha channel, then reply only with the saved paths.

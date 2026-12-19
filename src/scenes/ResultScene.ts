@@ -4,7 +4,7 @@ import { LAST_PLAYABLE } from '../data/levels';
 import { audio } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
-import { banner, Button, ink, label, nine, NUMFONT, pressFx, valuePill } from '../ui/components';
+import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx, valuePill } from '../ui/components';
 import { BaseScene } from './BaseScene';
 import type { GameplayScene } from './GameplayScene';
 
@@ -34,10 +34,12 @@ export class ResultScene extends BaseScene {
     const rating = d.rush ? 3 : d.rating ?? 3;
     [[195, 222, 0.85], [278, 205, 1.05], [362, 222, 0.85]].forEach(([x, y, s], i) => {
       const q = this.P(x, y);
-      this.add.image(q.x, q.y, 'star_empty').setScale(this.S(s) * 0.62);
+      fit(this.add.image(q.x, q.y, 'star_empty'), this.S(s) * 80);
       if (i < rating) {
-        const st = this.add.image(q.x, q.y, 'star').setScale(0).setAngle(-30);
-        this.tweens.add({ targets: st, scale: this.S(s) * 0.62, angle: 0, delay: 350 + i * 280, duration: 380, ease: 'Back.out', onStart: () => { audio.play('star', i); this.burst(q.x, q.y, 0xffe680, 12, 120); } });
+        const st = this.add.image(q.x, q.y, 'star');
+        const full = fit(st, this.S(s) * 80).scale;
+        st.setScale(0).setAngle(-30);
+        this.tweens.add({ targets: st, scale: full, angle: 0, delay: 350 + i * 280, duration: 380, ease: 'Back.out', onStart: () => { audio.play('star', i); this.burst(q.x, q.y, 0xffe680, 12, 120); } });
       }
     });
     p = this.P(280, 555);
@@ -51,7 +53,7 @@ export class ResultScene extends BaseScene {
     if (d.stars) {
       const q = this.P(455, 600);
       const s = this.add.container(q.x, q.y).setScale(0);
-      s.add([this.add.image(0, 0, 'star').setScale(0.7), label(this, 0, 6, `+${d.stars}`, 40, '#FFFFFF', { font: NUMFONT })]);
+      s.add([fit(this.add.image(0, 0, 'star'), 90), label(this, 0, 6, `+${d.stars}`, 40, '#FFFFFF', { font: NUMFONT })]);
       this.tweens.add({ targets: s, scale: 1, delay: 1600, duration: 300, ease: 'Back.out' });
     }
     this.time.delayedCall(500, () => this.confetti());
@@ -96,7 +98,7 @@ export class ResultScene extends BaseScene {
       offer.add(nine(this, 0, 0, 'panel_ivory', this.S(400), this.S(150), 60));
       offer.add(ink(this, 0, -this.S(30), t('plus_moves', { n: ECONOMY.extraMoves.count }), this.S(40)));
       const price = this.add.container(0, this.S(34));
-      price.add([nine(this, 0, 0, 'btn_pink', this.S(200), this.S(60), 30), this.add.image(-this.S(50), -4, 'gem').setScale(this.S(0.42)), label(this, this.S(30), -4, String(ECONOMY.extraMoves.gems), this.S(36), '#FFFFFF', { font: NUMFONT, stroke: '#7E0866' })]);
+      price.add([nine(this, 0, 0, 'btn_pink', this.S(200), this.S(60), 30), fit(this.add.image(-this.S(50), -4, 'gem'), this.S(44)), label(this, this.S(30), -4, String(ECONOMY.extraMoves.gems), this.S(36), '#FFFFFF', { font: NUMFONT, stroke: '#7E0866' })]);
       offer.add(price);
       offer.setSize(this.S(400), this.S(150));
       pressFx(this, offer, () => {

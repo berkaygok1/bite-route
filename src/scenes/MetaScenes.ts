@@ -51,7 +51,7 @@ export class RestaurantScene extends BaseScene {
       const btn = new Button(this, pw / 2 - this.S(90), -4, this.S(130), this.S(64), String(task.cost), can ? 'green' : 'gray', () => {
         if (!can) { this.toast(t('not_enough_stars'), '#FF8A7C'); return; }
         this.chooseDecoration(task.id);
-      }, { size: this.S(28), icon: 'star', iconScale: this.S(0.2) });
+      }, { size: this.S(28), icon: 'star' });
       row.add(btn);
       panel.add(row);
     });
@@ -223,7 +223,7 @@ export class ShopScene extends BaseScene {
       const btn = new Button(this, pw / 2 - this.S(105), this.S(14), this.S(170), this.S(64), String(ECONOMY.boosterPrices[id]), 'green', () => {
         if (save().buyBooster(id)) { own.setText(`x${save().data.boosters[id]}`); this.burst(btn.x + p.x, y + p.y, 0xffe680, 10, 90); audio.play('coin'); }
         else this.toast(t('not_enough_coins'), '#FF8A7C');
-      }, { size: this.S(28), icon: 'coin', iconScale: this.S(0.22) });
+      }, { size: this.S(28), icon: 'coin' });
       row.add(btn);
       panel.add(row);
     });
@@ -351,7 +351,7 @@ export class WorldTourScene extends BaseScene {
     let p = this.P(278, 262);
     banner(this, p.x, p.y, this.S(480), t(c.name), this.S(44));
     p = this.P(395, 852);
-    const lock = new Button(this, p.x, p.y, this.S(470), this.S(112), t('level_n', { n: c.levels[0] }), 'gray', () => this.toast(t('coming_soon')), { size: this.S(42), icon: 'lock_small', iconScale: 0.9 });
+    const lock = new Button(this, p.x, p.y, this.S(470), this.S(112), t('level_n', { n: c.levels[0] }), 'gray', () => this.toast(t('coming_soon')), { size: this.S(42), icon: 'lock_small' });
     lock.setPosition(this.W / 2, p.y);
     const info = this.add.container(this.W / 2, p.y - this.S(100));
     info.add([nine(this, 0, 0, 'hud_pill_ivory', 620, 90, 44), ink(this, 0, 0, `${t('coming_soon')} · ${t('requires_level', { n: c.levels[0] })}`, 32)]);
@@ -505,7 +505,7 @@ export class ProfileScene extends BaseScene {
       if (claimed) row.add(this.add.image(this.W / 2 - 150, 0, 'check').setScale(0.8));
       else row.add(new Button(this, this.W / 2 - 170, 0, 240, 100, `+${a.coins}`, v >= a.goal ? 'green' : 'gray', () => {
         if (save().claimAchievement(a.id)) { this.flyCoins(this.W - 170, y, 6); this.time.delayedCall(700, () => this.scene.restart()); }
-      }, { size: 34, icon: 'coin', iconScale: 0.28 }));
+      }, { size: 34, icon: 'coin' }));
     });
     this.backButton();
   }
