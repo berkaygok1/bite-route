@@ -1,0 +1,9 @@
+Use your image generation tool. Create FIVE separate assets for the mobile game "Bite Route" in the same glossy stylized 3D cartoon render style as couriers/ and nav/ in this folder.
+Characters: full body, centered, TRANSPARENT background, no ground, no shadow, no text; must look EXACTLY like couriers/vip.png (white cat, golden winged helmet, golden scarf). Portrait 2:3 except the vehicle (landscape 3:2, facing right).
+1. couriers/vip_happy.png - VIP celebrating with sparkles
+2. couriers/vip_sad.png - VIP sad, small tear
+3. couriers/vip_vehicle.png - VIP riding a glossy golden luxury scooter with a golden delivery box
+Icons (square 1:1, icon only, TRANSPARENT background, same style as nav/):
+4. nav/helmet.png - a red delivery helmet with a white star and small white wings
+5. nav/kitchen.png - a dome brick pizza oven with a glowing fire
+Save each file at exactly the path given (relative to the current directory), copying each finished image immediately after it is generated. Then reply only with the saved paths.

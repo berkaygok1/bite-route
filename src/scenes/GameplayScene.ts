@@ -105,8 +105,8 @@ export class GameplayScene extends BaseScene {
       img.setScale((205 * this.k) / img.height).setCrop(0, 0, img.width, img.height * 0.72);
       return img;
     };
-    this.pikoIdle = pose('piko_idle');
-    this.pikoHappy = pose('piko_happy').setAlpha(0);
+    this.pikoIdle = pose(this.ck('idle'));
+    this.pikoHappy = pose(this.ck('happy')).setAlpha(0);
     this.tweens.add({ targets: this.pikoIdle, scaleY: this.pikoIdle.scaleY * 1.025, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
     this.ovenGlow = this.add.image(this.hx(288), this.hyp(283), 'glow').setTint(0xff9a2a).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setScale(3, 1.4);
@@ -729,7 +729,7 @@ export class GameplayScene extends BaseScene {
     // scooter departure: Piko rides off with the boxes
     const card = this.add.container(this.W / 2, this.H * 0.45).setDepth(200);
     const frame = nine(this, 0, 0, 'panel_blue', this.W * 0.96, 560, 60);
-    const art = this.add.image(0, 20, 'piko_scooter');
+    const art = this.add.image(0, 20, this.ck('vehicle'));
     art.setScale(560 / art.width);
     card.add([frame, art]);
     card.setScale(0.6).setAlpha(0);

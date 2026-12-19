@@ -1,0 +1,9 @@
+Use your image generation tool. Create SIX separate new poses for two existing couriers of the mobile game "Bite Route". Each courier must look EXACTLY like their existing image in couriers/ (same character, outfit, colours, proportions) and use the same glossy stylized 3D cartoon render style; the pose set mirrors characters/piko_happy.png, characters/piko_sad.png and characters/piko_scooter.png.
+Full body, centered, fully visible, TRANSPARENT background, no ground, no shadow, no text. Portrait 2:3 except vehicles (landscape 3:2, facing right).
+1. couriers/miso_happy.png - Miso (orange tabby cat) celebrating, both paws raised, eyes closed with joy
+2. couriers/miso_sad.png - Miso sad, droopy ears, small tear
+3. couriers/miso_vehicle.png - Miso riding a sunny yellow retro scooter with a red pizza delivery box on the back
+4. couriers/turbo_happy.png - Turbo (white rabbit, red helmet with goggles) celebrating, jumping with joy
+5. couriers/turbo_sad.png - Turbo sad, ears drooping, small tear
+6. couriers/turbo_vehicle.png - Turbo riding a sporty sky-blue racing scooter with speed lines and a red delivery box
+Save each file at exactly the path given (relative to the current directory). Copy each finished image to its path immediately after it is generated (do not wait until the end). Then reply only with the saved paths.

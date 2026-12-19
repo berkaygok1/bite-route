@@ -1,0 +1,9 @@
+Use your image generation tool. Create FIVE separate background segments of a long vertical level-progression map for the mobile game "Bite Route" (Italian coast), in the same glossy stylized 3D cartoon style as backgrounds/map.png. Seen from above at a steep angle.
+Every segment: portrait 2:3; ONE wide cream stone road winds through it in an S-curve. CRITICAL: the road enters at the BOTTOM edge exactly in the horizontal centre and exits at the TOP edge exactly in the horizontal centre, same road width (about 18% of image width) at both edges, so the segments stack seamlessly. The top 5% and bottom 5% strips contain only road and plain green grass.
+STRICT: NO characters, NO text, NO numbers, NO level markers, NO pins, NO UI. Each segment must have a clearly DIFFERENT theme:
+1. backgrounds/map/seg06.png - dramatic sea cliffs with a red-white lighthouse
+2. backgrounds/map/seg07.png - purple lavender and sunflower fields
+3. backgrounds/map/seg08.png - a hilltop medieval castle with stone walls and banners (no symbols)
+4. backgrounds/map/seg09.png - a pine forest with a waterfall and a stone bridge
+5. backgrounds/map/seg10.png - a grand festive plaza with a golden, beautifully renovated pizzeria at the very top, string lights and flowers
+Save each file at exactly the path given (relative to the current directory), copying each one immediately after it is generated. Then reply only with the saved paths.

@@ -2,12 +2,12 @@ import { IngredientId } from '../core/types';
 
 export interface CourierDef { id: string; name: string; species: string; unlock: number; ability: string; portrait: string; scene: string }
 export const COURIERS: CourierDef[] = [
-  { id: 'piko', name: 'PİKO', species: 'pigeon', unlock: 0, ability: 'ability_piko', portrait: 'portrait_piko', scene: 'bg_main_menu' },
-  { id: 'miso', name: 'MİSO', species: 'cat', unlock: 10, ability: 'ability_miso', portrait: 'portrait_miso', scene: 'bg_usa_preview' },
-  { id: 'turbo', name: 'TURBO', species: 'rabbit', unlock: 20, ability: 'ability_turbo', portrait: 'portrait_turbo', scene: 'bg_rush_hour' },
-  { id: 'bruno', name: 'BRUNO', species: 'bear', unlock: 30, ability: 'ability_bruno', portrait: 'portrait_bruno', scene: 'bg_giant_order' },
-  { id: 'foxy', name: 'FOXY', species: 'fox', unlock: 40, ability: 'ability_foxy', portrait: 'portrait_foxy', scene: 'bg_collection' },
-  { id: 'vip', name: 'VIP', species: 'white cat', unlock: 41, ability: 'ability_vip', portrait: '', scene: 'bg_vip_order' },
+  { id: 'piko', name: 'PİKO', species: 'pigeon', unlock: 0, ability: 'ability_piko', portrait: 'piko_idle', scene: 'piko_vehicle' },
+  { id: 'miso', name: 'MİSO', species: 'cat', unlock: 10, ability: 'ability_miso', portrait: 'miso_idle', scene: 'miso_vehicle' },
+  { id: 'turbo', name: 'TURBO', species: 'rabbit', unlock: 20, ability: 'ability_turbo', portrait: 'turbo_idle', scene: 'turbo_vehicle' },
+  { id: 'bruno', name: 'BRUNO', species: 'bear', unlock: 30, ability: 'ability_bruno', portrait: 'bruno_idle', scene: 'bruno_vehicle' },
+  { id: 'foxy', name: 'FOXY', species: 'fox', unlock: 40, ability: 'ability_foxy', portrait: 'foxy_idle', scene: 'foxy_vehicle' },
+  { id: 'vip', name: 'VIP', species: 'white cat', unlock: 41, ability: 'ability_vip', portrait: 'vip_idle', scene: 'vip_vehicle' },
 ];
 
 /** Restaurant renovation: 15 tasks, each with 3 visual options. `layer` drives the restaurant renderer. */
@@ -40,12 +40,12 @@ export const RENOVATION: RenovationTask[] = [
 
 export interface CountryDef { id: string; name: string; levels: [number, number]; restaurant: string; bg: string; playable: boolean; accent: number }
 export const COUNTRIES: CountryDef[] = [
-  { id: 'italy', name: 'country_italy', levels: [1, 50], restaurant: 'pizza', bg: 'bg_world_tour', playable: true, accent: 0x13c832 },
-  { id: 'usa', name: 'country_usa', levels: [51, 100], restaurant: 'burger', bg: 'bg_usa_preview', playable: false, accent: 0xf52b21 },
-  { id: 'japan', name: 'country_japan', levels: [101, 150], restaurant: 'sushi', bg: 'bg_japan_preview', playable: false, accent: 0xf31fc9 },
-  { id: 'turkey', name: 'country_turkey', levels: [151, 200], restaurant: 'doner', bg: 'bg_world_tour', playable: false, accent: 0xf52b21 },
-  { id: 'mexico', name: 'country_mexico', levels: [201, 250], restaurant: 'taco', bg: 'bg_world_tour', playable: false, accent: 0x13c832 },
-  { id: 'france', name: 'country_france', levels: [251, 300], restaurant: 'bakery', bg: 'bg_world_tour', playable: false, accent: 0x1689f8 },
+  { id: 'italy', name: 'country_italy', levels: [1, 50], restaurant: 'pizza', bg: 'bg_italy', playable: true, accent: 0x13c832 },
+  { id: 'usa', name: 'country_usa', levels: [51, 100], restaurant: 'burger', bg: 'bg_usa', playable: false, accent: 0xf52b21 },
+  { id: 'japan', name: 'country_japan', levels: [101, 150], restaurant: 'sushi', bg: 'bg_japan', playable: false, accent: 0xf31fc9 },
+  { id: 'turkey', name: 'country_turkey', levels: [151, 200], restaurant: 'doner', bg: 'bg_turkey', playable: false, accent: 0xf52b21 },
+  { id: 'mexico', name: 'country_mexico', levels: [201, 250], restaurant: 'taco', bg: 'bg_mexico', playable: false, accent: 0x13c832 },
+  { id: 'france', name: 'country_france', levels: [251, 300], restaurant: 'bakery', bg: 'bg_france', playable: false, accent: 0x1689f8 },
 ];
 
 export interface AchievementDef { id: string; stat: 'levelsWon' | 'pizzas' | 'longestChain' | 'renovations' | 'stars'; goal: number; coins: number }

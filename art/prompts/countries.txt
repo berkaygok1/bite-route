@@ -1,0 +1,8 @@
+Use your image generation tool. Create FIVE separate brand-new background paintings for the mobile game "Bite Route", in the same glossy stylized 3D cartoon render style and lighting as backgrounds/menu.png (which is Italy). Each shows that country's restaurant street scene.
+STRICT: NO characters, NO people, NO animals, NO text, NO letters, NO numbers, NO logos, NO UI, NO readable signs. Portrait 2:3. Keep the top 35% mostly sky and the centre calm (UI goes on top); the bottom 30% a calm street/plaza surface.
+1. backgrounds/countries/usa.png - a shiny retro American chrome diner with neon tube decoration (no letters), red-white striped awning, a big burger-shaped roof ornament, New York skyline in the distance, sunset sky
+2. backgrounds/countries/japan.png - a traditional Japanese sushi restaurant with noren curtains and glowing paper lanterns, cherry blossom trees, a pagoda and Mount Fuji in the distance, pink evening sky
+3. backgrounds/countries/turkey.png - a cosy Turkish kebab and lahmacun restaurant in an Istanbul street with a döner grill in the window, blue tiles, hanging lamps, the Bosphorus and mosque domes with minarets in the distance, warm golden sky
+4. backgrounds/countries/mexico.png - a colourful Mexican taqueria with papel picado garlands (no letters), cacti, terracotta pots, adobe walls, desert hills, bright blue sky
+5. backgrounds/countries/france.png - a charming Parisian bakery/patisserie with a green awning, croissants in the window, flower boxes, cobblestones, the Eiffel Tower in the distance, soft morning sky
+Save each file at exactly the path given (relative to the current directory), copying each one immediately after it is generated. Then reply only with the saved paths.

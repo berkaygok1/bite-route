@@ -23,7 +23,7 @@ export class RestaurantScene extends BaseScene {
   create(data: { celebrate?: string } = {}) {
     const st = this.stage();
     const art = this.bg(`rest_stage${st}`);
-    this.actor(st === 2 ? 'piko_happy' : 'piko_idle', 105, 600, 230);
+    this.actor(this.ck(st === 2 ? 'happy' : 'idle'), 105, 600, 230);
     this.drawLayers(art);
     this.addHud('menu');
     let p = this.P(278, 130);
@@ -151,17 +151,18 @@ export class CouriersScene extends BaseScene {
   constructor() { super('Couriers'); }
   create() {
     this.bg('bg_collection');
-    this.actor('piko_scooter', 280, 470, 300, false);
+    this.actor(this.ck('vehicle'), 280, 470, 300, false);
     this.addHud('menu');
     let p = this.P(278, 545);
     banner(this, p.x, p.y, this.S(480), t('couriers'), this.S(40));
     const d = save().data;
     const xs = [75, 183, 286, 388, 491];
-    COURIERS.filter((c) => c.portrait).forEach((c, i) => {
+    COURIERS.filter((c) => c.id !== 'vip').forEach((c, i) => {
       const q = this.P(xs[i], 701);
       const card = this.add.container(q.x, q.y);
-      const im = this.add.image(0, 0, c.portrait);
-      im.setScale(this.S(100) / im.width);
+      card.add(nine(this, 0, 0, 'btn_sq_ivory', this.S(100), this.S(148), 40));
+      const im = this.add.image(0, this.S(4), c.portrait);
+      im.setScale(Math.min(this.S(86) / im.width, this.S(124) / im.height));
       card.add(im);
       const unlocked = d.couriers.unlocked.includes(c.id);
       if (!unlocked) {
@@ -189,8 +190,7 @@ export class CouriersScene extends BaseScene {
     const unlocked = d.couriers.unlocked.includes(id);
     this.popup(900, 1150, c.name, (box, close) => {
       const art = this.add.image(0, -170, c.scene);
-      const k = art.width / 557;
-      art.setCrop(0, 60 * k, 557 * k, 440 * k).setScale(820 / art.width).setOrigin(0.5, (60 + 220) / 941);
+      art.setScale(Math.min(760 / art.width, 520 / art.height));
       box.add(art);
       if (!unlocked) art.setTint(0x666b77);
       box.add(ink(this, 0, 220, t(c.ability), 44, '#0A2A66'));
@@ -207,7 +207,7 @@ export class ShopScene extends BaseScene {
   constructor() { super('Shop'); }
   create(data: { back?: string; levelId?: number } = {}) {
     this.bg('bg_shop');
-    this.actor('piko_idle', 278, 330, 250);
+    this.actor(this.ck('idle'), 278, 330, 250);
     this.addHud('menu');
     let p = this.P(278, 350);
     banner(this, p.x, p.y, this.S(470), t('shop'), this.S(42));
@@ -239,7 +239,7 @@ export class DailyScene extends BaseScene {
   constructor() { super('Daily'); }
   create() {
     this.bg('bg_daily');
-    this.actor('piko_happy', 278, 330, 250);
+    this.actor(this.ck('happy'), 278, 330, 250);
     this.addHud('menu');
     let p = this.P(278, 345);
     banner(this, p.x, p.y, this.S(480), t('daily'), this.S(40));
@@ -291,7 +291,7 @@ export class SettingsScene extends BaseScene {
   constructor() { super('Settings'); }
   create(data: { from?: string } = {}) {
     this.bg('bg_settings');
-    this.actor('piko_happy', 278, 260, 200);
+    this.actor(this.ck('happy'), 278, 260, 200);
     this.addHud('menu');
     const d = save().data;
     let p = this.P(278, 290);
@@ -301,7 +301,7 @@ export class SettingsScene extends BaseScene {
     const pw = this.S(500), ph = this.S(392);
     panel.add(nine(this, 0, 0, 'panel_ivory', pw, ph, 60));
     const prof = this.add.container(0, -ph / 2 + this.S(58));
-    const pic = this.add.image(-pw / 2 + this.S(85), 0, 'portrait_piko'); pic.setScale(this.S(84) / pic.height);
+    const pic = this.add.image(-pw / 2 + this.S(85), 0, this.ck('idle')); pic.setScale(this.S(84) / pic.height);
     prof.add([nine(this, this.S(40), 0, 'btn_sq_ivory', pw - this.S(150), this.S(80), 40), pic, ink(this, this.S(40), 0, d.settings.name, this.S(32))]);
     prof.setSize(pw, this.S(90));
     pressFx(this, prof, () => this.go('Profile'));
@@ -368,10 +368,10 @@ export class WorldTourScene extends BaseScene {
 type EventKind = 'rush' | 'race' | 'chef' | 'vip' | 'giant';
 const EVENTS: { id: EventKind; title: string; bg: string; info: string; icon: string; unlock: number }[] = [
   { id: 'rush', title: 'rush_hour', bg: 'bg_rush_hour', info: 'rush_info', icon: 'stopwatch', unlock: 1 },
-  { id: 'race', title: 'courier_race', bg: 'bg_courier_race', info: 'race_info', icon: 'portrait_turbo', unlock: 1 },
+  { id: 'race', title: 'courier_race', bg: 'bg_courier_race', info: 'race_info', icon: 'turbo_idle', unlock: 1 },
   { id: 'chef', title: 'chef_challenge', bg: 'bg_chef_challenge', info: 'chef_info', icon: 'chest_gold', unlock: 1 },
   { id: 'vip', title: 'vip_order', bg: 'bg_vip_order', info: 'vip_info', icon: 'chest_purple', unlock: 41 },
-  { id: 'giant', title: 'giant_order', bg: 'bg_giant_order', info: 'giant_info', icon: 'portrait_bruno', unlock: 30 },
+  { id: 'giant', title: 'giant_order', bg: 'bg_giant_order', info: 'giant_info', icon: 'bruno_idle', unlock: 30 },
 ];
 
 export class EventsScene extends BaseScene {
@@ -432,7 +432,7 @@ export class EventsScene extends BaseScene {
       const q = this.P(278, 690);
       const panel = this.add.container(q.x, q.y);
       panel.add(nine(this, 0, 0, 'panel_ivory', this.W - 100, 470, 56));
-      const racers = [{ n: t('you'), v: e.race, pic: `portrait_${save().data.couriers.selected === 'vip' ? 'piko' : save().data.couriers.selected}` }, ...e.raceAi.map((v, i) => ({ n: `${t('cpu')} ${i + 1}`, v, pic: ['portrait_miso', 'portrait_turbo', 'portrait_bruno'][i] }))];
+      const racers = [{ n: t('you'), v: e.race, pic: this.ck('idle') }, ...e.raceAi.map((v, i) => ({ n: `${t('cpu')} ${i + 1}`, v, pic: ['miso_idle', 'turbo_idle', 'bruno_idle'][i] }))];
       racers.forEach((r, i) => {
         const y = -170 + i * 112;
         const im = this.add.image(-this.W / 2 + 130, y, r.pic); im.setScale(90 / im.height);
@@ -488,7 +488,7 @@ export class ProfileScene extends BaseScene {
     const stats = this.add.container(this.W / 2, top + 170);
     stats.add(nine(this, 0, 0, 'panel_ivory', this.W - 100, 340, 56));
     const sel = COURIERS.find((c) => c.id === d.couriers.selected)!;
-    const pic = this.add.image(-this.W / 2 + 190, 0, sel.portrait || 'portrait_piko'); pic.setScale(250 / pic.height);
+    const pic = this.add.image(-this.W / 2 + 190, 0, sel.portrait); pic.setScale(250 / pic.height);
     stats.add(pic);
     const rows: [string, number][] = [['stat_levels', d.stats.levelsWon], ['stat_pizzas', d.stats.pizzas], ['stat_chain', d.stats.longestChain], ['stat_stars', save().totalRatingStars()]];
     rows.forEach(([k, v], i) => {

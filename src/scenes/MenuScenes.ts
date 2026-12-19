@@ -1,16 +1,22 @@
 import Phaser from 'phaser';
 import { BoosterId } from '../core/types';
 import { getLevel, LAST_PLAYABLE } from '../data/levels';
+import MAP_NODES from '../data/mapNodes.json';
+import { MAP_SEGMENTS } from '../systems/assets';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
 import { BaseScene } from './BaseScene';
 
-export function imgButton(scene: BaseScene, x: number, y: number, key: string, w: number, onClick: () => void) {
-  const img = scene.add.image(x, y, key);
-  img.setScale(w / img.width);
-  pressFx(scene, img, onClick);
-  return img;
+/** icon on a sculpted square button (base = null: bare floating icon) */
+export function imgButton(scene: BaseScene, x: number, y: number, key: string, w: number, onClick: () => void, base: string | null = 'btn_sq_blue') {
+  const c = scene.add.container(x, y);
+  const h = base ? w * 0.82 : w;
+  if (base) c.add(nine(scene, 0, 0, base, w, h, 50));
+  c.add(fit(scene.add.image(0, base ? -h * 0.04 : 0, key), h * (base ? 0.72 : 1)));
+  c.setSize(w, h);
+  pressFx(scene, c, onClick);
+  return c;
 }
 
 export function dot(scene: Phaser.Scene, x: number, y: number, text = '!') {
@@ -29,7 +35,7 @@ export class MainMenuScene extends BaseScene {
     const logo = this.add.image(lp.x, lp.y, 'logo');
     logo.setScale(this.S(450) / logo.width);
     this.tweens.add({ targets: logo, scale: logo.scale * 1.03, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    const piko = this.actor('piko_scooter', 270, 690, 300, false);
+    const piko = this.actor(this.ck('vehicle'), 270, 690, 300, false);
     this.tweens.add({ targets: piko, y: piko.y - 10, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     this.addHud('menu');
     const p = this.P(283, 758);
@@ -53,7 +59,7 @@ export class HomeScene extends BaseScene {
   constructor() { super('Home'); }
   create() {
     this.bg('bg_home');
-    this.actor('piko_happy', 150, 560, 300);
+    this.actor(this.ck('happy'), 150, 560, 300);
     const pzp = this.P(330, 500);
     const pz = this.add.image(pzp.x, pzp.y, 'pizza_base');
     pz.setScale(this.S(330) / pz.width);
@@ -70,7 +76,7 @@ export class HomeScene extends BaseScene {
     b.add(this.add.image(-this.S(456) / 2 + 70, -10, 'laurel').setScale(0.55));
     b.add(this.add.image(this.S(456) / 2 - 70, -10, 'laurel').setScale(0.55).setFlipX(true));
     const g = this.P(497, 555);
-    const gift = imgButton(this, g.x, g.y, 'icon_gift', this.S(84), () => this.go('Daily'));
+    const gift = imgButton(this, g.x, g.y, 'icon_gift', this.S(84), () => this.go('Daily'), null);
     if (save().canClaimDaily()) { this.tweens.add({ targets: gift, angle: { from: -8, to: 8 }, duration: 160, yoyo: true, repeat: -1, repeatDelay: 1400 }); dot(this, g.x + 40, g.y - 40); }
     const card = (x: number, icon: string, text: string, fn: () => void, badge = false) => {
       const q = this.P(x, 739);
@@ -89,7 +95,7 @@ export class HomeScene extends BaseScene {
       [280, 'nav_kitchen', 166, () => this.go('Restaurant')],
       [450, 'nav_couriers', 172, () => this.go('Couriers')],
     ];
-    for (const [x, key, w, fn] of nav) { const q = this.P(x, x === 280 ? 868 : 871); imgButton(this, q.x, q.y, key, this.S(w), fn); }
+    for (const [x, key, w, fn] of nav) { const q = this.P(x, x === 280 ? 868 : 871); imgButton(this, q.x, q.y, key, this.S(w), fn, x === 280 ? 'btn_sq_ivory' : 'btn_sq_blue'); }
     // world tour shortcut + shop above the nav
     const wt = new Button(this, this.W - 150, this.safeTop + 230, 250, 100, t('world_tour'), 'blue', () => this.go('WorldTour'), { size: 30 });
     wt.setDepth(10);
@@ -104,36 +110,27 @@ export class LevelMapScene extends BaseScene {
   private dragY = 0; private vel = 0; private dragging = false; private lastY = 0;
   create() {
     const W = this.W;
-    const tileS = (W * 1.04) / 557;
-    const tileH = 745 * tileS;
-    const tiles = Math.ceil(LAST_PLAYABLE / 5);
-    const worldH = tiles * tileH + 300;
+    const tileS = 2; // node art scale
+    // 10 hand-painted, non-repeating segments stacked bottom (seg01) to top (seg10); 5 levels per segment
+    const segS = W / this.textures.get('map_seg01').getSourceImage().width;
+    const segH = this.textures.get('map_seg01').getSourceImage().height * segS;
+    const EDGE = 0.07; // plain grass strip at the top/bottom of every segment: cropped so segments join road-to-road
+    const step = segH * (1 - 2 * EDGE);
+    const worldH = step * MAP_SEGMENTS;
+    const top = (si: number) => worldH - (si + 1) * step - EDGE * segH;
     const cam = this.cameras.main;
     cam.setBounds(0, 0, W, worldH);
-    // node positions inside a tile (reference panel coordinates, tile starts at y=196)
-    const nodes = [{ x: 105, y: 745 }, { x: 218, y: 640 }, { x: 265, y: 500 }, { x: 345, y: 340 }, { x: 420, y: 250 }];
     const d = save().data;
     let currentY = worldH - 400;
+    const key = (si: number) => `map_seg${String(si + 1).padStart(2, '0')}`;
     const posOf = (i: number) => {
-      const ti = Math.floor((i - 1) / 5), j = (i - 1) % 5;
-      const flip = ti % 2 === 1;
-      const n = flip ? nodes[4 - j] : nodes[j];
-      const ty = n.y - 196;
-      const localY = flip ? 745 - ty : ty;
-      const top = worldH - (ti + 1) * tileH;
-      return { x: W / 2 + (n.x - 278.5) * tileS, y: top + localY * tileS };
+      const si = Math.min(MAP_SEGMENTS - 1, Math.floor((i - 1) / 5));
+      const n = (MAP_NODES as Record<string, { x: number; y: number }[]>)[key(si)][(i - 1) % 5];
+      return { x: n.x * W, y: top(si) + n.y * segH };
     };
-    for (let ti = 0; ti < tiles; ti++) {
-      const top = worldH - (ti + 1) * tileH;
-      this.add.image(W / 2, top, 'bg_map_tile').setOrigin(0.5, 0).setScale((W * 1.04) / this.textures.get('bg_map_tile').getSourceImage().width).setFlipY(ti % 2 === 1);
-    }
-    this.add.rectangle(W / 2, 0, W, worldH - tiles * tileH, 0x062b75).setOrigin(0.5, 0);
-    const path = this.add.graphics();
-    path.lineStyle(14, 0xffe680, 0.85);
-    for (let i = 1; i < LAST_PLAYABLE; i++) {
-      const a = posOf(i), b = posOf(i + 1);
-      const steps = 6;
-      for (let s = 1; s < steps; s++) { const x = a.x + ((b.x - a.x) * s) / steps, y = a.y + ((b.y - a.y) * s) / steps; path.fillStyle(0xfff2a4, 0.9).fillCircle(x, y, 9); }
+    for (let si = 0; si < MAP_SEGMENTS; si++) {
+      const img = this.add.image(0, top(si), key(si)).setOrigin(0, 0).setScale(segS);
+      img.setCrop(0, img.height * EDGE, img.width, img.height * (1 - 2 * EDGE));
     }
     for (let i = 1; i <= LAST_PLAYABLE; i++) {
       const { x, y } = posOf(i);
@@ -200,7 +197,7 @@ export class LevelIntroScene extends BaseScene {
   create(data: { levelId: number }) {
     const level = getLevel(data.levelId);
     this.bg('bg_level_intro');
-    this.actor('piko_scooter', 280, 470, 270, false);
+    this.actor(this.ck('vehicle'), 280, 470, 270, false);
     this.addHud('menu');
     let p = this.P(278, 135);
     banner(this, p.x, p.y, this.S(420), t('level_n', { n: level.id }), this.S(40));

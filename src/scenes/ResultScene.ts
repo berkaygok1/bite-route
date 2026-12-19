@@ -29,7 +29,7 @@ export class ResultScene extends BaseScene {
 
   private victory(d: ResultData) {
     this.bg('bg_level_win');
-    this.actor('piko_happy', 278, 500, 250);
+    this.actor(this.ck('happy'), 278, 500, 250);
     let p = this.P(278, 135);
     banner(this, p.x, p.y, this.S(470), d.rush ? t('rush_hour') : t('level_done'), this.S(38));
     const rating = d.rush ? 3 : d.rating ?? 3;
@@ -88,7 +88,7 @@ export class ResultScene extends BaseScene {
 
   private failure(d: ResultData) {
     this.bg('bg_level_fail');
-    this.actor('piko_sad', 278, 490, 250);
+    this.actor(this.ck('sad'), 278, 490, 250);
     const timed = d.mode === 'rush';
     let p = this.P(278, 135);
     banner(this, p.x, p.y, this.S(470), timed ? t('time_up') : t('out_of_moves'), this.S(38));

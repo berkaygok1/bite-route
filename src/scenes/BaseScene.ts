@@ -36,6 +36,9 @@ export class BaseScene extends Phaser.Scene {
     img.setScale(Math.max(this.W / img.width, this.H / img.height));
     return img;
   }
+  /** texture key of the selected courier in a pose */
+  ck(pose: 'idle' | 'happy' | 'sad' | 'vehicle') { return `${save().data.couriers.selected}_${pose}`; }
+
   /** place a character/prop sprite at reference-frame position (x, y = feet/bottom), h tall, with an idle breathing loop */
   actor(key: string, x: number, y: number, h: number, breathe = true) {
     const p = this.P(x, y);
