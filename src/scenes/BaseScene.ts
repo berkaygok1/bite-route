@@ -53,7 +53,7 @@ export class BaseScene extends Phaser.Scene {
 
   go(key: string, data?: object) {
     if (this.input) this.input.enabled = false;
-    this.cameras.main.fadeOut(220, 6, 32, 75);
+    this.cameras.main.fadeEffect.start(true, 220, 6, 32, 75, true); // force: a fade-in still running must not swallow the transition
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(key, data));
   }
 

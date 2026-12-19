@@ -19,7 +19,7 @@ export class BootScene extends Phaser.Scene {
     this.tweens.add({ targets: bg, alpha: 1, duration: 450, ease: 'Quad.out' });
     this.tweens.add({ targets: bg, scale: bg.scale * 1.05, duration: 1200, ease: 'Sine.out' });
     this.time.delayedCall(1100, () => {
-      this.cameras.main.fadeOut(250, 6, 32, 75);
+      this.cameras.main.fadeEffect.start(true, 250, 6, 32, 75, true); // force: a fade-in still running must not swallow the transition
       this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Preload'));
     });
   }

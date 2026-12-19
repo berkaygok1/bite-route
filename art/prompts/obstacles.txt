@@ -1,0 +1,11 @@
+Use your image generation tool. Create SEVEN separate brand-new original game assets for the mobile puzzle game "Bite Route".
+Style anchor: match the ingredients in ingredients/ in this folder EXACTLY (glossy stylized 3D cartoon look, thin dark outline, soft warm key light from top-left, rich saturation, slight top-down 3/4 view). The attached board screenshots are only a general style reference; do not copy or crop them.
+Every asset: one object only, centered, fully visible, square 1:1, TRANSPARENT background (no tile, no plate, no cast shadow, no text).
+1. obstacles/lock.png - a chunky golden padlock with a dark keyhole, polished gold with warm highlights
+2. obstacles/key.png - a single ornate golden key, tilted 30 degrees, small sparkle
+3. obstacles/sauce.png - a glossy splat of red tomato sauce, top view, organic drops around the edge
+4. obstacles/box.png - a closed square cardboard pizza box seen from a slight 3/4 top view, red pizza-slice logo on the lid, red checker stripe on the front side
+5. obstacles/burnt.png - a charred burnt lump of food, black-brown with tiny orange embers and a wisp of grey smoke
+6. obstacles/ice.png - a square ice cube block overlay with rounded corners: frosty white-blue bevelled edges and highlights, the CENTER must be mostly see-through/transparent so an ingredient behind it stays visible
+7. rewards/chest.png - a red treasure chest with gold trim and a gold shield emblem showing a pizza slice, closed lid
+Save each file at exactly the path given (relative to the current directory), check each PNG has an alpha channel, then reply only with the saved paths.

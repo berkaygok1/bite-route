@@ -192,26 +192,11 @@ export function generateUiTextures(scene: Phaser.Scene) {
     c.strokeStyle = '#B75C05'; c.lineWidth = 9; c.beginPath(); c.arc(55, 22, 16, Math.PI, 0); c.stroke();
     c.fillStyle = 'rgba(255,255,255,0.5)'; rr(c, 14, 26, 82, 10, 5); c.fill();
   });
-  make(scene, 'ice', 200, 200, (c) => {
-    c.fillStyle = 'rgba(170,225,255,0.42)'; rr(c, 10, 10, 180, 180, 30); c.fill();
-    c.strokeStyle = 'rgba(235,250,255,0.95)'; c.lineWidth = 8; rr(c, 12, 12, 176, 176, 28); c.stroke();
-    c.fillStyle = vgrad(c, 14, 80, [[0, 'rgba(255,255,255,0.75)'], [1, 'rgba(255,255,255,0)']]); rr(c, 22, 18, 156, 60, 22); c.fill();
-    c.fillStyle = 'rgba(255,255,255,0.7)'; c.beginPath(); c.moveTo(150, 150); c.lineTo(176, 120); c.lineTo(176, 166); c.closePath(); c.fill();
-  });
   make(scene, 'ice_crack', 200, 200, (c) => {
     c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 5; c.lineCap = 'round';
     for (const seg of [[[100, 100], [60, 40], [40, 30]], [[100, 100], [150, 60]], [[100, 100], [130, 160], [120, 185]], [[100, 100], [40, 130]]]) {
       c.beginPath(); seg.forEach(([x, y]) => c.lineTo(x, y)); c.stroke();
     }
-  });
-  make(scene, 'obs_burnt', 200, 200, (c) => {
-    c.fillStyle = 'rgba(0,0,0,0.35)'; c.beginPath(); c.ellipse(100, 150, 70, 22, 0, 0, Math.PI * 2); c.fill();
-    const g = c.createRadialGradient(80, 80, 10, 100, 110, 80); g.addColorStop(0, '#5A3A2A'); g.addColorStop(0.6, '#2A1A14'); g.addColorStop(1, '#100807');
-    c.fillStyle = g; c.beginPath();
-    for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2, r = 62 + (i % 2 ? 10 : -4); c.lineTo(100 + Math.cos(a) * r, 108 + Math.sin(a) * r * 0.85); }
-    c.closePath(); c.fill();
-    for (const [x, y] of [[80, 90], [120, 120], [105, 80], [70, 125]]) { c.fillStyle = '#FF7A1A'; c.beginPath(); c.arc(x, y, 5, 0, Math.PI * 2); c.fill(); }
-    c.fillStyle = 'rgba(255,255,255,0.18)'; c.beginPath(); c.ellipse(80, 70, 26, 10, -0.4, 0, Math.PI * 2); c.fill();
   });
   make(scene, 'arrow', 60, 60, (c) => {
     c.strokeStyle = '#FFE680'; c.lineWidth = 10; c.lineCap = 'round'; c.lineJoin = 'round';

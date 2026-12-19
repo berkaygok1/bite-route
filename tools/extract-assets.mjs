@@ -142,10 +142,6 @@ const manifest = [];
 const JOBS = [
   // ingredients: generated from scratch, see art/generated + art/prompts
   // obstacles
-  ['s09_p2', 186, 452, 80, 94, 'goldGlow', 'obstacles/lock.png'],
-  ['s09_p2', 296, 462, 82, 78, 'goldGlow', 'obstacles/key.png'],
-  ['s09_p3', 62, 358, 100, 88, 'tile', 'obstacles/sauce.png'],
-  ['s09_p3', 175, 455, 100, 92, 'tile', 'obstacles/box.png'],
   // boosters
   ['s01_p2', 58, 822, 106, 80, 'green', 'boosters/hammer.png'],
   ['s01_p2', 228, 824, 106, 78, 'green', 'boosters/oven.png'],
@@ -158,10 +154,6 @@ const JOBS = [
   ['s01_p2', 25, 0, 60, 62, 'blue', 'ui/navigation/stopwatch.png'],
   ['s01_p2', 478, 4, 58, 54, 'blue', 'ui/navigation/gear.png'],
   // rewards
-  ['s12_p1', 175, 480, 104, 96, 'ivory', 'rewards/chest_red.png'],
-  ['s12_p1', 295, 480, 104, 96, 'ivory', 'rewards/chest_gold.png'],
-  ['s12_p1', 412, 480, 104, 96, 'ivory', 'rewards/chest_blue.png'],
-  ['s12_p1', 180, 665, 104, 96, 'ivory', 'rewards/chest_purple.png'],
   // courier portrait cards (rounded masks)
   ['s08_p1', 24, 627, 103, 148, 'round', 'characters/portraits/piko.png', { radius: 14 }],
   ['s08_p1', 134, 627, 97, 148, 'round', 'characters/portraits/miso.png', { radius: 14 }],
