@@ -13,6 +13,8 @@ export const IMAGES: Record<string, string> = {
   nav_shop: 'ui/navigation/nav_shop.png', nav_trophy: 'ui/navigation/nav_trophy.png', nav_friends: 'ui/navigation/nav_friends.png', nav_tasks: 'ui/navigation/nav_tasks.png',
   nav_map: 'ui/navigation/nav_map.png', nav_kitchen: 'ui/navigation/nav_kitchen.png', nav_couriers: 'ui/navigation/nav_couriers.png',
   icon_calendar: 'ui/navigation/icon_calendar.png', icon_tasks: 'ui/navigation/icon_tasks.png', icon_gift: 'ui/navigation/icon_gift.png',
+  btn_green: 'ui/kit/btn_green.png', btn_blue: 'ui/kit/btn_blue.png', btn_gold: 'ui/kit/btn_gold.png', btn_red: 'ui/kit/btn_red.png', btn_pink: 'ui/kit/btn_pink.png', btn_gray: 'ui/kit/btn_gray.png',
+  panel_ivory: 'ui/kit/panel_ivory.png', banner: 'ui/kit/banner.png',
   pizza_base: 'food/pizza/pizza_base.png',
   piko_celebrate: 'characters/piko/piko_header_celebrate.png',
   bg_gameplay_header: 'backgrounds/italy/gameplay_header.webp',

@@ -1,0 +1,11 @@
+Use your image generation tool. Create SEVEN separate brand-new original UI assets for the premium mobile puzzle game "Bite Route". The attached screenshots are only a style reference for the material look; do not copy or crop them.
+Shared look: glossy sculpted 3D candy-like enamel, thick polished GOLD outer rim (bright yellow highlight on top, warm orange-brown on the bottom edge), soft inner shading, a clear glossy highlight band on the upper part, a darker bottom extrusion that makes it look pressable, soft warm light from top-left. NO text, NO icons, NO numbers, NO laurels, NO drop shadow outside the shape. TRANSPARENT background. Flat front view (not perspective) so it can be used as a 9-slice: the shape must be horizontally symmetric, corners identical, straight edges perfectly straight and uniform, filling the canvas width with ~4% transparent margin.
+Use a wide landscape canvas (3:2) for 1-5 and 7, square for 6.
+1. ui/btn_green.png - a fully rounded pill button, emerald green body (#3FE04A to #13C832, bottom extrusion #007B24)
+2. ui/btn_blue.png - same pill button, royal blue body (#4FB2FF to #0755C8, bottom #062B75)
+3. ui/btn_gold.png - same pill button, golden yellow body (#FFE36A to #FFC52B, bottom #C9730A)
+4. ui/btn_red.png - same pill button, tomato red body (#FF7A6E to #F52B21, bottom #A21512)
+5. ui/btn_pink.png - same pill button, magenta body (#FF8BE8 to #F31FC9, bottom #7E0866)
+6. ui/panel_ivory.png - a rounded-rectangle card (corner radius ~20% of the size), warm ivory/cream face (#FFFDF4 to #F6DFAE) with the thick gold rim
+7. ui/banner.png - a wide rounded header plaque (pill shape, height ~30% of width), deep royal blue glossy face (#3C8BF2 to #05256A) with the thick gold rim
+Save each file at exactly the path given (relative to the current directory), check each PNG has an alpha channel, then reply only with the saved paths.

@@ -88,12 +88,10 @@ function star(ctx: Ctx, cx: number, cy: number, R: number, r: number, points = 5
 }
 
 export function generateUiTextures(scene: Phaser.Scene) {
-  for (const [name, colors] of Object.entries(PALETTE)) make(scene, `btn_${name}`, 300, 160, (c) => pill(c, 300, 160, colors, 70));
   make(scene, 'btn_sq_green', 200, 200, (c) => pill(c, 200, 200, PALETTE.green, 46));
   make(scene, 'btn_sq_blue', 200, 200, (c) => pill(c, 200, 200, PALETTE.blue, 46));
   make(scene, 'btn_sq_ivory', 200, 200, (c) => pill(c, 200, 200, ['#FFFFFF', '#FFF7E4', '#FFEDC4', '#D9B676'], 46));
 
-  make(scene, 'panel_ivory', 240, 240, (c) => panelTex(c, 240, 240, 52, [[0, '#FFFDF4'], [0.5, '#FFF3D5'], [1, '#F6DFAE']]));
   make(scene, 'panel_blue', 240, 240, (c) => panelTex(c, 240, 240, 52, [[0, '#1F6FDE'], [0.5, '#0B47B0'], [1, '#062B75']], true));
   make(scene, 'panel_board', 240, 240, (c) => panelTex(c, 240, 240, 52, [[0, '#0E3A92'], [0.5, '#0A2E7A'], [1, '#07235F']], true));
   make(scene, 'hud_pill', 240, 100, (c) => {
@@ -108,13 +106,6 @@ export function generateUiTextures(scene: Phaser.Scene) {
   make(scene, 'hud_bar', 64, 200, (c) => {
     c.fillStyle = vgrad(c, 0, 200, [[0, '#0A3C9E'], [0.8, '#062B75'], [1, '#041C52']]); c.fillRect(0, 0, 64, 200);
     c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, 194, 64, 6);
-  });
-  make(scene, 'banner', 640, 180, (c) => {
-    c.fillStyle = 'rgba(3,18,60,0.5)'; rr(c, 6, 16, 628, 160, 80); c.fill();
-    c.fillStyle = vgrad(c, 0, 168, goldRim); rr(c, 2, 2, 636, 168, 82); c.fill();
-    c.fillStyle = '#7A3E05'; rr(c, 12, 12, 616, 146, 72); c.fill();
-    c.fillStyle = vgrad(c, 14, 156, [[0, '#3C8BF2'], [0.45, '#0B57CC'], [1, '#05256A']]); rr(c, 15, 15, 610, 140, 70); c.fill();
-    c.fillStyle = vgrad(c, 16, 80, [[0, 'rgba(255,255,255,0.45)'], [1, 'rgba(255,255,255,0)']]); rr(c, 40, 18, 560, 56, 28); c.fill();
   });
   make(scene, 'laurel', 120, 150, (c) => {
     for (let i = 0; i < 5; i++) {

@@ -25,10 +25,17 @@ export const ink = (scene: Phaser.Scene, x: number, y: number, text: string, siz
 /** scale an image so its longest side is px pixels */
 export const fit = <T extends Phaser.GameObjects.Image>(img: T, px: number): T => img.setScale(px / Math.max(img.width, img.height));
 
+/** corner size of each nine-slice texture as a fraction of its shorter side (pills: half the height) */
+const SLICE: Record<string, number> = { panel_ivory: 0.26, banner: 0.49, btn_green: 0.49, btn_blue: 0.49, btn_gold: 0.49, btn_red: 0.49, btn_pink: 0.49, btn_gray: 0.49 };
+
+/** nine-slice that keeps corner proportions: built at texture resolution, then scaled to the requested size */
 export function nine(scene: Phaser.Scene, x: number, y: number, key: string, w: number, h: number, slice = 70) {
   const tex = scene.textures.get(key).getSourceImage() as HTMLCanvasElement;
-  const sx = Math.min(slice, Math.floor(tex.width / 2) - 1), sy = Math.min(slice, Math.floor(tex.height / 2) - 1);
-  return scene.add.nineslice(x, y, key, undefined, Math.max(w, sx * 2), Math.max(h, sy * 2), sx, sx, sy, sy);
+  const frac = SLICE[key];
+  const s = frac ? Math.floor(Math.min(tex.width, tex.height) * frac) : slice;
+  const sx = Math.min(s, Math.floor(tex.width / 2) - 1), sy = Math.min(s, Math.floor(tex.height / 2) - 1);
+  const k = Math.min(1, w / (sx * 2 + 2), h / (sy * 2 + 2));
+  return scene.add.nineslice(x, y, key, undefined, w / k, h / k, sx, sx, sy, sy).setScale(k);
 }
 
 export function pressFx(scene: Phaser.Scene, target: Phaser.GameObjects.Container | Phaser.GameObjects.Image, onClick: () => void, opts: { silent?: boolean } = {}) {
