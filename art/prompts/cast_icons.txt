@@ -1,0 +1,22 @@
+Use your image generation tool. Create the following separate brand-new original assets for the premium mobile puzzle game "Bite Route", in the SAME glossy stylized 3D cartoon render style as characters/, ingredients/ and ui/ in this folder (thin dark outline, warm top-left light, rich saturation). The attached screenshot only shows the owner's character designs as a reference; draw new images, do not copy or crop it.
+Unless noted: one subject, centered, fully visible, TRANSPARENT background, no ground, no shadow, no text, no numbers.
+Couriers (portrait 2:3, full body, friendly pose, same chubby proportions as characters/piko_idle.png):
+1. couriers/miso.png - Miso, an orange tabby cat in a red-and-white delivery cap and red scarf, thumbs up
+2. couriers/turbo.png - Turbo, a white rabbit with long ears, red helmet with aviator goggles, red scarf, excited
+3. couriers/bruno.png - Bruno, a big friendly brown bear in a blue helmet with a star, blue scarf, holding a stack of pizza boxes
+4. couriers/foxy.png - Foxy, an orange fox in a green cap and green scarf, winking
+5. couriers/vip.png - VIP, an elegant white cat with green eyes in a shiny golden winged helmet and golden scarf, tiny golden crown badge
+Navigation icons (square 1:1, icon only, no button background):
+6. nav/shop.png - a little shop stall with a red-white striped awning
+7. nav/trophy.png - a golden trophy cup
+8. nav/friends.png - three golden friend silhouettes (rounded figures)
+9. nav/tasks.png - a clipboard with a checklist and green check marks
+10. nav/map.png - a folded green treasure map with a red location pin
+11. nav/calendar.png - a red calendar page with a gold star
+12. nav/gift.png - a red gift box with a golden ribbon bow
+Decorations and food:
+13. decorations/sign_red.png - a hanging restaurant sign: red-and-gold ornate plaque with a white chef hat on top, blank (no letters), on a black iron bracket (landscape 3:2)
+14. decorations/sign_wood.png - a hanging rustic wooden plaque with green leaves, blank, on an iron bracket (landscape 3:2)
+15. decorations/sign_blue.png - a hanging navy-blue and gold plaque with a fork-and-knife crest, blank, on an iron bracket (landscape 3:2)
+16. food/pizza_base.png - a round pizza with golden crust, tomato sauce and melted cheese, NO toppings, seen from a 3/4 top view as an ellipse (landscape 2:1)
+Save each file at exactly the path given (relative to the current directory), check alpha where required, then reply only with the saved paths.

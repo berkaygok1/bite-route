@@ -18,13 +18,13 @@ export class RestaurantScene extends BaseScene {
   private stage() {
     const done = save().data.renovation.done;
     if (['clean', 'walls', 'door', 'windows', 'awning'].every((x) => done.includes(x))) return 2;
-    if (['clean', 'walls'].every((x) => done.includes(x))) return 1;
     return 0;
   }
   create(data: { celebrate?: string } = {}) {
     const st = this.stage();
-    this.bg(`rest_stage${st}`);
-    this.drawLayers(st);
+    const art = this.bg(`rest_stage${st}`);
+    this.actor(st === 2 ? 'piko_happy' : 'piko_idle', 105, 600, 230);
+    this.drawLayers(art);
     this.addHud('menu');
     let p = this.P(278, 130);
     banner(this, p.x, p.y, this.S(430), t('tasks'), this.S(40));
@@ -61,32 +61,33 @@ export class RestaurantScene extends BaseScene {
   }
 
   /** procedural layers for renovation tasks without dedicated art (see ASSET_MANIFEST: needs-art) */
-  private drawLayers(stage: number) {
+  /** renovation layers placed relative to the restaurant art (fractions of the image) */
+  private drawLayers(art: Phaser.GameObjects.Image) {
+    const at = (fx: number, fy: number) => ({ x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight });
     const d = save().data;
     const has = (id: string) => d.renovation.done.includes(id);
     const choice = (id: string) => RENOVATION.find((x) => x.id === id)!.options[d.renovation.choices[id] ?? 0];
     if (has('sign')) {
-      const pos = stage === 0 ? [380, 286, 235] : stage === 1 ? [395, 280, 200] : [346, 332, 215];
-      const q = this.P(pos[0], pos[1]);
-      const s = this.add.image(q.x, q.y, choice('sign').texture!);
-      s.setScale(this.S(pos[2]) / s.width);
+      const q = at(0.19, 0.235); // hangs from the iron bracket on the left wall
+      const s = this.add.image(q.x, q.y, choice('sign').texture!).setOrigin(0.5, 0);
+      s.setScale((art.displayWidth * 0.27) / s.width);
       this.tweens.add({ targets: s, angle: { from: -1.5, to: 1.5 }, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     }
-    if (has('lights')) for (const [x, y] of stage === 2 ? [[215, 335], [486, 345], [140, 420]] : [[160, 300], [470, 300]]) {
-      const q = this.P(x, y);
+    if (has('lights')) for (const [x, y] of [[0.5, 0.34], [0.68, 0.33], [0.86, 0.32]]) {
+      const q = at(x, y);
       const g = this.add.image(q.x, q.y, 'glow').setTint(choice('lights').tint).setBlendMode(Phaser.BlendModes.ADD).setScale(this.S(0.5)).setAlpha(0.8);
-      this.tweens.add({ targets: g, alpha: 0.45, duration: 900 + x, yoyo: true, repeat: -1 });
+      this.tweens.add({ targets: g, alpha: 0.45, duration: 900 + x * 600, yoyo: true, repeat: -1 });
     }
     if (has('plants') || has('garden')) {
       const tint = choice(has('garden') ? 'garden' : 'plants').tint;
       for (let i = 0; i < (has('garden') ? 26 : 12); i++) {
-        const q = this.P(20 + ((i * 97) % 520), 520 + ((i * 53) % 70));
+        const q = at(0.04 + ((i * 0.37) % 0.92), 0.58 + ((i * 0.13) % 0.06));
         this.add.image(q.x, q.y, 'spark').setTint(tint).setScale(this.S(0.18 + (i % 3) * 0.05)).setAlpha(0.9);
       }
     }
     if (has('grand')) this.time.addEvent({ delay: 2500, loop: true, callback: () => this.confetti(20) });
     if (has('fountain')) {
-      const q = this.P(80, 560);
+      const q = at(0.12, 0.62);
       this.time.addEvent({ delay: 120, loop: true, callback: () => {
         const dd = this.add.image(q.x, q.y, 'dot').setTint(0x9adfff).setScale(0.4).setAlpha(0.8);
         this.tweens.add({ targets: dd, y: q.y - 80 - Math.random() * 40, x: q.x + (Math.random() - 0.5) * 60, alpha: 0, duration: 700, onComplete: () => dd.destroy() });
@@ -150,6 +151,7 @@ export class CouriersScene extends BaseScene {
   constructor() { super('Couriers'); }
   create() {
     this.bg('bg_collection');
+    this.actor('piko_scooter', 280, 470, 300, false);
     this.addHud('menu');
     let p = this.P(278, 545);
     banner(this, p.x, p.y, this.S(480), t('couriers'), this.S(40));
@@ -205,6 +207,7 @@ export class ShopScene extends BaseScene {
   constructor() { super('Shop'); }
   create(data: { back?: string; levelId?: number } = {}) {
     this.bg('bg_shop');
+    this.actor('piko_idle', 278, 330, 250);
     this.addHud('menu');
     let p = this.P(278, 350);
     banner(this, p.x, p.y, this.S(470), t('shop'), this.S(42));
@@ -236,6 +239,7 @@ export class DailyScene extends BaseScene {
   constructor() { super('Daily'); }
   create() {
     this.bg('bg_daily');
+    this.actor('piko_happy', 278, 330, 250);
     this.addHud('menu');
     let p = this.P(278, 345);
     banner(this, p.x, p.y, this.S(480), t('daily'), this.S(40));
@@ -287,6 +291,7 @@ export class SettingsScene extends BaseScene {
   constructor() { super('Settings'); }
   create(data: { from?: string } = {}) {
     this.bg('bg_settings');
+    this.actor('piko_happy', 278, 260, 200);
     this.addHud('menu');
     const d = save().data;
     let p = this.P(278, 290);

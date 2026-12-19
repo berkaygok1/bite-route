@@ -25,6 +25,12 @@ export class MainMenuScene extends BaseScene {
   constructor() { super('MainMenu'); }
   create() {
     this.bg('bg_main_menu');
+    const lp = this.P(280, 228);
+    const logo = this.add.image(lp.x, lp.y, 'logo');
+    logo.setScale(this.S(450) / logo.width);
+    this.tweens.add({ targets: logo, scale: logo.scale * 1.03, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    const piko = this.actor('piko_scooter', 270, 690, 300, false);
+    this.tweens.add({ targets: piko, y: piko.y - 10, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     this.addHud('menu');
     const p = this.P(283, 758);
     new Button(this, p.x, p.y, this.S(372), this.S(118), t('play'), 'green', () => this.go('Home'), { primary: true, size: this.S(56) });
@@ -47,6 +53,15 @@ export class HomeScene extends BaseScene {
   constructor() { super('Home'); }
   create() {
     this.bg('bg_home');
+    this.actor('piko_happy', 150, 560, 300);
+    const pzp = this.P(330, 500);
+    const pz = this.add.image(pzp.x, pzp.y, 'pizza_base');
+    pz.setScale(this.S(330) / pz.width);
+    (['mushroom', 'olive', 'pepperoni', 'basil', 'olive', 'pepperoni', 'mushroom'] as const).forEach((k, i) => {
+      const a = i * 0.9, r = i ? this.S(70) : 0;
+      const tp = this.add.image(pzp.x + Math.cos(a) * r * 1.6, pzp.y + Math.sin(a) * r * 0.55 - this.S(4), 'ing_' + k);
+      tp.setScale(this.S(52) / tp.width, (this.S(52) / tp.width) * 0.78);
+    });
     this.addHud('menu');
     const d = save().data;
     const lvl = Math.min(d.currentLevel, LAST_PLAYABLE);
@@ -185,6 +200,7 @@ export class LevelIntroScene extends BaseScene {
   create(data: { levelId: number }) {
     const level = getLevel(data.levelId);
     this.bg('bg_level_intro');
+    this.actor('piko_scooter', 280, 470, 270, false);
     this.addHud('menu');
     let p = this.P(278, 135);
     banner(this, p.x, p.y, this.S(420), t('level_n', { n: level.id }), this.S(40));

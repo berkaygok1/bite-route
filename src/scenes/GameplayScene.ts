@@ -39,6 +39,7 @@ export class GameplayScene extends BaseScene {
   movesCaption!: Phaser.GameObjects.Text;
   ordersText!: Phaser.GameObjects.Text;
   pikoHappy!: Phaser.GameObjects.Image;
+  pikoIdle!: Phaser.GameObjects.Image;
   ovenGlow!: Phaser.GameObjects.Image;
   boosterBtns: Partial<Record<BoosterId, { c: Phaser.GameObjects.Container; badge: Phaser.GameObjects.Text }>> = {};
   targeting: BoosterId | null = null;
@@ -51,6 +52,9 @@ export class GameplayScene extends BaseScene {
   completedShown = 0;
 
   constructor() { super('Gameplay'); }
+
+  /** cross-fade between Piko poses: the idle pose hides while the happy pose shows */
+  update() { if (this.pikoIdle) this.pikoIdle.setAlpha(1 - this.pikoHappy.alpha); }
 
   create(data: GameplayData) {
     this.data0 = data;
@@ -89,17 +93,25 @@ export class GameplayScene extends BaseScene {
     const head = this.add.image(0, this.hy, 'bg_gameplay_header').setOrigin(0, 0);
     head.setScale(this.W / head.width);
     // counter front edge (continues the wooden counter below the art)
-    const counterBottom = this.hyp(344);
+    const counterBottom = this.hy + head.displayHeight;
     const g = this.add.graphics();
     g.fillGradientStyle(0xa0652e, 0xa0652e, 0x6b3d17, 0x6b3d17, 1); g.fillRect(0, counterBottom - 4, this.W, 34);
     g.fillStyle(0x3a1f0a, 0.6); g.fillRect(0, counterBottom + 30, this.W, 8);
 
-    this.pikoHappy = this.add.image(this.hx(122.5), this.hyp(60 + 102.5), 'piko_celebrate').setAlpha(0);
-    this.pikoHappy.setScale((245 * this.k) / this.pikoHappy.width);
+    // Piko leans on the counter: feet hidden behind the counter top (68% of the header art)
+    const counterTop = this.hy + head.displayHeight * 0.69;
+    const pose = (key: string) => {
+      const img = this.add.image(this.hx(92), counterTop, key).setOrigin(0.5, 0.72);
+      img.setScale((205 * this.k) / img.height).setCrop(0, 0, img.width, img.height * 0.72);
+      return img;
+    };
+    this.pikoIdle = pose('piko_idle');
+    this.pikoHappy = pose('piko_happy').setAlpha(0);
+    this.tweens.add({ targets: this.pikoIdle, scaleY: this.pikoIdle.scaleY * 1.025, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
-    this.ovenGlow = this.add.image(this.hx(288), this.hyp(290), 'glow').setTint(0xff9a2a).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setScale(3, 1.4);
+    this.ovenGlow = this.add.image(this.hx(288), this.hyp(283), 'glow').setTint(0xff9a2a).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setScale(3, 1.4);
     // pizza (sprite over the baked base pizza so it can travel into the box)
-    this.pizza = this.add.container(this.hx(288), this.hyp(290));
+    this.pizza = this.add.container(this.hx(288), this.hyp(283));
     const base = this.add.image(0, 0, 'pizza_base');
     base.setScale((312 * this.k) / base.width);
     this.pizza.add(base);
@@ -484,7 +496,7 @@ export class GameplayScene extends BaseScene {
     // new base pizza slides in
     old.destroy();
     this.toppingCount = 0;
-    this.pizza = this.add.container(-300, this.hyp(290));
+    this.pizza = this.add.container(-300, this.hyp(283));
     const base = this.add.image(0, 0, 'pizza_base');
     base.setScale((312 * this.k) / base.width);
     this.pizza.add(base);
@@ -714,13 +726,11 @@ export class GameplayScene extends BaseScene {
     }
     this.tweens.add({ targets: this.pikoHappy, alpha: 1, duration: 200 });
     await this.wait(n * 90 + 600);
-    // scooter departure overlay (courier art from the level intro reference)
+    // scooter departure: Piko rides off with the boxes
     const card = this.add.container(this.W / 2, this.H * 0.45).setDepth(200);
-    const art = this.add.image(0, 0, 'bg_level_intro');
-    const kk = art.width / 557;
-    art.setCrop(40 * kk, 200 * kk, 430 * kk, 270 * kk);
-    art.setScale(this.W / (430 * kk)).setOrigin((40 + 215) / 557, (200 + 135) / 941);
-    const frame = nine(this, 0, 0, 'panel_blue', this.W * 0.96, (270 / 430) * this.W + 40, 60);
+    const frame = nine(this, 0, 0, 'panel_blue', this.W * 0.96, 560, 60);
+    const art = this.add.image(0, 20, 'piko_scooter');
+    art.setScale(560 / art.width);
     card.add([frame, art]);
     card.setScale(0.6).setAlpha(0);
     this.tweens.add({ targets: card, scale: 1, alpha: 1, duration: 300, ease: 'Back.out' });

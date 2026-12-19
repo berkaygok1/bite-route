@@ -24,27 +24,25 @@ export class BaseScene extends Phaser.Scene {
 
   bgY0 = 0;
   /**
-   * Draws a reference panel background bottom-aligned (thumb controls stay where the art has them). Horizontal crop is
-   * limited to ~6% per side; on tall phones the sky row under the HUD is stretched to fill the top.
-   * P() maps reference-panel coordinates (557x941) to world space so live UI covers the baked mockup UI exactly.
+   * Draws a clean (UI-free) background covering the screen, bottom-aligned so the ground stays under the thumb controls.
+   * P() maps the 557x941 reference layout frame (the mockups' screen composition) to world space for UI placement.
    */
   bg(key: string) {
     const s = Math.min(this.H / REF_H, (this.W / REF_W) * 1.12);
     this.bgS = s;
     this.bgX0 = this.W / 2 - (REF_W * s) / 2;
     this.bgY0 = this.H - REF_H * s;
-    const img = this.add.image(this.W / 2, this.bgY0, key).setOrigin(0.5, 0);
-    const k = img.width / REF_W;
-    img.setScale(s / k);
-    if (this.bgY0 > 0) {
-      // stretch (and soften) the rows just below the baked HUD over the top gap: reads as a continuation of the sky
-      const fillH = this.bgY0 + 66 * s, sy = fillH / (4 * k);
-      const sky = this.add.image(this.W / 2, -64 * k * sy, key).setOrigin(0.5, 0).setCrop(0, 64 * k, img.width, 4 * k).setScale(s / k, sy);
-      sky.preFX?.addBlur(2, 6, 0, 2);
-      const g = this.add.graphics();
-      g.fillGradientStyle(0x062b75, 0x062b75, 0x062b75, 0x062b75, 0.85, 0.85, 0, 0);
-      g.fillRect(0, 0, this.W, fillH);
-      g.fillStyle(0xffffff, 0.12).fillRect(0, fillH - 4, this.W, 4);
+    const img = this.add.image(this.W / 2, this.H, key).setOrigin(0.5, 1);
+    img.setScale(Math.max(this.W / img.width, this.H / img.height));
+    return img;
+  }
+  /** place a character/prop sprite at reference-frame position (x, y = feet/bottom), h tall, with an idle breathing loop */
+  actor(key: string, x: number, y: number, h: number, breathe = true) {
+    const p = this.P(x, y);
+    const img = this.add.image(p.x, p.y, key).setOrigin(0.5, 1);
+    img.setScale(this.S(h) / img.height);
+    if (breathe && !save().data.settings.reducedFx) {
+      this.tweens.add({ targets: img, scaleY: img.scaleY * 1.025, scaleX: img.scaleX * 0.99, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     }
     return img;
   }
