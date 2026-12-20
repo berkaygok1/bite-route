@@ -11,7 +11,7 @@ const COURIERS = ['gigi', 'piko', 'miso', 'turbo', 'bruno', 'foxy', 'vip'];
 
 const jobs = []; // [src, dst, maxSide, format]
 for (const id of COURIERS) {
-  jobs.push([`couriers/${id}_stand.png`, `characters/${id}/${id}_stand.png`, 700, 'png']);
+  jobs.push([`couriers/${id}_stand.png`, `characters/${id}/${id}_stand.png`, 700, 'png'], [`couriers/${id}_ride.png`, `characters/${id}/${id}_ride.png`, 700, 'png']);
   for (const pose of ['idle', 'happy', 'sad', 'vehicle']) {
     const src = id === 'piko' ? `characters/piko_${pose === 'vehicle' ? 'scooter' : pose}.png` : pose === 'idle' ? `couriers/${id}.png` : `couriers/${id}_${pose}.png`;
     jobs.push([src, `characters/${id}/${id}_${pose}.png`, 700, 'png']);
@@ -25,6 +25,10 @@ for (const k of ['mushroom', 'olive', 'pepperoni', 'basil', 'cheese', 'tomato'])
 for (const k of ['coins_s', 'coins_m', 'coins_l', 'gems_s', 'gems_m', 'gems_l']) jobs.push([`shop/${k}.png`, `shop/${k}.png`, 300, 'png']);
 for (const k of ['plants', 'tables', 'lights', 'fountain', 'kitchen', 'counter', 'oven', 'garden', 'grand']) for (let i = 0; i < 3; i++) jobs.push([`props/${k}_${i}.png`, `props/${k}_${i}.png`, 600, 'png']);
 for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india']) jobs.push([`backgrounds/countries/${c}.png`, `backgrounds/v2/countries/${c}.webp`, 1080, 'webp']);
+jobs.push(['specials/popcorn.png', 'specials/popcorn.png', 360, 'png'], ['fx/kernel.png', 'fx/kernel.png', 128, 'png'], ['ui/heart_inf.png', 'ui/heart_inf.png', 256, 'png']);
+const CPROPS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/countryProps.json'), 'utf8'));
+for (const [c, list] of Object.entries(CPROPS)) { jobs.push([`backgrounds/restaurants/${c}.png`, `backgrounds/v2/restaurants/${c}.webp`, 1080, 'webp']); for (const k of list) jobs.push([`cprops/${c}/${k}.png`, `cprops/${c}/${k}.png`, 500, 'png']); }
+for (const k of ['panda', 'dog', 'sheep', 'raccoon', 'owl', 'hippo']) jobs.push([`customers/${k}.png`, `customers/${k}.png`, 600, 'png']);
 for (const v of ['classic', 'mint', 'sport', 'pizza', 'electric', 'gold']) jobs.push([`vehicles/${v}.png`, `vehicles/${v}.png`, 640, 'png']);
 for (const k of ['bun_top', 'patty', 'cheddar', 'lettuce', 'onion', 'pickle']) jobs.push([`layers/usa/${k}.png`, `layers/usa/${k}.png`, 600, 'png']);
 jobs.push(['dishes/usa_base.png', 'food/usa/dish_base.png', 700, 'png'], ['backgrounds/restaurant_interior.png', 'backgrounds/v2/restaurant_interior.webp', 1080, 'webp']);

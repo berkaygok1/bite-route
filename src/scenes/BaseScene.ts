@@ -76,7 +76,7 @@ export class BaseScene extends Phaser.Scene {
   /** start a story level, or ask for lives first when there are none */
   playLevel(data: object, start = (d: object) => this.go('Gameplay', d)) {
     save().syncLives();
-    if (save().data.lives > 0) start(data);
+    if (save().data.lives > 0 || save().infiniteLivesLeft() > 0) start(data);
     else this.livesPopup(() => start(data));
   }
 
@@ -93,10 +93,10 @@ export class BaseScene extends Phaser.Scene {
       }, { size: 40 });
       c.add([pill, info, btn]);
       const update = () => {
-        const wait = save().syncLives();
-        (pill.getData('text') as Phaser.GameObjects.Text).setText(`${save().data.lives}/${ECONOMY.maxLives}`);
-        info.setText(wait ? t('next_life', { t: mmss(wait) }) : t('lives_full'));
-        btn.setAlpha(wait ? 1 : 0.5);
+        const wait = save().syncLives(), inf = save().infiniteLivesLeft();
+        (pill.getData('text') as Phaser.GameObjects.Text).setText(inf ? '∞' : `${save().data.lives}/${ECONOMY.maxLives}`);
+        info.setText(inf ? t('inf_lives', { t: mmss(inf) }) : wait ? t('next_life', { t: mmss(wait) }) : t('lives_full'));
+        btn.setAlpha(wait && !inf ? 1 : 0.5);
       };
       update();
       tick = this.time.addEvent({ delay: 1000, loop: true, callback: update });
@@ -247,7 +247,7 @@ export class Hud extends Phaser.GameObjects.Container {
       this.lives = valuePill(scene, W - 250, y, 170, 92, 'heart', '');
       this.add(this.lives);
       this.lives.setSize(170, 92).setInteractive({ useHandCursor: true }).on('pointerup', () => { audio.play('button'); scene.livesPopup(); });
-      scene.time.addEvent({ delay: 1000, loop: true, callback: () => save().syncLives() });
+      scene.time.addEvent({ delay: 1000, loop: true, callback: () => { save().syncLives(); this.refresh(); } });
     }
     gear.setInteractive({ useHandCursor: true }).on('pointerup', () => { audio.play('button'); onGear(); });
     this.setDepth(500);
@@ -261,7 +261,10 @@ export class Hud extends Phaser.GameObjects.Container {
     const d = save().data;
     this.coinText.setText(String(d.coins));
     if (this.mode === 'menu') this.leftText.setText(String(d.gems));
-    (this.lives?.getData('text') as Phaser.GameObjects.Text | undefined)?.setText(String(d.lives));
+    const inf = save().infiniteLivesLeft();
+    (this.lives?.getData('text') as Phaser.GameObjects.Text | undefined)?.setText(inf ? '∞' : String(d.lives)); // tap the pill for the time left
+    const icon = this.lives?.list.find((o) => o instanceof Phaser.GameObjects.Image && (o.texture.key === 'heart' || o.texture.key === 'heart_inf')) as Phaser.GameObjects.Image | undefined;
+    if (icon && this.scene.textures.exists('heart_inf')) icon.setTexture(inf ? 'heart_inf' : 'heart');
   }
   setLeft(s: string) { this.leftText.setText(s); }
   /** icon-less text badge (e.g. "BÖLÜM 14") centred in the left pill */

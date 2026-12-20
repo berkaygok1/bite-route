@@ -1,7 +1,7 @@
 import { SeededRandom } from './seededRandom';
 import { Cell, IngredientId, LETTER, LevelData, Obstacle, Piece, PieceKind, Pos } from './types';
 
-const FIXED_TYPES = new Set(['ice', 'lock', 'box', 'sauce', 'burnt']);
+const FIXED_TYPES = new Set(['ice', 'lock', 'box', 'sauce', 'burnt', 'popcorn']);
 
 /** Pure board model: no rendering. Pieces carry stable ids so the view can animate moves. */
 export class Board {
@@ -31,7 +31,8 @@ export class Board {
     for (const o of level.obstacles ?? []) {
       const cell = b.cells[o.r][o.c];
       cell.obstacle = { type: o.type, hp: o.hp ?? (o.type === 'ice' || o.type === 'box' ? 2 : 1) };
-      if (o.type === 'sauce' || o.type === 'burnt') cell.piece = null;
+      if (o.type === 'popcorn') cell.obstacle.fuse = o.fuse ?? 6;
+      if (o.type === 'sauce' || o.type === 'burnt' || o.type === 'popcorn') cell.piece = null;
       else if (!cell.piece || cell.piece.kind === 'key') cell.piece = b.make(b.randomKind());
     }
     for (let k = 0; k < (level.keys ?? 0); k++) {
@@ -192,7 +193,7 @@ export class Board {
 
   snapshot(): string[] {
     const ch: Record<string, string> = { mushroom: 'M', olive: 'O', pepperoni: 'P', basil: 'B', cheese: 'C', tomato: 'T', gold: 'G', key: 'K' };
-    const ob: Record<string, string> = { ice: 'I', lock: 'L', box: 'Q', sauce: 'S', burnt: 'X' };
+    const ob: Record<string, string> = { ice: 'I', lock: 'L', box: 'Q', sauce: 'S', burnt: 'X', popcorn: '*' };
     return this.cells.map((row) => row.map((cell) => (cell.obstacle ? ob[cell.obstacle.type] : cell.piece ? ch[cell.piece.kind] : '_')).join(''));
   }
 }

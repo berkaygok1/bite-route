@@ -60,20 +60,33 @@ export class HomeScene extends BaseScene {
     logo.setScale(Math.min((W * 0.72) / logo.width, (this.H * 0.24) / logo.height));
     logo.y = logoTop;
     this.tweens.add({ targets: logo, scale: logo.scale * 1.02, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    // selected courier standing on the street (no scooter here), as big as the space between logo and button allows
+    // selected courier standing ON the plaza in front of the restaurant: scaled to the scene (a door is ~0.2 of the screen),
+    // feet just behind the top edge of the level button, with a soft contact shadow so it never floats
     const id = save().data.couriers.selected;
     const key = this.textures.exists(`${id}_stand`) ? `${id}_stand` : this.ck('idle');
-    const riderH = Math.min(this.H * 0.4, btnY - 85 - 10 - (logo.y + logo.displayHeight) - 10);
-    const rider = this.add.image(W * 0.5, btnY - 85 - 10, key).setOrigin(0.5, 1);
+    const feetY = btnY - 85 - 6; // just above the level button
+    const riderH = Math.min(this.H * 0.25, feetY - (logo.y + logo.displayHeight) - 10);
+    const shadow = this.add.ellipse(W * 0.5, feetY - 4, riderH * 0.62, riderH * 0.09, 0x1a0f05, 0.38);
+    const rider = this.add.image(W * 0.5, feetY, key).setOrigin(0.5, 1);
     rider.setScale(riderH / rider.height);
-    const shadow = this.add.ellipse(rider.x, rider.y - 6, rider.displayWidth * 0.7, 34, 0x000000, 0.25);
-    this.children.moveBelow(shadow as any, rider as any);
     if (!d.settings.reducedFx) {
+      // breathing + a gentle weight shift; the shadow follows the squash so the feet stay planted
       this.tweens.add({ targets: rider, scaleY: rider.scaleY * 1.03, scaleX: rider.scaleX * 0.985, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      this.tweens.add({ targets: rider, angle: { from: -1.5, to: 1.5 }, duration: 2400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      this.tweens.add({ targets: rider, angle: { from: -1.2, to: 1.2 }, duration: 2400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      this.tweens.add({ targets: shadow, scaleX: 1.04, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     }
-    const y0 = rider.y; // tap: a happy hop
-    rider.setInteractive({ useHandCursor: true }).on('pointerup', () => { audio.play('select'); this.tweens.add({ targets: rider, y: y0 - 40, duration: 180, yoyo: true, ease: 'Quad.out' }); });
+    const y0 = rider.y; // tap: a happy hop, the shadow shrinks while in the air
+    rider.setInteractive({ useHandCursor: true }).on('pointerup', () => {
+      audio.play('select');
+      this.tweens.add({ targets: rider, y: y0 - 60, duration: 200, yoyo: true, ease: 'Quad.out' });
+      this.tweens.add({ targets: shadow, scaleX: 0.7, scaleY: 0.7, alpha: 0.2, duration: 200, yoyo: true, ease: 'Quad.out' });
+    });
+    // warm light motes drifting through the air: gives the painted scene depth and life
+    if (!d.settings.reducedFx) for (let i = 0; i < 12; i++) {
+      const m = this.add.image(Math.random() * W, this.H * (0.25 + Math.random() * 0.5), 'glow').setBlendMode(Phaser.BlendModes.ADD).setTint(0xfff1c0).setAlpha(0).setScale(0.05 + Math.random() * 0.07);
+      this.tweens.add({ targets: m, y: m.y - 220 - Math.random() * 200, x: m.x + (Math.random() - 0.5) * 120, duration: 5000 + Math.random() * 4000, delay: Math.random() * 4000, repeat: -1, ease: 'Sine.inOut' });
+      this.tweens.add({ targets: m, alpha: { from: 0, to: 0.45 }, duration: 2500, delay: Math.random() * 4000, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
     // daily gift (left) and world tour (right) beside the logo
     const iconY = logoTop + 70;
     const gift = imgButton(this, 85, iconY, 'icon_gift', 110, () => this.go('Daily'), null);
@@ -101,6 +114,9 @@ export class HomeScene extends BaseScene {
     });
   }
 }
+
+/** level each country's map last showed the courier at (this session), so progress can be animated */
+const MAP_SEEN: Record<string, number> = {};
 
 /** 05 Level map: scrollable coastal road, nodes are live objects (not baked numbers). */
 export class LevelMapScene extends BaseScene {
@@ -159,6 +175,40 @@ export class LevelMapScene extends BaseScene {
       }
     }
     cam.scrollY = Phaser.Math.Clamp(currentY - this.H * 0.55, 0, worldH - this.H);
+    // the courier stands beside the current level; after progress it hops along the road from the last level it was seen at
+    const curLvl = Math.min(d.currentLevel, LAST_PLAYABLE);
+    if (curLvl >= first && curLvl < first + info.nodes.length) {
+      const id = d.couriers.selected, key = this.textures.exists(`${id}_stand`) ? `${id}_stand` : this.ck('idle');
+      const side = (q: { x: number }) => (q.x > W / 2 ? -1 : 1) * 105; // stands on the open side of the node
+      const at = (i: number) => { const q = posOf(i); return { x: q.x + side(q), y: q.y + 30 }; };
+      const end = at(curLvl);
+      const from = Math.max(first, Math.min(curLvl, MAP_SEEN[this.country] ?? curLvl));
+      const start = at(from);
+      const sh = this.add.ellipse(start.x, start.y, 90, 20, 0x000000, 0.3);
+      const pin = this.add.image(start.x, start.y, key).setOrigin(0.5, 1);
+      pin.setScale(170 / pin.height).setFlipX(end.x < start.x);
+      MAP_SEEN[this.country] = curLvl;
+      const idle = () => this.tweens.add({ targets: pin, scaleY: pin.scaleY * 1.04, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      if (from < curLvl) {
+        // hop node by node (small arcs), the camera follows, then a little celebration at the new level
+        const steps: { x: number; y: number }[] = [];
+        for (let i = from + 1; i <= curLvl; i++) steps.push(at(i));
+        cam.scrollY = Phaser.Math.Clamp(start.y - this.H * 0.55, 0, worldH - this.H);
+        let k = 0;
+        const hop = () => {
+          if (k >= steps.length) { audio.play('star', 2); this.burst(pin.x, pin.y - 90, 0xffe680, 18, 160); idle(); return; }
+          const q = steps[k++];
+          pin.setFlipX(q.x < pin.x);
+          audio.play('select', k);
+          this.tweens.add({ targets: [pin, sh], x: q.x, duration: 520, ease: 'Sine.inOut' });
+          this.tweens.add({ targets: sh, y: q.y, duration: 520, ease: 'Sine.inOut' });
+          this.tweens.add({ targets: pin, y: Math.min(pin.y, q.y) - 90, duration: 260, ease: 'Quad.out', onComplete: () =>
+            this.tweens.add({ targets: pin, y: q.y, duration: 260, ease: 'Quad.in', onComplete: () => { this.tweens.add({ targets: pin, scaleY: pin.scaleY * 0.88, duration: 70, yoyo: true }); hop(); } }) });
+          this.tweens.add({ targets: cam, scrollY: Phaser.Math.Clamp(q.y - this.H * 0.55, 0, worldH - this.H), duration: 520, ease: 'Sine.inOut' });
+        };
+        this.time.delayedCall(450, hop);
+      } else idle();
+    }
     // fixed UI
     const hud = this.addHud('menu');
     hud.setScrollFactor(0);

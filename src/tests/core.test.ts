@@ -197,10 +197,24 @@ describe('orders and level end', () => {
     lose.addMoves(5);
     expect(lose.state).toBe('playing');
   });
-  it('VIP mode fails on a mistake', () => {
+  it('VIP mode fails after three wrong links, never on moves alone', () => {
     const run = new LevelRunner(base({ mode: 'vip' }));
+    for (let i = 0; i < 2; i++) run.release([{ r: 0, c: 0 }, { r: 0, c: 3 }]);
+    expect(run.state).toBe('playing');
+    expect(run.movesLeft).toBe(base().moves);
     run.release([{ r: 0, c: 0 }, { r: 0, c: 3 }]);
     expect(run.state).toBe('lost');
+  });
+  it('popcorn kettle pops next to a match (clears 3x3) and burns cells when its fuse runs out', () => {
+    const pop = new LevelRunner(base({ orders: [{ mushroom: 30 }], obstacles: [{ type: 'popcorn', r: 1, c: 1, fuse: 5 }] }));
+    const r = pop.release([{ r: 0, c: 0 }, { r: 0, c: 1 }, { r: 0, c: 2 }]);
+    expect(r.effects.some((e) => e.kind === 'popcorn')).toBe(true);
+    expect(pop.board.at({ r: 1, c: 1 }).obstacle).toBeNull();
+    expect(r.collected.length).toBeGreaterThan(3);
+    const burn = new LevelRunner(base({ orders: [{ mushroom: 30 }], obstacles: [{ type: 'popcorn', r: 3, c: 3, fuse: 1 }] }));
+    const b = burn.release([{ r: 0, c: 0 }, { r: 0, c: 1 }, { r: 0, c: 2 }]);
+    expect(b.burned.length).toBe(2);
+    expect(burn.board.at({ r: 3, c: 3 }).obstacle?.type).not.toBe('popcorn');
   });
   it('rng is deterministic', () => {
     const a = new SeededRandom(7), b = new SeededRandom(7);

@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { ECONOMY } from '../config/economyConfig';
 import { Board } from '../core/Board';
 import { ConnectionManager } from '../core/ConnectionManager';
-import { LevelRunner, MoveResult } from '../core/LevelRunner';
+import { LevelRunner, MoveResult, VIP_PATIENCE } from '../core/LevelRunner';
 import { SeededRandom } from '../core/seededRandom';
 import { BoosterId, IngredientId, LevelData, Piece, Pos, Recipe } from '../core/types';
 import { COUNTRY_ART, INGREDIENT_TEX } from '../data/gameData';
@@ -90,8 +90,9 @@ export class GameplayScene extends BaseScene {
     this.dishes = []; this.frozenBadge = undefined; this.completedShown = 0;
     this.applyPreBoosters(data.preBoosters ?? []);
 
-    const back = this.add.image(this.W / 2, this.H / 2, 'bg_gameplay'); // covers any aspect ratio, no empty bands
-    back.setScale(Math.max(this.W / back.width, this.H / back.height));
+    const back = this.add.graphics(); // plain deep navy (the checkered art looked busy behind the board)
+    back.fillGradientStyle(0x0b3a8f, 0x0b3a8f, 0x041c52, 0x041c52, 1);
+    back.fillRect(0, 0, this.W, this.H);
     this.drawHeader();
     this.drawBoard();
     this.drawBoosters();
@@ -277,7 +278,13 @@ export class GameplayScene extends BaseScene {
           s.setPosition(x, this.by - off * this.pitch + this.pitch * 0.5 - 40).setAlpha(0);
           const d = 220 + (r + off) * 55, delay = c * 25;
           this.tweens.add({ targets: s, alpha: 1, duration: 120, delay });
-          this.tweens.add({ targets: s, y, duration: d, delay, ease: 'Bounce.out', onComplete: () => audio.play('land') });
+          const im = s.getData('img') as Phaser.GameObjects.Image, sx = im.scaleX, sy = im.scaleY;
+          // falls, lands with a squash and springs back (weight, like a real 3D piece)
+          this.tweens.add({ targets: s, y, duration: d * 0.8, delay, ease: 'Quad.in', onComplete: () => {
+            audio.play('land');
+            this.tweens.add({ targets: im, scaleX: sx * 1.18, scaleY: sy * 0.78, duration: 70, ease: 'Quad.out', onComplete: () =>
+              this.tweens.add({ targets: im, scaleX: sx, scaleY: sy, duration: 320, ease: 'Elastic.out', easeParams: [1.2, 0.45] }) });
+          } });
           maxT = Math.max(maxT, d + delay);
         } else if (animate) {
           s.setPosition(x, y).setScale(0);
@@ -314,6 +321,17 @@ export class GameplayScene extends BaseScene {
         this.obsTop.add(this.add.image(x, y, 'tile_glow').setDisplaySize(P, P).setTint(0xffb020).setAlpha(0.8));
         const l = this.add.image(x, y + 4, 'obs_lock'); l.setScale((P * 0.72) / l.height);
         this.obsTop.add(l);
+      } else if (o.type === 'popcorn') {
+        // kettle with its fuse: shakes harder and glows red as it gets close to bursting
+        const hot = (o.fuse ?? 9) <= 2;
+        const cell = this.add.container(x, y); // kettle + its countdown badge, one widget per cell
+        const k = this.add.image(0, 0, this.textures.exists('special_popcorn') ? 'special_popcorn' : 'obs_box');
+        k.setScale((P * 0.86) / Math.max(k.width, k.height));
+        if (hot) { k.setTint(0xffb0a0); this.tweens.add({ targets: k, angle: { from: -7, to: 7 }, duration: 90, yoyo: true, repeat: -1 }); }
+        else this.tweens.add({ targets: k, scaleY: k.scaleY * 1.06, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+        const badge = this.add.circle(P * 0.27, -P * 0.27, P * 0.17, hot ? 0xe0241a : 0xff8a00).setStrokeStyle(5, 0xffffff);
+        cell.add([k, badge, label(this, P * 0.27, -P * 0.28, String(o.fuse ?? ''), P * 0.16, '#FFFFFF', { font: NUMFONT })]);
+        this.obsTop.add(cell);
       } else {
         const tex = o.type === 'box' ? 'obs_box' : o.type === 'sauce' ? 'obs_sauce' : 'obs_burnt';
         const img = this.add.image(x, y, tex);
@@ -361,6 +379,7 @@ export class GameplayScene extends BaseScene {
     if (!res.valid) {
       audio.play('invalid');
       for (const p of path) { const s = this.sprites.get(this.run.board.at(p).piece?.id ?? -1); if (s) this.tweens.add({ targets: s, x: s.x + 8, duration: 50, yoyo: true, repeat: 2 }); }
+      if (this.level.mode === 'vip' && path.length > 1 && this.run.state === 'playing') this.toast(t('vip_warning', { n: VIP_PATIENCE - this.run.mistakes }), '#FF8A7C');
       if (this.run.state === 'lost') this.time.delayedCall(400, () => this.onLost());
       return;
     }
@@ -435,6 +454,11 @@ export class GameplayScene extends BaseScene {
       return this.flyToPizza(cl.piece, cl.from, i * 35, s, kind);
     });
     if (res.sauceSpread) { const { x, y } = this.cellXY(res.sauceSpread); this.burst(x, y, 0xff3a2a, 16, 90); }
+    for (const h of res.hits) if (h.type === 'popcorn' && !res.effects.some((e) => e.kind === 'popcorn' && e.origin.r === h.at.r && e.origin.c === h.at.c)) { const { x, y } = this.cellXY(h.at); this.popcornFx(x, y, 8); } // fuse ran out
+    if (res.burned.length) {
+      this.toast(t('popcorn_burned'), '#FF8A7C');
+      for (const q of res.burned) { const { x, y } = this.cellXY(q); this.burst(x, y, 0x3a2a20, 18, 120); this.burst(x, y, 0xff7a1a, 10, 80); }
+    }
     // created special: remove from sprite map so it is (re)created with its look
     if (res.created) this.sprites.get(res.created.piece.id)?.destroy(), this.sprites.delete(res.created.piece.id);
     await this.wait(180);
@@ -489,7 +513,10 @@ export class GameplayScene extends BaseScene {
       this.tweens.add({
         targets: o, t: 1, delay, duration: 480, ease: 'Sine.inOut',
         onStart: () => audio.play('collect'),
-        onUpdate: () => { const v = curve.getPoint(o.t); s.setPosition(v.x, v.y).setScale(1.05 - o.t * (onPizza ? 0.35 : 0.6)).setAngle(o.t * (onPizza ? 90 : 220)); },
+        onUpdate: () => { // flies on an arc, flipping over like a coin (3D turn) and shrinking into the distance
+          const v = curve.getPoint(o.t), k = 1.05 - o.t * (onPizza ? 0.35 : 0.6);
+          s.setPosition(v.x, v.y).setScale(k * Math.cos(o.t * Math.PI * 2), k).setAngle(o.t * (onPizza ? 40 : 120));
+        },
         onComplete: () => {
           if (!onPizza) {
             this.tweens.add({ targets: s, scale: 0, alpha: 0, duration: 160, onComplete: () => s.destroy() });
@@ -625,7 +652,12 @@ export class GameplayScene extends BaseScene {
       const st = this.add.image(c.x + (Math.random() - 0.5) * 160, c.y - 20, 'glow').setScale(0.2).setAlpha(0.5).setDepth(40);
       this.tweens.add({ targets: st, y: st.y - 140, alpha: 0, scale: 0.5, duration: 800, delay: i * 80, onComplete: () => st.destroy() });
     }
-    await this.wait(fast ? 150 : 380);
+    // the finished dish lifts and turns once like a plate spun on a counter (3D)
+    const spin = { a: 0 }, y0 = c.y;
+    this.tweens.add({ targets: c, y: y0 - 40, duration: fast ? 120 : 220, yoyo: true, ease: 'Quad.out' });
+    this.tweens.add({ targets: spin, a: Math.PI * 2, duration: fast ? 260 : 440, ease: 'Sine.inOut', onUpdate: () => c.setScale(DISH_S * Math.cos(spin.a), DISH_S) });
+    await this.wait(fast ? 280 : 470);
+    c.setScale(DISH_S);
     const bx = this.ordersPos.x, byy = this.ordersPos.y;
     const box = this.add.image(c.x, c.y - 10, this.art.pack).setDepth(45);
     const boxS = fit(box, 150).scale;
@@ -659,8 +691,26 @@ export class GameplayScene extends BaseScene {
     }
   }
 
+  /** popcorn bursting: kernels fly out in an arc and bounce, a warm flash */
+  private popcornFx(x: number, y: number, n = 14) {
+    audio.play('pop');
+    const flash = this.add.image(x, y, 'glow').setTint(0xfff1a8).setBlendMode(Phaser.BlendModes.ADD).setDepth(52).setScale(0.4);
+    this.tweens.add({ targets: flash, scale: 3, alpha: 0, duration: 380, onComplete: () => flash.destroy() });
+    const tex = this.textures.exists('fx_kernel') ? 'fx_kernel' : 'glow';
+    for (let i = 0; i < n; i++) {
+      const k = this.add.image(x, y, tex).setDepth(53).setScale(0.1).setAngle(Math.random() * 360);
+      const tx = x + (Math.random() - 0.5) * this.pitch * 3.2, peak = y - this.pitch * (0.8 + Math.random());
+      const sc = (this.pitch * (0.22 + Math.random() * 0.12)) / k.width;
+      this.tweens.add({ targets: k, x: tx, duration: 620, ease: 'Linear' });
+      this.tweens.add({ targets: k, y: peak, scale: sc, duration: 260, ease: 'Quad.out', onComplete: () =>
+        this.tweens.add({ targets: k, y: y + this.pitch * (0.3 + Math.random() * 0.6), angle: k.angle + 260, duration: 360, ease: 'Quad.in', onComplete: () =>
+          this.tweens.add({ targets: k, alpha: 0, scale: sc * 0.5, duration: 200, onComplete: () => k.destroy() }) }) });
+    }
+  }
+
   private effectFx(kind: string, origin: Pos, cells: Pos[]) {
     const o = this.cellXY(origin);
+    if (kind === 'popcorn') { this.popcornFx(o.x, o.y); this.cameras.main.shake(save().data.settings.reducedFx ? 0 : 140, 0.006); for (const c of cells) { const p = this.cellXY(c); this.burst(p.x, p.y, 0xfff1a8, 3, 60); } return; }
     if (kind.startsWith('cutter') || kind === 'cross' || kind === 'bigcross') {
       audio.play('cut');
       const horiz = kind === 'cutter_h' || kind === 'cutter' || kind !== 'cutter_v';
@@ -826,10 +876,11 @@ export class GameplayScene extends BaseScene {
 
   // ---------------------------------------------------------------- tutorial
   private startTutorial() {
-    const tut = this.level.tutorial;
+    const tut = this.level.tutorial ?? (this.level.obstacles?.some((o) => o.type === 'popcorn') ? 'popcorn' : undefined);
     if (!tut || save().data.tutorials.includes(tut)) return;
-    const bubble = this.add.container(this.W / 2, this.by - 70).setDepth(80);
     const txt = ink(this, 0, 0, t(`tut_${tut}`), 40, '#0A2A66').setWordWrapWidth(this.W - 220);
+    // over the lower part of the board, clear of the order slips (the hand tutorials demo on the top rows)
+    const bubble = this.add.container(this.W / 2, this.by + this.pitch * this.size - txt.height / 2 - 30).setDepth(80);
     bubble.add([nine(this, 0, 0, 'panel_ivory', this.W - 140, txt.height + 70, 50), txt]);
     bubble.setScale(0);
     this.tweens.add({ targets: bubble, scale: 1, duration: 300, ease: 'Back.out' });
@@ -872,20 +923,38 @@ export class GameplayScene extends BaseScene {
     // scooter departure: Piko rides off with the boxes
     const card = this.add.container(this.W / 2, this.H * 0.45).setDepth(200);
     const frame = nine(this, 0, 0, 'panel_blue', this.W * 0.96, 560, 60);
-    // the courier hops onto the garage scooter (falls back to the courier's own scooter art)
-    const vk = `veh_${save().data.vehicles.selected}`;
+    // the courier hops in, jumps onto the garage scooter (switching to the riding pose mid-air), revs and pulls a wheelie away
+    const cid = save().data.couriers.selected;
+    const vk = `veh_${save().data.vehicles.selected}`, rk = `${cid}_ride`;
     let art: Phaser.GameObjects.Image | Phaser.GameObjects.Container;
+    let sc: Phaser.GameObjects.Image | undefined;
     if (this.textures.exists(vk)) {
       const ride = this.add.container(0, 0);
-      const sc = this.add.image(0, 200, vk).setOrigin(0.5, 1);
-      sc.setScale(500 / sc.width);
-      const rider = this.add.image(-40, 200 - sc.displayHeight * 0.34, this.ck('happy')).setOrigin(0.5, 1);
-      rider.setScale((sc.displayHeight * 1.05) / rider.height);
-      ride.add([rider, sc]); // scooter in front hides the legs: reads as riding
-      rider.setPosition(-330, 200).setAlpha(0);
-      this.tweens.add({ targets: rider, alpha: 1, duration: 150 });
-      this.tweens.add({ targets: rider, x: -40, duration: 420, ease: 'Sine.out' });
-      this.tweens.add({ targets: rider, y: { from: 200, to: 200 - sc.displayHeight * 0.34 - 120 }, duration: 210, ease: 'Quad.out', yoyo: false, onComplete: () => this.tweens.add({ targets: rider, y: 200 - sc.displayHeight * 0.34, duration: 210, ease: 'Bounce.out' }) });
+      sc = this.add.image(0, 200, vk).setOrigin(0.5, 1);
+      sc.setScale(520 / sc.width);
+      const H = sc.displayHeight, Wd = sc.displayWidth;
+      const seat = { x: -Wd * 0.1, y: 200 - H * 0.47 };
+      const shadow = this.add.ellipse(0, 200, Wd * 0.9, 26, 0x000000, 0.3);
+      const rider = this.add.image(-400, 200, this.textures.exists(`${cid}_stand`) ? `${cid}_stand` : this.ck('happy')).setOrigin(0.5, 1);
+      rider.setScale((H * 1.2) / rider.height);
+      ride.add([shadow, sc, rider]); // rider in front of the scooter: sits on the seat, feet on the footboard
+      const s0 = sc;
+      this.tweens.chain({ targets: rider, tweens: [
+        { x: -320, y: 168, duration: 150, ease: 'Quad.out' }, { y: 200, duration: 130, ease: 'Quad.in' },
+        { x: -240, y: 168, duration: 150, ease: 'Quad.out' }, { y: 200, duration: 130, ease: 'Quad.in' },
+      ] });
+      this.time.delayedCall(620, () => {
+        audio.play('select', 4);
+        this.tweens.add({ targets: rider, x: seat.x, duration: 440, ease: 'Sine.inOut' });
+        this.tweens.add({ targets: rider, y: seat.y - 170, angle: -8, duration: 220, ease: 'Quad.out', onComplete: () => {
+          if (this.textures.exists(rk)) { rider.setTexture(rk).setOrigin(0.42, 0.78); rider.setScale((H * 1.12) / rider.height); }
+          this.tweens.add({ targets: rider, y: seat.y, angle: 0, duration: 220, ease: 'Quad.in', onComplete: () => {
+            audio.play('land');
+            this.tweens.add({ targets: s0, scaleY: s0.scaleY * 0.92, duration: 90, yoyo: true });
+            this.tweens.add({ targets: rider, scaleY: rider.scaleY * 0.9, scaleX: rider.scaleX * 1.05, duration: 90, yoyo: true });
+          } });
+        } });
+      });
       art = ride;
     } else {
       art = this.add.image(0, 20, this.ck('vehicle'));
@@ -894,13 +963,22 @@ export class GameplayScene extends BaseScene {
     card.add([frame, art]);
     card.setScale(0.6).setAlpha(0);
     this.tweens.add({ targets: card, scale: 1, alpha: 1, duration: 300, ease: 'Back.out' });
-    await this.wait(700);
+    await this.wait(sc ? 1350 : 700);
     audio.play('scooter');
-    for (let i = 0; i < 8; i++) {
-      const d = this.add.image(this.W / 2 - 140, this.H * 0.5 + 60, 'glow').setScale(0.3).setAlpha(0.8).setDepth(201);
-      this.tweens.add({ targets: d, x: d.x - 220 - i * 30, y: d.y + (Math.random() - 0.5) * 60, scale: 0.9, alpha: 0, delay: i * 70, duration: 700, onComplete: () => d.destroy() });
+    // engine idle shake, then a wheelie and away with dust and speed lines
+    this.tweens.add({ targets: art, y: '+=3', duration: 40, yoyo: true, repeat: 5 });
+    await this.wait(260);
+    const baseY = card.y + 200;
+    for (let i = 0; i < 10; i++) {
+      const d = this.add.image(this.W / 2 - 200, baseY, 'glow').setTint(0xd9c3a0).setScale(0.25).setAlpha(0.8).setDepth(201);
+      this.tweens.add({ targets: d, x: d.x - 160 - i * 40, y: d.y - 20 - Math.random() * 60, scale: 0.9 + Math.random() * 0.4, alpha: 0, delay: i * 60, duration: 650, onComplete: () => d.destroy() });
     }
-    this.tweens.add({ targets: art, x: this.W * 1.3, duration: 900, ease: 'Cubic.in' });
+    for (let i = 0; i < 6; i++) {
+      const ln = this.add.rectangle(this.W * (0.2 + Math.random() * 0.3), card.y - 120 + i * 50, 160 + Math.random() * 120, 6, 0xffffff, 0.7).setDepth(201);
+      this.tweens.add({ targets: ln, x: ln.x - 300, alpha: 0, delay: 200 + i * 50, duration: 420, onComplete: () => ln.destroy() });
+    }
+    this.tweens.add({ targets: art, angle: -9, duration: 220, ease: 'Quad.out', yoyo: true, hold: 260 });
+    this.tweens.add({ targets: art, x: this.W * 1.35, duration: 950, ease: 'Cubic.in' });
     // "KAZANDIN!" swooshes in behind the departing scooter
     const win = label(this, -this.W * 0.4, this.H * 0.45, t('winner'), 120, '#FFE680', { stroke: '#8A1A0A' }).setDepth(202).setAngle(-6);
     this.tweens.add({ targets: win, x: this.W / 2, duration: 520, delay: 380, ease: 'Back.out', onStart: () => audio.play('star', 3) });
@@ -912,7 +990,7 @@ export class GameplayScene extends BaseScene {
   private onLost() {
     if (this.paused) return;
     this.paused = true;
-    this.scene.launch('Result', { win: false, levelId: this.level.id, progress: this.run.orders.index, total: this.run.orders.orders.length, mode: this.level.mode, event: this.data0.event });
+    this.scene.launch('Result', { win: false, levelId: this.level.id, progress: this.run.orders.index, total: this.run.orders.orders.length, mode: this.level.mode, event: this.data0.event, reason: this.run.mistakes >= VIP_PATIENCE && this.level.mode === 'vip' ? 'vip' : this.level.timer ? 'time' : 'moves' });
     this.scene.pause();
   }
 
@@ -933,12 +1011,13 @@ export class GameplayScene extends BaseScene {
     const ev = this.data0.event;
     let coins = this.level.coins + r.coinsEarned;
     if (save().data.couriers.selected === 'miso') coins = Math.round(coins * 1.1);
-    let reward: { coinReward: number; stars: number; first: boolean; unlocked: string[]; gems?: number; booster?: string; streak?: number } = { coinReward: coins, stars: 0, first: false, unlocked: [] };
+    let reward: { coinReward: number; stars: number; first: boolean; unlocked: string[]; gems?: number; booster?: string; streak?: number; infLives?: number } = { coinReward: coins, stars: 0, first: false, unlocked: [] };
     if (ev === 'vip') { save().data.events.vipDone = true; save().grant({ coins: ECONOMY.vipChestCoins }); reward.coinReward = ECONOMY.vipChestCoins; }
+    else if (ev === 'customer') { const c = 60 + r.orders.orders.length * 20 + r.coinsEarned; save().grant({ coins: c }); reward.coinReward = c; } // served a restaurant customer
     else if (ev === 'giant') { save().data.events.giantDone = true; save().grant({ coins: ECONOMY.giantCoins }); reward.coinReward = ECONOMY.giantCoins; }
     else reward = save().completeLevel(this.level.id, r.rating(), coins, r.orders.orders.length, r.longestChain);
     this.paused = true;
-    this.scene.launch('Result', { win, levelId: this.level.id, rating: r.rating(), coins: reward.coinReward, stars: reward.stars, first: reward.first, unlocked: reward.unlocked, gems: reward.gems, booster: reward.booster, streak: reward.streak, progress: r.orders.orders.length, total: r.orders.orders.length, event: ev });
+    this.scene.launch('Result', { win, levelId: this.level.id, rating: r.rating(), coins: reward.coinReward, stars: reward.stars, first: reward.first, unlocked: reward.unlocked, gems: reward.gems, booster: reward.booster, streak: reward.streak, infLives: reward.infLives, progress: r.orders.orders.length, total: r.orders.orders.length, event: ev });
     this.scene.pause();
   }
 

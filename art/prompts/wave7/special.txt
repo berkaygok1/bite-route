@@ -1,0 +1,5 @@
+Use your image generation tool. Create THREE new assets for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style as ingredients/ and ui/heart.png in this folder. Square 1:1, TRANSPARENT background, no text, no letters, no numbers.
+1. specials/popcorn.png - a red-white striped popcorn bucket overflowing with golden popcorn, a few kernels popping out of the top with tiny sparkles; same size and 3/4 view as ingredients/mushroom.png (a match-puzzle tile)
+2. fx/kernel.png - one single fluffy popped popcorn kernel
+3. ui/heart_inf.png - the glossy red heart of ui/heart.png with a shiny golden infinity symbol across its front
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

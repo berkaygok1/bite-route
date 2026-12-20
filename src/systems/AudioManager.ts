@@ -4,7 +4,7 @@ import { save } from './SaveManager';
  * Original, synthesized (non-musical) sound effects via WebAudio: soft sine/triangle chimes on a pentatonic scale
  * behind a gentle low-pass, so nothing sounds harsh. No files, no autoplay: the context starts on first input.
  */
-type Sfx = 'button' | 'select' | 'collect' | 'land' | 'ice' | 'lock' | 'cut' | 'oven' | 'box' | 'scooter' | 'coin' | 'chest' | 'confetti' | 'invalid' | 'star';
+type Sfx = 'button' | 'select' | 'collect' | 'land' | 'ice' | 'lock' | 'cut' | 'oven' | 'box' | 'scooter' | 'coin' | 'chest' | 'confetti' | 'invalid' | 'star' | 'pop';
 
 const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093]; // C major pentatonic
 
@@ -144,6 +144,7 @@ class AudioManager {
       case 'confetti': this.sweep(0.45, 900, 7000, 0.06); [1568, 2093, 2637].forEach((f, i) => this.chime(f, 0.3, 0.05, 0.1 + i * 0.06)); break;
       case 'invalid': this.tone(392, 0.16, 'sine', 0.1, 294); break;
       case 'star': this.chime(PENTA[4 + Math.min(step, 4)], 0.45, 0.14); break;
+      case 'pop': for (let i = 0; i < 6; i++) { this.noise(0.04, 0.12, 900 + i * 260, 'bandpass', i * 0.045 + Math.random() * 0.02, 4); this.tone(500 + Math.random() * 500, 0.05, 'sine', 0.04, 260, i * 0.045); } break; // popping kernels
     }
   }
 }

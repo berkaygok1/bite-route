@@ -1,0 +1,58 @@
+{
+ "usa": [
+  "patio",
+  "shake_cart",
+  "neon_post",
+  "palm",
+  "menu_board",
+  "gumball"
+ ],
+ "japan": [
+  "stone_lantern",
+  "bench",
+  "bonsai",
+  "basin",
+  "cherry",
+  "display"
+ ],
+ "turkey": [
+  "tea_table",
+  "simit_cart",
+  "copper_jug",
+  "lamps",
+  "pomegranate",
+  "bench"
+ ],
+ "mexico": [
+  "cactus",
+  "pinata",
+  "elote_cart",
+  "guitar",
+  "sombrero_table",
+  "fountain"
+ ],
+ "france": [
+  "bistro",
+  "flower_cart",
+  "lamp",
+  "bread",
+  "bicycle",
+  "macarons"
+ ],
+ "china": [
+  "lantern_post",
+  "lion",
+  "bamboo",
+  "tea_table",
+  "steamer_cart",
+  "fan"
+ ],
+ "india": [
+  "spice_cart",
+  "chai",
+  "elephant",
+  "garland",
+  "lamp",
+  "mango_tree"
+ ]
+}

@@ -22,18 +22,21 @@ export const ECONOMY = {
   maxLives: 5,
   lifeRegenMin: 30, // one life back every 30 minutes
   refillLivesCoins: 500, // lives are bought with coins, not gems
+  streakInfLives: 5, // every 5 first clears in a row: 15 minutes of unlimited lives
+  milestoneInfLives: 30, // first clear of every 10th level: 30 minutes of unlimited lives
 };
 
-export type RewardItem = { coins?: number; gems?: number; booster?: BoosterId; boosterCount?: number; chest?: 'premium' | 'normal' };
+/** infLives: minutes of unlimited lives (a timed gift: 15 min, 30 min, 1 hour...) */
+export type RewardItem = { coins?: number; gems?: number; booster?: BoosterId; boosterCount?: number; chest?: 'premium' | 'normal'; infLives?: number };
 
 export const DAILY_REWARDS: RewardItem[] = [
   { coins: 50 },
-  { gems: 3 },
+  { gems: 3, infLives: 15 },
   { coins: 100 },
-  { booster: 'cutter', boosterCount: 1 },
+  { booster: 'cutter', boosterCount: 1, infLives: 30 },
   { coins: 150 },
   { booster: 'magnet', boosterCount: 1 },
-  { chest: 'premium' },
+  { chest: 'premium', infLives: 60 },
 ];
 
 export const CHEST_CONTENTS: Record<'premium' | 'normal', RewardItem[]> = {

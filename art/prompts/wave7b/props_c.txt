@@ -1,0 +1,16 @@
+Use your image generation tool. Create TWELVE new restaurant decorations for the mobile game "Bite Route". Each is ONE free-standing decoration that stands on the sidewalk in front of a restaurant, in the SAME glossy stylized 3D cartoon render style, slight 3/4 front view, warm top-left light and scale feeling as props/tables_0.png and props/plants_0.png in this folder. Centered, fully visible, standing on its base at the bottom of the image, square 1:1, TRANSPARENT background, no ground, no shadow, no text, no letters, no characters.
+French crêperie:
+1. cprops/france/bistro.png - a bistro table with two rattan chairs
+2. cprops/france/flower_cart.png - a wooden flower cart full of flowers
+3. cprops/france/lamp.png - an elegant black iron street lamp
+4. cprops/france/bread.png - a basket stand full of baguettes and croissants
+5. cprops/france/bicycle.png - a pastel bicycle with a basket of baguettes
+6. cprops/france/macarons.png - a tiered macaron tower stand
+Chinese noodle house:
+7. cprops/china/lantern_post.png - a stand of red round lanterns
+8. cprops/china/lion.png - a stone guardian lion statue
+9. cprops/china/bamboo.png - bamboo in a blue-white porcelain planter
+10. cprops/china/tea_table.png - a round tea table with a teapot and stools
+11. cprops/china/steamer_cart.png - a dumpling cart with stacked bamboo steamers
+12. cprops/china/fan.png - a large decorative folding screen with painted mountains
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

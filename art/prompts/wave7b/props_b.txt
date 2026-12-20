@@ -1,0 +1,15 @@
+Use your image generation tool. Create ELEVEN new restaurant decorations for the mobile game "Bite Route". Each is ONE free-standing decoration that stands on the sidewalk in front of a restaurant, in the SAME glossy stylized 3D cartoon render style, slight 3/4 front view, warm top-left light and scale feeling as props/tables_0.png and props/plants_0.png in this folder. Centered, fully visible, standing on its base at the bottom of the image, square 1:1, TRANSPARENT background, no ground, no shadow, no text, no letters, no characters.
+Turkish kebab house:
+2. cprops/turkey/simit_cart.png - a red simit cart stacked with sesame rings
+3. cprops/turkey/copper_jug.png - a big decorated copper water jug on a stand
+4. cprops/turkey/lamps.png - colourful mosaic hanging lamps on an iron stand
+5. cprops/turkey/pomegranate.png - a pomegranate tree in a blue ceramic pot
+6. cprops/turkey/bench.png - a wooden bench covered with a kilim rug
+Mexican taqueria:
+7. cprops/mexico/cactus.png - a tall cactus in a painted terracotta pot
+8. cprops/mexico/pinata.png - a colourful donkey piñata hanging from a wooden stand
+9. cprops/mexico/elote_cart.png - a street corn cart with grilled corn
+10. cprops/mexico/guitar.png - a guitar on a decorated stand
+11. cprops/mexico/sombrero_table.png - a table with a sombrero-shaped umbrella and chairs
+12. cprops/mexico/fountain.png - a small Talavera tile fountain
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

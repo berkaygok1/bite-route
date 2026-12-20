@@ -1,0 +1,16 @@
+Use your image generation tool. Create TWELVE new restaurant decorations for the mobile game "Bite Route". Each is ONE free-standing decoration that stands on the sidewalk in front of a restaurant, in the SAME glossy stylized 3D cartoon render style, slight 3/4 front view, warm top-left light and scale feeling as props/tables_0.png and props/plants_0.png in this folder. Centered, fully visible, standing on its base at the bottom of the image, square 1:1, TRANSPARENT background, no ground, no shadow, no text, no letters, no characters.
+USA burger diner:
+1. cprops/usa/patio.png - a small round table with a red-white striped umbrella and two chrome chairs
+2. cprops/usa/shake_cart.png - a pastel milkshake cart with giant shake glasses
+3. cprops/usa/neon_post.png - a glowing neon burger sign on a chrome post
+4. cprops/usa/palm.png - a palm tree in a chrome planter
+5. cprops/usa/menu_board.png - a chalkboard easel with a drawn burger (no letters)
+6. cprops/usa/gumball.png - a giant red gumball machine
+Japan sushi bar:
+7. cprops/japan/stone_lantern.png - a mossy stone lantern
+8. cprops/japan/bench.png - a red bench with a big paper umbrella
+9. cprops/japan/bonsai.png - a bonsai tree on a wooden stand
+10. cprops/japan/basin.png - a stone water basin with a bamboo spout
+11. cprops/japan/cherry.png - a small blossoming cherry tree in a planter
+12. cprops/japan/display.png - a glass food display case with sushi samples
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

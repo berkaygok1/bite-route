@@ -26,7 +26,7 @@ export function winRate(l: LevelData, n: number) {
  *  later countries are harder overall, every 10th level is a spike. */
 export function targetRate(id: number) {
   const ci = Math.floor((id - 1) / 50), k = ((id - 1) % 50) / 49;
-  let r = 0.76 - ci * 0.05 - k * 0.32; // Italy 76% -> 44%, India 41% -> 20%
+  let r = 0.7 - ci * 0.05 - k * 0.3; // Italy 70% -> 40%, India 35% -> 18% (the bot plays far worse than a person)
   if (id % 10 === 0) r -= 0.1;
-  return Math.max(0.2, r);
+  return Math.max(0.18, r);
 }

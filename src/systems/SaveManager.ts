@@ -16,9 +16,11 @@ export interface SaveData {
   lives: number;
   streak: number; // levels cleared for the first time in a row
   livesTs: number; // when the refill timer for the next life started (ms epoch)
+  livesInfUntil: number; // unlimited lives until this time (ms epoch), from timed gifts
   boosters: Record<BoosterId, number>;
   couriers: { unlocked: string[]; selected: string };
   vehicles: { owned: string[]; selected: string };
+  restaurantName: string;
   renovation: { done: string[]; choices: Record<string, number> };
   countries: string[];
   daily: { next: number; last: string };
@@ -40,9 +42,11 @@ export function defaults(): SaveData {
     lives: ECONOMY.maxLives,
     streak: 0,
     livesTs: 0,
+    livesInfUntil: 0,
     boosters: { ...ECONOMY.startBoosters },
     couriers: { unlocked: ['gigi'], selected: 'gigi' },
     vehicles: { owned: ['classic'], selected: 'classic' },
+    restaurantName: '',
     renovation: { done: [], choices: {} },
     countries: ['italy'],
     daily: { next: 0, last: '' },
@@ -77,10 +81,12 @@ export function validate(raw: any): SaveData {
   d.lives = num(v.lives, d.lives, 0, ECONOMY.maxLives);
   d.streak = num(v.streak, 0, 0, 9999);
   d.livesTs = num(v.livesTs, 0, 0, 1e14);
+  d.livesInfUntil = num(v.livesInfUntil, 0, 0, Date.now() + 7 * 86400000); // a gift never lasts longer than a week
   for (const b of Object.keys(d.boosters) as BoosterId[]) d.boosters[b] = num(v.boosters?.[b], d.boosters[b], 0, 999);
   const ids = COURIERS.map((c) => c.id);
   if (Array.isArray(v.couriers?.unlocked)) d.couriers.unlocked = [...new Set(['gigi', ...v.couriers.unlocked.filter((x: string) => ids.includes(x))])];
   if (d.couriers.unlocked.includes(v.couriers?.selected)) d.couriers.selected = v.couriers.selected;
+  d.restaurantName = typeof v.restaurantName === 'string' ? v.restaurantName.replace(/[<>]/g, '').slice(0, 18) : '';
   const vids = VEHICLES.map((x) => x.id);
   if (Array.isArray(v.vehicles?.owned)) d.vehicles.owned = [...new Set(['classic', ...v.vehicles.owned.filter((x: string) => vids.includes(x))])];
   if (d.vehicles.owned.includes(v.vehicles?.selected)) d.vehicles.selected = v.vehicles.selected;
@@ -142,6 +148,7 @@ export class SaveManager {
     if (r.gems) this.data.gems += r.gems;
     if (r.booster) this.data.boosters[r.booster] += r.boosterCount ?? 1;
     if (r.chest) for (const x of CHEST_CONTENTS[r.chest]) this.grant(x);
+    if (r.infLives) this.grantInfiniteLives(r.infLives);
     this.save();
   }
 
@@ -154,11 +161,15 @@ export class SaveManager {
     this.data.coins += coinReward;
     let gems = 0;
     let booster: BoosterId | undefined;
+    let infLives = 0;
     if (first) {
       if (rating === 3) gems += ECONOMY.gemsFor3Stars;
       if (id % 10 === 0) gems += ECONOMY.gemsPerMilestone;
       this.data.gems += gems;
       this.data.streak++;
+      if (this.data.streak % ECONOMY.streakInfLives === 0) infLives += 15;
+      if (id % 10 === 0) infLives += ECONOMY.milestoneInfLives;
+      if (infLives) this.grantInfiniteLives(infLives);
       if (this.data.streak % ECONOMY.streakForBooster === 0) {
         const cycle: BoosterId[] = ['cutter', 'magnet', 'mixer', 'oven'];
         booster = cycle[Math.floor(id / ECONOMY.streakForBooster) % cycle.length]; // rotates as the player advances
@@ -179,7 +190,7 @@ export class SaveManager {
     // finishing a country's last level opens the next country
     for (const c of COUNTRIES) if (id >= c.levels[0] - 1 && !this.data.countries.includes(c.id)) this.data.countries.push(c.id);
     this.save();
-    return { coinReward, stars, first, unlocked, gems, booster, streak: this.data.streak };
+    return { coinReward, stars, first, unlocked, gems, booster, streak: this.data.streak, infLives };
   }
 
   /** a lost story level costs a life; event levels are free */
@@ -194,7 +205,15 @@ export class SaveManager {
     if (gained > 0) { d.lives = Math.min(max, d.lives + gained); d.livesTs += gained * step; this.save(); }
     return d.lives >= max ? 0 : step - (now - d.livesTs);
   }
+  /** ms of unlimited lives left (0 when none) */
+  infiniteLivesLeft(now = Date.now()) { return Math.max(0, this.data.livesInfUntil - now); }
+  grantInfiniteLives(minutes: number, now = Date.now()) {
+    this.data.livesInfUntil = Math.max(now, this.data.livesInfUntil) + minutes * 60000; // gifts stack
+    this.data.lives = ECONOMY.maxLives;
+    this.save();
+  }
   loseLife(now = Date.now()) {
+    if (this.infiniteLivesLeft(now) > 0) return; // unlimited lives: losing is free
     this.syncLives(now);
     if (this.data.lives >= ECONOMY.maxLives) this.data.livesTs = now; // timer starts with the first missing life
     this.data.lives = Math.max(0, this.data.lives - 1);

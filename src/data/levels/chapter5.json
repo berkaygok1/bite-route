@@ -218,7 +218,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "chicken": 6,
@@ -359,7 +359,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "chili": 8
@@ -391,6 +391,12 @@
      "type": "ice",
      "r": 0,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 8
     }
    ]
   },
@@ -407,7 +413,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 15,
+   "moves": 13,
    "orders": [
     {
      "chicken": 8,
@@ -446,6 +452,12 @@
      "type": "ice",
      "r": 2,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 8
     }
    ]
   },
@@ -506,6 +518,12 @@
      "type": "ice",
      "r": 0,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 2,
+     "fuse": 8
     }
    ]
   },
@@ -522,7 +540,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 15,
+   "moves": 14,
    "orders": [
     {
      "chicken": 6
@@ -559,6 +577,12 @@
      "type": "ice",
      "r": 0,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 8
     }
    ]
   },
@@ -575,7 +599,7 @@
     "chili",
     "corn"
    ],
-   "moves": 8,
+   "moves": 7,
    "orders": [
     {
      "corn": 9,
@@ -590,7 +614,15 @@
     "magnet"
    ],
    "coins": 122,
-   "difficulty": 8
+   "difficulty": 8,
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 217,
@@ -605,7 +637,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 18,
+   "moves": 19,
    "orders": [
     {
      "tortilla": 7
@@ -641,6 +673,12 @@
      "type": "lock",
      "r": 0,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 8
     }
    ],
    "keys": 2
@@ -658,7 +696,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 14,
+   "moves": 12,
    "orders": [
     {
      "beans": 7
@@ -688,6 +726,12 @@
      "type": "lock",
      "r": 3,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 8
     }
    ],
    "keys": 1
@@ -705,7 +749,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 14,
+   "moves": 12,
    "orders": [
     {
      "beans": 8
@@ -740,6 +784,12 @@
      "type": "lock",
      "r": 1,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 8
     }
    ],
    "keys": 2
@@ -757,7 +807,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 21,
+   "moves": 20,
    "orders": [
     {
      "beans": 8
@@ -793,6 +843,12 @@
      "type": "lock",
      "r": 0,
      "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 8
     }
    ],
    "keys": 1
@@ -825,7 +881,15 @@
     "magnet"
    ],
    "coins": 132,
-   "difficulty": 9
+   "difficulty": 9,
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 222,
@@ -840,7 +904,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 15,
+   "moves": 12,
    "orders": [
     {
      "tortilla": 6
@@ -873,6 +937,12 @@
      "type": "sauce",
      "r": 0,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 8
     }
    ]
   },
@@ -931,6 +1001,12 @@
      "type": "sauce",
      "r": 0,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 8
     }
    ]
   },
@@ -980,6 +1056,12 @@
      "type": "sauce",
      "r": 3,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 8
     }
    ]
   },
@@ -996,7 +1078,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 13,
+   "moves": 11,
    "orders": [
     {
      "chicken": 7
@@ -1037,6 +1119,12 @@
      "type": "sauce",
      "r": 1,
      "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 8
     }
    ]
   },
@@ -1053,7 +1141,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 28,
+   "moves": 27,
    "orders": [
     {
      "chicken": 8,
@@ -1109,6 +1197,12 @@
      "r": 1,
      "c": 0,
      "hp": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 8
     }
    ]
   },
@@ -1125,7 +1219,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 25,
+   "moves": 26,
    "orders": [
     {
      "avocado": 8,
@@ -1170,6 +1264,12 @@
      "r": 1,
      "c": 2,
      "hp": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 2,
+     "fuse": 8
     }
    ]
   },
@@ -1233,6 +1333,12 @@
      "r": 0,
      "c": 1,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 8
     }
    ]
   },
@@ -1249,7 +1355,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 29,
+   "moves": 26,
    "orders": [
     {
      "tortilla": 9,
@@ -1306,6 +1412,12 @@
      "r": 0,
      "c": 3,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 8
     }
    ]
   },
@@ -1322,7 +1434,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 16,
+   "moves": 17,
    "orders": [
     {
      "avocado": 8
@@ -1362,6 +1474,12 @@
      "r": 1,
      "c": 2,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 0,
+     "fuse": 6
     }
    ]
   },
@@ -1379,7 +1497,7 @@
     "chili",
     "corn"
    ],
-   "moves": 25,
+   "moves": 23,
    "orders": [
     {
      "corn": 10
@@ -1406,7 +1524,15 @@
     "magnet"
    ],
    "coins": 152,
-   "difficulty": 10
+   "difficulty": 10,
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 2,
+     "fuse": 6
+    }
+   ]
   },
   {
    "id": 232,
@@ -1422,7 +1548,7 @@
     "chili",
     "corn"
    ],
-   "moves": 30,
+   "moves": 27,
    "orders": [
     {
      "chili": 9,
@@ -1467,6 +1593,18 @@
      "type": "ice",
      "r": 2,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 4,
+     "fuse": 6
     }
    ]
   },
@@ -1484,7 +1622,7 @@
     "chili",
     "corn"
    ],
-   "moves": 33,
+   "moves": 34,
    "orders": [
     {
      "chili": 7,
@@ -1532,6 +1670,18 @@
      "type": "ice",
      "r": 3,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 4,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 4,
+     "c": 0,
+     "fuse": 6
     }
    ]
   },
@@ -1549,7 +1699,7 @@
     "chili",
     "corn"
    ],
-   "moves": 19,
+   "moves": 18,
    "orders": [
     {
      "chili": 10
@@ -1592,6 +1742,18 @@
      "type": "ice",
      "r": 2,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 6
     }
    ]
   },
@@ -1609,7 +1771,7 @@
     "chili",
     "corn"
    ],
-   "moves": 35,
+   "moves": 33,
    "orders": [
     {
      "chicken": 9,
@@ -1659,6 +1821,18 @@
      "type": "ice",
      "r": 4,
      "c": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 4,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 6
     }
    ]
   },
@@ -1676,7 +1850,7 @@
     "chili",
     "corn"
    ],
-   "moves": 21,
+   "moves": 20,
    "orders": [
     {
      "tortilla": 9
@@ -1705,6 +1879,20 @@
    "difficulty": 10,
    "conveyorRows": [
     4
+   ],
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 6
+    }
    ]
   },
   {
@@ -1721,7 +1909,7 @@
     "chili",
     "corn"
    ],
-   "moves": 21,
+   "moves": 18,
    "orders": [
     {
      "tortilla": 9,
@@ -1752,6 +1940,20 @@
    "difficulty": 10,
    "conveyorRows": [
     4
+   ],
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 4,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 6
+    }
    ]
   },
   {
@@ -1768,7 +1970,7 @@
     "chili",
     "corn"
    ],
-   "moves": 25,
+   "moves": 24,
    "orders": [
     {
      "chicken": 8,
@@ -1805,7 +2007,21 @@
    "frozenOven": {
     "ingredient": "tortilla",
     "count": 4
-   }
+   },
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 6
+    }
+   ]
   },
   {
    "id": 239,
@@ -1821,7 +2037,7 @@
     "chili",
     "corn"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "tortilla": 10
@@ -1853,7 +2069,21 @@
    "frozenOven": {
     "ingredient": "chicken",
     "count": 4
-   }
+   },
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 6
+    }
+   ]
   },
   {
    "id": 240,
@@ -1869,7 +2099,7 @@
     "chili",
     "corn"
    ],
-   "moves": 21,
+   "moves": 19,
    "orders": [
     {
      "avocado": 9
@@ -1902,7 +2132,21 @@
    "frozenOven": {
     "ingredient": "corn",
     "count": 4
-   }
+   },
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 3,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 6
+    }
+   ]
   },
   {
    "id": 241,
@@ -1918,7 +2162,7 @@
     "chili",
     "corn"
    ],
-   "moves": 22,
+   "moves": 20,
    "orders": [
     {
      "tortilla": 7,
@@ -1947,7 +2191,21 @@
    ],
    "coins": 160,
    "difficulty": 10,
-   "mode": "vip"
+   "mode": "vip",
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 6
+    }
+   ]
   },
   {
    "id": 242,
@@ -2001,6 +2259,18 @@
      "type": "burnt",
      "r": 1,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 6
     }
    ]
   },
@@ -2018,7 +2288,7 @@
     "chili",
     "corn"
    ],
-   "moves": 20,
+   "moves": 19,
    "orders": [
     {
      "beans": 10
@@ -2055,6 +2325,18 @@
      "type": "burnt",
      "r": 4,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 4,
+     "c": 0,
+     "fuse": 6
     }
    ],
    "mode": "vip"
@@ -2073,7 +2355,7 @@
     "chili",
     "corn"
    ],
-   "moves": 24,
+   "moves": 22,
    "orders": [
     {
      "chili": 7
@@ -2113,6 +2395,18 @@
      "type": "burnt",
      "r": 4,
      "c": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 6
     }
    ]
   },
@@ -2130,7 +2424,7 @@
     "chili",
     "corn"
    ],
-   "moves": 26,
+   "moves": 23,
    "orders": [
     {
      "chicken": 7
@@ -2172,6 +2466,18 @@
      "type": "burnt",
      "r": 4,
      "c": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 0,
+     "fuse": 6
     }
    ],
    "mode": "vip"
@@ -2190,7 +2496,7 @@
     "chili",
     "corn"
    ],
-   "moves": 25,
+   "moves": 24,
    "orders": [
     {
      "beans": 8,
@@ -2252,6 +2558,18 @@
      "type": "lock",
      "r": 4,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 2,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 2,
+     "fuse": 6
     }
    ],
    "keys": 1
@@ -2270,7 +2588,7 @@
     "chili",
     "corn"
    ],
-   "moves": 27,
+   "moves": 25,
    "orders": [
     {
      "avocado": 10,
@@ -2328,6 +2646,18 @@
      "type": "sauce",
      "r": 3,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 4,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 3,
+     "fuse": 6
     }
    ]
   },
@@ -2411,6 +2741,18 @@
      "type": "lock",
      "r": 4,
      "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 2,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 4,
+     "c": 2,
+     "fuse": 6
     }
    ],
    "keys": 1
@@ -2491,6 +2833,18 @@
      "type": "sauce",
      "r": 0,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 4,
+     "c": 0,
+     "fuse": 6
     }
    ]
   },
@@ -2508,7 +2862,7 @@
     "chili",
     "corn"
    ],
-   "moves": 23,
+   "moves": 21,
    "orders": [
     {
      "chicken": 8
@@ -2576,6 +2930,18 @@
      "type": "lock",
      "r": 1,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 4,
+     "fuse": 6
     }
    ],
    "keys": 1

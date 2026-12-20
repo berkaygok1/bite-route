@@ -1,4 +1,5 @@
 import { IngredientId } from '../core/types';
+import COUNTRY_PROPS from './countryProps.json';
 
 export interface CourierDef { id: string; name: string; species: string; unlock: number; ability: string; portrait: string; scene: string }
 export const COURIERS: CourierDef[] = [
@@ -12,7 +13,7 @@ export const COURIERS: CourierDef[] = [
 ];
 
 /** Restaurant renovation: 15 tasks, each with 3 visual options. `layer` drives the restaurant renderer. */
-export interface RenovationTask { id: string; cost: number; layer: string; room?: 'inside'; options: { label: string; tint: number; texture?: string }[] }
+export interface RenovationTask { id: string; cost: number; layer: string; room?: 'inside'; country?: string; options: { label: string; tint: number; texture?: string }[] }
 const opts3 = (a: string, b: string, c: string, tints = [0xffffff, 0xffd36b, 0x9be37b]) =>
   [a, b, c].map((label, i) => ({ label, tint: tints[i] }));
 export const RENOVATION: RenovationTask[] = [
@@ -43,6 +44,12 @@ export const RENOVATION: RenovationTask[] = [
     options: opts3('opt_classic', 'opt_gold', 'opt_color', [0xffffff, 0xffe08a, 0xffb3e6]),
   })),
 ];
+// every other country has its own restaurant with six sidewalk decorations (<country>_<prop>)
+RENOVATION.push(...Object.entries(COUNTRY_PROPS as Record<string, string[]>).flatMap(([c, list]) => list.map((k, i) => ({
+  id: `${c}_${k}`, cost: 3 + (i % 3), layer: k, country: c,
+  options: opts3('opt_classic', 'opt_gold', 'opt_color', [0xffffff, 0xffe08a, 0xffb3e6]),
+}))));
+export { COUNTRY_PROPS };
 export const INTERIOR = ['dining', 'chandelier', 'painting', 'bar', 'aquarium', 'piano', 'jukebox', 'cakes'] as const;
 
 export interface CountryDef { id: string; name: string; levels: [number, number]; restaurant: string; bg: string; playable: boolean; accent: number }

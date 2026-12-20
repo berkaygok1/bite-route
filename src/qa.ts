@@ -3,6 +3,9 @@
  *   await __qa.overlaps()  -> visits every screen, reports UI elements that partially overlap or leave the screen
  * It never writes the save: the save string is snapshotted first and restored afterwards. */
 import type Phaser from 'phaser';
+import { save } from './systems/SaveManager';
+
+(window as unknown as { __save: typeof save }).__save = save; // dev only: in-memory save access for manual checks (nothing is written unless a scene saves)
 
 type Game = Phaser.Game;
 type Obj = Phaser.GameObjects.GameObject & { getBounds?: () => Phaser.Geom.Rectangle; list?: Obj[]; texture?: { key: string }; text?: string; visible?: boolean; alpha?: number; input?: { enabled: boolean } | null; scrollFactorX?: number };
@@ -87,6 +90,8 @@ const DESIGNED = [
   /^ETKİNLİK x !$/, // notification badge on the events button's corner
   /x HEDEF$/, // 'goal' tab sits on the goal panel's top edge
   /tile_glow/, // hint glow drawn over its board cell
+  /^Container x (Container|\d+)$/, // board layers (pieces, obstacles with their countdowns) share the board area
+  /^Container x (Mısır kazanının|Match next to the)/, // the popcorn tip bubble sits over the board for a few seconds
 ];
 
 /** bounds without additive-blend children (soft glows around the current item are decoration, not layout) */

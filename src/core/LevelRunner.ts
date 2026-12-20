@@ -21,10 +21,14 @@ export interface MoveResult {
   conveyor: boolean;
   pizzasCompleted: number;
   finished: number[]; // counter slots whose dish was completed, in order
+  burned: Pos[]; // cells scorched by a popcorn kettle whose fuse ran out
   thawed: boolean;
   coins: number;
   counts: Recipe;
 }
+
+/** wrong links a VIP customer tolerates */
+export const VIP_PATIENCE = 3;
 
 const key = (p: Pos) => p.r * 100 + p.c;
 const unkey = (k: number): Pos => ({ r: Math.floor(k / 100), c: k % 100 });
@@ -51,7 +55,7 @@ export class LevelRunner {
   }
 
   private empty(valid: boolean, chain: Pos[] = []): MoveResult {
-    return { valid, chain, chainType: null, collected: [], effects: [], hits: [], keys: [], unlocked: [], spawned: [], shuffled: false, conveyor: false, pizzasCompleted: 0, finished: [], thawed: false, coins: 0, counts: {} };
+    return { valid, chain, chainType: null, collected: [], effects: [], hits: [], keys: [], unlocked: [], spawned: [], shuffled: false, conveyor: false, pizzasCompleted: 0, finished: [], burned: [], thawed: false, coins: 0, counts: {} };
   }
 
   validate(path: Pos[]): PieceKind | null {
@@ -72,7 +76,7 @@ export class LevelRunner {
     const type = this.validate(path);
     if (!type) {
       if (path.length > 1) this.mistakes++;
-      if (this.level.mode === 'vip' && path.length > 1) this.state = 'lost';
+      if (this.level.mode === 'vip' && this.mistakes >= VIP_PATIENCE) this.state = 'lost'; // the VIP walks out after 3 wrong links
       return this.empty(false, path);
     }
     const res = this.empty(true, path);
@@ -176,6 +180,7 @@ export class LevelRunner {
       else if (cell.piece?.kind === 'key' && !cell.obstacle) { res.keys.push(q); res.collected.push({ piece: cell.piece, from: q, byEffect: true }); cell.piece = null; }
     }
     this.useKeys(res);
+    this.popPopcorn(res, hitOnce, counted);
 
     // power-up creation from long chains
     let special: Piece | null = null;
@@ -209,6 +214,39 @@ export class LevelRunner {
       cell.piece = null;
     }
     this.useKeys(res);
+  }
+
+  /** popcorn kettles destroyed this move burst and clear the 3x3 around them (chain reactions included) */
+  private popPopcorn(res: MoveResult, hitOnce: Set<number>, goldAs: PieceKind) {
+    const done = new Set<number>();
+    for (let guard = 0; guard < 20; guard++) {
+      const fresh = res.hits.filter((h) => h.type === 'popcorn' && h.destroyed && !done.has(key(h.at)));
+      if (!fresh.length) return;
+      for (const h of fresh) {
+        done.add(key(h.at));
+        const cells = this.effectCells(h.at, 'cheese');
+        res.effects.push({ kind: 'popcorn', origin: h.at, cells });
+        this.collectCells(res, cells.filter((q) => key(q) !== key(h.at)), hitOnce, goldAs);
+      }
+    }
+  }
+
+  /** every move the kettles heat up; one that reaches 0 bursts on its own and scorches two cells */
+  private tickPopcorn(res: MoveResult) {
+    for (const p of this.allCells()) {
+      const o = this.board.at(p).obstacle;
+      if (o?.type !== 'popcorn' || --o.fuse! > 0) continue;
+      this.board.at(p).obstacle = null;
+      res.hits.push({ at: p, type: 'popcorn', destroyed: true, hpLeft: 0 });
+      const targets = this.allCells().filter((q) => { const c = this.board.at(q); return !c.obstacle && c.piece && c.piece.kind !== 'key' && !c.piece.special; });
+      for (let i = 0; i < 2 && targets.length; i++) {
+        const q = targets.splice(this.rng.int(targets.length), 1)[0];
+        const cell = this.board.at(q);
+        cell.piece = null;
+        cell.obstacle = { type: 'burnt', hp: 1 };
+        res.burned.push(q);
+      }
+    }
   }
 
   private hit(res: MoveResult, p: Pos, byBooster = false) {
@@ -249,6 +287,7 @@ export class LevelRunner {
         }
       }
     }
+    if (wasMove) this.tickPopcorn(res);
     const add = this.orders.add(res.counts);
     res.pizzasCompleted += add.completed; res.finished.push(...add.finished);
     res.thawed = add.thawed;

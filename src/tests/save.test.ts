@@ -54,6 +54,17 @@ describe('save system and economy', () => {
     expect(validate({ version: 3, lives: 99 }).lives).toBe(ECONOMY.maxLives);
     s.failLevel(false);
     expect(s.data.lives).toBe(ECONOMY.maxLives); // events do not cost lives
+    // timed gift: unlimited lives stack, losing is free while active, the gift then simply expires
+    s.data.lives = 2;
+    s.grantInfiniteLives(15, t0);
+    s.grantInfiniteLives(30, t0);
+    expect(s.infiniteLivesLeft(t0)).toBe(45 * 60000);
+    expect(s.data.lives).toBe(ECONOMY.maxLives);
+    s.loseLife(t0 + 1000);
+    expect(s.data.lives).toBe(ECONOMY.maxLives);
+    expect(s.infiniteLivesLeft(t0 + 46 * 60000)).toBe(0);
+    s.loseLife(t0 + 46 * 60000);
+    expect(s.data.lives).toBe(ECONOMY.maxLives - 1);
   });
   it('rewards: gems for 3 stars and every 10th level, a booster every 3 first clears in a row', () => {
     const s = new SaveManager(memory());

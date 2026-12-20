@@ -9,8 +9,8 @@ import { BaseScene } from './BaseScene';
 import type { GameplayScene } from './GameplayScene';
 
 interface ResultData {
-  win: boolean; levelId: number; rating?: number; coins?: number; stars?: number; first?: boolean; unlocked?: string[]; gems?: number; booster?: string; streak?: number;
-  progress: number; total: number; rush?: boolean; mode?: string; event?: string;
+  win: boolean; levelId: number; rating?: number; coins?: number; stars?: number; first?: boolean; unlocked?: string[]; gems?: number; booster?: string; streak?: number; infLives?: number;
+  progress: number; total: number; rush?: boolean; mode?: string; event?: string; reason?: 'moves' | 'time' | 'vip';
 }
 
 /** 17 Victory, 18 Failure, 19 Extra moves offer (launched over the paused gameplay scene) */
@@ -31,7 +31,7 @@ export class ResultScene extends BaseScene {
     this.bg('bg_level_win');
     this.actor(this.ck('happy'), 278, 500, 250);
     let p = this.P(278, 135);
-    banner(this, p.x, p.y, this.S(470), d.rush ? t('rush_hour') : t('level_done'), this.S(38));
+    banner(this, p.x, p.y, this.S(470), d.rush ? t('rush_hour') : d.event === 'customer' ? t('customer_served') : t('level_done'), this.S(38));
     const rating = d.rush ? 3 : d.rating ?? 3;
     [[195, 222, 0.85], [278, 205, 1.05], [362, 222, 0.85]].forEach(([x, y, s], i) => {
       const q = this.P(x, y);
@@ -72,12 +72,13 @@ export class ResultScene extends BaseScene {
       this.tweens.add({ targets: strip, alpha: 1, delay: 1900, duration: 300 });
     }
     if (d.booster) this.time.delayedCall(2100, () => { audio.play('chest'); this.toast(t('streak_bonus', { n: d.streak ?? 3, b: t(`booster_${d.booster}`) }), '#FFE680'); });
+    if (d.infLives) this.time.delayedCall(d.booster ? 3600 : 2100, () => { audio.play('chest'); this.toast(t('inf_gift', { n: d.infLives ?? 0 }), '#FF9AC8'); });
     this.time.delayedCall(500, () => this.confetti());
     p = this.P(278, 857);
     const isEvent = !!d.event;
     const nextLevel = d.levelId + 1;
     new Button(this, p.x, p.y, this.S(480), this.S(102), isEvent ? t('continue') : t('next'), 'green', () => {
-      if (isEvent) this.leave('Events');
+      if (isEvent) this.leave(d.event === 'customer' ? 'Restaurant' : 'Events');
       else if (nextLevel > LAST_PLAYABLE) this.leave('Restaurant');
       else this.leave('LevelIntro', { levelId: nextLevel });
     }, { primary: true, size: this.S(52) });
@@ -106,7 +107,7 @@ export class ResultScene extends BaseScene {
     this.actor(this.ck('sad'), 278, 490, 250);
     const timed = d.mode === 'rush';
     let p = this.P(278, 135);
-    banner(this, p.x, p.y, this.S(470), timed ? t('time_up') : t('out_of_moves'), this.S(38));
+    banner(this, p.x, p.y, this.S(470), timed || d.reason === 'time' ? t('time_up') : d.reason === 'vip' ? t('vip_left') : t('out_of_moves'), this.S(38));
     p = this.P(280, 548);
     valuePill(this, p.x, p.y, this.S(395), this.S(112), 'obs_box', `${d.progress}/${d.total}`, { size: this.S(58) });
     if (d.mode !== 'vip') {
@@ -132,6 +133,6 @@ export class ResultScene extends BaseScene {
       const gp = this.scene.get('Gameplay') as GameplayScene;
       this.playLevel(gp.data0, (data) => this.leave('Gameplay', data));
     }, { primary: true, size: this.S(48) });
-    new Button(this, 130, this.safeTop + 250, 200, 96, t('map'), 'blue', () => { save().failLevel(!d.event); this.leave(d.event ? 'Events' : 'LevelMap'); }, { size: 34 }).setDepth(10);
+    new Button(this, 130, this.safeTop + 250, 200, 96, t('map'), 'blue', () => { save().failLevel(!d.event); this.leave(d.event === 'customer' ? 'Restaurant' : d.event ? 'Events' : 'LevelMap'); }, { size: 34 }).setDepth(10);
   }
 }

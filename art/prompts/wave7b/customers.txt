@@ -1,0 +1,8 @@
+Use your image generation tool. Create SIX brand-new restaurant customer characters for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, chubby proportions, thin dark outline, warm top-left light and rich saturation as couriers/gigi_stand.png (but they are NOT couriers: no helmets, no delivery boxes). Each: full body, standing on both feet at the very bottom of the image, slight 3/4 view facing the viewer, friendly hungry expression, one paw raised as if calling a waiter. Portrait 2:3, TRANSPARENT background, no ground, no shadow, no text.
+1. customers/panda.png - a grandma panda with round glasses, a knitted cardigan and a little handbag
+2. customers/dog.png - a beagle businessman in a blue suit with a tie
+3. customers/sheep.png - a fluffy sheep student with a backpack and headphones
+4. customers/raccoon.png - a little raccoon kid with a cap and sneakers
+5. customers/owl.png - an owl professor with a bow tie and a book under the wing
+6. customers/hippo.png - a cheerful hippo tourist with a flower shirt and a camera
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

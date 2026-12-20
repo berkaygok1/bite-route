@@ -1,0 +1,9 @@
+Use your image generation tool. Create SIX new restaurant decorations for the mobile game "Bite Route". Each is ONE free-standing decoration that stands on the sidewalk in front of a restaurant, in the SAME glossy stylized 3D cartoon render style, slight 3/4 front view, warm top-left light and scale feeling as props/tables_0.png and props/plants_0.png in this folder. Centered, fully visible, standing on its base at the bottom of the image, square 1:1, TRANSPARENT background, no ground, no shadow, no text, no letters, no characters.
+Indian curry house:
+1. cprops/india/spice_cart.png - a cart with colourful spice mounds
+2. cprops/india/chai.png - a chai stall with a brass kettle and clay cups
+3. cprops/india/elephant.png - a decorated elephant statue
+4. cprops/india/garland.png - an arch stand hung with marigold garlands
+5. cprops/india/lamp.png - a tall brass oil lamp
+6. cprops/india/mango_tree.png - a mango tree in a carved pot
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

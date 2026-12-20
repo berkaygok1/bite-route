@@ -254,7 +254,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 13,
+   "moves": 12,
    "orders": [
     {
      "rice": 6,
@@ -329,7 +329,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 8,
+   "moves": 7,
    "orders": [
     {
      "rice": 7,
@@ -358,7 +358,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 9,
+   "moves": 8,
    "orders": [
     {
      "cucumber": 7
@@ -389,6 +389,12 @@
      "type": "ice",
      "r": 0,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 8
     }
    ]
   },
@@ -405,7 +411,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 15,
+   "moves": 13,
    "orders": [
     {
      "tuna": 7,
@@ -443,6 +449,12 @@
      "type": "ice",
      "r": 2,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 8
     }
    ]
   },
@@ -459,7 +471,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 14,
+   "moves": 12,
    "orders": [
     {
      "nori": 5,
@@ -502,6 +514,12 @@
      "type": "ice",
      "r": 0,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 8
     }
    ]
   },
@@ -553,6 +571,12 @@
      "type": "ice",
      "r": 0,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 8
     }
    ]
   },
@@ -569,7 +593,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 7,
+   "moves": 6,
    "orders": [
     {
      "shrimp": 8,
@@ -583,7 +607,15 @@
     "magnet"
    ],
    "coins": 102,
-   "difficulty": 6
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 117,
@@ -634,6 +666,12 @@
      "type": "lock",
      "r": 0,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 8
     }
    ],
    "keys": 2
@@ -651,7 +689,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 13,
+   "moves": 12,
    "orders": [
     {
      "salmon": 6
@@ -680,6 +718,12 @@
      "type": "lock",
      "r": 3,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 8
     }
    ],
    "keys": 1
@@ -697,7 +741,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "salmon": 7
@@ -731,6 +775,12 @@
      "type": "lock",
      "r": 1,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 8
     }
    ],
    "keys": 2
@@ -782,6 +832,12 @@
      "type": "lock",
      "r": 0,
      "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 8
     }
    ],
    "keys": 1
@@ -814,7 +870,15 @@
     "magnet"
    ],
    "coins": 112,
-   "difficulty": 7
+   "difficulty": 7,
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 122,
@@ -829,7 +893,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 13,
+   "moves": 11,
    "orders": [
     {
      "rice": 5
@@ -862,6 +926,12 @@
      "type": "sauce",
      "r": 0,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 8
     }
    ]
   },
@@ -878,7 +948,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 14,
+   "moves": 15,
    "orders": [
     {
      "tuna": 6
@@ -919,6 +989,12 @@
      "type": "sauce",
      "r": 0,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 8
     }
    ]
   },
@@ -935,7 +1011,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 9,
+   "moves": 10,
    "orders": [
     {
      "cucumber": 7
@@ -968,6 +1044,12 @@
      "type": "sauce",
      "r": 3,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 8
     }
    ]
   },
@@ -984,7 +1066,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 11,
+   "moves": 10,
    "orders": [
     {
      "tuna": 6
@@ -1025,6 +1107,12 @@
      "type": "sauce",
      "r": 1,
      "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 2,
+     "fuse": 8
     }
    ]
   },
@@ -1098,6 +1186,12 @@
      "r": 1,
      "c": 0,
      "hp": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 8
     }
    ]
   },
@@ -1158,6 +1252,12 @@
      "r": 1,
      "c": 2,
      "hp": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 2,
+     "fuse": 8
     }
    ]
   },
@@ -1174,7 +1274,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 21,
+   "moves": 20,
    "orders": [
     {
      "rice": 8,
@@ -1221,6 +1321,12 @@
      "r": 0,
      "c": 1,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 8
     }
    ]
   },
@@ -1294,6 +1400,12 @@
      "r": 0,
      "c": 3,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 2,
+     "fuse": 8
     }
    ]
   },
@@ -1310,7 +1422,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 15,
+   "moves": 13,
    "orders": [
     {
      "nori": 7
@@ -1349,6 +1461,12 @@
      "r": 1,
      "c": 2,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 6
     }
    ]
   },
@@ -1366,7 +1484,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 24,
+   "moves": 23,
    "orders": [
     {
      "shrimp": 9
@@ -1394,7 +1512,15 @@
     "magnet"
    ],
    "coins": 132,
-   "difficulty": 9
+   "difficulty": 9,
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 2,
+     "fuse": 6
+    }
+   ]
   },
   {
    "id": 132,
@@ -1455,6 +1581,18 @@
      "type": "ice",
      "r": 2,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 4,
+     "c": 3,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 6
     }
    ]
   },
@@ -1520,6 +1658,18 @@
      "type": "ice",
      "r": 3,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 4,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 4,
+     "c": 0,
+     "fuse": 6
     }
    ]
   },
@@ -1537,7 +1687,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 18,
+   "moves": 16,
    "orders": [
     {
      "cucumber": 9
@@ -1579,6 +1729,18 @@
      "type": "ice",
      "r": 2,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 4,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 6
     }
    ]
   },
@@ -1596,7 +1758,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 26,
+   "moves": 25,
    "orders": [
     {
      "tuna": 8,
@@ -1642,6 +1804,18 @@
      "type": "ice",
      "r": 4,
      "c": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 4,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 6
     }
    ]
   },
@@ -1689,6 +1863,20 @@
    "difficulty": 10,
    "conveyorRows": [
     4
+   ],
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 0,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 4,
+     "fuse": 6
+    }
    ]
   },
   {
@@ -1705,7 +1893,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 23,
+   "moves": 20,
    "orders": [
     {
      "rice": 8,
@@ -1737,6 +1925,20 @@
    "difficulty": 10,
    "conveyorRows": [
     4
+   ],
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 4,
+     "fuse": 6
+    }
    ]
   },
   {
@@ -1753,7 +1955,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 26,
+   "moves": 23,
    "orders": [
     {
      "tuna": 7,
@@ -1790,7 +1992,21 @@
    "frozenOven": {
     "ingredient": "rice",
     "count": 4
-   }
+   },
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 4,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 2,
+     "fuse": 6
+    }
+   ]
   },
   {
    "id": 139,
@@ -1806,7 +2022,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "rice": 9
@@ -1838,7 +2054,21 @@
    "frozenOven": {
     "ingredient": "tuna",
     "count": 4
-   }
+   },
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 3,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 4,
+     "fuse": 6
+    }
+   ]
   },
   {
    "id": 140,
@@ -1888,7 +2118,21 @@
    "frozenOven": {
     "ingredient": "shrimp",
     "count": 4
-   }
+   },
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 6
+    }
+   ]
   },
   {
    "id": 141,
@@ -1904,7 +2148,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 24,
+   "moves": 22,
    "orders": [
     {
      "rice": 6,
@@ -1935,7 +2179,21 @@
    ],
    "coins": 140,
    "difficulty": 10,
-   "mode": "vip"
+   "mode": "vip",
+   "obstacles": [
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 2,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 6
+    }
+   ]
   },
   {
    "id": 142,
@@ -1951,7 +2209,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 20,
+   "moves": 18,
    "orders": [
     {
      "rice": 6
@@ -1989,6 +2247,18 @@
      "type": "burnt",
      "r": 1,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 2,
+     "fuse": 6
     }
    ]
   },
@@ -2006,7 +2276,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 21,
+   "moves": 18,
    "orders": [
     {
      "salmon": 9
@@ -2044,6 +2314,18 @@
      "type": "burnt",
      "r": 4,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 2,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 6
     }
    ],
    "mode": "vip"
@@ -2062,7 +2344,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 20,
+   "moves": 19,
    "orders": [
     {
      "cucumber": 6
@@ -2100,6 +2382,18 @@
      "type": "burnt",
      "r": 4,
      "c": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 0,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 6
     }
    ]
   },
@@ -2117,7 +2411,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 23,
+   "moves": 21,
    "orders": [
     {
      "tuna": 6
@@ -2159,6 +2453,18 @@
      "type": "burnt",
      "r": 4,
      "c": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 4,
+     "c": 2,
+     "fuse": 6
     }
    ],
    "mode": "vip"
@@ -2177,7 +2483,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 23,
+   "moves": 21,
    "orders": [
     {
      "salmon": 7,
@@ -2239,6 +2545,18 @@
      "type": "lock",
      "r": 4,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 6
     }
    ],
    "keys": 1
@@ -2257,7 +2575,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 27,
+   "moves": 25,
    "orders": [
     {
      "nori": 9,
@@ -2316,6 +2634,18 @@
      "type": "sauce",
      "r": 3,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 3,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 6
     }
    ]
   },
@@ -2333,7 +2663,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 22,
+   "moves": 20,
    "orders": [
     {
      "rice": 6,
@@ -2400,6 +2730,18 @@
      "type": "lock",
      "r": 4,
      "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 4,
+     "fuse": 6
     }
    ],
    "keys": 1
@@ -2418,7 +2760,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 24,
+   "moves": 23,
    "orders": [
     {
      "salmon": 7,
@@ -2481,6 +2823,18 @@
      "type": "sauce",
      "r": 0,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 4,
+     "fuse": 6
     }
    ]
   },
@@ -2566,6 +2920,18 @@
      "type": "lock",
      "r": 1,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 6
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 6
     }
    ],
    "keys": 1

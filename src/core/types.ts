@@ -3,11 +3,12 @@ export const BASE_INGREDIENTS = ['mushroom', 'olive', 'pepperoni', 'basil', 'che
 export type IngredientId = string;
 export type PieceKind = IngredientId | 'gold' | 'key';
 export type SpecialKind = 'cutter_h' | 'cutter_v' | 'cheese';
-export type ObstacleType = 'ice' | 'lock' | 'box' | 'sauce' | 'burnt';
+export type ObstacleType = 'ice' | 'lock' | 'box' | 'sauce' | 'burnt' | 'popcorn';
 export type BoosterId = 'cutter' | 'magnet' | 'mixer' | 'oven';
 
 export interface Piece { id: number; kind: PieceKind; special?: SpecialKind }
-export interface Obstacle { type: ObstacleType; hp: number }
+/** popcorn: a kettle with a fuse (moves); a match next to it pops it (clears 3x3), letting the fuse run out burns cells */
+export interface Obstacle { type: ObstacleType; hp: number; fuse?: number }
 export interface Cell { piece: Piece | null; obstacle: Obstacle | null }
 export interface Pos { r: number; c: number }
 
@@ -25,7 +26,7 @@ export interface LevelData {
   orders: Recipe[];
   /** rows of the board; '.' random, letters = ingredient, I=ice, L=lock, K=key, S=sauce, Q=box, X=burnt (obstacle cells hold a random ingredient) */
   layout?: string[];
-  obstacles?: { type: ObstacleType; r: number; c: number; hp?: number }[];
+  obstacles?: { type: ObstacleType; r: number; c: number; hp?: number; fuse?: number }[];
   keys?: number;
   conveyorRows?: number[];
   frozenOven?: { ingredient: IngredientId; count: number };

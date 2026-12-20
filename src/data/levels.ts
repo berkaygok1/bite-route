@@ -28,6 +28,15 @@ function recipes(seed: number, n: number, lo: number, hi: number, pool: readonly
 
 const day = () => Math.floor(Date.now() / 86400000);
 
+/** a restaurant customer's quick order: two dishes of this country's food against the clock */
+export function customerLevel(country: string, pool: readonly string[], seed: number): LevelData {
+  const ings = pool.slice(0, 5);
+  return {
+    id: 0, country, restaurant: country, courier: 'gigi', size: 4, ingredients: [...ings], moves: 999, timer: 45,
+    orders: recipes(seed, 2, 4, 6, ings), seed, boosters: [], coins: 0, difficulty: 3,
+  };
+}
+
 /** Event levels are generated from the same data schema. */
 export function eventLevel(kind: 'rush' | 'vip' | 'giant'): LevelData {
   const seed = 50000 + day() * 13 + kind.length;
