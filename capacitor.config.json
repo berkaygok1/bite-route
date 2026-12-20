@@ -3,6 +3,17 @@
   "appName": "Bite Route",
   "webDir": "dist",
   "backgroundColor": "#062B75",
-  "android": { "allowMixedContent": false },
-  "ios": { "contentInset": "never" }
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "statsUrl": "",
+      "resetWhenUpdate": true
+    }
+  }
 }

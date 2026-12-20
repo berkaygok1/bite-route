@@ -148,17 +148,17 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 8,
+   "moves": 13,
    "orders": [
     {
-     "green_pepper": 3,
-     "lavash": 4
+     "green_pepper": 5,
+     "lavash": 6
     },
     {
-     "lavash": 3
+     "lavash": 5
     },
     {
-     "lemon": 4
+     "lemon": 6
     }
    ],
    "seed": 1236364,
@@ -183,17 +183,17 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 11,
+   "moves": 14,
    "orders": [
     {
-     "green_pepper": 4
+     "green_pepper": 6
     },
     {
-     "green_pepper": 3
+     "green_pepper": 5
     },
     {
-     "lavash": 4,
-     "green_pepper": 4
+     "lavash": 6,
+     "green_pepper": 6
     }
    ],
    "seed": 1244283,
@@ -218,18 +218,18 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 10,
+   "moves": 15,
    "orders": [
     {
-     "parsley": 3,
-     "green_pepper": 3
+     "parsley": 5,
+     "green_pepper": 5
     },
     {
-     "lavash": 4,
-     "doner": 3
+     "lavash": 6,
+     "doner": 5
     },
     {
-     "parsley": 4
+     "parsley": 6
     }
    ],
    "seed": 1252202,
@@ -254,18 +254,18 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 11,
+   "moves": 15,
    "orders": [
     {
-     "lavash": 4,
-     "doner": 4
+     "lavash": 6,
+     "doner": 6
     },
     {
-     "parsley": 4,
-     "lavash": 4
+     "parsley": 6,
+     "lavash": 6
     },
     {
-     "lavash": 3
+     "lavash": 5
     }
    ],
    "seed": 1260121,
@@ -290,21 +290,21 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 10,
+   "moves": 16,
    "orders": [
     {
-     "parsley": 4
+     "parsley": 6
     },
     {
-     "lavash": 4,
-     "doner": 3
+     "lavash": 6,
+     "doner": 5
     },
     {
-     "lemon": 4,
-     "green_pepper": 4
+     "lemon": 6,
+     "green_pepper": 6
     },
     {
-     "green_pepper": 3
+     "green_pepper": 5
     }
    ],
    "seed": 1268040,
@@ -329,11 +329,12 @@
     "lemon",
     "tomato"
    ],
-   "moves": 6,
+   "moves": 8,
    "orders": [
     {
-     "lavash": 5,
-     "lemon": 4
+     "lavash": 7,
+     "lemon": 6,
+     "tomato": 6
     }
    ],
    "seed": 1275959,
@@ -358,17 +359,17 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 9,
+   "moves": 12,
    "orders": [
     {
-     "lemon": 5
+     "lemon": 7
     },
     {
-     "green_pepper": 3,
-     "lavash": 4
+     "green_pepper": 5,
+     "lavash": 6
     },
     {
-     "doner": 3
+     "doner": 5
     }
    ],
    "seed": 1283878,
@@ -405,18 +406,20 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 11,
+   "moves": 20,
    "orders": [
     {
-     "parsley": 5,
-     "green_pepper": 3
+     "parsley": 7,
+     "green_pepper": 5,
+     "doner": 5
     },
     {
-     "lemon": 5,
-     "green_pepper": 3
+     "lemon": 7,
+     "green_pepper": 5,
+     "doner": 5
     },
     {
-     "lemon": 5
+     "lemon": 7
     }
    ],
    "seed": 1291797,
@@ -458,19 +461,21 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 14,
+   "moves": 22,
    "orders": [
     {
-     "green_pepper": 3,
-     "parsley": 5
-    },
-    {
-     "lavash": 3,
-     "parsley": 4
-    },
-    {
-     "doner": 5,
+     "green_pepper": 5,
+     "parsley": 7,
      "lavash": 5
+    },
+    {
+     "lavash": 5,
+     "parsley": 6,
+     "green_pepper": 5
+    },
+    {
+     "doner": 7,
+     "lavash": 7
     }
    ],
    "seed": 1299716,
@@ -517,21 +522,21 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 11,
+   "moves": 17,
    "orders": [
     {
-     "parsley": 3
+     "parsley": 5
     },
     {
-     "lemon": 4
+     "lemon": 6
     },
     {
-     "lavash": 4,
-     "doner": 4
+     "lavash": 6,
+     "doner": 6
     },
     {
-     "lemon": 3,
-     "lavash": 3
+     "lemon": 5,
+     "lavash": 5
     }
    ],
    "seed": 1307635,
@@ -568,11 +573,12 @@
     "lemon",
     "tomato"
    ],
-   "moves": 6,
+   "moves": 9,
    "orders": [
     {
-     "tomato": 6,
-     "doner": 4
+     "tomato": 8,
+     "doner": 6,
+     "lavash": 6
     }
    ],
    "seed": 1315554,
@@ -597,21 +603,22 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 15,
+   "moves": 22,
    "orders": [
     {
-     "lavash": 4
+     "lavash": 6
     },
     {
-     "green_pepper": 5,
-     "parsley": 3
+     "green_pepper": 7,
+     "parsley": 5,
+     "doner": 5
     },
     {
-     "lavash": 5
+     "lavash": 7
     },
     {
-     "lemon": 4,
-     "lavash": 5
+     "lemon": 6,
+     "lavash": 7
     }
    ],
    "seed": 1323473,
@@ -649,20 +656,21 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 12,
+   "moves": 19,
    "orders": [
     {
-     "doner": 4
+     "doner": 6
     },
     {
-     "parsley": 5
+     "parsley": 7
     },
     {
-     "doner": 5,
-     "green_pepper": 5
+     "doner": 7,
+     "green_pepper": 7,
+     "lavash": 7
     },
     {
-     "lavash": 3
+     "lavash": 5
     }
    ],
    "seed": 1331392,
@@ -695,20 +703,20 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 13,
+   "moves": 17,
    "orders": [
     {
-     "doner": 5
+     "doner": 7
     },
     {
-     "doner": 4
+     "doner": 6
     },
     {
-     "green_pepper": 3,
-     "lavash": 5
+     "green_pepper": 5,
+     "lavash": 7
     },
     {
-     "parsley": 3
+     "parsley": 5
     }
    ],
    "seed": 1339311,
@@ -746,25 +754,26 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 18,
+   "moves": 26,
    "orders": [
     {
-     "doner": 5
-    },
-    {
-     "green_pepper": 3,
-     "lavash": 3
+     "doner": 7
     },
     {
      "green_pepper": 5,
-     "lavash": 5
-    },
-    {
-     "doner": 4
-    },
-    {
-     "lavash": 4,
+     "lavash": 5,
      "doner": 5
+    },
+    {
+     "green_pepper": 7,
+     "lavash": 7
+    },
+    {
+     "doner": 6
+    },
+    {
+     "lavash": 6,
+     "doner": 7
     }
    ],
    "seed": 1347230,
@@ -797,11 +806,11 @@
     "lemon",
     "tomato"
    ],
-   "moves": 6,
+   "moves": 7,
    "orders": [
     {
-     "lavash": 5,
-     "green_pepper": 5
+     "lavash": 7,
+     "green_pepper": 7
     }
    ],
    "seed": 1355149,
@@ -826,19 +835,19 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 11,
+   "moves": 15,
    "orders": [
     {
-     "lavash": 3
-    },
-    {
-     "lavash": 3
-    },
-    {
      "lavash": 5
     },
     {
      "lavash": 5
+    },
+    {
+     "lavash": 7
+    },
+    {
+     "lavash": 7
     }
    ],
    "seed": 1363068,
@@ -875,22 +884,25 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 15,
+   "moves": 25,
    "orders": [
     {
-     "parsley": 4
+     "parsley": 6
     },
     {
-     "green_pepper": 5,
-     "lavash": 4
+     "green_pepper": 7,
+     "lavash": 6,
+     "lemon": 6
     },
     {
-     "lemon": 5,
-     "parsley": 4
+     "lemon": 7,
+     "parsley": 6,
+     "doner": 6
     },
     {
-     "doner": 4,
-     "green_pepper": 5
+     "doner": 6,
+     "green_pepper": 7,
+     "lemon": 6
     }
    ],
    "seed": 1370987,
@@ -932,19 +944,19 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 11,
+   "moves": 14,
    "orders": [
     {
-     "lemon": 5
+     "lemon": 7
     },
     {
-     "lavash": 4
+     "lavash": 6
     },
     {
-     "doner": 4
+     "doner": 6
     },
     {
-     "parsley": 5
+     "parsley": 7
     }
    ],
    "seed": 1378906,
@@ -981,22 +993,22 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 10,
+   "moves": 16,
    "orders": [
     {
-     "parsley": 4
+     "parsley": 6
     },
     {
-     "lemon": 3
+     "lemon": 5
     },
     {
-     "lavash": 4
+     "lavash": 6
     },
     {
-     "green_pepper": 5
+     "green_pepper": 7
     },
     {
-     "lemon": 3
+     "lemon": 5
     }
    ],
    "seed": 1386825,
@@ -1038,26 +1050,29 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 20,
+   "moves": 35,
    "orders": [
     {
-     "parsley": 4,
-     "doner": 4
+     "parsley": 7,
+     "doner": 7
     },
     {
-     "doner": 4,
-     "green_pepper": 5
+     "doner": 7,
+     "green_pepper": 8,
+     "parsley": 7
     },
     {
-     "lavash": 5,
-     "doner": 4
+     "lavash": 8,
+     "doner": 7,
+     "lemon": 7
     },
     {
-     "doner": 5
+     "doner": 8
     },
     {
-     "doner": 4,
-     "green_pepper": 3
+     "doner": 7,
+     "green_pepper": 6,
+     "parsley": 6
     }
    ],
    "seed": 1394744,
@@ -1108,26 +1123,28 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 18,
+   "moves": 30,
    "orders": [
     {
-     "green_pepper": 4,
-     "doner": 4
+     "green_pepper": 7,
+     "doner": 7,
+     "lemon": 7
     },
     {
-     "lavash": 3,
-     "green_pepper": 5
+     "lavash": 6,
+     "green_pepper": 8,
+     "lemon": 6
     },
     {
-     "doner": 4,
-     "parsley": 4
+     "doner": 7,
+     "parsley": 7
     },
     {
-     "lavash": 3
+     "lavash": 6
     },
     {
-     "doner": 4,
-     "parsley": 5
+     "doner": 7,
+     "parsley": 8
     }
    ],
    "seed": 1402663,
@@ -1166,24 +1183,25 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 16,
+   "moves": 26,
    "orders": [
     {
-     "lavash": 5,
-     "lemon": 4
+     "lavash": 8,
+     "lemon": 7,
+     "doner": 7
     },
     {
-     "green_pepper": 3,
-     "lemon": 5
+     "green_pepper": 6,
+     "lemon": 8
     },
     {
-     "doner": 3
+     "doner": 6
     },
     {
-     "green_pepper": 4
+     "green_pepper": 7
     },
     {
-     "lemon": 5
+     "lemon": 8
     }
    ],
    "seed": 1410582,
@@ -1228,26 +1246,30 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 18,
+   "moves": 36,
    "orders": [
     {
-     "lavash": 5,
-     "green_pepper": 4
+     "lavash": 8,
+     "green_pepper": 7,
+     "doner": 7
     },
     {
-     "parsley": 5
+     "parsley": 8
     },
     {
-     "green_pepper": 4,
-     "doner": 5
+     "green_pepper": 7,
+     "doner": 8,
+     "parsley": 7
     },
     {
-     "parsley": 3,
-     "lemon": 5
+     "parsley": 6,
+     "lemon": 8,
+     "doner": 6
     },
     {
-     "parsley": 4,
-     "doner": 5
+     "parsley": 7,
+     "doner": 8,
+     "green_pepper": 7
     }
    ],
    "seed": 1418501,
@@ -1298,23 +1320,24 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 13,
+   "moves": 22,
    "orders": [
     {
-     "green_pepper": 4
+     "green_pepper": 7
     },
     {
-     "lemon": 3
+     "lemon": 6
     },
     {
-     "doner": 4
+     "doner": 7
     },
     {
-     "lavash": 4,
-     "green_pepper": 3
+     "lavash": 7,
+     "green_pepper": 6,
+     "lemon": 6
     },
     {
-     "lavash": 4
+     "lavash": 7
     }
    ],
    "seed": 1426420,
@@ -1354,24 +1377,26 @@
     "lemon",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 32,
    "orders": [
     {
-     "tomato": 6
+     "tomato": 9
     },
     {
-     "green_pepper": 6,
-     "doner": 6
+     "green_pepper": 9,
+     "doner": 9,
+     "tomato": 9
     },
     {
-     "doner": 4
+     "doner": 7
     },
     {
-     "tomato": 3,
-     "doner": 4
+     "tomato": 6,
+     "doner": 7,
+     "lemon": 6
     },
     {
-     "doner": 4
+     "doner": 7
     }
    ],
    "seed": 1434339,
@@ -1397,25 +1422,27 @@
     "lemon",
     "tomato"
    ],
-   "moves": 21,
+   "moves": 36,
    "orders": [
     {
-     "lemon": 5,
-     "tomato": 4
+     "lemon": 8,
+     "tomato": 7,
+     "green_pepper": 7
     },
     {
-     "lavash": 3
-    },
-    {
-     "tomato": 4,
-     "green_pepper": 6
-    },
-    {
-     "tomato": 6
-    },
-    {
-     "tomato": 6,
      "lavash": 6
+    },
+    {
+     "tomato": 7,
+     "green_pepper": 9,
+     "lavash": 7
+    },
+    {
+     "tomato": 9
+    },
+    {
+     "tomato": 9,
+     "lavash": 9
     }
    ],
    "seed": 1442258,
@@ -1458,26 +1485,28 @@
     "lemon",
     "tomato"
    ],
-   "moves": 22,
+   "moves": 35,
    "orders": [
     {
-     "lemon": 3,
-     "lavash": 3
-    },
-    {
-     "green_pepper": 4,
-     "lavash": 5
-    },
-    {
-     "green_pepper": 5,
-     "doner": 5
-    },
-    {
+     "lemon": 6,
      "lavash": 6
     },
     {
-     "doner": 4,
-     "lemon": 6
+     "green_pepper": 7,
+     "lavash": 8
+    },
+    {
+     "green_pepper": 8,
+     "doner": 8,
+     "tomato": 8
+    },
+    {
+     "lavash": 9
+    },
+    {
+     "doner": 7,
+     "lemon": 9,
+     "parsley": 7
     }
    ],
    "seed": 1450177,
@@ -1520,23 +1549,23 @@
     "lemon",
     "tomato"
    ],
-   "moves": 16,
+   "moves": 23,
    "orders": [
     {
-     "lemon": 6
+     "lemon": 9
     },
     {
-     "tomato": 3
+     "tomato": 6
     },
     {
-     "tomato": 3
+     "tomato": 6
     },
     {
-     "lavash": 4,
-     "doner": 6
+     "lavash": 7,
+     "doner": 9
     },
     {
-     "green_pepper": 4
+     "green_pepper": 7
     }
    ],
    "seed": 1458096,
@@ -1579,27 +1608,30 @@
     "lemon",
     "tomato"
    ],
-   "moves": 25,
+   "moves": 41,
    "orders": [
     {
-     "parsley": 5,
-     "doner": 5
+     "parsley": 8,
+     "doner": 8,
+     "tomato": 8
     },
     {
-     "lemon": 4,
-     "green_pepper": 4
+     "lemon": 7,
+     "green_pepper": 7
     },
     {
-     "lavash": 5,
-     "green_pepper": 5
+     "lavash": 8,
+     "green_pepper": 8,
+     "tomato": 8
     },
     {
-     "lavash": 3,
-     "lemon": 6
+     "lavash": 6,
+     "lemon": 9
     },
     {
-     "green_pepper": 4,
-     "doner": 6
+     "green_pepper": 7,
+     "doner": 9,
+     "lavash": 7
     }
    ],
    "seed": 1466015,
@@ -1642,23 +1674,23 @@
     "lemon",
     "tomato"
    ],
-   "moves": 14,
+   "moves": 22,
    "orders": [
     {
-     "lavash": 5
+     "lavash": 8
     },
     {
-     "doner": 6
+     "doner": 9
     },
     {
-     "lavash": 3
+     "lavash": 6
     },
     {
-     "lavash": 4,
-     "green_pepper": 3
+     "lavash": 7,
+     "green_pepper": 6
     },
     {
-     "lavash": 3
+     "lavash": 6
     }
    ],
    "seed": 1473934,
@@ -1687,24 +1719,25 @@
     "lemon",
     "tomato"
    ],
-   "moves": 17,
+   "moves": 25,
    "orders": [
     {
-     "lavash": 5,
-     "green_pepper": 3
+     "lavash": 8,
+     "green_pepper": 6
     },
     {
-     "doner": 6,
-     "tomato": 4
+     "doner": 9,
+     "tomato": 7,
+     "parsley": 7
     },
     {
-     "lemon": 5
+     "lemon": 8
     },
     {
-     "lemon": 4
+     "lemon": 7
     },
     {
-     "doner": 4
+     "doner": 7
     }
    ],
    "seed": 1481853,
@@ -1733,25 +1766,26 @@
     "lemon",
     "tomato"
    ],
-   "moves": 18,
+   "moves": 30,
    "orders": [
     {
-     "parsley": 4,
-     "lemon": 6
+     "parsley": 7,
+     "lemon": 9
     },
     {
-     "green_pepper": 6
+     "green_pepper": 9
     },
     {
-     "doner": 4
+     "doner": 7
     },
     {
-     "lavash": 5,
-     "parsley": 6
+     "lavash": 8,
+     "parsley": 9
     },
     {
-     "green_pepper": 3,
-     "parsley": 3
+     "green_pepper": 6,
+     "parsley": 6,
+     "tomato": 6
     }
    ],
    "seed": 1489772,
@@ -1784,22 +1818,22 @@
     "lemon",
     "tomato"
    ],
-   "moves": 12,
+   "moves": 20,
    "orders": [
     {
-     "lavash": 6
+     "lavash": 9
     },
     {
-     "tomato": 3
+     "tomato": 6
     },
     {
-     "green_pepper": 4
+     "green_pepper": 7
     },
     {
-     "doner": 4
+     "doner": 7
     },
     {
-     "tomato": 3
+     "tomato": 6
     }
    ],
    "seed": 1497691,
@@ -1832,23 +1866,24 @@
     "lemon",
     "tomato"
    ],
-   "moves": 15,
+   "moves": 26,
    "orders": [
     {
-     "green_pepper": 5
+     "green_pepper": 8
     },
     {
-     "lavash": 3
+     "lavash": 6
     },
     {
-     "tomato": 6
+     "tomato": 9
     },
     {
-     "green_pepper": 6,
-     "parsley": 4
+     "green_pepper": 9,
+     "parsley": 7,
+     "tomato": 7
     },
     {
-     "green_pepper": 6
+     "green_pepper": 9
     }
    ],
    "seed": 1505610,
@@ -1881,25 +1916,26 @@
     "lemon",
     "tomato"
    ],
-   "moves": 16,
+   "moves": 28,
    "orders": [
     {
-     "lavash": 3,
-     "doner": 4
+     "lavash": 6,
+     "doner": 7,
+     "tomato": 6
     },
     {
-     "green_pepper": 3,
-     "doner": 6
+     "green_pepper": 6,
+     "doner": 9
     },
     {
-     "green_pepper": 3
+     "green_pepper": 6
     },
     {
-     "parsley": 4,
-     "green_pepper": 3
+     "parsley": 7,
+     "green_pepper": 6
     },
     {
-     "lavash": 3
+     "lavash": 6
     }
    ],
    "seed": 1513529,
@@ -1926,23 +1962,23 @@
     "lemon",
     "tomato"
    ],
-   "moves": 15,
+   "moves": 25,
    "orders": [
     {
-     "lavash": 3
+     "lavash": 6
     },
     {
-     "tomato": 6,
-     "doner": 3
+     "tomato": 9,
+     "doner": 6
     },
     {
-     "lavash": 5
+     "lavash": 8
     },
     {
-     "parsley": 5
+     "parsley": 8
     },
     {
-     "parsley": 6
+     "parsley": 9
     }
    ],
    "seed": 1521448,
@@ -1980,23 +2016,24 @@
     "lemon",
     "tomato"
    ],
-   "moves": 16,
+   "moves": 27,
    "orders": [
     {
-     "doner": 6
+     "doner": 9
     },
     {
-     "tomato": 5
+     "tomato": 8
     },
     {
-     "tomato": 4
+     "tomato": 7
     },
     {
-     "tomato": 6
+     "tomato": 9
     },
     {
-     "lavash": 5,
-     "parsley": 4
+     "lavash": 8,
+     "parsley": 7,
+     "green_pepper": 7
     }
    ],
    "seed": 1529367,
@@ -2035,24 +2072,25 @@
     "lemon",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 29,
    "orders": [
     {
-     "lemon": 3
+     "lemon": 6
     },
     {
-     "doner": 4
+     "doner": 7
     },
     {
-     "green_pepper": 6
+     "green_pepper": 9
     },
     {
-     "lavash": 5,
-     "green_pepper": 4
+     "lavash": 8,
+     "green_pepper": 7
     },
     {
-     "green_pepper": 4,
-     "lavash": 4
+     "green_pepper": 7,
+     "lavash": 7,
+     "parsley": 7
     }
    ],
    "seed": 1537286,
@@ -2090,26 +2128,29 @@
     "lemon",
     "tomato"
    ],
-   "moves": 18,
+   "moves": 36,
    "orders": [
     {
-     "parsley": 3
+     "parsley": 6
     },
     {
-     "lavash": 4,
-     "tomato": 4
+     "lavash": 7,
+     "tomato": 7
     },
     {
-     "doner": 6,
-     "lavash": 4
+     "doner": 9,
+     "lavash": 7,
+     "parsley": 7
     },
     {
-     "parsley": 3,
-     "lemon": 5
+     "parsley": 6,
+     "lemon": 8,
+     "lavash": 6
     },
     {
-     "green_pepper": 6,
-     "lavash": 3
+     "green_pepper": 9,
+     "lavash": 6,
+     "parsley": 6
     }
    ],
    "seed": 1545205,
@@ -2148,24 +2189,26 @@
     "lemon",
     "tomato"
    ],
-   "moves": 16,
+   "moves": 30,
    "orders": [
     {
-     "doner": 4,
-     "green_pepper": 5
+     "doner": 7,
+     "green_pepper": 8,
+     "parsley": 7
     },
     {
-     "doner": 5,
-     "tomato": 3
+     "doner": 8,
+     "tomato": 6,
+     "green_pepper": 6
     },
     {
-     "green_pepper": 4
+     "green_pepper": 7
     },
     {
-     "doner": 4
+     "doner": 7
     },
     {
-     "parsley": 3
+     "parsley": 6
     }
    ],
    "seed": 1553124,
@@ -2226,25 +2269,26 @@
     "lemon",
     "tomato"
    ],
-   "moves": 18,
+   "moves": 29,
    "orders": [
     {
-     "green_pepper": 6,
-     "tomato": 5
+     "green_pepper": 9,
+     "tomato": 8
     },
     {
-     "tomato": 5
+     "tomato": 8
     },
     {
-     "doner": 3,
-     "green_pepper": 6
+     "doner": 6,
+     "green_pepper": 9
     },
     {
-     "parsley": 3,
-     "tomato": 3
+     "parsley": 6,
+     "tomato": 6,
+     "lavash": 6
     },
     {
-     "doner": 3
+     "doner": 6
     }
    ],
    "seed": 1561043,
@@ -2299,24 +2343,26 @@
     "lemon",
     "tomato"
    ],
-   "moves": 15,
+   "moves": 28,
    "orders": [
     {
-     "lavash": 3,
-     "green_pepper": 3
+     "lavash": 6,
+     "green_pepper": 6,
+     "lemon": 6
     },
     {
-     "lavash": 3
+     "lavash": 6
     },
     {
-     "tomato": 5,
-     "green_pepper": 4
+     "tomato": 8,
+     "green_pepper": 7,
+     "doner": 7
     },
     {
-     "lavash": 5
+     "lavash": 8
     },
     {
-     "green_pepper": 5
+     "green_pepper": 8
     }
    ],
    "seed": 1568962,
@@ -2382,25 +2428,26 @@
     "lemon",
     "tomato"
    ],
-   "moves": 17,
+   "moves": 30,
    "orders": [
     {
-     "doner": 4,
-     "lavash": 3
+     "doner": 7,
+     "lavash": 6
     },
     {
-     "doner": 4,
-     "lavash": 3
+     "doner": 7,
+     "lavash": 6,
+     "parsley": 6
     },
     {
-     "lemon": 6,
-     "green_pepper": 3
-    },
-    {
-     "green_pepper": 4
-    },
-    {
+     "lemon": 9,
      "green_pepper": 6
+    },
+    {
+     "green_pepper": 7
+    },
+    {
+     "green_pepper": 9
     }
    ],
    "seed": 1576881,
@@ -2460,27 +2507,29 @@
     "lemon",
     "tomato"
    ],
-   "moves": 17,
+   "moves": 31,
    "orders": [
     {
-     "parsley": 4
+     "parsley": 7
     },
     {
-     "green_pepper": 6,
-     "doner": 4
+     "green_pepper": 9,
+     "doner": 7,
+     "tomato": 7
     },
     {
-     "lavash": 3
-    },
-    {
-     "tomato": 3
-    },
-    {
-     "doner": 4
-    },
-    {
-     "parsley": 6,
      "lavash": 6
+    },
+    {
+     "tomato": 6
+    },
+    {
+     "doner": 7
+    },
+    {
+     "parsley": 9,
+     "lavash": 9,
+     "green_pepper": 9
     }
    ],
    "seed": 1584800,

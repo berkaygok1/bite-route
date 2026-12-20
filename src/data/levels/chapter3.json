@@ -148,17 +148,17 @@
     "nori",
     "cucumber"
    ],
-   "moves": 9,
+   "moves": 13,
    "orders": [
     {
-     "nori": 3,
-     "rice": 4
+     "nori": 5,
+     "rice": 6
     },
     {
-     "rice": 3
+     "rice": 5
     },
     {
-     "cucumber": 4
+     "cucumber": 6
     }
    ],
    "seed": 840414,
@@ -183,17 +183,17 @@
     "nori",
     "cucumber"
    ],
-   "moves": 11,
+   "moves": 15,
    "orders": [
     {
-     "nori": 4
+     "nori": 6
     },
     {
-     "nori": 3
+     "nori": 5
     },
     {
-     "rice": 4,
-     "nori": 4
+     "rice": 6,
+     "nori": 6
     }
    ],
    "seed": 848333,
@@ -218,18 +218,18 @@
     "nori",
     "cucumber"
    ],
-   "moves": 8,
+   "moves": 14,
    "orders": [
     {
-     "tuna": 3,
-     "nori": 3
+     "tuna": 5,
+     "nori": 5
     },
     {
-     "rice": 4,
-     "salmon": 3
+     "rice": 6,
+     "salmon": 5
     },
     {
-     "tuna": 4
+     "tuna": 6
     }
    ],
    "seed": 856252,
@@ -254,18 +254,18 @@
     "nori",
     "cucumber"
    ],
-   "moves": 12,
+   "moves": 15,
    "orders": [
     {
-     "rice": 4,
-     "salmon": 4
+     "rice": 6,
+     "salmon": 6
     },
     {
-     "tuna": 4,
-     "rice": 4
+     "tuna": 6,
+     "rice": 6
     },
     {
-     "rice": 3
+     "rice": 5
     }
    ],
    "seed": 864171,
@@ -290,21 +290,21 @@
     "nori",
     "cucumber"
    ],
-   "moves": 12,
+   "moves": 17,
    "orders": [
     {
-     "tuna": 4
+     "tuna": 6
     },
     {
-     "rice": 4,
-     "salmon": 3
+     "rice": 6,
+     "salmon": 5
     },
     {
-     "cucumber": 4,
-     "nori": 4
+     "cucumber": 6,
+     "nori": 6
     },
     {
-     "nori": 3
+     "nori": 5
     }
    ],
    "seed": 872090,
@@ -329,11 +329,11 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 6,
+   "moves": 8,
    "orders": [
     {
-     "rice": 5,
-     "cucumber": 4
+     "rice": 7,
+     "cucumber": 6
     }
    ],
    "seed": 880009,
@@ -358,17 +358,17 @@
     "nori",
     "cucumber"
    ],
-   "moves": 9,
+   "moves": 12,
    "orders": [
     {
-     "cucumber": 5
+     "cucumber": 7
     },
     {
-     "nori": 3,
-     "rice": 4
+     "nori": 5,
+     "rice": 6
     },
     {
-     "salmon": 3
+     "salmon": 5
     }
    ],
    "seed": 887928,
@@ -405,18 +405,19 @@
     "nori",
     "cucumber"
    ],
-   "moves": 13,
+   "moves": 19,
    "orders": [
     {
-     "tuna": 5,
-     "nori": 3
+     "tuna": 7,
+     "nori": 5,
+     "rice": 5
     },
     {
-     "cucumber": 5,
-     "nori": 3
+     "cucumber": 7,
+     "nori": 5
     },
     {
-     "cucumber": 5
+     "cucumber": 7
     }
    ],
    "seed": 895847,
@@ -458,19 +459,19 @@
     "nori",
     "cucumber"
    ],
-   "moves": 14,
+   "moves": 19,
    "orders": [
     {
-     "nori": 3,
-     "tuna": 5
+     "nori": 5,
+     "tuna": 7
     },
     {
-     "rice": 3,
-     "tuna": 4
+     "rice": 5,
+     "tuna": 6
     },
     {
-     "salmon": 5,
-     "rice": 5
+     "salmon": 7,
+     "rice": 7
     }
    ],
    "seed": 903766,
@@ -517,21 +518,21 @@
     "nori",
     "cucumber"
    ],
-   "moves": 11,
+   "moves": 18,
    "orders": [
     {
-     "tuna": 3
+     "tuna": 5
     },
     {
-     "cucumber": 4
+     "cucumber": 6
     },
     {
-     "rice": 4,
-     "salmon": 4
+     "rice": 6,
+     "salmon": 6
     },
     {
-     "cucumber": 3,
-     "rice": 3
+     "cucumber": 5,
+     "rice": 5
     }
    ],
    "seed": 911685,
@@ -568,11 +569,11 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 6,
+   "moves": 7,
    "orders": [
     {
-     "shrimp": 6,
-     "salmon": 4
+     "shrimp": 8,
+     "salmon": 6
     }
    ],
    "seed": 919604,
@@ -597,21 +598,22 @@
     "nori",
     "cucumber"
    ],
-   "moves": 15,
+   "moves": 21,
    "orders": [
     {
-     "rice": 4
+     "rice": 6
     },
     {
-     "nori": 5,
-     "tuna": 3
+     "nori": 7,
+     "tuna": 5
     },
     {
-     "rice": 5
+     "rice": 7
     },
     {
-     "cucumber": 4,
-     "rice": 5
+     "cucumber": 6,
+     "rice": 7,
+     "nori": 6
     }
    ],
    "seed": 927523,
@@ -649,20 +651,20 @@
     "nori",
     "cucumber"
    ],
-   "moves": 13,
+   "moves": 17,
    "orders": [
     {
-     "salmon": 4
+     "salmon": 6
     },
     {
-     "tuna": 5
+     "tuna": 7
     },
     {
-     "salmon": 5,
-     "nori": 5
+     "salmon": 7,
+     "nori": 7
     },
     {
-     "rice": 3
+     "rice": 5
     }
    ],
    "seed": 935442,
@@ -695,20 +697,20 @@
     "nori",
     "cucumber"
    ],
-   "moves": 13,
+   "moves": 18,
    "orders": [
     {
-     "salmon": 5
+     "salmon": 7
     },
     {
-     "salmon": 4
+     "salmon": 6
     },
     {
-     "nori": 3,
-     "rice": 5
+     "nori": 5,
+     "rice": 7
     },
     {
-     "tuna": 3
+     "tuna": 5
     }
    ],
    "seed": 943361,
@@ -746,25 +748,25 @@
     "nori",
     "cucumber"
    ],
-   "moves": 18,
+   "moves": 25,
    "orders": [
     {
-     "salmon": 5
-    },
-    {
-     "nori": 3,
-     "rice": 3
+     "salmon": 7
     },
     {
      "nori": 5,
      "rice": 5
     },
     {
-     "salmon": 4
+     "nori": 7,
+     "rice": 7
     },
     {
-     "rice": 4,
-     "salmon": 5
+     "salmon": 6
+    },
+    {
+     "rice": 6,
+     "salmon": 7
     }
    ],
    "seed": 951280,
@@ -797,11 +799,12 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 6,
+   "moves": 10,
    "orders": [
     {
-     "rice": 5,
-     "nori": 5
+     "rice": 7,
+     "nori": 7,
+     "salmon": 7
     }
    ],
    "seed": 959199,
@@ -826,19 +829,19 @@
     "nori",
     "cucumber"
    ],
-   "moves": 11,
+   "moves": 15,
    "orders": [
     {
-     "rice": 3
-    },
-    {
-     "rice": 3
-    },
-    {
      "rice": 5
     },
     {
      "rice": 5
+    },
+    {
+     "rice": 7
+    },
+    {
+     "rice": 7
     }
    ],
    "seed": 967118,
@@ -875,22 +878,22 @@
     "nori",
     "cucumber"
    ],
-   "moves": 14,
+   "moves": 21,
    "orders": [
     {
-     "tuna": 4
+     "tuna": 6
     },
     {
-     "nori": 5,
-     "rice": 4
+     "nori": 7,
+     "rice": 6
     },
     {
-     "cucumber": 5,
-     "tuna": 4
+     "cucumber": 7,
+     "tuna": 6
     },
     {
-     "salmon": 4,
-     "nori": 5
+     "salmon": 6,
+     "nori": 7
     }
    ],
    "seed": 975037,
@@ -932,19 +935,19 @@
     "nori",
     "cucumber"
    ],
-   "moves": 10,
+   "moves": 14,
    "orders": [
     {
-     "cucumber": 5
+     "cucumber": 7
     },
     {
-     "rice": 4
+     "rice": 6
     },
     {
-     "salmon": 4
+     "salmon": 6
     },
     {
-     "tuna": 5
+     "tuna": 7
     }
    ],
    "seed": 982956,
@@ -981,22 +984,22 @@
     "nori",
     "cucumber"
    ],
-   "moves": 11,
+   "moves": 15,
    "orders": [
     {
-     "tuna": 4
+     "tuna": 6
     },
     {
-     "cucumber": 3
+     "cucumber": 5
     },
     {
-     "rice": 4
+     "rice": 6
     },
     {
-     "nori": 5
+     "nori": 7
     },
     {
-     "cucumber": 3
+     "cucumber": 5
     }
    ],
    "seed": 990875,
@@ -1038,26 +1041,29 @@
     "nori",
     "cucumber"
    ],
-   "moves": 20,
+   "moves": 37,
    "orders": [
     {
-     "tuna": 4,
-     "salmon": 4
+     "tuna": 7,
+     "salmon": 7,
+     "nori": 7
     },
     {
-     "salmon": 4,
-     "nori": 5
+     "salmon": 7,
+     "nori": 8
     },
     {
-     "rice": 5,
-     "salmon": 4
+     "rice": 8,
+     "salmon": 7,
+     "cucumber": 7
     },
     {
-     "salmon": 5
+     "salmon": 8
     },
     {
-     "salmon": 4,
-     "nori": 3
+     "salmon": 7,
+     "nori": 6,
+     "rice": 6
     }
    ],
    "seed": 998794,
@@ -1108,26 +1114,28 @@
     "nori",
     "cucumber"
    ],
-   "moves": 19,
+   "moves": 33,
    "orders": [
     {
-     "nori": 4,
-     "salmon": 4
+     "nori": 7,
+     "salmon": 7
     },
     {
-     "rice": 3,
-     "nori": 5
+     "rice": 6,
+     "nori": 8,
+     "tuna": 6
     },
     {
-     "salmon": 4,
-     "tuna": 4
+     "salmon": 7,
+     "tuna": 7,
+     "nori": 7
     },
     {
-     "rice": 3
+     "rice": 6
     },
     {
-     "salmon": 4,
-     "tuna": 5
+     "salmon": 7,
+     "tuna": 8
     }
    ],
    "seed": 1006713,
@@ -1166,24 +1174,25 @@
     "nori",
     "cucumber"
    ],
-   "moves": 17,
+   "moves": 27,
    "orders": [
     {
-     "rice": 5,
-     "cucumber": 4
+     "rice": 8,
+     "cucumber": 7,
+     "nori": 7
     },
     {
-     "nori": 3,
-     "cucumber": 5
+     "nori": 6,
+     "cucumber": 8
     },
     {
-     "salmon": 3
+     "salmon": 6
     },
     {
-     "nori": 4
+     "nori": 7
     },
     {
-     "cucumber": 5
+     "cucumber": 8
     }
    ],
    "seed": 1014632,
@@ -1228,26 +1237,29 @@
     "nori",
     "cucumber"
    ],
-   "moves": 20,
+   "moves": 37,
    "orders": [
     {
-     "rice": 5,
-     "nori": 4
+     "rice": 8,
+     "nori": 7
     },
     {
-     "tuna": 5
+     "tuna": 8
     },
     {
-     "nori": 4,
-     "salmon": 5
+     "nori": 7,
+     "salmon": 8,
+     "cucumber": 7
     },
     {
-     "tuna": 3,
-     "cucumber": 5
+     "tuna": 6,
+     "cucumber": 8,
+     "salmon": 6
     },
     {
-     "tuna": 4,
-     "salmon": 5
+     "tuna": 7,
+     "salmon": 8,
+     "cucumber": 7
     }
    ],
    "seed": 1022551,
@@ -1298,23 +1310,23 @@
     "nori",
     "cucumber"
    ],
-   "moves": 12,
+   "moves": 20,
    "orders": [
     {
-     "nori": 4
+     "nori": 7
     },
     {
-     "cucumber": 3
+     "cucumber": 6
     },
     {
-     "salmon": 4
+     "salmon": 7
     },
     {
-     "rice": 4,
-     "nori": 3
+     "rice": 7,
+     "nori": 6
     },
     {
-     "rice": 4
+     "rice": 7
     }
    ],
    "seed": 1030470,
@@ -1354,24 +1366,25 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 18,
+   "moves": 32,
    "orders": [
     {
-     "shrimp": 6
+     "shrimp": 9
     },
     {
-     "nori": 6,
-     "salmon": 6
+     "nori": 9,
+     "salmon": 9,
+     "rice": 9
     },
     {
-     "salmon": 4
+     "salmon": 7
     },
     {
-     "shrimp": 3,
-     "salmon": 4
+     "shrimp": 6,
+     "salmon": 7
     },
     {
-     "salmon": 4
+     "salmon": 7
     }
    ],
    "seed": 1038389,
@@ -1397,25 +1410,26 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 22,
+   "moves": 34,
    "orders": [
     {
-     "cucumber": 5,
-     "shrimp": 4
+     "cucumber": 8,
+     "shrimp": 7
     },
     {
-     "rice": 3
-    },
-    {
-     "shrimp": 4,
-     "nori": 6
-    },
-    {
-     "shrimp": 6
-    },
-    {
-     "shrimp": 6,
      "rice": 6
+    },
+    {
+     "shrimp": 7,
+     "nori": 9,
+     "cucumber": 7
+    },
+    {
+     "shrimp": 9
+    },
+    {
+     "shrimp": 9,
+     "rice": 9
     }
    ],
    "seed": 1046308,
@@ -1458,26 +1472,29 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 23,
+   "moves": 40,
    "orders": [
     {
-     "cucumber": 3,
-     "rice": 3
-    },
-    {
-     "nori": 4,
-     "rice": 5
-    },
-    {
-     "nori": 5,
-     "salmon": 5
-    },
-    {
+     "cucumber": 6,
      "rice": 6
     },
     {
-     "salmon": 4,
-     "cucumber": 6
+     "nori": 7,
+     "rice": 8,
+     "salmon": 7
+    },
+    {
+     "nori": 8,
+     "salmon": 8,
+     "tuna": 8
+    },
+    {
+     "rice": 9
+    },
+    {
+     "salmon": 7,
+     "cucumber": 9,
+     "rice": 7
     }
    ],
    "seed": 1054227,
@@ -1520,23 +1537,23 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 15,
+   "moves": 23,
    "orders": [
     {
-     "cucumber": 6
+     "cucumber": 9
     },
     {
-     "shrimp": 3
+     "shrimp": 6
     },
     {
-     "shrimp": 3
+     "shrimp": 6
     },
     {
-     "rice": 4,
-     "salmon": 6
+     "rice": 7,
+     "salmon": 9
     },
     {
-     "nori": 4
+     "nori": 7
     }
    ],
    "seed": 1062146,
@@ -1579,27 +1596,27 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 24,
+   "moves": 36,
    "orders": [
     {
-     "tuna": 5,
-     "salmon": 5
+     "tuna": 8,
+     "salmon": 8
     },
     {
-     "cucumber": 4,
-     "nori": 4
+     "cucumber": 7,
+     "nori": 7
     },
     {
-     "rice": 5,
-     "nori": 5
+     "rice": 8,
+     "nori": 8
     },
     {
-     "rice": 3,
-     "cucumber": 6
+     "rice": 6,
+     "cucumber": 9
     },
     {
-     "nori": 4,
-     "salmon": 6
+     "nori": 7,
+     "salmon": 9
     }
    ],
    "seed": 1070065,
@@ -1642,23 +1659,24 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 14,
+   "moves": 24,
    "orders": [
     {
-     "rice": 5
+     "rice": 8
     },
     {
-     "salmon": 6
+     "salmon": 9
     },
     {
-     "rice": 3
+     "rice": 6
     },
     {
-     "rice": 4,
-     "nori": 3
+     "rice": 7,
+     "nori": 6,
+     "shrimp": 6
     },
     {
-     "rice": 3
+     "rice": 6
     }
    ],
    "seed": 1077984,
@@ -1687,24 +1705,26 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 17,
+   "moves": 28,
    "orders": [
     {
-     "rice": 5,
-     "nori": 3
+     "rice": 8,
+     "nori": 6,
+     "salmon": 6
     },
     {
-     "salmon": 6,
-     "shrimp": 4
+     "salmon": 9,
+     "shrimp": 7,
+     "cucumber": 7
     },
     {
-     "cucumber": 5
+     "cucumber": 8
     },
     {
-     "cucumber": 4
+     "cucumber": 7
     },
     {
-     "salmon": 4
+     "salmon": 7
     }
    ],
    "seed": 1085903,
@@ -1733,25 +1753,27 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 18,
+   "moves": 33,
    "orders": [
     {
-     "tuna": 4,
+     "tuna": 7,
+     "cucumber": 9
+    },
+    {
+     "nori": 9
+    },
+    {
+     "salmon": 7
+    },
+    {
+     "rice": 8,
+     "tuna": 9,
+     "nori": 8
+    },
+    {
+     "nori": 6,
+     "tuna": 6,
      "cucumber": 6
-    },
-    {
-     "nori": 6
-    },
-    {
-     "salmon": 4
-    },
-    {
-     "rice": 5,
-     "tuna": 6
-    },
-    {
-     "nori": 3,
-     "tuna": 3
     }
    ],
    "seed": 1093822,
@@ -1784,22 +1806,22 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 12,
+   "moves": 23,
    "orders": [
     {
-     "rice": 6
+     "rice": 9
     },
     {
-     "shrimp": 3
+     "shrimp": 6
     },
     {
-     "nori": 4
+     "nori": 7
     },
     {
-     "salmon": 4
+     "salmon": 7
     },
     {
-     "shrimp": 3
+     "shrimp": 6
     }
    ],
    "seed": 1101741,
@@ -1832,23 +1854,24 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 18,
+   "moves": 28,
    "orders": [
     {
-     "nori": 5
+     "nori": 8
     },
     {
-     "rice": 3
+     "rice": 6
     },
     {
-     "shrimp": 6
+     "shrimp": 9
     },
     {
-     "nori": 6,
-     "tuna": 4
+     "nori": 9,
+     "tuna": 7,
+     "salmon": 7
     },
     {
-     "nori": 6
+     "nori": 9
     }
    ],
    "seed": 1109660,
@@ -1881,25 +1904,27 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 17,
+   "moves": 31,
    "orders": [
     {
-     "rice": 3,
-     "salmon": 4
+     "rice": 6,
+     "salmon": 7,
+     "nori": 6
     },
     {
-     "nori": 3,
-     "salmon": 6
+     "nori": 6,
+     "salmon": 9
     },
     {
-     "nori": 3
+     "nori": 6
     },
     {
-     "tuna": 4,
-     "nori": 3
+     "tuna": 7,
+     "nori": 6,
+     "rice": 6
     },
     {
-     "rice": 3
+     "rice": 6
     }
    ],
    "seed": 1117579,
@@ -1926,23 +1951,24 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 16,
+   "moves": 26,
    "orders": [
     {
-     "rice": 3
+     "rice": 6
     },
     {
-     "shrimp": 6,
-     "salmon": 3
-    },
-    {
-     "rice": 5
-    },
-    {
-     "tuna": 5
-    },
-    {
+     "shrimp": 9,
+     "salmon": 6,
      "tuna": 6
+    },
+    {
+     "rice": 8
+    },
+    {
+     "tuna": 8
+    },
+    {
+     "tuna": 9
     }
    ],
    "seed": 1125498,
@@ -1980,23 +2006,24 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 19,
+   "moves": 29,
    "orders": [
     {
-     "salmon": 6
+     "salmon": 9
     },
     {
-     "shrimp": 5
+     "shrimp": 8
     },
     {
-     "shrimp": 4
+     "shrimp": 7
     },
     {
-     "shrimp": 6
+     "shrimp": 9
     },
     {
-     "rice": 5,
-     "tuna": 4
+     "rice": 8,
+     "tuna": 7,
+     "cucumber": 7
     }
    ],
    "seed": 1133417,
@@ -2035,24 +2062,24 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 15,
+   "moves": 25,
    "orders": [
     {
-     "cucumber": 3
+     "cucumber": 6
     },
     {
-     "salmon": 4
+     "salmon": 7
     },
     {
-     "nori": 6
+     "nori": 9
     },
     {
-     "rice": 5,
-     "nori": 4
+     "rice": 8,
+     "nori": 7
     },
     {
-     "nori": 4,
-     "rice": 4
+     "nori": 7,
+     "rice": 7
     }
    ],
    "seed": 1141336,
@@ -2090,26 +2117,28 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 16,
+   "moves": 32,
    "orders": [
     {
-     "tuna": 3
+     "tuna": 6
     },
     {
-     "rice": 4,
-     "shrimp": 4
+     "rice": 7,
+     "shrimp": 7,
+     "cucumber": 7
     },
     {
-     "salmon": 6,
-     "rice": 4
+     "salmon": 9,
+     "rice": 7
     },
     {
-     "tuna": 3,
-     "cucumber": 5
+     "tuna": 6,
+     "cucumber": 8
     },
     {
-     "nori": 6,
-     "rice": 3
+     "nori": 9,
+     "rice": 6,
+     "shrimp": 6
     }
    ],
    "seed": 1149255,
@@ -2148,24 +2177,26 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 18,
+   "moves": 29,
    "orders": [
     {
-     "salmon": 4,
-     "nori": 5
+     "salmon": 7,
+     "nori": 8,
+     "shrimp": 7
     },
     {
-     "salmon": 5,
-     "shrimp": 3
+     "salmon": 8,
+     "shrimp": 6,
+     "rice": 6
     },
     {
-     "nori": 4
+     "nori": 7
     },
     {
-     "salmon": 4
+     "salmon": 7
     },
     {
-     "tuna": 3
+     "tuna": 6
     }
    ],
    "seed": 1157174,
@@ -2226,25 +2257,28 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 20,
+   "moves": 35,
    "orders": [
     {
-     "nori": 6,
-     "shrimp": 5
+     "nori": 9,
+     "shrimp": 8,
+     "salmon": 8
     },
     {
-     "shrimp": 5
+     "shrimp": 8
     },
     {
-     "salmon": 3,
-     "nori": 6
+     "salmon": 6,
+     "nori": 9,
+     "tuna": 6
     },
     {
-     "tuna": 3,
-     "shrimp": 3
+     "tuna": 6,
+     "shrimp": 6,
+     "salmon": 6
     },
     {
-     "salmon": 3
+     "salmon": 6
     }
    ],
    "seed": 1165093,
@@ -2299,24 +2333,26 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 16,
+   "moves": 29,
    "orders": [
     {
-     "rice": 3,
-     "nori": 3
+     "rice": 6,
+     "nori": 6,
+     "salmon": 6
     },
     {
-     "rice": 3
+     "rice": 6
     },
     {
-     "shrimp": 5,
-     "nori": 4
+     "shrimp": 8,
+     "nori": 7,
+     "tuna": 7
     },
     {
-     "rice": 5
+     "rice": 8
     },
     {
-     "nori": 5
+     "nori": 8
     }
    ],
    "seed": 1173012,
@@ -2382,25 +2418,27 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 19,
+   "moves": 32,
    "orders": [
     {
-     "salmon": 4,
-     "rice": 3
+     "salmon": 7,
+     "rice": 6,
+     "tuna": 6
     },
     {
-     "salmon": 4,
-     "rice": 3
+     "salmon": 7,
+     "rice": 6,
+     "shrimp": 6
     },
     {
-     "cucumber": 6,
-     "nori": 3
-    },
-    {
-     "nori": 4
-    },
-    {
+     "cucumber": 9,
      "nori": 6
+    },
+    {
+     "nori": 7
+    },
+    {
+     "nori": 9
     }
    ],
    "seed": 1180931,
@@ -2460,27 +2498,27 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 17,
+   "moves": 28,
    "orders": [
     {
-     "tuna": 4
+     "tuna": 7
     },
     {
-     "nori": 6,
-     "salmon": 4
+     "nori": 9,
+     "salmon": 7
     },
     {
-     "rice": 3
-    },
-    {
-     "shrimp": 3
-    },
-    {
-     "salmon": 4
-    },
-    {
-     "tuna": 6,
      "rice": 6
+    },
+    {
+     "shrimp": 6
+    },
+    {
+     "salmon": 7
+    },
+    {
+     "tuna": 9,
+     "rice": 9
     }
    ],
    "seed": 1188850,

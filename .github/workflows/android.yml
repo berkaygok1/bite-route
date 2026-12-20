@@ -71,6 +71,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # live update for the installed APK (src/systems/liveUpdate.ts): zip of this build + its version id
+      - name: Live-update bundle
+        run: |
+          (cd dist && zip -qr ../bundle.zip .)
+          mv bundle.zip dist/
+          echo "{\"version\":\"$GITHUB_SHA\",\"checksum\":\"$(sha256sum dist/bundle.zip | cut -d' ' -f1)\"}" > dist/version.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

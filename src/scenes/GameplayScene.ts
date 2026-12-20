@@ -635,21 +635,22 @@ export class GameplayScene extends BaseScene {
   private renderTicket(recipe: Recipe, progress: Recipe, allDone: boolean) {
     this.ticket.removeAll(true);
     const entries = Object.entries(recipe) as [IngredientId, number][];
+    const n = entries.length;
+    const step = n === 3 ? 106 : 150, k = n === 3 ? 0.76 : 1; // 3 items: smaller slots, same ticket width (it borders the moves card)
     const w = 340, h = 232;
     this.ticket.add(nine(this, 0, 0, 'panel_ivory', w, h, 56));
     this.ticket.add(this.add.image(0, -h / 2 + 6, 'clip').setScale(0.9));
-    const n = entries.length;
     entries.forEach(([ing, need], i) => {
-      const x = n === 1 ? 0 : (i - (n - 1) / 2) * 150;
+      const x = (i - (n - 1) / 2) * step;
       const icon = this.add.image(x, -22, INGREDIENT_TEX[ing]);
-      icon.setScale(100 / Math.max(icon.width, icon.height));
+      icon.setScale((100 * k) / Math.max(icon.width, icon.height));
       const left = allDone ? 0 : Math.max(0, need - (progress[ing] ?? 0));
       this.ticket.add(icon);
-      this.ticket.add(nine(this, x, 62, 'hud_pill_ivory', 118, 62, 34));
+      this.ticket.add(nine(this, x, 62, 'hud_pill_ivory', 118 * k, 62, 34));
       if (left === 0) {
-        this.ticket.add(this.add.image(x, 62, 'check').setScale(0.55));
-        this.ticket.add(this.add.image(x + 40, 0, "check").setScale(0.38));
-      } else this.ticket.add(ink(this, x, 62, String(left), 44));
+        this.ticket.add(this.add.image(x, 62, 'check').setScale(0.55 * k));
+        this.ticket.add(this.add.image(x + 40 * k, 0, 'check').setScale(0.38 * k));
+      } else this.ticket.add(ink(this, x, 62, String(left), 44 * k));
     });
     if (n === 2) this.ticket.add(ink(this, 0, -30, '+', 40, '#B75C05'));
     if (this.run.orders.ovenFrozen && this.level.frozenOven) {
