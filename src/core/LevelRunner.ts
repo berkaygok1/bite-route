@@ -20,6 +20,7 @@ export interface MoveResult {
   shuffled: boolean;
   conveyor: boolean;
   pizzasCompleted: number;
+  finished: number[]; // counter slots whose dish was completed, in order
   thawed: boolean;
   coins: number;
   counts: Recipe;
@@ -50,7 +51,7 @@ export class LevelRunner {
   }
 
   private empty(valid: boolean, chain: Pos[] = []): MoveResult {
-    return { valid, chain, chainType: null, collected: [], effects: [], hits: [], keys: [], unlocked: [], spawned: [], shuffled: false, conveyor: false, pizzasCompleted: 0, thawed: false, coins: 0, counts: {} };
+    return { valid, chain, chainType: null, collected: [], effects: [], hits: [], keys: [], unlocked: [], spawned: [], shuffled: false, conveyor: false, pizzasCompleted: 0, finished: [], thawed: false, coins: 0, counts: {} };
   }
 
   validate(path: Pos[]): PieceKind | null {
@@ -88,7 +89,8 @@ export class LevelRunner {
     const res = this.empty(true);
     if (id === 'mixer') { this.board.shuffle(); res.shuffled = true; return res; }
     if (id === 'oven') {
-      res.pizzasCompleted = this.orders.completeCurrent();
+      const done = this.orders.completeCurrent();
+      res.pizzasCompleted = done.completed; res.finished = done.finished;
       this.finish(res, false);
       return res;
     }
@@ -248,7 +250,7 @@ export class LevelRunner {
       }
     }
     const add = this.orders.add(res.counts);
-    res.pizzasCompleted += add.completed;
+    res.pizzasCompleted += add.completed; res.finished.push(...add.finished);
     res.thawed = add.thawed;
     res.coins += add.overflow;
     res.spawned = this.board.applyGravity();

@@ -148,7 +148,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 15,
+   "moves": 10,
    "orders": [
     {
      "avocado": 6,
@@ -183,7 +183,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 15,
+   "moves": 12,
    "orders": [
     {
      "avocado": 7
@@ -218,7 +218,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 15,
+   "moves": 12,
    "orders": [
     {
      "chicken": 6,
@@ -254,7 +254,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 16,
+   "moves": 14,
    "orders": [
     {
      "tortilla": 7,
@@ -290,7 +290,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 18,
+   "moves": 12,
    "orders": [
     {
      "chicken": 7
@@ -359,7 +359,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 16,
+   "moves": 12,
    "orders": [
     {
      "chili": 8
@@ -407,7 +407,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 21,
+   "moves": 15,
    "orders": [
     {
      "chicken": 8,
@@ -462,7 +462,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 22,
+   "moves": 16,
    "orders": [
     {
      "avocado": 6,
@@ -522,7 +522,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 22,
+   "moves": 15,
    "orders": [
     {
      "chicken": 6
@@ -575,7 +575,7 @@
     "chili",
     "corn"
    ],
-   "moves": 9,
+   "moves": 8,
    "orders": [
     {
      "corn": 9,
@@ -605,7 +605,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 24,
+   "moves": 18,
    "orders": [
     {
      "tortilla": 7
@@ -658,7 +658,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 21,
+   "moves": 15,
    "orders": [
     {
      "beans": 7
@@ -705,7 +705,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 19,
+   "moves": 14,
    "orders": [
     {
      "beans": 8
@@ -757,7 +757,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 30,
+   "moves": 21,
    "orders": [
     {
      "beans": 8
@@ -810,7 +810,7 @@
     "chili",
     "corn"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "tortilla": 8,
@@ -840,7 +840,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 18,
+   "moves": 15,
    "orders": [
     {
      "tortilla": 6
@@ -889,7 +889,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 25,
+   "moves": 17,
    "orders": [
     {
      "chicken": 7
@@ -947,7 +947,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 16,
+   "moves": 12,
    "orders": [
     {
      "chili": 8
@@ -996,7 +996,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 18,
+   "moves": 13,
    "orders": [
     {
      "chicken": 7
@@ -1053,7 +1053,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 38,
+   "moves": 29,
    "orders": [
     {
      "chicken": 8,
@@ -1125,7 +1125,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 36,
+   "moves": 25,
    "orders": [
     {
      "avocado": 8,
@@ -1186,7 +1186,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 29,
+   "moves": 22,
    "orders": [
     {
      "tortilla": 9,
@@ -1249,7 +1249,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 40,
+   "moves": 29,
    "orders": [
     {
      "tortilla": 9,
@@ -1322,7 +1322,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 23,
+   "moves": 16,
    "orders": [
     {
      "avocado": 8
@@ -1379,7 +1379,7 @@
     "chili",
     "corn"
    ],
-   "moves": 31,
+   "moves": 27,
    "orders": [
     {
      "corn": 10
@@ -1422,7 +1422,7 @@
     "chili",
     "corn"
    ],
-   "moves": 38,
+   "moves": 31,
    "orders": [
     {
      "chili": 9,
@@ -1484,7 +1484,7 @@
     "chili",
     "corn"
    ],
-   "moves": 43,
+   "moves": 33,
    "orders": [
     {
      "chili": 7,
@@ -1549,7 +1549,7 @@
     "chili",
     "corn"
    ],
-   "moves": 27,
+   "moves": 19,
    "orders": [
     {
      "chili": 10
@@ -1609,7 +1609,7 @@
     "chili",
     "corn"
    ],
-   "moves": 47,
+   "moves": 35,
    "orders": [
     {
      "chicken": 9,
@@ -1676,7 +1676,7 @@
     "chili",
     "corn"
    ],
-   "moves": 26,
+   "moves": 21,
    "orders": [
     {
      "tortilla": 9
@@ -1721,7 +1721,7 @@
     "chili",
     "corn"
    ],
-   "moves": 31,
+   "moves": 21,
    "orders": [
     {
      "tortilla": 9,
@@ -1768,7 +1768,7 @@
     "chili",
     "corn"
    ],
-   "moves": 37,
+   "moves": 25,
    "orders": [
     {
      "chicken": 8,
@@ -1821,7 +1821,7 @@
     "chili",
     "corn"
    ],
-   "moves": 23,
+   "moves": 14,
    "orders": [
     {
      "tortilla": 10
@@ -1869,7 +1869,7 @@
     "chili",
     "corn"
    ],
-   "moves": 26,
+   "moves": 21,
    "orders": [
     {
      "avocado": 9
@@ -1918,7 +1918,7 @@
     "chili",
     "corn"
    ],
-   "moves": 28,
+   "moves": 22,
    "orders": [
     {
      "tortilla": 7,
@@ -1963,7 +1963,7 @@
     "chili",
     "corn"
    ],
-   "moves": 25,
+   "moves": 21,
    "orders": [
     {
      "tortilla": 7
@@ -2018,7 +2018,7 @@
     "chili",
     "corn"
    ],
-   "moves": 28,
+   "moves": 20,
    "orders": [
     {
      "beans": 10
@@ -2073,7 +2073,7 @@
     "chili",
     "corn"
    ],
-   "moves": 32,
+   "moves": 24,
    "orders": [
     {
      "chili": 7
@@ -2130,7 +2130,7 @@
     "chili",
     "corn"
    ],
-   "moves": 38,
+   "moves": 26,
    "orders": [
     {
      "chicken": 7
@@ -2190,7 +2190,7 @@
     "chili",
     "corn"
    ],
-   "moves": 32,
+   "moves": 25,
    "orders": [
     {
      "beans": 8,
@@ -2270,7 +2270,7 @@
     "chili",
     "corn"
    ],
-   "moves": 36,
+   "moves": 27,
    "orders": [
     {
      "avocado": 10,
@@ -2345,7 +2345,7 @@
     "chili",
     "corn"
    ],
-   "moves": 27,
+   "moves": 22,
    "orders": [
     {
      "tortilla": 7,
@@ -2429,7 +2429,7 @@
     "chili",
     "corn"
    ],
-   "moves": 32,
+   "moves": 23,
    "orders": [
     {
      "beans": 8,
@@ -2508,7 +2508,7 @@
     "chili",
     "corn"
    ],
-   "moves": 32,
+   "moves": 23,
    "orders": [
     {
      "chicken": 8

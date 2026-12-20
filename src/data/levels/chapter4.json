@@ -118,7 +118,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 7,
+   "moves": 6,
    "orders": [
     {
      "doner": 3
@@ -148,7 +148,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 13,
+   "moves": 10,
    "orders": [
     {
      "green_pepper": 5,
@@ -183,7 +183,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 14,
+   "moves": 11,
    "orders": [
     {
      "green_pepper": 6
@@ -218,7 +218,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 15,
+   "moves": 10,
    "orders": [
     {
      "parsley": 5,
@@ -254,7 +254,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 15,
+   "moves": 12,
    "orders": [
     {
      "lavash": 6,
@@ -290,7 +290,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 16,
+   "moves": 10,
    "orders": [
     {
      "parsley": 6
@@ -359,7 +359,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 12,
+   "moves": 9,
    "orders": [
     {
      "lemon": 7
@@ -406,7 +406,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 20,
+   "moves": 14,
    "orders": [
     {
      "parsley": 7,
@@ -461,7 +461,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 22,
+   "moves": 17,
    "orders": [
     {
      "green_pepper": 5,
@@ -522,7 +522,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 17,
+   "moves": 12,
    "orders": [
     {
      "parsley": 5
@@ -603,7 +603,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 22,
+   "moves": 15,
    "orders": [
     {
      "lavash": 6
@@ -656,7 +656,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 19,
+   "moves": 14,
    "orders": [
     {
      "doner": 6
@@ -703,7 +703,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 17,
+   "moves": 12,
    "orders": [
     {
      "doner": 7
@@ -754,7 +754,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 26,
+   "moves": 20,
    "orders": [
     {
      "doner": 7
@@ -835,7 +835,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 15,
+   "moves": 13,
    "orders": [
     {
      "lavash": 5
@@ -884,7 +884,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 25,
+   "moves": 19,
    "orders": [
     {
      "parsley": 6
@@ -944,7 +944,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 14,
+   "moves": 10,
    "orders": [
     {
      "lemon": 7
@@ -993,7 +993,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 16,
+   "moves": 11,
    "orders": [
     {
      "parsley": 6
@@ -1050,7 +1050,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 35,
+   "moves": 27,
    "orders": [
     {
      "parsley": 7,
@@ -1123,7 +1123,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 30,
+   "moves": 21,
    "orders": [
     {
      "green_pepper": 7,
@@ -1183,7 +1183,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 26,
+   "moves": 20,
    "orders": [
     {
      "lavash": 8,
@@ -1246,7 +1246,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 36,
+   "moves": 26,
    "orders": [
     {
      "lavash": 8,
@@ -1320,7 +1320,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 22,
+   "moves": 16,
    "orders": [
     {
      "green_pepper": 7
@@ -1377,7 +1377,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 32,
+   "moves": 26,
    "orders": [
     {
      "tomato": 9
@@ -1422,7 +1422,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 36,
+   "moves": 28,
    "orders": [
     {
      "lemon": 8,
@@ -1485,7 +1485,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 35,
+   "moves": 26,
    "orders": [
     {
      "lemon": 6,
@@ -1549,7 +1549,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 23,
+   "moves": 18,
    "orders": [
     {
      "lemon": 9
@@ -1608,7 +1608,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 41,
+   "moves": 29,
    "orders": [
     {
      "parsley": 8,
@@ -1674,7 +1674,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 22,
+   "moves": 20,
    "orders": [
     {
      "lavash": 8
@@ -1719,7 +1719,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 25,
+   "moves": 18,
    "orders": [
     {
      "lavash": 8,
@@ -1766,7 +1766,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 30,
+   "moves": 22,
    "orders": [
     {
      "parsley": 7,
@@ -1818,7 +1818,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 20,
+   "moves": 16,
    "orders": [
     {
      "lavash": 9
@@ -1866,7 +1866,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 26,
+   "moves": 21,
    "orders": [
     {
      "green_pepper": 8
@@ -1916,7 +1916,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 28,
+   "moves": 21,
    "orders": [
     {
      "lavash": 6,
@@ -1962,7 +1962,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 25,
+   "moves": 18,
    "orders": [
     {
      "lavash": 6
@@ -2016,7 +2016,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 27,
+   "moves": 20,
    "orders": [
     {
      "doner": 9
@@ -2072,7 +2072,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 29,
+   "moves": 21,
    "orders": [
     {
      "lemon": 6
@@ -2128,7 +2128,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 36,
+   "moves": 27,
    "orders": [
     {
      "parsley": 6
@@ -2189,7 +2189,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 30,
+   "moves": 22,
    "orders": [
     {
      "doner": 7,
@@ -2269,7 +2269,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 29,
+   "moves": 23,
    "orders": [
     {
      "green_pepper": 9,
@@ -2343,7 +2343,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 28,
+   "moves": 23,
    "orders": [
     {
      "lavash": 6,
@@ -2428,7 +2428,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 30,
+   "moves": 21,
    "orders": [
     {
      "doner": 7,
@@ -2507,7 +2507,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 31,
+   "moves": 24,
    "orders": [
     {
      "parsley": 7

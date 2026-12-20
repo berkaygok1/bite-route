@@ -162,13 +162,15 @@ describe('power-ups and boosters', () => {
 });
 
 describe('orders and level end', () => {
-  it('extras do not carry over: every new order starts empty', () => {
-    const om = new OrderManager([{ mushroom: 3 }, { mushroom: 2 }]);
-    const r = om.add({ mushroom: 5 });
-    expect(r.completed).toBe(1);
-    expect(r.overflow).toBe(2);
-    expect(om.done).toBe(false);
-    expect(om.remaining('mushroom')).toBe(2);
+  it('three dishes on the counter fill left to right; queued orders start empty', () => {
+    const om = new OrderManager([{ mushroom: 3 }, { mushroom: 2 }, { olive: 2 }, { mushroom: 4 }]);
+    const r = om.add({ mushroom: 7 });
+    expect(r.finished).toEqual([0, 1]);
+    expect(r.overflow).toBe(2); // the 4th order was not on the counter yet: no carry-over
+    expect(om.slots.map((sl) => sl?.order)).toEqual([3, undefined, 2]);
+    expect(om.remaining('mushroom')).toBe(4);
+    expect(om.add({ olive: 2, mushroom: 4 }).completed).toBe(2);
+    expect(om.done).toBe(true);
   });
   it('event orders only ask for ingredients that are on the board', () => {
     for (const kind of ['rush', 'vip', 'giant'] as const) {
