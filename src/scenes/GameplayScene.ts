@@ -67,6 +67,7 @@ export class GameplayScene extends BaseScene {
   tutorialHand?: Phaser.GameObjects.Image;
   completedShown = 0;
   extraBought = 0; // extra-move packs bought in this attempt (each costs double)
+  adUsed = false; // the rewarded-ad continue is offered once per attempt
 
   constructor() { super('Gameplay'); }
 
@@ -89,7 +90,7 @@ export class GameplayScene extends BaseScene {
     this.conn = new ConnectionManager(this.run.board);
     this.size = this.level.size;
     this.sprites.clear(); this.glows = []; this.busy = false; this.paused = false; this.targeting = null;
-    this.dishes = []; this.frozenBadge = undefined; this.completedShown = 0; this.extraBought = 0;
+    this.dishes = []; this.frozenBadge = undefined; this.completedShown = 0; this.extraBought = 0; this.adUsed = false;
     this.applyPreBoosters(data.preBoosters ?? []);
 
     const back = this.add.graphics(); // plain deep navy (the checkered art looked busy behind the board)
@@ -128,14 +129,15 @@ export class GameplayScene extends BaseScene {
     g.fillGradientStyle(0xa0652e, 0xa0652e, 0x6b3d17, 0x6b3d17, 1); g.fillRect(0, counterBottom - 4, this.W, 34);
     g.fillStyle(0x3a1f0a, 0.6); g.fillRect(0, counterBottom + 30, this.W, 8);
 
-    // Piko leans on the counter: feet hidden behind the counter top (68% of the header art)
-    const counterTop = this.hy + head.displayHeight * 0.69;
+    // the courier stands on the floor IN FRONT of the counter, full body, like a waiter waiting for the order
+    const feet = counterBottom + 30, cid = save().data.couriers.selected;
+    this.add.ellipse(this.hx(70), feet - 4, 170, 30, 0x000000, 0.3);
     const pose = (key: string) => {
-      const img = this.add.image(this.hx(92), counterTop, key).setOrigin(0.5, 0.72);
-      img.setScale((205 * this.k) / img.height).setCrop(0, 0, img.width, img.height * 0.72);
+      const img = this.add.image(this.hx(70), feet, key).setOrigin(0.5, 1);
+      img.setScale((head.displayHeight * 0.6) / img.height);
       return img;
     };
-    this.pikoIdle = pose(this.ck('idle'));
+    this.pikoIdle = pose(this.textures.exists(`${cid}_stand`) ? `${cid}_stand` : this.ck('idle'));
     this.pikoHappy = pose(this.ck('happy')).setAlpha(0);
     this.tweens.add({ targets: this.pikoIdle, scaleY: this.pikoIdle.scaleY * 1.025, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
@@ -163,12 +165,26 @@ export class GameplayScene extends BaseScene {
     const top = this.hyp(344) + 50;
     const boosterTop = this.H - this.safeBottom - 220;
     const avail = Math.min(boosterTop - top - 20, this.W - 70);
-    this.pitch = Math.floor(Math.min(this.size === 4 ? 236 : 190, (avail - 70) / this.size));
+    this.pitch = Math.floor(Math.min(this.size === 4 ? 236 : this.size === 5 ? 190 : 160, (avail - 70) / this.size));
     const bw = this.pitch * this.size;
     this.bx = this.W / 2 - bw / 2;
     this.by = top + (boosterTop - top - bw) / 2;
-    nine(this, this.W / 2, this.by + bw / 2, 'panel_board', bw + 64, bw + 64, 70);
+    const shaped = !!this.level.shape;
+    if (!shaped) nine(this, this.W / 2, this.by + bw / 2, 'panel_board', bw + 64, bw + 64, 70);
+    else {
+      // shaped board: a golden frame that follows the outline (each cell's backing overlaps its neighbours)
+      const fr = this.add.graphics(), P = this.pitch;
+      for (const [pad, col] of [[26, 0xb97a12], [18, 0xffd34d], [8, 0x0b2f7a]] as const) {
+        fr.fillStyle(col, 1);
+        for (let r = 0; r < this.size; r++) for (let c = 0; c < this.size; c++) {
+          if (this.run.board.isVoid({ r, c })) continue;
+          const { x, y } = this.cellXY({ r, c });
+          fr.fillRoundedRect(x - P / 2 - pad, y - P / 2 - pad, P + pad * 2, P + pad * 2, 22);
+        }
+      }
+    }
     for (let r = 0; r < this.size; r++) for (let c = 0; c < this.size; c++) {
+      if (this.run.board.isVoid({ r, c })) continue;
       const { x, y } = this.cellXY({ r, c });
       this.add.image(x, y, 'tile').setDisplaySize(this.pitch - 8, this.pitch - 8);
     }
@@ -314,7 +330,7 @@ export class GameplayScene extends BaseScene {
     const b = this.run.board;
     for (let r = 0; r < this.size; r++) for (let c = 0; c < this.size; c++) {
       const o = b.cells[r][c].obstacle;
-      if (!o) continue;
+      if (!o || o.type === 'void') continue;
       const { x, y } = this.cellXY({ r, c });
       const P = this.pitch;
       if (o.type === 'ice') {
@@ -947,7 +963,7 @@ export class GameplayScene extends BaseScene {
     if (this.run.state !== 'deliver') return;
     this.run.deliver();
     const n = Math.min(this.run.orders.orders.length, 6);
-    const pk = { x: this.hx(92), y: this.hy + 200 };
+    const pk = { x: this.pikoIdle.x, y: this.pikoIdle.y - this.pikoIdle.displayHeight * 0.5 };
     for (let i = 0; i < n; i++) {
       const b = fit(this.add.image(this.ordersPos.x, this.ordersPos.y, this.art.pack), 80).setDepth(60);
       this.tweens.add({ targets: b, x: pk.x, y: pk.y - i * 18, scale: b.scale * 1.4, delay: i * 90, duration: 420, ease: 'Cubic.out', onComplete: () => { audio.play('box'); this.time.delayedCall(250, () => b.destroy()); } });
@@ -1044,10 +1060,9 @@ export class GameplayScene extends BaseScene {
     const r = this.run;
     const ev = this.data0.event;
     let coins = this.level.coins + r.coinsEarned;
-    if (save().data.couriers.selected === 'miso') coins = Math.round(coins * 1.1);
     let reward: { coinReward: number; stars: number; first: boolean; unlocked: string[]; gems?: number; booster?: string; streak?: number; infLives?: number } = { coinReward: coins, stars: 0, first: false, unlocked: [] };
     if (ev === 'vip') { save().data.events.vipDone = true; save().grant({ coins: ECONOMY.vipChestCoins }); reward.coinReward = ECONOMY.vipChestCoins; }
-    else if (ev === 'customer') { const c = 60 + r.orders.orders.length * 20 + r.coinsEarned; save().grant({ coins: c }); reward.coinReward = c; } // served a restaurant customer
+    else if (ev === 'customer') { const c = 60 + r.orders.orders.length * 20 + r.coinsEarned; save().data.stats.customers++; save().grant({ coins: c }); reward.coinReward = c; } // served a restaurant customer
     else if (ev === 'giant') { save().data.events.giantDone = true; save().grant({ coins: ECONOMY.giantCoins }); reward.coinReward = ECONOMY.giantCoins; }
     else reward = save().completeLevel(this.level.id, r.rating(), coins, r.orders.orders.length, r.longestChain);
     // weekly league: story wins score by speed and stars, other wins a little

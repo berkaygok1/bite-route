@@ -5,6 +5,7 @@ import MAP_NODES from '../data/mapNodes.json';
 import { COUNTRIES, countryOf, COUNTRY_ART } from '../data/gameData';
 import { audio } from '../systems/AudioManager';
 import { rankOf } from '../systems/League';
+import { APK_URL } from '../config/links';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
@@ -93,6 +94,26 @@ export class HomeScene extends BaseScene {
     const gift = imgButton(this, 85, iconY, 'icon_gift', 110, () => this.go('Daily'), null);
     if (save().canClaimDaily()) { this.tweens.add({ targets: gift, angle: { from: -8, to: 8 }, duration: 160, yoyo: true, repeat: -1, repeatDelay: 1400 }); dot(this, 128, iconY - 45); }
     imgButton(this, W - 85, iconY, 'nav_world', 110, () => this.go('WorldTour'), null);
+    // a newer version is out: offer the APK download (opens the system browser, Android installs it)
+    const offerUpdate = () => {
+      if (UPDATE_SHOWN.done || !(window as unknown as { __updateAvailable?: string }).__updateAvailable) return;
+      UPDATE_SHOWN.done = true;
+      this.popup(820, 760, t('update_title'), (box, close) => {
+        if (this.textures.exists('ui_update')) box.add(fit(this.add.image(0, -170, 'ui_update'), 220));
+        box.add(ink(this, 0, 10, t('update_body'), 36, '#0A2A66').setWordWrapWidth(680));
+        box.add(new Button(this, 0, 170, 520, 120, t('update_now'), 'green', () => { window.location.href = APK_URL; close(); }, { primary: true, size: 44 }));
+        box.add(new Button(this, 0, 300, 360, 90, t('later'), 'gray', () => close(), { size: 34 }));
+      });
+    };
+    offerUpdate();
+    const onUpd = () => offerUpdate();
+    window.addEventListener('br-update', onUpd);
+    this.events.once('shutdown', () => window.removeEventListener('br-update', onUpd));
+    // side games for coins (left column under the gift)
+    imgButton(this, 85, iconY + 150, this.textures.exists('mini_icon_wheel') ? 'mini_icon_wheel' : 'icon_gift', 110, () => this.go('Wheel'), null);
+    imgButton(this, 85, iconY + 300, this.textures.exists('mini_icon_memory') ? 'mini_icon_memory' : 'icon_gift', 110, () => this.go('Memory'), null);
+    const mt = save().miniToday();
+    if (mt.wheel < 1) dot(this, 128, iconY + 105);
     // weekly league: trophy with the player's current rank
     const lg = imgButton(this, W - 85, iconY + 150, 'nav_trophy', 110, () => this.go('League'), null);
     const rk = rankOf(save().leagueRows());
@@ -120,6 +141,9 @@ export class HomeScene extends BaseScene {
     });
   }
 }
+
+/** the update offer is shown once per app session */
+const UPDATE_SHOWN = { done: false };
 
 /** level each country's map last showed the courier at (this session), so progress can be animated */
 const MAP_SEEN: Record<string, number> = {};
@@ -219,6 +243,7 @@ export class LevelMapScene extends BaseScene {
     const hud = this.addHud('menu');
     hud.setScrollFactor(0);
     hud.each((o: any) => o.setScrollFactor?.(0));
+    if (this.textures.exists(`flag_${this.country}`)) fit(this.add.image(W / 2 + this.titleW / 2 - 10, this.safeTop + 205, `flag_${this.country}`), 90).setScrollFactor(0).setDepth(401);
     const b = banner(this, W / 2, this.safeTop + 250, this.titleW, `${t(COUNTRIES.find((c) => c.id === this.country)!.name)} · ${t('level_n', { n: Math.min(d.currentLevel, LAST_PLAYABLE) })}`, 64).setScrollFactor(0).setDepth(400);
     b.each((o: any) => o.setScrollFactor?.(0));
     const back = this.backButton(); back.setScrollFactor(0); back.each((o: any) => o.setScrollFactor?.(0));

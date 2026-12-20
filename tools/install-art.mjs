@@ -39,6 +39,15 @@ for (const k of ['rice', 'salmon', 'tuna', 'nori', 'cucumber', 'shrimp', 'lavash
 for (const id of ['bun', 'patty', 'lettuce', 'cheddar', 'onion', 'pickle', 'rice', 'salmon', 'tuna', 'nori', 'cucumber', 'shrimp', 'lavash', 'doner', 'parsley', 'green_pepper', 'lemon', 'tortilla', 'beans', 'chicken', 'avocado', 'chili', 'corn', 'crepe', 'strawberry', 'chocolate', 'banana', 'cream', 'blueberry', 'noodles', 'dumpling', 'bokchoy', 'egg', 'springonion', 'shiitake', 'naan', 'paneer', 'chickpea', 'curry_leaf', 'mango', 'pepper']) jobs.push([`ingredients/${id}.png`, `ingredients/${id}.png`, 512, 'png']);
 for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india']) jobs.push([`dishes/${c}.png`, `food/${c}/dish.png`, 700, 'png'], [`packs/${c}.png`, `food/${c}/pack.png`, 512, 'png'], [`headers/${c}.png`, `backgrounds/v2/headers/${c}.webp`, 1080, 'webp']);
 
+// Codex replacements for the old code-drawn UI pieces: same pixel size as the drawn ones, so every existing scale stays right
+for (const [k, max] of [['check', 100], ['clip', 110], ['ice_crack', 200], ['arrow', 60], ['hand', 170], ['lock', 96], ['node_green', 180], ['node_gold', 180], ['node_gray', 180]]) jobs.push([`ui/${k}.png`, `ui/cx/${k}.png`, max, 'png']);
+for (const k of ['ad', 'medal_bronze', 'medal_silver', 'medal_gold', 'update']) jobs.push([`ui/${k}.png`, `ui/${k}.png`, 256, 'png']);
+for (const c of ['italy', 'usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india']) jobs.push([`flags/${c}.png`, `flags/${c}.png`, 200, 'png']);
+for (const k of ['wheel', 'wheel_stand']) jobs.push([`mini/${k}.png`, `mini/${k}.png`, 900, 'png']);
+for (const k of ['wheel_pointer', 'icon_wheel', 'icon_memory', 'card_back', 'card_front']) jobs.push([`mini/${k}.png`, `mini/${k}.png`, 400, 'png']);
+jobs.push(['backgrounds/mini.png', 'backgrounds/v2/mini.webp', 1080, 'webp']);
+jobs.push(['currencies/gigi_token.png', 'currencies/star.png', 512, 'png']); // the star currency is now Gigi's token
+
 let done = 0, missing = [];
 for (const [src, dst, max, fmt] of jobs) {
   const from = path.join(SRC, src);
@@ -50,5 +59,7 @@ for (const [src, dst, max, fmt] of jobs) {
   else await img.trim({ threshold: 1 }).resize(max, max, { fit: 'inside' }).webp({ quality: 90, alphaQuality: 95, effort: 5 }).toFile(to.replace(/\.png$/, '.webp'));
   done++;
 }
+// greyed token for the "not earned" slots
+if (fs.existsSync(path.join(SRC, 'currencies/gigi_token.png'))) await sharp(path.join(SRC, 'currencies/gigi_token.png')).trim({ threshold: 1 }).resize(512, 512, { fit: 'inside' }).grayscale().linear(0.55, 40).webp({ quality: 90, alphaQuality: 95 }).toFile(path.join(OUT, 'currencies/star_empty.webp'));
 console.log(`installed ${done}/${jobs.length}`);
 if (missing.length) console.log('missing:', missing.join(', '));

@@ -1,7 +1,7 @@
 import { SeededRandom } from './seededRandom';
 import { Cell, IngredientId, LETTER, LevelData, Obstacle, Piece, PieceKind, Pos } from './types';
 
-const FIXED_TYPES = new Set(['ice', 'lock', 'box', 'sauce', 'burnt', 'popcorn']);
+const FIXED_TYPES = new Set(['ice', 'lock', 'box', 'sauce', 'burnt', 'popcorn', 'void']);
 
 /** Pure board model: no rendering. Pieces carry stable ids so the view can animate moves. */
 export class Board {
@@ -19,6 +19,7 @@ export class Board {
     for (let r = 0; r < b.size; r++) for (let c = 0; c < b.size; c++) {
       const ch = level.layout?.[r]?.[c] ?? '.';
       const cell = b.cells[r][c];
+      if (level.shape?.[r]?.[c] === '#') { cell.obstacle = { type: 'void', hp: 1 }; continue; } // outside the board's outline
       if (LETTER[ch]) cell.piece = b.make(LETTER[ch]);
       else if (ch === 'K') cell.piece = b.make('key');
       else if (ch === 'S') cell.obstacle = { type: 'sauce', hp: 1 };
@@ -30,6 +31,7 @@ export class Board {
     }
     for (const o of level.obstacles ?? []) {
       const cell = b.cells[o.r][o.c];
+      if (cell.obstacle?.type === 'void') continue;
       cell.obstacle = { type: o.type, hp: o.hp ?? (o.type === 'ice' || o.type === 'box' ? 2 : 1) };
       if (o.type === 'popcorn') cell.obstacle.fuse = o.fuse ?? 6;
       if (o.type === 'sauce' || o.type === 'burnt' || o.type === 'popcorn') cell.piece = null;
@@ -54,6 +56,7 @@ export class Board {
 
   in(p: Pos) { return p.r >= 0 && p.c >= 0 && p.r < this.size && p.c < this.size; }
   at(p: Pos): Cell { return this.cells[p.r][p.c]; }
+  isVoid(p: Pos) { return this.cells[p.r][p.c].obstacle?.type === 'void'; }
   isFixed(cell: Cell) { return !!cell.obstacle && FIXED_TYPES.has(cell.obstacle.type); }
   selectable(p: Pos): boolean {
     const cell = this.at(p);
@@ -193,7 +196,7 @@ export class Board {
 
   snapshot(): string[] {
     const ch: Record<string, string> = { mushroom: 'M', olive: 'O', pepperoni: 'P', basil: 'B', cheese: 'C', tomato: 'T', gold: 'G', key: 'K' };
-    const ob: Record<string, string> = { ice: 'I', lock: 'L', box: 'Q', sauce: 'S', burnt: 'X', popcorn: '*' };
+    const ob: Record<string, string> = { ice: 'I', lock: 'L', box: 'Q', sauce: 'S', burnt: 'X', popcorn: '*', void: '#' };
     return this.cells.map((row) => row.map((cell) => (cell.obstacle ? ob[cell.obstacle.type] : cell.piece ? ch[cell.piece.kind] : '_')).join(''));
   }
 }

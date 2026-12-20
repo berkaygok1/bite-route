@@ -7,7 +7,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -16,7 +16,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 22,
+   "moves": 20,
    "orders": [
     {
      "pickle": 8
@@ -66,7 +66,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -75,7 +75,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 23,
+   "moves": 17,
    "orders": [
     {
      "onion": 7,
@@ -126,7 +126,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -135,7 +135,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 26,
+   "moves": 22,
    "orders": [
     {
      "onion": 5,
@@ -190,7 +190,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -199,7 +199,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 15,
+   "moves": 13,
    "orders": [
     {
      "onion": 8
@@ -248,7 +248,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -257,7 +257,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 24,
+   "moves": 20,
    "orders": [
     {
      "lettuce": 7,
@@ -312,7 +312,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -321,7 +321,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 15,
+   "moves": 13,
    "orders": [
     {
      "bun": 7
@@ -374,7 +374,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -383,7 +383,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 15,
+   "moves": 17,
    "orders": [
     {
      "bun": 7,
@@ -427,10 +427,17 @@
     },
     {
      "type": "popcorn",
-     "r": 0,
-     "c": 2,
+     "r": 1,
+     "c": 4,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "#.#.#",
+    ".....",
+    ".....",
+    "#...#",
+    "##.##"
    ]
   },
   {
@@ -438,7 +445,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -447,7 +454,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 20,
+   "moves": 19,
    "orders": [
     {
      "lettuce": 6,
@@ -495,6 +502,13 @@
      "c": 2,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "#...#",
+    ".....",
+    ".....",
+    ".....",
+    "#...#"
    ]
   },
   {
@@ -502,7 +516,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -511,7 +525,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 10,
+   "moves": 8,
    "orders": [
     {
      "bun": 8
@@ -562,7 +576,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -571,7 +585,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 15,
+   "moves": 16,
    "orders": [
     {
      "cheddar": 7
@@ -612,10 +626,17 @@
     },
     {
      "type": "popcorn",
-     "r": 1,
-     "c": 0,
+     "r": 2,
+     "c": 2,
      "fuse": 6
     }
+   ],
+   "shape": [
+    ".....",
+    "#...#",
+    "#...#",
+    "#...#",
+    "....."
    ]
   },
   {
@@ -623,7 +644,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -672,7 +693,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -725,6 +746,13 @@
      "c": 2,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "..#..",
+    ".....",
+    ".....",
+    ".....",
+    "..#.."
    ]
   },
   {
@@ -732,7 +760,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -775,8 +803,8 @@
     },
     {
      "type": "ice",
-     "r": 2,
-     "c": 2
+     "r": 4,
+     "c": 4
     },
     {
      "type": "popcorn",
@@ -790,6 +818,13 @@
      "c": 3,
      "fuse": 6
     }
+   ],
+   "shape": [
+    ".....",
+    ".....",
+    "..#..",
+    ".....",
+    "....."
    ]
   },
   {
@@ -797,7 +832,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -805,7 +840,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "cheddar": 4,
@@ -868,7 +903,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -876,7 +911,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 10,
+   "moves": 8,
    "orders": [
     {
      "lettuce": 4
@@ -925,6 +960,13 @@
      "c": 2,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "....#",
+    ".....",
+    ".....",
+    ".....",
+    "#...."
    ]
   },
   {
@@ -932,7 +974,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -974,6 +1016,13 @@
      "c": 1,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "#...#",
+    ".....",
+    ".....",
+    ".....",
+    "#...#"
    ]
   },
   {
@@ -981,7 +1030,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -989,7 +1038,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 8,
+   "moves": 7,
    "orders": [
     {
      "bun": 5
@@ -1045,7 +1094,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -1097,14 +1146,21 @@
      "fuse": 6
     }
    ],
-   "keys": 1
+   "keys": 1,
+   "shape": [
+    "#.#.#",
+    ".....",
+    ".....",
+    "#...#",
+    "##.##"
+   ]
   },
   {
    "id": 69,
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -1112,7 +1168,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 8,
+   "moves": 6,
    "orders": [
     {
      "patty": 6
@@ -1160,14 +1216,21 @@
      "fuse": 6
     }
    ],
-   "keys": 2
+   "keys": 2,
+   "shape": [
+    "#...#",
+    ".....",
+    ".....",
+    ".....",
+    "#...#"
+   ]
   },
   {
    "id": 70,
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -1175,7 +1238,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "patty": 6
@@ -1230,7 +1293,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -1271,6 +1334,13 @@
      "c": 3,
      "fuse": 6
     }
+   ],
+   "shape": [
+    ".....",
+    "#...#",
+    "#...#",
+    "#...#",
+    "....."
    ]
   },
   {
@@ -1278,7 +1348,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -1286,7 +1356,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 7,
+   "moves": 6,
    "orders": [
     {
      "bun": 4
@@ -1339,7 +1409,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -1347,7 +1417,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 14,
+   "moves": 12,
    "orders": [
     {
      "lettuce": 5
@@ -1389,7 +1459,7 @@
     {
      "type": "sauce",
      "r": 0,
-     "c": 2
+     "c": 3
     },
     {
      "type": "popcorn",
@@ -1397,6 +1467,13 @@
      "c": 2,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "..#..",
+    ".....",
+    ".....",
+    ".....",
+    "..#.."
    ]
   },
   {
@@ -1404,7 +1481,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -1412,7 +1489,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 7,
+   "moves": 6,
    "orders": [
     {
      "onion": 6
@@ -1454,10 +1531,17 @@
     },
     {
      "type": "popcorn",
-     "r": 2,
-     "c": 2,
+     "r": 3,
+     "c": 0,
      "fuse": 6
     }
+   ],
+   "shape": [
+    ".....",
+    ".....",
+    "..#..",
+    ".....",
+    "....."
    ]
   },
   {
@@ -1465,7 +1549,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 5,
    "ingredients": [
     "bun",
     "patty",
@@ -1528,7 +1612,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -1536,7 +1620,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 20,
+   "moves": 15,
    "orders": [
     {
      "lettuce": 6,
@@ -1605,6 +1689,14 @@
      "c": 0,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "....##",
+    ".....#",
+    "......",
+    "......",
+    "#.....",
+    "##...."
    ]
   },
   {
@@ -1612,7 +1704,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -1620,7 +1712,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 17,
+   "moves": 12,
    "orders": [
     {
      "cheddar": 6,
@@ -1677,6 +1769,14 @@
      "c": 2,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "#....#",
+    "......",
+    "......",
+    "......",
+    "......",
+    "#....#"
    ]
   },
   {
@@ -1684,7 +1784,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -1692,7 +1792,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 13,
+   "moves": 9,
    "orders": [
     {
      "bun": 7,
@@ -1758,7 +1858,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -1766,7 +1866,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 15,
+   "moves": 13,
    "orders": [
     {
      "bun": 7,
@@ -1817,7 +1917,7 @@
     },
     {
      "type": "box",
-     "r": 0,
+     "r": 3,
      "c": 3,
      "hp": 2
     },
@@ -1829,10 +1929,18 @@
     },
     {
      "type": "popcorn",
-     "r": 0,
-     "c": 0,
+     "r": 1,
+     "c": 5,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "#.##.#",
+    "......",
+    "......",
+    "......",
+    "#....#",
+    "##..##"
    ]
   },
   {
@@ -1840,7 +1948,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -1848,7 +1956,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 12,
+   "moves": 8,
    "orders": [
     {
      "cheddar": 6
@@ -1908,7 +2016,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -1917,7 +2025,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 18,
+   "moves": 16,
    "orders": [
     {
      "pickle": 8
@@ -1972,7 +2080,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -1981,7 +2089,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 21,
+   "moves": 20,
    "orders": [
     {
      "onion": 7,
@@ -2014,8 +2122,8 @@
    "obstacles": [
     {
      "type": "ice",
-     "r": 2,
-     "c": 0
+     "r": 5,
+     "c": 1
     },
     {
      "type": "ice",
@@ -2039,6 +2147,14 @@
      "c": 4,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "......",
+    "......",
+    "#....#",
+    "#....#",
+    "......",
+    "......"
    ]
   },
   {
@@ -2046,7 +2162,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -2055,7 +2171,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 24,
+   "moves": 23,
    "orders": [
     {
      "onion": 5,
@@ -2106,8 +2222,8 @@
     },
     {
      "type": "popcorn",
-     "r": 4,
-     "c": 0,
+     "r": 1,
+     "c": 4,
      "fuse": 6
     },
     {
@@ -2116,6 +2232,14 @@
      "c": 1,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "##..##",
+    "#....#",
+    "......",
+    "......",
+    "#....#",
+    "##..##"
    ]
   },
   {
@@ -2123,7 +2247,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -2132,7 +2256,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 13,
+   "moves": 14,
    "orders": [
     {
      "onion": 8
@@ -2163,8 +2287,8 @@
    "obstacles": [
     {
      "type": "ice",
-     "r": 0,
-     "c": 2
+     "r": 2,
+     "c": 3
     },
     {
      "type": "ice",
@@ -2173,8 +2297,8 @@
     },
     {
      "type": "ice",
-     "r": 2,
-     "c": 3
+     "r": 1,
+     "c": 2
     },
     {
      "type": "popcorn",
@@ -2188,6 +2312,14 @@
      "c": 3,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "..##..",
+    "......",
+    "......",
+    "......",
+    "......",
+    "..##.."
    ]
   },
   {
@@ -2195,7 +2327,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -2204,7 +2336,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 21,
+   "moves": 25,
    "orders": [
     {
      "lettuce": 7,
@@ -2241,8 +2373,8 @@
    "obstacles": [
     {
      "type": "ice",
-     "r": 2,
-     "c": 3
+     "r": 0,
+     "c": 0
     },
     {
      "type": "ice",
@@ -2256,8 +2388,8 @@
     },
     {
      "type": "popcorn",
-     "r": 2,
-     "c": 2,
+     "r": 5,
+     "c": 3,
      "fuse": 6
     },
     {
@@ -2266,6 +2398,14 @@
      "c": 4,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "......",
+    "......",
+    "..##..",
+    "..##..",
+    "......",
+    "......"
    ]
   },
   {
@@ -2611,7 +2751,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -2620,7 +2760,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 17,
+   "moves": 14,
    "orders": [
     {
      "bun": 5,
@@ -2678,7 +2818,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -2745,7 +2885,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -2754,7 +2894,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 16,
+   "moves": 13,
    "orders": [
     {
      "patty": 8
@@ -2795,8 +2935,8 @@
     },
     {
      "type": "popcorn",
-     "r": 2,
-     "c": 0,
+     "r": 3,
+     "c": 3,
      "fuse": 6
     },
     {
@@ -2806,14 +2946,22 @@
      "fuse": 6
     }
    ],
-   "mode": "vip"
+   "mode": "vip",
+   "shape": [
+    "......",
+    "......",
+    "#....#",
+    "#....#",
+    "......",
+    "......"
+   ]
   },
   {
    "id": 94,
    "country": "usa",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -2822,7 +2970,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 12,
+   "moves": 13,
    "orders": [
     {
      "onion": 5
@@ -2873,6 +3021,14 @@
      "c": 2,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "##..##",
+    "#....#",
+    "......",
+    "......",
+    "#....#",
+    "##..##"
    ]
   },
   {
@@ -2880,7 +3036,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -2944,14 +3100,22 @@
      "fuse": 6
     }
    ],
-   "mode": "vip"
+   "mode": "vip",
+   "shape": [
+    "..##..",
+    "......",
+    "......",
+    "......",
+    "......",
+    "..##.."
+   ]
   },
   {
    "id": 96,
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -2960,7 +3124,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 13,
+   "moves": 16,
    "orders": [
     {
      "patty": 6,
@@ -2996,8 +3160,8 @@
     },
     {
      "type": "ice",
-     "r": 3,
-     "c": 3
+     "r": 5,
+     "c": 2
     },
     {
      "type": "box",
@@ -3034,14 +3198,22 @@
      "fuse": 6
     }
    ],
-   "keys": 1
+   "keys": 1,
+   "shape": [
+    "......",
+    "......",
+    "..##..",
+    "..##..",
+    "......",
+    "......"
+   ]
   },
   {
    "id": 97,
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -3126,7 +3298,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -3135,7 +3307,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 15,
+   "moves": 16,
    "orders": [
     {
      "bun": 5,
@@ -3200,7 +3372,7 @@
     {
      "type": "lock",
      "r": 4,
-     "c": 0
+     "c": 3
     },
     {
      "type": "popcorn",
@@ -3215,14 +3387,22 @@
      "fuse": 6
     }
    ],
-   "keys": 1
+   "keys": 1,
+   "shape": [
+    "....##",
+    ".....#",
+    "......",
+    "......",
+    "#.....",
+    "##...."
+   ]
   },
   {
    "id": 99,
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -3231,7 +3411,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 17,
+   "moves": 15,
    "orders": [
     {
      "patty": 6,
@@ -3306,6 +3486,14 @@
      "c": 2,
      "fuse": 6
     }
+   ],
+   "shape": [
+    "#....#",
+    "......",
+    "......",
+    "......",
+    "......",
+    "#....#"
    ]
   },
   {
@@ -3313,7 +3501,7 @@
    "country": "usa",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "bun",
     "patty",
@@ -3322,7 +3510,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 16,
+   "moves": 14,
    "orders": [
     {
      "lettuce": 6

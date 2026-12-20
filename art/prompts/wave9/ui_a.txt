@@ -1,0 +1,13 @@
+Use your image generation tool. Create TEN new UI elements for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ui/heart.png, currencies/coin.png and ui/cup_gold.png in this folder. Each: one object centred, fully visible, square 1:1, TRANSPARENT background, no shadow, NO text, NO letters, NO numbers.
+Level buttons for the level map (round chunky plates seen slightly from above, the CENTRE left flat and plain because a level number is printed on top later):
+1. ui/node_green.png - a completed level: a glossy green round plate with a cream rim
+2. ui/node_gold.png - the current level: a glowing golden round plate with a red rim and tiny sparkles
+3. ui/node_gray.png - a locked level: a matte grey stone round plate
+4. ui/check.png - a chunky green tick mark badge
+5. ui/lock.png - a small golden padlock
+6. ui/arrow.png - a chunky white arrow pointing RIGHT with a soft blue outline
+7. ui/hand.png - a cartoon white-gloved hand with the index finger pointing up-left (tutorial pointer)
+8. ui/clip.png - a small red bulldog paper clip seen from the front (holds an order ticket)
+9. currencies/gigi_token.png - a shiny golden token coin with the SILHOUETTE of Gigi's head (a round chubby cat head with a winged delivery helmet, like couriers/gigi_stand.png) embossed on it
+10. ui/ad.png - a small retro TV with a big white play triangle on its screen (watch-an-ad button icon)
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

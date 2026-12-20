@@ -252,6 +252,7 @@ export class LevelRunner {
   private hit(res: MoveResult, p: Pos, byBooster = false) {
     const cell = this.board.at(p);
     const o = cell.obstacle!;
+    if (o.type === 'void') return; // not part of the board: nothing can touch it
     if (o.type === 'lock' && !byBooster) return;
     o.hp--;
     const destroyed = o.hp <= 0 || o.type === 'lock';

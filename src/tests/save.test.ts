@@ -153,3 +153,20 @@ describe('weekly league', () => {
     expect(s.data.gems).toBe(gems + 50);
   });
 });
+
+describe('endless achievements', () => {
+  it('claims tier by tier, goals keep rising, rewards grow', async () => {
+    const { ACH_TRACKS, achGoal } = await import('../data/gameData');
+    const s = new SaveManager(memory());
+    const wins = ACH_TRACKS.find((x) => x.id === 'ach_t_wins')!;
+    expect(s.claimTrack('ach_t_wins')).toBeNull(); // 0 wins < 1
+    s.data.stats.levelsWon = 30;
+    expect(s.claimTrack('ach_t_wins')?.coins).toBe(60);
+    expect(s.claimTrack('ach_t_wins')?.coins).toBe(120);
+    expect(s.claimTrack('ach_t_wins')?.gems).toBe(5); // every third tier also pays gems
+    expect(s.claimTrack('ach_t_wins')).toBeNull(); // next goal is 50
+    expect(achGoal(wins, 20)).toBe(400); // capped at the number of levels
+    const dishes = ACH_TRACKS.find((x) => x.id === 'ach_t_dishes')!;
+    expect(achGoal(dishes, 8)).toBeGreaterThan(achGoal(dishes, 7)); // never runs out
+  });
+});

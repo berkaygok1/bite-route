@@ -1,0 +1,10 @@
+Use your image generation tool. Create EIGHT country flag badges for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ui/heart.png, currencies/coin.png and ui/cup_gold.png in this folder. Each: one object centred, fully visible, square 1:1, TRANSPARENT background, no shadow, NO text, NO letters, NO numbers. Each badge: a small waving cloth flag on a short golden pole, accurate national colours and symbols (no text):
+1. flags/italy.png - Italy
+2. flags/usa.png - United States
+3. flags/japan.png - Japan
+4. flags/turkey.png - Türkiye (red with white crescent and star)
+5. flags/mexico.png - Mexico
+6. flags/france.png - France
+7. flags/china.png - China
+8. flags/india.png - India
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

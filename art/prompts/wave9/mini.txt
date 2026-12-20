@@ -1,0 +1,15 @@
+Use your image generation tool. Create TEN new assets for two mini games of the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ui/heart.png, currencies/coin.png and ui/cup_gold.png in this folder. Each: one object centred, fully visible, square 1:1, TRANSPARENT background, no shadow, NO text, NO letters, NO numbers. (except where a background is asked for).
+Lucky wheel:
+1. mini/wheel.png - a big round prize wheel seen from the front with EIGHT equal coloured segments (alternating red, gold, blue, green, pink, orange, purple, teal), golden rim with light bulbs, EMPTY segments (prizes are drawn on top later)
+2. mini/wheel_pointer.png - a red-gold pointer pin pointing DOWN
+3. mini/wheel_stand.png - a wooden stand with golden trim that holds the wheel
+4. mini/icon_wheel.png - a small icon of the prize wheel (menu button)
+Memory card game:
+5. mini/card_back.png - the back of a playing card, PORTRAIT 3:4, red-white checkered pattern with a golden pizza slice emblem in the centre
+6. mini/card_front.png - the empty front of the same card, PORTRAIT 3:4, cream with a thin golden border
+7. mini/icon_memory.png - a small icon of two flipped cards (menu button)
+8. backgrounds/mini.png - PORTRAIT 2:3 background (NOT transparent): a cosy wooden kitchen table seen from above with a checkered cloth, warm light, calm empty centre for the cards
+Achievements:
+9. ui/medal_bronze.png - a bronze medal with a red ribbon
+10. ui/medal_silver.png - a silver medal with a blue ribbon
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

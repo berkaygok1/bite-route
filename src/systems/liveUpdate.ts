@@ -14,6 +14,9 @@ export async function liveUpdate() {
   if (!res.ok) return;
   const { version, checksum } = (await res.json()) as { version: string; checksum?: string };
   if (!version || version === __BUILD__) return;
+  // tell the game a new version exists: the home screen offers the APK download right away
+  (window as unknown as { __updateAvailable?: string }).__updateAvailable = version;
+  window.dispatchEvent(new CustomEvent('br-update', { detail: version }));
   const have = (await CapacitorUpdater.list()).bundles.find((b) => b.version === version && b.status === 'success');
   const bundle = have ?? (await CapacitorUpdater.download({ url: REMOTE + 'bundle.zip', version, checksum }));
   await CapacitorUpdater.next({ id: bundle.id });

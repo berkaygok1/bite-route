@@ -7,7 +7,8 @@ export const ECONOMY = {
   startStars: 0,
   startBoosters: { cutter: 1, magnet: 1, mixer: 1, oven: 1 } as Record<BoosterId, number>,
   boosterPrices: { cutter: 100, magnet: 150, mixer: 200, oven: 250 } as Record<BoosterId, number>,
-  extraMoves: { count: 5, gems: 10 },
+  extraMoves: { count: 5, coins: 300 }, // out of moves: +5 for coins (doubles per pack in the same attempt)
+  adMoves: 3, // or watch a rewarded ad for +3 (once per attempt)
   firstClearStars: 1,
   replayCoinFactor: 0.25,
   rushCoinsPerOrder: 15,
@@ -22,8 +23,10 @@ export const ECONOMY = {
   maxLives: 5,
   lifeRegenMin: 30, // one life back every 30 minutes
   refillLivesCoins: 500, // lives are bought with coins, not gems
-  streakInfLives: 5, // every 5 first clears in a row: 15 minutes of unlimited lives
-  milestoneInfLives: 30, // first clear of every 10th level: 30 minutes of unlimited lives
+  // unlimited lives are a rare, earned treat (as in the big match games), never a daily handout:
+  countryInfLives: 60, // finishing a country (each 50th level, first clear): 1 hour
+  leagueInfLives: [60, 30, 15], // weekly league podium
+  maxInfLivesMin: 120, // gifts stack up to 2 hours at most
 };
 
 /** infLives: minutes of unlimited lives (a timed gift: 15 min, 30 min, 1 hour...) */
@@ -31,12 +34,12 @@ export type RewardItem = { coins?: number; gems?: number; booster?: BoosterId; b
 
 export const DAILY_REWARDS: RewardItem[] = [
   { coins: 50 },
-  { gems: 3, infLives: 15 },
+  { gems: 3 },
   { coins: 100 },
-  { booster: 'cutter', boosterCount: 1, infLives: 30 },
+  { booster: 'cutter', boosterCount: 1 },
   { coins: 150 },
   { booster: 'magnet', boosterCount: 1 },
-  { chest: 'premium', infLives: 60 },
+  { chest: 'premium', infLives: 30 },
 ];
 
 export const CHEST_CONTENTS: Record<'premium' | 'normal', RewardItem[]> = {

@@ -3,7 +3,7 @@ export const BASE_INGREDIENTS = ['mushroom', 'olive', 'pepperoni', 'basil', 'che
 export type IngredientId = string;
 export type PieceKind = IngredientId | 'gold' | 'key';
 export type SpecialKind = 'cutter_h' | 'cutter_v' | 'cheese';
-export type ObstacleType = 'ice' | 'lock' | 'box' | 'sauce' | 'burnt' | 'popcorn';
+export type ObstacleType = 'ice' | 'lock' | 'box' | 'sauce' | 'burnt' | 'popcorn' | 'void';
 export type BoosterId = 'cutter' | 'magnet' | 'mixer' | 'oven';
 
 export interface Piece { id: number; kind: PieceKind; special?: SpecialKind }
@@ -26,6 +26,8 @@ export interface LevelData {
   orders: Recipe[];
   /** rows of the board; '.' random, letters = ingredient, I=ice, L=lock, K=key, S=sauce, Q=box, X=burnt (obstacle cells hold a random ingredient) */
   layout?: string[];
+  /** board outline: '#' marks a cell that is not part of the board (shaped boards: diamond, ring, heart...) */
+  shape?: string[];
   obstacles?: { type: ObstacleType; r: number; c: number; hp?: number; fuse?: number }[];
   keys?: number;
   conveyorRows?: number[];

@@ -3,6 +3,7 @@ import { COURIERS } from '../data/gameData';
 import { LAST_PLAYABLE } from '../data/levels';
 import { audio } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
+import { showRewardedAd } from '../systems/Ads';
 import { save } from '../systems/SaveManager';
 import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx, valuePill } from '../ui/components';
 import { BaseScene } from './BaseScene';
@@ -122,25 +123,33 @@ export class ResultScene extends BaseScene {
     p = this.P(280, 548);
     valuePill(this, p.x, p.y, this.S(395), this.S(112), 'obs_box', `${d.progress}/${d.total}`, { size: this.S(58) });
     if (d.mode !== 'vip') {
-      // each extra-move purchase in the same level costs double (no cheap way through a hard level)
-      const gpS = this.scene.get('Gameplay') as GameplayScene;
-      const cost = ECONOMY.extraMoves.gems * 2 ** (gpS?.extraBought ?? 0);
+      // two ways to keep going: coins (each further pack in this attempt costs double) or a rewarded ad (once per attempt)
+      const gp = this.scene.get('Gameplay') as GameplayScene;
+      const cost = ECONOMY.extraMoves.coins * 2 ** (gp?.extraBought ?? 0);
+      const resume = (n: number) => { this.scene.stop(); this.scene.resume('Gameplay'); gp.continueWithMoves(n); };
       p = this.P(278, 715);
-      const offer = this.add.container(p.x, p.y);
-      offer.add(nine(this, 0, 0, 'panel_ivory', this.S(400), this.S(150), 60));
-      offer.add(ink(this, 0, -this.S(30), t('plus_moves', { n: ECONOMY.extraMoves.count }), this.S(40)));
-      const price = this.add.container(0, this.S(34));
-      price.add([nine(this, 0, 0, 'btn_pink', this.S(200), this.S(60), 30), fit(this.add.image(-this.S(50), -4, 'gem'), this.S(44)), label(this, this.S(30), -4, String(cost), this.S(36), '#FFFFFF', { font: NUMFONT, stroke: '#7E0866' })]);
-      offer.add(price);
-      offer.setSize(this.S(400), this.S(150));
-      pressFx(this, offer, () => {
-        if (!save().spendGems(cost)) { this.toast(t('not_enough_gems'), '#FF8A7C'); return; }
-        const gp = this.scene.get('Gameplay') as GameplayScene;
+      const card = (x: number, title: string, icon: string, priceTxt: string, color: string, onTap: () => void, enabled = true) => {
+        const c = this.add.container(x, p.y);
+        c.add(nine(this, 0, 0, 'panel_ivory', this.S(232), this.S(150), 50));
+        c.add(ink(this, 0, -this.S(34), title, this.S(30)));
+        const pr = this.add.container(0, this.S(32));
+        pr.add([nine(this, 0, 0, color, this.S(190), this.S(58), 28), fit(this.add.image(-this.S(58), -4, icon), this.S(42)), label(this, this.S(18), -4, priceTxt, this.S(28), '#FFFFFF', { font: NUMFONT, stroke: '#0A2A66' })]);
+        c.add(pr);
+        c.setSize(this.S(232), this.S(150));
+        if (!enabled) c.setAlpha(0.45);
+        pressFx(this, c, onTap);
+      };
+      card(p.x - this.S(122), t('plus_moves', { n: ECONOMY.extraMoves.count }), 'coin', String(cost), 'btn_gold', () => {
+        if (!save().spendCoins(cost)) { this.toast(t('not_enough_coins'), '#FF8A7C'); return; }
         gp.extraBought++;
-        this.scene.stop();
-        this.scene.resume('Gameplay');
-        gp.continueWithMoves(ECONOMY.extraMoves.count);
+        audio.play('coin');
+        resume(ECONOMY.extraMoves.count);
       });
+      const adUsed = gp?.adUsed ?? false;
+      card(p.x + this.S(122), t('plus_moves', { n: ECONOMY.adMoves }), this.textures.exists('ui_ad') ? 'ui_ad' : 'stopwatch', t('watch_ad'), 'btn_blue', () => {
+        if (gp.adUsed) { this.toast(t('ad_used'), '#FF8A7C'); return; }
+        void showRewardedAd(this).then((ok) => { if (!ok) return; gp.adUsed = true; resume(ECONOMY.adMoves); });
+      }, !adUsed);
     }
     p = this.P(278, 857);
     new Button(this, p.x, p.y, this.S(480), this.S(102), t('retry'), 'green', () => {

@@ -1,0 +1,5 @@
+Use your image generation tool. Create THREE new assets for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ui/heart.png, currencies/coin.png and ui/cup_gold.png in this folder. Each: one object centred, fully visible, square 1:1, TRANSPARENT background, no shadow, NO text, NO letters, NO numbers.
+1. ui/medal_gold.png - a gold medal with a green ribbon
+2. ui/ice_crack.png - white cracks spreading across a cube of ice (overlay for a cracked ice block), mostly transparent
+3. ui/update.png - a shiny red rocket lifting off from a gift box (new version available icon)
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

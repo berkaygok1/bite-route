@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { IMAGES, isLazy } from '../systems/assets';
+import { CX_REPLACE, IMAGES, isLazy } from '../systems/assets';
 import { generateUiTextures } from '../ui/textures';
 import { label } from '../ui/components';
 import { t } from '../systems/Localization';
@@ -40,6 +40,12 @@ export class PreloadScene extends BaseScene {
     for (const [k, p] of Object.entries(IMAGES)) if (!isLazy(k) && !this.textures.exists(k)) this.load.image(k, 'assets/' + p);
   }
   create() {
+    // swap the Codex art in for the code-drawn placeholders (same keys, so every screen picks it up)
+    for (const [src, dst] of Object.entries(CX_REPLACE)) {
+      if (!this.textures.exists(`cx_${src}`)) continue;
+      if (this.textures.exists(dst)) this.textures.remove(dst);
+      this.textures.renameTexture(`cx_${src}`, dst);
+    }
     this.go('Home');
   }
 }

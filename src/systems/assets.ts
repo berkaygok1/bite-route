@@ -60,5 +60,13 @@ for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india']
   IMAGES[`hdr_${c}`] = `backgrounds/v2/headers/${c}.webp`;
 }
 
+// Codex art that replaces the old code-drawn pieces: loaded as cx_<key>, swapped in under <key> when loading ends (PreloadScene)
+export const CX_REPLACE: Record<string, string> = { check: 'check', clip: 'clip', ice_crack: 'ice_crack', arrow: 'arrow', hand: 'hand', lock: 'lock_small', node_green: 'node_green', node_gold: 'node_gold', node_gray: 'node_gray' };
+for (const k of Object.keys(CX_REPLACE)) IMAGES[`cx_${k}`] = `ui/cx/${k}.webp`;
+for (const k of ['ad', 'medal_bronze', 'medal_silver', 'medal_gold', 'update']) IMAGES[k === 'ad' ? 'ui_ad' : k === 'update' ? 'ui_update' : k] = `ui/${k}.webp`;
+for (const c of ['italy', 'usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india']) IMAGES[`flag_${c}`] = `flags/${c}.webp`;
+for (const k of ['wheel', 'wheel_stand', 'wheel_pointer', 'icon_wheel', 'icon_memory', 'card_back', 'card_front']) IMAGES[`mini_${k}`] = `mini/${k}.webp`;
+IMAGES.bg_mini = 'backgrounds/v2/mini.webp';
+
 /** loaded on demand by the screen that needs them (keeps start-up fast and memory low) */
-export const isLazy = (k: string) => /^(bg_league|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_(?!stage)|cprop_|cust_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));
+export const isLazy = (k: string) => /^(bg_league|bg_mini|mini_wheel|mini_card|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_(?!stage)|cprop_|cust_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));

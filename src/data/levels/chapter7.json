@@ -7,7 +7,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -16,7 +16,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 26,
+   "moves": 18,
    "orders": [
     {
      "shiitake": 10
@@ -93,7 +93,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -102,7 +102,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 29,
+   "moves": 21,
    "orders": [
     {
      "springonion": 9,
@@ -180,7 +180,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -189,7 +189,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 36,
+   "moves": 26,
    "orders": [
     {
      "springonion": 7,
@@ -270,7 +270,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -279,7 +279,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 20,
+   "moves": 13,
    "orders": [
     {
      "springonion": 10
@@ -356,7 +356,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -365,7 +365,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 33,
+   "moves": 25,
    "orders": [
     {
      "bokchoy": 9,
@@ -448,7 +448,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -498,7 +498,7 @@
     {
      "type": "ice",
      "r": 2,
-     "c": 0
+     "c": 2
     },
     {
      "type": "box",
@@ -529,6 +529,14 @@
      "r": 2,
      "c": 3
     }
+   ],
+   "shape": [
+    "......",
+    "......",
+    "#....#",
+    "#....#",
+    "......",
+    "......"
    ]
   },
   {
@@ -536,7 +544,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -545,7 +553,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 21,
+   "moves": 13,
    "orders": [
     {
      "noodles": 9,
@@ -627,7 +635,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -636,7 +644,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 28,
+   "moves": 19,
    "orders": [
     {
      "bokchoy": 8,
@@ -712,6 +720,15 @@
      "r": 3,
      "c": 3
     }
+   ],
+   "shape": [
+    "...#...",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "...#..."
    ]
   },
   {
@@ -719,7 +736,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -728,7 +745,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 14,
+   "moves": 15,
    "orders": [
     {
      "noodles": 10
@@ -773,8 +790,8 @@
     },
     {
      "type": "ice",
-     "r": 2,
-     "c": 2
+     "r": 0,
+     "c": 1
     },
     {
      "type": "popcorn",
@@ -799,6 +816,14 @@
      "r": 3,
      "c": 1
     }
+   ],
+   "shape": [
+    "......",
+    "......",
+    "..##..",
+    "..##..",
+    "......",
+    "......"
    ]
   },
   {
@@ -806,7 +831,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -815,7 +840,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 20,
+   "moves": 15,
    "orders": [
     {
      "egg": 9
@@ -895,7 +920,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -964,6 +989,15 @@
      "r": 3,
      "c": 3
     }
+   ],
+   "shape": [
+    ".....##",
+    "......#",
+    ".......",
+    ".......",
+    ".......",
+    "#......",
+    "##....."
    ]
   },
   {
@@ -971,7 +1005,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -979,7 +1013,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 9,
+   "moves": 8,
    "orders": [
     {
      "springonion": 8
@@ -1046,6 +1080,14 @@
      "r": 1,
      "c": 1
     }
+   ],
+   "shape": [
+    "#....#",
+    "......",
+    "......",
+    "......",
+    "......",
+    "#....#"
    ]
   },
   {
@@ -1053,7 +1095,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1061,7 +1103,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 12,
+   "moves": 8,
    "orders": [
     {
      "bokchoy": 8,
@@ -1138,7 +1180,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1146,7 +1188,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 13,
+   "moves": 9,
    "orders": [
     {
      "egg": 6,
@@ -1188,8 +1230,8 @@
     },
     {
      "type": "ice",
-     "r": 0,
-     "c": 3
+     "r": 2,
+     "c": 1
     },
     {
      "type": "popcorn",
@@ -1214,6 +1256,15 @@
      "r": 0,
      "c": 1
     }
+   ],
+   "shape": [
+    "#..#..#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#",
+    "##...##"
    ]
   },
   {
@@ -1221,7 +1272,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1229,7 +1280,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 13,
+   "moves": 10,
    "orders": [
     {
      "bokchoy": 6
@@ -1307,7 +1358,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1384,7 +1435,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1392,7 +1443,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 14,
+   "moves": 9,
    "orders": [
     {
      "noodles": 7
@@ -1464,14 +1515,23 @@
      "c": 2
     }
    ],
-   "keys": 2
+   "keys": 2,
+   "shape": [
+    ".......",
+    ".......",
+    "#.....#",
+    "#.....#",
+    "#.....#",
+    ".......",
+    "......."
+   ]
   },
   {
    "id": 318,
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1479,7 +1539,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 11,
+   "moves": 10,
    "orders": [
     {
      "dumpling": 7
@@ -1539,8 +1599,8 @@
     },
     {
      "type": "popcorn",
-     "r": 0,
-     "c": 1,
+     "r": 2,
+     "c": 3,
      "fuse": 4
     },
     {
@@ -1549,14 +1609,22 @@
      "c": 3
     }
    ],
-   "keys": 1
+   "keys": 1,
+   "shape": [
+    "##..##",
+    "#....#",
+    "......",
+    "......",
+    "#....#",
+    "##..##"
+   ]
   },
   {
    "id": 319,
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1564,7 +1632,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 10,
+   "moves": 7,
    "orders": [
     {
      "dumpling": 8
@@ -1635,14 +1703,23 @@
      "hp": 2
     }
    ],
-   "keys": 2
+   "keys": 2,
+   "shape": [
+    "...#...",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "...#..."
+   ]
   },
   {
    "id": 320,
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1650,7 +1727,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 20,
+   "moves": 13,
    "orders": [
     {
      "dumpling": 8
@@ -1689,8 +1766,8 @@
     },
     {
      "type": "popcorn",
-     "r": 3,
-     "c": 3,
+     "r": 0,
+     "c": 1,
      "fuse": 4
     },
     {
@@ -1727,14 +1804,23 @@
      "c": 0
     }
    ],
-   "keys": 1
+   "keys": 1,
+   "shape": [
+    ".......",
+    ".......",
+    ".......",
+    "...#...",
+    ".......",
+    ".......",
+    "......."
+   ]
   },
   {
    "id": 321,
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1742,7 +1828,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 7,
+   "moves": 6,
    "orders": [
     {
      "noodles": 8,
@@ -1810,7 +1896,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1818,7 +1904,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 10,
+   "moves": 8,
    "orders": [
     {
      "noodles": 6
@@ -1884,6 +1970,15 @@
      "r": 2,
      "c": 0
     }
+   ],
+   "shape": [
+    ".....##",
+    "......#",
+    ".......",
+    ".......",
+    ".......",
+    "#......",
+    "##....."
    ]
   },
   {
@@ -1891,7 +1986,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1899,7 +1994,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 15,
+   "moves": 10,
    "orders": [
     {
      "bokchoy": 7
@@ -1956,7 +2051,7 @@
     {
      "type": "ice",
      "r": 0,
-     "c": 0
+     "c": 3
     },
     {
      "type": "ice",
@@ -1969,6 +2064,15 @@
      "c": 1,
      "hp": 2
     }
+   ],
+   "shape": [
+    "#.....#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#"
    ]
   },
   {
@@ -1976,7 +2080,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -1984,7 +2088,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 7,
+   "moves": 6,
    "orders": [
     {
      "springonion": 8
@@ -2059,7 +2163,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -2067,7 +2171,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 11,
+   "moves": 6,
    "orders": [
     {
      "bokchoy": 7
@@ -2111,8 +2215,8 @@
     },
     {
      "type": "popcorn",
-     "r": 0,
-     "c": 3,
+     "r": 2,
+     "c": 4,
      "fuse": 4
     },
     {
@@ -2137,6 +2241,15 @@
      "r": 1,
      "c": 1
     }
+   ],
+   "shape": [
+    "#..#..#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#",
+    "##...##"
    ]
   },
   {
@@ -2144,7 +2257,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -2152,7 +2265,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 22,
+   "moves": 20,
    "orders": [
     {
      "bokchoy": 8,
@@ -2187,8 +2300,8 @@
    "obstacles": [
     {
      "type": "box",
-     "r": 1,
-     "c": 1,
+     "r": 5,
+     "c": 3,
      "hp": 1
     },
     {
@@ -2199,14 +2312,14 @@
     },
     {
      "type": "box",
-     "r": 0,
-     "c": 1,
+     "r": 5,
+     "c": 4,
      "hp": 1
     },
     {
      "type": "box",
      "r": 1,
-     "c": 0,
+     "c": 2,
      "hp": 1
     },
     {
@@ -2224,7 +2337,7 @@
     {
      "type": "popcorn",
      "r": 0,
-     "c": 0,
+     "c": 2,
      "fuse": 4
     },
     {
@@ -2232,6 +2345,15 @@
      "r": 1,
      "c": 3
     }
+   ],
+   "shape": [
+    "##...##",
+    "##...##",
+    ".......",
+    ".......",
+    ".......",
+    "##...##",
+    "##...##"
    ]
   },
   {
@@ -2239,7 +2361,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -2247,7 +2369,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 20,
+   "moves": 15,
    "orders": [
     {
      "egg": 8,
@@ -2333,7 +2455,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -2341,7 +2463,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 17,
+   "moves": 12,
    "orders": [
     {
      "noodles": 9,
@@ -2373,8 +2495,8 @@
    "obstacles": [
     {
      "type": "box",
-     "r": 2,
-     "c": 0,
+     "r": 4,
+     "c": 3,
      "hp": 2
     },
     {
@@ -2418,6 +2540,15 @@
      "c": 3,
      "hp": 2
     }
+   ],
+   "shape": [
+    ".......",
+    ".......",
+    "#.....#",
+    "#.....#",
+    "#.....#",
+    ".......",
+    "......."
    ]
   },
   {
@@ -2425,7 +2556,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -2433,7 +2564,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 25,
+   "moves": 15,
    "orders": [
     {
      "noodles": 9,
@@ -2521,7 +2652,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -2529,7 +2660,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "egg": 8
@@ -2560,8 +2691,8 @@
    "obstacles": [
     {
      "type": "box",
-     "r": 0,
-     "c": 2,
+     "r": 3,
+     "c": 1,
      "hp": 2
     },
     {
@@ -2603,6 +2734,14 @@
      "r": 2,
      "c": 3
     }
+   ],
+   "shape": [
+    "..##..",
+    "......",
+    "......",
+    "......",
+    "......",
+    "..##.."
    ]
   },
   {
@@ -2610,7 +2749,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -2619,7 +2758,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 21,
+   "moves": 20,
    "orders": [
     {
      "shiitake": 10
@@ -2703,6 +2842,15 @@
      "r": 4,
      "c": 2
     }
+   ],
+   "shape": [
+    ".......",
+    ".......",
+    ".......",
+    "...#...",
+    ".......",
+    ".......",
+    "......."
    ]
   },
   {
@@ -2710,7 +2858,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -2719,7 +2867,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 26,
+   "moves": 20,
    "orders": [
     {
      "springonion": 9,
@@ -2811,7 +2959,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -2820,7 +2968,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 29,
+   "moves": 28,
    "orders": [
     {
      "springonion": 7,
@@ -2909,6 +3057,14 @@
      "r": 3,
      "c": 2
     }
+   ],
+   "shape": [
+    "....##",
+    ".....#",
+    "......",
+    "......",
+    "#.....",
+    "##...."
    ]
   },
   {
@@ -2916,7 +3072,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -2925,7 +3081,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 16,
+   "moves": 14,
    "orders": [
     {
      "springonion": 10
@@ -3008,6 +3164,15 @@
      "r": 0,
      "c": 4
     }
+   ],
+   "shape": [
+    "#.....#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#"
    ]
   },
   {
@@ -3015,7 +3180,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -3024,7 +3189,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 30,
+   "moves": 24,
    "orders": [
     {
      "bokchoy": 9,
@@ -3648,7 +3813,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -3657,7 +3822,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 18,
+   "moves": 15,
    "orders": [
     {
      "noodles": 7,
@@ -3743,6 +3908,15 @@
      "c": 1,
      "hp": 2
     }
+   ],
+   "shape": [
+    "...#...",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "...#..."
    ]
   },
   {
@@ -3750,7 +3924,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -3759,7 +3933,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 17,
+   "moves": 20,
    "orders": [
     {
      "noodles": 7
@@ -3822,8 +3996,8 @@
     },
     {
      "type": "popcorn",
-     "r": 2,
-     "c": 2,
+     "r": 3,
+     "c": 0,
      "fuse": 4
     },
     {
@@ -3842,6 +4016,14 @@
      "r": 0,
      "c": 4
     }
+   ],
+   "shape": [
+    "......",
+    "......",
+    "..##..",
+    "..##..",
+    "......",
+    "......"
    ]
   },
   {
@@ -3849,7 +4031,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -3858,7 +4040,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 19,
+   "moves": 15,
    "orders": [
     {
      "dumpling": 10
@@ -3948,7 +4130,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -3957,7 +4139,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 22,
+   "moves": 18,
    "orders": [
     {
      "springonion": 7
@@ -4043,6 +4225,15 @@
      "c": 4,
      "hp": 2
     }
+   ],
+   "shape": [
+    ".....##",
+    "......#",
+    ".......",
+    ".......",
+    ".......",
+    "#......",
+    "##....."
    ]
   },
   {
@@ -4050,7 +4241,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -4059,7 +4250,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 24,
+   "moves": 22,
    "orders": [
     {
      "bokchoy": 7
@@ -4148,14 +4339,22 @@
      "c": 2
     }
    ],
-   "mode": "vip"
+   "mode": "vip",
+   "shape": [
+    "#....#",
+    "......",
+    "......",
+    "......",
+    "......",
+    "#....#"
+   ]
   },
   {
    "id": 346,
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -4164,7 +4363,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 21,
+   "moves": 20,
    "orders": [
     {
      "dumpling": 8,
@@ -4269,7 +4468,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -4278,7 +4477,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 23,
+   "moves": 18,
    "orders": [
     {
      "egg": 10,
@@ -4339,8 +4538,8 @@
     },
     {
      "type": "popcorn",
-     "r": 0,
-     "c": 0,
+     "r": 2,
+     "c": 4,
      "fuse": 4
     },
     {
@@ -4371,6 +4570,15 @@
      "c": 1,
      "hp": 2
     }
+   ],
+   "shape": [
+    "#..#..#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#",
+    "##...##"
    ]
   },
   {
@@ -4378,7 +4586,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -4387,7 +4595,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 19,
+   "moves": 18,
    "orders": [
     {
      "noodles": 7,
@@ -4491,7 +4699,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -4500,7 +4708,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 20,
+   "moves": 17,
    "orders": [
     {
      "dumpling": 8,
@@ -4604,7 +4812,7 @@
    "country": "china",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "noodles",
     "dumpling",
@@ -4696,8 +4904,8 @@
     },
     {
      "type": "popcorn",
-     "r": 4,
-     "c": 0,
+     "r": 6,
+     "c": 5,
      "fuse": 4
     },
     {
@@ -4711,7 +4919,16 @@
      "c": 0
     }
    ],
-   "keys": 1
+   "keys": 1,
+   "shape": [
+    ".......",
+    ".......",
+    "#.....#",
+    "#.....#",
+    "#.....#",
+    ".......",
+    "......."
+   ]
   }
  ]
 }

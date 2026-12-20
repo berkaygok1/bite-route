@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { DAILY_REWARDS, ECONOMY, IAP_ENABLED, PACKS } from '../config/economyConfig';
 import { BoosterId } from '../core/types';
-import { ACHIEVEMENTS, COUNTRIES, COUNTRY_INGREDIENTS, COUNTRY_PROPS, countryOf, COURIERS, INGREDIENT_TEX, INTERIOR, RENOVATION, VEHICLES } from '../data/gameData';
+import { ACH_TRACKS, achDone, achGoal, achReward, COUNTRIES, COUNTRY_INGREDIENTS, COUNTRY_PROPS, countryOf, COURIERS, INGREDIENT_TEX, INTERIOR, RENOVATION, VEHICLES } from '../data/gameData';
 import { CUSTOMER_IDS, IMAGES, PROP_TASKS } from '../systems/assets';
 import { customerLevel, eventLevel, LAST_PLAYABLE } from '../data/levels';
 import { audio } from '../systems/AudioManager';
@@ -422,6 +422,7 @@ export class CouriersScene extends BaseScene {
       box.add(art);
       if (!unlocked) art.setTint(0x666b77);
       box.add(ink(this, 0, 220, t(c.ability), 44, '#0A2A66'));
+      box.add(ink(this, 0, 272, t('courier_equal'), 30, '#3A8A2A'));
       box.add(ink(this, 0, 290, unlocked ? '' : t('requires_level', { n: c.unlock }), 38, '#B75C05'));
       if (unlocked) box.add(new Button(this, 0, 420, 500, 150, d.couriers.selected === id ? t('selected') : t('select'), d.couriers.selected === id ? 'gold' : 'green', () => {
         d.couriers.selected = id; save().save(); close(); this.scene.restart();
@@ -591,7 +592,8 @@ export class WorldTourScene extends BaseScene {
     let p = this.P(278, 270);
     banner(this, p.x, p.y, this.S(500), t('world_tour'), this.S(42));
     p = this.P(278, 855);
-    new Button(this, p.x, p.y, this.S(460), this.S(112), t('country_italy'), 'green', () => this.go('LevelMap', { country: 'italy' }), { primary: true, size: this.S(50) });
+    const it = new Button(this, p.x, p.y, this.S(460), this.S(112), t('country_italy'), 'green', () => this.go('LevelMap', { country: 'italy' }), { primary: true, size: this.S(50) });
+    if (this.textures.exists('flag_italy')) it.add(fit(this.add.image(-this.S(230) + 30, -this.S(40), 'flag_italy'), 90));
     this.backButton(); // top-left like every other screen
     const others = COUNTRIES.filter((x) => x.id !== 'italy');
     const perRow = Math.ceil(others.length / 2), bw = (this.W - 60) / perRow - 14;
@@ -600,6 +602,7 @@ export class WorldTourScene extends BaseScene {
       const bx = this.W / 2 + (col - (inRow - 1) / 2) * (bw + 14);
       const by = p.y - this.S(105) - (1 - row) * 106;
       const b = new Button(this, bx, by, bw, 90, t(x.name), d.countries.includes(x.id) ? 'blue' : 'gray', () => this.go('WorldTour', { country: x.id }), { size: 24 });
+      if (this.textures.exists(`flag_${x.id}`)) b.add(fit(this.add.image(-bw / 2 + 34, -26, `flag_${x.id}`), 52)); // the country's flag, inside the button's corner
       if (!d.countries.includes(x.id)) b.add(this.add.image(bw / 2 - 20, -30, 'lock_small').setScale(0.45));
     });
   }
@@ -752,19 +755,31 @@ export class ProfileScene extends BaseScene {
       stats.add(ink(this, this.W / 2 - 110, -110 + i * 72, String(v), 40, '#B75C05'));
     });
     banner(this, this.W / 2, top + 430, this.W - 260, t('achievements'), 60).setScale(0.85);
-    ACHIEVEMENTS.forEach((a, i) => {
-      const y = top + 575 + i * 150; // clears the achievements banner above
+    // endless tracks: each row shows the current tier's goal; claiming moves it to the next, higher goal
+    const rh = Math.min(140, (this.H - this.safeBottom - 40 - (top + 520)) / ACH_TRACKS.length);
+    ACH_TRACKS.forEach((tr, i) => {
+      const y = top + 520 + rh / 2 + i * rh;
+      const tier = d.achTier[tr.id] ?? 0, done = achDone(tr, tier), goal = achGoal(tr, done ? tier - 1 : tier);
+      const v = Math.min(save().statValue(tr.stat), goal);
       const row = this.add.container(this.W / 2, y);
-      row.add(nine(this, 0, 0, 'btn_sq_ivory', this.W - 110, 138, 46));
-      const v = Math.min(save().statValue(a.stat), a.goal);
-      const claimed = d.achievements.includes(a.id);
-      row.add(ink(this, -this.W / 2 + 90, -30, t(a.id), 44).setOrigin(0, 0.5));
-      const bw = 460;
-      row.add(progressBar(this, -this.W / 2 + 90 + bw / 2, 32, bw, 58, v / a.goal, `${v}/${a.goal}`).container);
-      if (claimed) row.add(this.add.image(this.W / 2 - 150, 0, 'check').setScale(0.8));
-      else row.add(new Button(this, this.W / 2 - 170, 0, 240, 100, `+${a.coins}`, v >= a.goal ? 'green' : 'gray', () => {
-        if (save().claimAchievement(a.id)) { this.flyCoins(this.W - 170, y, 6); this.time.delayedCall(700, () => this.scene.restart()); }
-      }, { size: 34, icon: 'coin' }));
+      row.add(nine(this, 0, 0, 'btn_sq_ivory', this.W - 110, rh - 10, 40));
+      const medal = ['medal_bronze', 'medal_silver', 'medal_gold'][Math.min(2, Math.floor(tier / 3))];
+      if (this.textures.exists(medal)) row.add(fit(this.add.image(-this.W / 2 + 110, 0, medal), rh * 0.78));
+      row.add(label(this, -this.W / 2 + 110, rh * 0.28, String(tier + (done ? 0 : 1)), rh * 0.2, '#FFFFFF', { font: NUMFONT, stroke: '#0A2A66' }));
+      row.add(ink(this, -this.W / 2 + 185, -rh * 0.2, t(tr.id), Math.round(rh * 0.27)).setOrigin(0, 0.5));
+      const bw = 400;
+      row.add(progressBar(this, -this.W / 2 + 185 + bw / 2, rh * 0.2, bw, rh * 0.34, v / goal, `${v}/${goal}`).container);
+      if (done) row.add(this.add.image(this.W / 2 - 150, 0, 'check').setScale(0.7));
+      else {
+        const rw = achReward(tier);
+        row.add(new Button(this, this.W / 2 - 165, 0, 230, rh * 0.68, `+${rw.coins}`, v >= goal ? 'green' : 'gray', () => {
+          const got = save().claimTrack(tr.id);
+          if (!got) { this.toast(t('locked'), '#FF8A7C'); return; }
+          audio.play('chest'); this.flyCoins(this.W - 170, y, 6);
+          if (got.gems) this.toast(`+${got.gems} 💎`, '#9AE7FF');
+          this.time.delayedCall(700, () => this.scene.restart());
+        }, { size: Math.round(rh * 0.24), icon: 'coin' }));
+      }
     });
     this.backButton();
   }

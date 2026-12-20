@@ -7,7 +7,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -16,7 +16,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 23,
+   "moves": 15,
    "orders": [
     {
      "pepper": 10
@@ -93,7 +93,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -102,7 +102,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 35,
+   "moves": 20,
    "orders": [
     {
      "mango": 9,
@@ -183,7 +183,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -192,7 +192,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 34,
+   "moves": 21,
    "orders": [
     {
      "mango": 7,
@@ -274,7 +274,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -283,7 +283,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 17,
+   "moves": 14,
    "orders": [
     {
      "mango": 10
@@ -358,7 +358,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -367,7 +367,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 38,
+   "moves": 25,
    "orders": [
     {
      "chickpea": 9,
@@ -452,7 +452,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -461,7 +461,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 20,
+   "moves": 15,
    "orders": [
     {
      "naan": 9
@@ -534,6 +534,15 @@
      "r": 2,
      "c": 2
     }
+   ],
+   "shape": [
+    ".......",
+    ".......",
+    ".......",
+    "...#...",
+    ".......",
+    ".......",
+    "......."
    ]
   },
   {
@@ -541,7 +550,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -550,7 +559,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 24,
+   "moves": 19,
    "orders": [
     {
      "naan": 9,
@@ -632,7 +641,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -641,7 +650,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 25,
+   "moves": 20,
    "orders": [
     {
      "chickpea": 8,
@@ -717,6 +726,15 @@
      "c": 1,
      "hp": 2
     }
+   ],
+   "shape": [
+    ".....##",
+    "......#",
+    ".......",
+    ".......",
+    ".......",
+    "#......",
+    "##....."
    ]
   },
   {
@@ -724,7 +742,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -733,7 +751,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 13,
+   "moves": 9,
    "orders": [
     {
      "naan": 10
@@ -804,6 +822,15 @@
      "r": 1,
      "c": 0
     }
+   ],
+   "shape": [
+    "#.....#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#"
    ]
   },
   {
@@ -811,7 +838,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -820,7 +847,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 21,
+   "moves": 17,
    "orders": [
     {
      "curry_leaf": 9
@@ -900,7 +927,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -938,8 +965,8 @@
     },
     {
      "type": "sauce",
-     "r": 0,
-     "c": 3
+     "r": 3,
+     "c": 4
     },
     {
      "type": "ice",
@@ -970,6 +997,15 @@
      "c": 3,
      "hp": 2
     }
+   ],
+   "shape": [
+    "#..#..#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#",
+    "##...##"
    ]
   },
   {
@@ -977,7 +1013,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -1042,15 +1078,24 @@
     },
     {
      "type": "popcorn",
-     "r": 1,
+     "r": 2,
      "c": 0,
      "fuse": 4
     },
     {
      "type": "ice",
-     "r": 0,
-     "c": 1
+     "r": 3,
+     "c": 5
     }
+   ],
+   "shape": [
+    "##...##",
+    "##...##",
+    ".......",
+    ".......",
+    ".......",
+    "##...##",
+    "##...##"
    ]
   },
   {
@@ -1058,7 +1103,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -1066,7 +1111,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 14,
+   "moves": 9,
    "orders": [
     {
      "chickpea": 8,
@@ -1141,7 +1186,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -1149,7 +1194,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 15,
+   "moves": 11,
    "orders": [
     {
      "curry_leaf": 6,
@@ -1216,10 +1261,19 @@
     },
     {
      "type": "box",
-     "r": 3,
-     "c": 0,
+     "r": 5,
+     "c": 3,
      "hp": 2
     }
+   ],
+   "shape": [
+    ".......",
+    ".......",
+    "#.....#",
+    "#.....#",
+    "#.....#",
+    ".......",
+    "......."
    ]
   },
   {
@@ -1227,7 +1281,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -1235,7 +1289,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 10,
+   "moves": 7,
    "orders": [
     {
      "chickpea": 6
@@ -1313,7 +1367,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -1367,7 +1421,7 @@
     },
     {
      "type": "popcorn",
-     "r": 0,
+     "r": 3,
      "c": 3,
      "fuse": 4
     },
@@ -1382,6 +1436,14 @@
      "r": 2,
      "c": 1
     }
+   ],
+   "shape": [
+    "..##..",
+    "......",
+    "......",
+    "......",
+    "......",
+    "..##.."
    ]
   },
   {
@@ -1389,7 +1451,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -1397,7 +1459,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 17,
+   "moves": 12,
    "orders": [
     {
      "naan": 7
@@ -1470,14 +1532,23 @@
      "hp": 2
     }
    ],
-   "keys": 2
+   "keys": 2,
+   "shape": [
+    ".......",
+    ".......",
+    ".......",
+    "...#...",
+    ".......",
+    ".......",
+    "......."
+   ]
   },
   {
    "id": 368,
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -1485,7 +1556,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 12,
+   "moves": 7,
    "orders": [
     {
      "paneer": 7
@@ -1563,7 +1634,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -1641,14 +1712,22 @@
      "c": 0
     }
    ],
-   "keys": 2
+   "keys": 2,
+   "shape": [
+    "....##",
+    ".....#",
+    "......",
+    "......",
+    "#.....",
+    "##...."
+   ]
   },
   {
    "id": 370,
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -1656,7 +1735,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 20,
+   "moves": 14,
    "orders": [
     {
      "paneer": 8
@@ -1691,8 +1770,8 @@
    "obstacles": [
     {
      "type": "lock",
-     "r": 0,
-     "c": 0
+     "r": 3,
+     "c": 1
     },
     {
      "type": "popcorn",
@@ -1729,19 +1808,28 @@
     },
     {
      "type": "box",
-     "r": 3,
-     "c": 1,
+     "r": 1,
+     "c": 2,
      "hp": 2
     }
    ],
-   "keys": 1
+   "keys": 1,
+   "shape": [
+    "#.....#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#"
+   ]
   },
   {
    "id": 371,
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -1749,7 +1837,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 7,
+   "moves": 6,
    "orders": [
     {
      "naan": 8,
@@ -1817,7 +1905,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -1825,7 +1913,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 10,
+   "moves": 8,
    "orders": [
     {
      "naan": 6
@@ -1851,8 +1939,8 @@
    "obstacles": [
     {
      "type": "sauce",
-     "r": 0,
-     "c": 0
+     "r": 2,
+     "c": 1
     },
     {
      "type": "sauce",
@@ -1868,18 +1956,18 @@
     {
      "type": "ice",
      "r": 2,
-     "c": 1
+     "c": 5
     },
     {
      "type": "box",
-     "r": 0,
-     "c": 3,
+     "r": 2,
+     "c": 4,
      "hp": 2
     },
     {
      "type": "popcorn",
-     "r": 0,
-     "c": 2,
+     "r": 1,
+     "c": 1,
      "fuse": 4
     },
     {
@@ -1893,6 +1981,14 @@
      "c": 2,
      "hp": 2
     }
+   ],
+   "shape": [
+    "#.##.#",
+    "......",
+    "......",
+    "......",
+    "#....#",
+    "##..##"
    ]
   },
   {
@@ -1900,7 +1996,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -1908,7 +2004,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 18,
+   "moves": 13,
    "orders": [
     {
      "chickpea": 7
@@ -1945,8 +2041,8 @@
     },
     {
      "type": "sauce",
-     "r": 1,
-     "c": 1
+     "r": 2,
+     "c": 5
     },
     {
      "type": "sauce",
@@ -1981,6 +2077,15 @@
      "r": 2,
      "c": 0
     }
+   ],
+   "shape": [
+    "##...##",
+    "##...##",
+    ".......",
+    ".......",
+    ".......",
+    "##...##",
+    "##...##"
    ]
   },
   {
@@ -1988,7 +2093,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -1996,7 +2101,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 10,
+   "moves": 7,
    "orders": [
     {
      "mango": 8
@@ -2069,7 +2174,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -2077,7 +2182,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 10,
+   "moves": 8,
    "orders": [
     {
      "chickpea": 7
@@ -2143,9 +2248,17 @@
     },
     {
      "type": "ice",
-     "r": 3,
+     "r": 5,
      "c": 0
     }
+   ],
+   "shape": [
+    "......",
+    "......",
+    "#....#",
+    "#....#",
+    "......",
+    "......"
    ]
   },
   {
@@ -2153,7 +2266,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -2161,7 +2274,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 29,
+   "moves": 19,
    "orders": [
     {
      "chickpea": 8,
@@ -2251,7 +2364,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -2259,7 +2372,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 24,
+   "moves": 16,
    "orders": [
     {
      "curry_leaf": 8,
@@ -2339,6 +2452,15 @@
      "r": 1,
      "c": 0
     }
+   ],
+   "shape": [
+    "...#...",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "...#..."
    ]
   },
   {
@@ -2346,7 +2468,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -2354,7 +2476,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 20,
+   "moves": 22,
    "orders": [
     {
      "naan": 9,
@@ -2393,8 +2515,8 @@
     },
     {
      "type": "box",
-     "r": 2,
-     "c": 2,
+     "r": 4,
+     "c": 5,
      "hp": 2
     },
     {
@@ -2406,7 +2528,7 @@
     {
      "type": "popcorn",
      "r": 3,
-     "c": 3,
+     "c": 5,
      "fuse": 4
     },
     {
@@ -2416,8 +2538,8 @@
     },
     {
      "type": "popcorn",
-     "r": 2,
-     "c": 3,
+     "r": 5,
+     "c": 0,
      "fuse": 4
     },
     {
@@ -2431,6 +2553,14 @@
      "r": 1,
      "c": 1
     }
+   ],
+   "shape": [
+    "......",
+    "......",
+    "..##..",
+    "..##..",
+    "......",
+    "......"
    ]
   },
   {
@@ -2438,7 +2568,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -2446,7 +2576,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 25,
+   "moves": 16,
    "orders": [
     {
      "naan": 9,
@@ -2535,7 +2665,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 4,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -2543,7 +2673,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 11,
+   "moves": 9,
    "orders": [
     {
      "curry_leaf": 8
@@ -2617,6 +2747,15 @@
      "r": 1,
      "c": 1
     }
+   ],
+   "shape": [
+    ".....##",
+    "......#",
+    ".......",
+    ".......",
+    ".......",
+    "#......",
+    "##....."
    ]
   },
   {
@@ -2624,7 +2763,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -2633,7 +2772,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 22,
+   "moves": 20,
    "orders": [
     {
      "pepper": 10
@@ -2692,8 +2831,8 @@
     },
     {
      "type": "popcorn",
-     "r": 0,
-     "c": 0,
+     "r": 1,
+     "c": 5,
      "fuse": 4
     },
     {
@@ -2718,6 +2857,14 @@
      "r": 4,
      "c": 1
     }
+   ],
+   "shape": [
+    "#....#",
+    "......",
+    "......",
+    "......",
+    "......",
+    "#....#"
    ]
   },
   {
@@ -2725,7 +2872,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -2734,7 +2881,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 26,
+   "moves": 23,
    "orders": [
     {
      "mango": 9,
@@ -2828,7 +2975,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -2837,7 +2984,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 26,
+   "moves": 22,
    "orders": [
     {
      "mango": 7,
@@ -2879,8 +3026,8 @@
     },
     {
      "type": "ice",
-     "r": 0,
-     "c": 3
+     "r": 3,
+     "c": 4
     },
     {
      "type": "ice",
@@ -2926,6 +3073,15 @@
      "c": 2,
      "hp": 2
     }
+   ],
+   "shape": [
+    "#..#..#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#",
+    "##...##"
    ]
   },
   {
@@ -2933,7 +3089,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -2942,7 +3098,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "mango": 10
@@ -3031,7 +3187,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -3040,7 +3196,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 32,
+   "moves": 29,
    "orders": [
     {
      "chickpea": 9,
@@ -3668,7 +3824,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -3677,7 +3833,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 22,
+   "moves": 15,
    "orders": [
     {
      "naan": 7,
@@ -3765,6 +3921,15 @@
      "r": 4,
      "c": 3
     }
+   ],
+   "shape": [
+    ".....##",
+    "......#",
+    ".......",
+    ".......",
+    ".......",
+    "#......",
+    "##....."
    ]
   },
   {
@@ -3772,7 +3937,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -3781,7 +3946,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 18,
+   "moves": 13,
    "orders": [
     {
      "naan": 7
@@ -3865,6 +4030,15 @@
      "c": 0,
      "hp": 2
     }
+   ],
+   "shape": [
+    "#.....#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#"
    ]
   },
   {
@@ -3872,7 +4046,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -3881,7 +4055,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 18,
+   "moves": 16,
    "orders": [
     {
      "paneer": 10
@@ -3973,7 +4147,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -3982,7 +4156,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 21,
+   "moves": 17,
    "orders": [
     {
      "mango": 7
@@ -4024,8 +4198,8 @@
     },
     {
      "type": "popcorn",
-     "r": 0,
-     "c": 0,
+     "r": 2,
+     "c": 3,
      "fuse": 4
     },
     {
@@ -4066,6 +4240,15 @@
      "r": 3,
      "c": 1
     }
+   ],
+   "shape": [
+    "#..#..#",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#.....#",
+    "##...##"
    ]
   },
   {
@@ -4073,7 +4256,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "vip",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -4082,7 +4265,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 27,
+   "moves": 26,
    "orders": [
     {
      "chickpea": 7
@@ -4135,7 +4318,7 @@
     },
     {
      "type": "popcorn",
-     "r": 1,
+     "r": 3,
      "c": 1,
      "fuse": 4
     },
@@ -4151,8 +4334,8 @@
     },
     {
      "type": "popcorn",
-     "r": 1,
-     "c": 0,
+     "r": 0,
+     "c": 4,
      "fuse": 4
     },
     {
@@ -4172,14 +4355,23 @@
      "hp": 2
     }
    ],
-   "mode": "vip"
+   "mode": "vip",
+   "shape": [
+    "##...##",
+    "##...##",
+    ".......",
+    ".......",
+    ".......",
+    "##...##",
+    "##...##"
+   ]
   },
   {
    "id": 396,
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -4188,7 +4380,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 18,
+   "moves": 13,
    "orders": [
     {
      "paneer": 8,
@@ -4292,7 +4484,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -4301,7 +4493,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 21,
+   "moves": 19,
    "orders": [
     {
      "curry_leaf": 10,
@@ -4350,8 +4542,8 @@
     },
     {
      "type": "box",
-     "r": 3,
-     "c": 0,
+     "r": 0,
+     "c": 3,
      "hp": 1
     },
     {
@@ -4393,6 +4585,15 @@
      "r": 0,
      "c": 1
     }
+   ],
+   "shape": [
+    ".......",
+    ".......",
+    "#.....#",
+    "#.....#",
+    "#.....#",
+    ".......",
+    "......."
    ]
   },
   {
@@ -4400,7 +4601,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -4409,7 +4610,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 17,
+   "moves": 13,
    "orders": [
     {
      "naan": 7,
@@ -4511,7 +4712,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 6,
    "ingredients": [
     "naan",
     "paneer",
@@ -4520,7 +4721,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 22,
+   "moves": 23,
    "orders": [
     {
      "paneer": 8,
@@ -4581,8 +4782,8 @@
     },
     {
      "type": "sauce",
-     "r": 0,
-     "c": 3
+     "r": 3,
+     "c": 4
     },
     {
      "type": "popcorn",
@@ -4598,8 +4799,8 @@
     },
     {
      "type": "popcorn",
-     "r": 0,
-     "c": 2,
+     "r": 3,
+     "c": 3,
      "fuse": 4
     },
     {
@@ -4615,9 +4816,17 @@
     },
     {
      "type": "ice",
-     "r": 3,
-     "c": 4
+     "r": 5,
+     "c": 5
     }
+   ],
+   "shape": [
+    "..##..",
+    "......",
+    "......",
+    "......",
+    "......",
+    "..##.."
    ]
   },
   {
@@ -4625,7 +4834,7 @@
    "country": "india",
    "restaurant": "pizza",
    "courier": "piko",
-   "size": 5,
+   "size": 7,
    "ingredients": [
     "naan",
     "paneer",
@@ -4634,7 +4843,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 21,
+   "moves": 18,
    "orders": [
     {
      "chickpea": 8
@@ -4734,7 +4943,16 @@
      "c": 0
     }
    ],
-   "keys": 1
+   "keys": 1,
+   "shape": [
+    ".......",
+    ".......",
+    ".......",
+    "...#...",
+    ".......",
+    ".......",
+    "......."
+   ]
   }
  ]
 }

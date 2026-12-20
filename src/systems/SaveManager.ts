@@ -1,6 +1,6 @@
 import { CHEST_CONTENTS, ECONOMY, RewardItem } from '../config/economyConfig';
 import { BoosterId } from '../core/types';
-import { ACHIEVEMENTS, COUNTRIES, COURIERS, RENOVATION, VEHICLES } from '../data/gameData';
+import { ACH_TRACKS, achDone, achGoal, achReward, ACHIEVEMENTS, COUNTRIES, COURIERS, RENOVATION, VEHICLES } from '../data/gameData';
 import { LAST_PLAYABLE } from '../data/levels';
 import { leagueReward, leagueTable, rankOf, WEEK, weekId, weekStart } from './League';
 
@@ -30,7 +30,9 @@ export interface SaveData {
   settings: { lang: 'tr' | 'en'; sound: boolean; vibration: boolean; reducedFx: boolean; name: string };
   tutorials: string[];
   achievements: string[];
-  stats: { levelsWon: number; pizzas: number; longestChain: number; renovations: number };
+  stats: { levelsWon: number; pizzas: number; longestChain: number; renovations: number; customers: number; minigames: number };
+  achTier: Record<string, number>; // endless achievement tracks: next tier to claim
+  mini: { day: string; wheel: number; memory: number; wheelBonus: number; memoryBonus: number }; // mini-game plays today
 }
 
 export function defaults(): SaveData {
@@ -57,7 +59,9 @@ export function defaults(): SaveData {
     settings: { lang: 'tr', sound: true, vibration: true, reducedFx: false, name: 'PİKO' },
     tutorials: [],
     achievements: [],
-    stats: { levelsWon: 0, pizzas: 0, longestChain: 0, renovations: 0 },
+    stats: { levelsWon: 0, pizzas: 0, longestChain: 0, renovations: 0, customers: 0, minigames: 0 },
+    achTier: {},
+    mini: { day: '', wheel: 0, memory: 0, wheelBonus: 0, memoryBonus: 0 },
   };
 }
 
@@ -111,7 +115,10 @@ export function validate(raw: any): SaveData {
   if (Array.isArray(v.tutorials)) d.tutorials = v.tutorials.filter((x: unknown) => typeof x === 'string');
   if (Array.isArray(v.achievements)) d.achievements = v.achievements.filter((x: string) => ACHIEVEMENTS.some((a) => a.id === x));
   const st = v.stats ?? {};
-  d.stats = { levelsWon: num(st.levelsWon, 0), pizzas: num(st.pizzas, 0), longestChain: num(st.longestChain, 0, 0, 99), renovations: num(st.renovations, 0) };
+  d.stats = { levelsWon: num(st.levelsWon, 0), pizzas: num(st.pizzas, 0), longestChain: num(st.longestChain, 0, 0, 99), renovations: num(st.renovations, 0), customers: num(st.customers, 0), minigames: num(st.minigames, 0) };
+  const mi = v.mini ?? {};
+  d.mini = { day: typeof mi.day === 'string' ? mi.day : '', wheel: num(mi.wheel, 0, 0, 99), memory: num(mi.memory, 0, 0, 99), wheelBonus: num(mi.wheelBonus, 0, 0, 1), memoryBonus: num(mi.memoryBonus, 0, 0, 1) };
+  for (const tr of ACH_TRACKS) if (v.achTier?.[tr.id] !== undefined) d.achTier[tr.id] = num(v.achTier[tr.id], 0, 0, 999);
   return d;
 }
 
@@ -172,9 +179,7 @@ export class SaveManager {
       if (id % 10 === 0) gems += ECONOMY.gemsPerMilestone;
       this.data.gems += gems;
       this.data.streak++;
-      if (this.data.streak % ECONOMY.streakInfLives === 0) infLives += 15;
-      if (id % 10 === 0) infLives += ECONOMY.milestoneInfLives;
-      if (infLives) this.grantInfiniteLives(infLives);
+      if (id % 50 === 0) { infLives = ECONOMY.countryInfLives; this.grantInfiniteLives(infLives); } // a whole country done
       if (this.data.streak % ECONOMY.streakForBooster === 0) {
         const cycle: BoosterId[] = ['cutter', 'magnet', 'mixer', 'oven'];
         booster = cycle[Math.floor(id / ECONOMY.streakForBooster) % cycle.length]; // rotates as the player advances
@@ -213,7 +218,7 @@ export class SaveManager {
   /** ms of unlimited lives left (0 when none) */
   infiniteLivesLeft(now = Date.now()) { return Math.max(0, this.data.livesInfUntil - now); }
   grantInfiniteLives(minutes: number, now = Date.now()) {
-    this.data.livesInfUntil = Math.max(now, this.data.livesInfUntil) + minutes * 60000; // gifts stack
+    this.data.livesInfUntil = Math.min(Math.max(now, this.data.livesInfUntil) + minutes * 60000, now + ECONOMY.maxInfLivesMin * 60000); // gifts stack, capped
     this.data.lives = ECONOMY.maxLives;
     this.save();
   }
@@ -234,6 +239,7 @@ export class SaveManager {
     if (lg.week && lg.points > 0) {
       const rank = rankOf(leagueTable(lg.week, lg.points, weekStart(lg.week) + WEEK, this.leagueName(), this.data.couriers.selected));
       lg.lastRank = rank; lg.lastGems = leagueReward(rank); this.data.gems += lg.lastGems;
+      if (rank <= 3) this.grantInfiniteLives(ECONOMY.leagueInfLives[rank - 1], now);
     }
     lg.week = cur; lg.points = 0;
     this.save();
@@ -275,6 +281,32 @@ export class SaveManager {
     this.data.daily.next = (this.data.daily.next + 1) % 7;
     this.grant(reward);
     return true;
+  }
+
+  /** mini-game plays today (resets at midnight) */
+  miniToday(today = new Date().toISOString().slice(0, 10)) {
+    if (this.data.mini.day !== today) this.data.mini = { day: today, wheel: 0, memory: 0, wheelBonus: 0, memoryBonus: 0 };
+    return this.data.mini;
+  }
+  /** spend one play (free ones + one bonus from an ad); false when none left today */
+  useMini(kind: 'wheel' | 'memory') {
+    const m = this.miniToday(), free = kind === 'wheel' ? 1 : 3;
+    if (m[kind] >= free + m[`${kind}Bonus`]) return false;
+    m[kind]++; this.save(); return true;
+  }
+  addMiniBonus(kind: 'wheel' | 'memory') { this.miniToday()[`${kind}Bonus`] = 1; this.save(); }
+
+  /** claim the current tier of an endless track; returns the reward or null */
+  claimTrack(id: string) {
+    const tr = ACH_TRACKS.find((x) => x.id === id);
+    if (!tr) return null;
+    const tier = this.data.achTier[id] ?? 0;
+    if (achDone(tr, tier) || this.statValue(tr.stat) < achGoal(tr, tier)) return null;
+    const r = achReward(tier);
+    this.data.achTier[id] = tier + 1;
+    this.data.coins += r.coins; this.data.gems += r.gems;
+    this.save();
+    return r;
   }
 
   claimAchievement(id: string): boolean {

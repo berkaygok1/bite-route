@@ -67,6 +67,22 @@ export const COUNTRIES: CountryDef[] = [
 /** the country a level belongs to */
 export const countryOf = (level: number) => COUNTRIES.find((c) => level >= c.levels[0] && level <= c.levels[1]) ?? COUNTRIES[COUNTRIES.length - 1];
 
+/** endless achievement tracks: each claim moves the track to its next, higher goal (past the list: +step forever) */
+export interface AchTrack { id: string; stat: string; goals: number[]; step: number; max?: number }
+export const ACH_TRACKS: AchTrack[] = [
+  { id: 'ach_t_wins', stat: 'levelsWon', goals: [1, 10, 25, 50, 100, 150, 200, 300, 400], step: 100, max: 400 },
+  { id: 'ach_t_dishes', stat: 'pizzas', goals: [25, 100, 250, 500, 1000, 2000], step: 1500 },
+  { id: 'ach_t_chain', stat: 'longestChain', goals: [5, 6, 7, 8, 9, 10, 12], step: 2, max: 49 },
+  { id: 'ach_t_stars', stat: 'stars', goals: [30, 90, 200, 400, 700, 1000], step: 100, max: 1200 },
+  { id: 'ach_t_decor', stat: 'renovations', goals: [3, 10, 20, 40, 60], step: 10, max: 65 },
+  { id: 'ach_t_customers', stat: 'customers', goals: [1, 10, 30, 75, 150], step: 100 },
+  { id: 'ach_t_minigames', stat: 'minigames', goals: [1, 10, 25, 50, 100], step: 100 },
+];
+export const achGoal = (tr: AchTrack, tier: number) => Math.min(tr.max ?? Infinity, tier < tr.goals.length ? tr.goals[tier] : tr.goals[tr.goals.length - 1] + tr.step * (tier - tr.goals.length + 1));
+/** a track is finished only when its capped goal is already claimed */
+export const achDone = (tr: AchTrack, tier: number) => tr.max !== undefined && tier > 0 && achGoal(tr, tier - 1) >= tr.max;
+export const achReward = (tier: number) => ({ coins: 60 * (tier + 1), gems: (tier + 1) % 3 === 0 ? 5 : 0 });
+
 export interface AchievementDef { id: string; stat: 'levelsWon' | 'pizzas' | 'longestChain' | 'renovations' | 'stars'; goal: number; coins: number }
 export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'ach_first_win', stat: 'levelsWon', goal: 1, coins: 50 },

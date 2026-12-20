@@ -88,6 +88,7 @@ async function nav() {
 const DESIGNED = [
   /^icon_gift x !$/, // notification badge on the gift's corner
   /^ETKİNLİK x !$/, // notification badge on the events button's corner
+  /^mini_icon_wheel x !$/, // "free spin today" badge on the wheel button's corner
   /x HEDEF$/, // 'goal' tab sits on the goal panel's top edge
   /tile_glow/, // hint glow drawn over its board cell
   /^Container x (Container|\d+)$/, // board layers (pieces, obstacles with their countdowns) share the board area
@@ -142,7 +143,7 @@ function overlapReport() {
 
 async function overlaps() {
   const backup = localStorage.getItem(KEY);
-  const visits: [string, object?][] = [['Home'], ['LevelMap'], ['LevelMap', { country: 'turkey' }], ['LevelIntro', { levelId: 5 }], ['Gameplay', { levelId: 7 }], ['Gameplay', { levelId: 120 }], ['Restaurant'], ['Couriers'], ['Shop'], ['Shop', { tab: 'packs' }], ['Daily'], ['Settings'], ['WorldTour'], ['WorldTour', { country: 'usa' }], ['Events'], ['Events', { kind: 'rush' }], ['Events', { kind: 'race' }], ['Events', { kind: 'chef' }], ['Events', { kind: 'vip' }], ['Events', { kind: 'giant' }], ['Profile'], ['League']];
+  const visits: [string, object?][] = [['Home'], ['LevelMap'], ['LevelMap', { country: 'turkey' }], ['LevelIntro', { levelId: 5 }], ['Gameplay', { levelId: 7 }], ['Gameplay', { levelId: 120 }], ['Restaurant'], ['Couriers'], ['Shop'], ['Shop', { tab: 'packs' }], ['Daily'], ['Settings'], ['WorldTour'], ['WorldTour', { country: 'usa' }], ['Events'], ['Events', { kind: 'rush' }], ['Events', { kind: 'race' }], ['Events', { kind: 'chef' }], ['Events', { kind: 'vip' }], ['Events', { kind: 'giant' }], ['Profile'], ['League'], ['Wheel'], ['Memory']];
   const out: Record<string, string[]> = {};
   for (const [k, d] of visits) {
     await open(k, d ?? {});
