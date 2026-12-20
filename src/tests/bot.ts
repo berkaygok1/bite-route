@@ -24,11 +24,13 @@ export function winRate(l: LevelData, n: number) {
 
 /** Difficulty curve as the bot's intended win rate; every 10th level is a spike. */
 export function targetRate(id: number) {
-  // one continuous climb over all 400 levels: a new country never restarts easy (bot win rate; people do far better)
-  const k = (id - 1) / 399;
-  let r = 0.62 - 0.5 * Math.pow(k, 0.7); // 62% -> 12%
-  if (id <= 10) r = Math.max(r, 0.8); // the first levels teach the game
-  if (id % 10 === 0) r -= 0.08;
-  return Math.max(0.1, r);
+  // the bot's win rate; people play far better. Levels 1-10 teach, 11-50 ramp up, past 50 it gets very hard and keeps climbing
+  let r: number;
+  if (id <= 10) r = 0.8;
+  else if (id <= 50) r = 0.6 - ((id - 11) / 39) * 0.3; // 60% -> 30%
+  else r = 0.2 - 0.14 * Math.pow((id - 51) / 349, 0.6); // 20% -> 6%
+  if (id % 10 === 0) r -= id > 50 ? 0.04 : 0.08;
+  return Math.max(0.05, r);
 }
+
 

@@ -66,6 +66,7 @@ export class GameplayScene extends BaseScene {
   pointerPos?: { x: number; y: number };
   tutorialHand?: Phaser.GameObjects.Image;
   completedShown = 0;
+  extraBought = 0; // extra-move packs bought in this attempt (each costs double)
 
   constructor() { super('Gameplay'); }
 
@@ -88,7 +89,7 @@ export class GameplayScene extends BaseScene {
     this.conn = new ConnectionManager(this.run.board);
     this.size = this.level.size;
     this.sprites.clear(); this.glows = []; this.busy = false; this.paused = false; this.targeting = null;
-    this.dishes = []; this.frozenBadge = undefined; this.completedShown = 0;
+    this.dishes = []; this.frozenBadge = undefined; this.completedShown = 0; this.extraBought = 0;
     this.applyPreBoosters(data.preBoosters ?? []);
 
     const back = this.add.graphics(); // plain deep navy (the checkered art looked busy behind the board)
@@ -1082,7 +1083,10 @@ export class GameplayScene extends BaseScene {
         c.add(b);
       });
       c.add(new Button(this, 0, 190, 560, 150, t('resume'), 'green', () => closeFn()));
-      c.add(new Button(this, 0, 340, 560, 130, t('quit'), 'red', () => { closeFn(); this.go('LevelMap'); }));
+      // leaving a story level after playing costs a life, like losing it (no free escape from a bad board)
+      const costs = !this.data0.event && this.run.movesLeft < this.level.moves && save().infiniteLivesLeft() === 0;
+      if (costs) c.add(ink(this, 0, 425, t('quit_costs_life'), 30, '#D11F18'));
+      c.add(new Button(this, 0, 340, 560, 130, t('quit'), 'red', () => { closeFn(); if (costs) save().failLevel(); this.go('LevelMap'); }));
     }, { onClose: () => (this.paused = false) });
   }
 

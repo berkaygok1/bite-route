@@ -280,5 +280,6 @@
  "league_rewards": "İlk 3: 50 / 30 / 20 elmas · İlk 10: 10 elmas",
  "league_paid": "Geçen hafta {r}. oldun: +{n} elmas!",
  "league_up": "+{n} LİG PUANI · {a}. → {b}.!",
- "league_points": "+{n} LİG PUANI · {b}. sıradasın"
+ "league_points": "+{n} LİG PUANI · {b}. sıradasın",
+ "quit_costs_life": "Çıkarsan 1 can kaybedersin"
 }

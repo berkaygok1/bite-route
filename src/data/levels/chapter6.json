@@ -12,12 +12,29 @@
     "crepe",
     "strawberry",
     "chocolate",
-    "banana"
+    "banana",
+    "cream",
+    "blueberry"
    ],
-   "moves": 6,
+   "moves": 23,
    "orders": [
     {
-     "crepe": 3
+     "blueberry": 10
+    },
+    {
+     "banana": 10,
+     "strawberry": 10
+    },
+    {
+     "strawberry": 8
+    },
+    {
+     "blueberry": 7,
+     "strawberry": 8,
+     "crepe": 7
+    },
+    {
+     "strawberry": 8
     }
    ],
    "seed": 1988669,
@@ -40,6 +57,34 @@
      "r": 2,
      "c": 0,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
     }
    ]
   },
@@ -50,19 +95,35 @@
    "courier": "piko",
    "size": 4,
    "ingredients": [
+    "crepe",
     "strawberry",
-    "cream",
     "chocolate",
     "banana",
-    "crepe"
+    "cream",
+    "blueberry"
    ],
-   "moves": 6,
+   "moves": 30,
    "orders": [
     {
-     "strawberry": 3
+     "cream": 9,
+     "blueberry": 8,
+     "chocolate": 8
     },
     {
-     "cream": 3
+     "crepe": 7
+    },
+    {
+     "blueberry": 8,
+     "banana": 10,
+     "strawberry": 8
+    },
+    {
+     "blueberry": 10
+    },
+    {
+     "blueberry": 10,
+     "crepe": 10,
+     "banana": 10
     }
    ],
    "seed": 1996588,
@@ -85,6 +146,35 @@
      "type": "ice",
      "r": 3,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 1,
+     "hp": 2
     }
    ]
   },
@@ -98,15 +188,34 @@
     "crepe",
     "strawberry",
     "chocolate",
-    "banana"
+    "banana",
+    "cream",
+    "blueberry"
    ],
-   "moves": 6,
+   "moves": 35,
    "orders": [
     {
-     "crepe": 4
+     "cream": 7,
+     "crepe": 7,
+     "chocolate": 7
     },
     {
-     "crepe": 4
+     "banana": 8,
+     "crepe": 9,
+     "chocolate": 8
+    },
+    {
+     "banana": 9,
+     "strawberry": 9,
+     "blueberry": 9
+    },
+    {
+     "crepe": 10
+    },
+    {
+     "strawberry": 8,
+     "cream": 10,
+     "crepe": 8
     }
    ],
    "seed": 2004507,
@@ -129,6 +238,35 @@
      "type": "sauce",
      "r": 1,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
     }
    ]
   },
@@ -143,15 +281,26 @@
     "strawberry",
     "chocolate",
     "banana",
-    "cream"
+    "cream",
+    "blueberry"
    ],
-   "moves": 6,
+   "moves": 17,
    "orders": [
     {
-     "banana": 4
+     "cream": 10
     },
     {
-     "cream": 4
+     "blueberry": 7
+    },
+    {
+     "blueberry": 7
+    },
+    {
+     "crepe": 8,
+     "strawberry": 10
+    },
+    {
+     "banana": 8
     }
    ],
    "seed": 2012426,
@@ -178,7 +327,29 @@
      "type": "popcorn",
      "r": 2,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 2
     }
    ]
   },
@@ -193,18 +364,35 @@
     "strawberry",
     "chocolate",
     "banana",
-    "cream"
+    "cream",
+    "blueberry"
    ],
-   "moves": 6,
+   "moves": 38,
    "orders": [
     {
-     "strawberry": 3
+     "chocolate": 9,
+     "strawberry": 9,
+     "blueberry": 9
     },
     {
-     "chocolate": 3
+     "cream": 8,
+     "banana": 8,
+     "crepe": 8
     },
     {
-     "crepe": 4
+     "crepe": 9,
+     "banana": 9,
+     "strawberry": 9
+    },
+    {
+     "crepe": 7,
+     "cream": 10,
+     "banana": 7
+    },
+    {
+     "banana": 8,
+     "strawberry": 10,
+     "crepe": 8
     }
    ],
    "seed": 2020345,
@@ -232,7 +420,30 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 0,
+     "hp": 2
     }
    ]
   },
@@ -247,19 +458,27 @@
     "strawberry",
     "chocolate",
     "banana",
-    "cream"
+    "cream",
+    "blueberry"
    ],
-   "moves": 9,
+   "moves": 20,
    "orders": [
     {
-     "banana": 6,
+     "crepe": 9
+    },
+    {
+     "strawberry": 10
+    },
+    {
      "crepe": 7
     },
     {
-     "crepe": 6
+     "crepe": 8,
+     "banana": 7,
+     "chocolate": 7
     },
     {
-     "cream": 7
+     "crepe": 7
     }
    ],
    "seed": 2028264,
@@ -291,7 +510,30 @@
      "type": "popcorn",
      "r": 1,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 2
     }
    ]
   },
@@ -306,19 +548,29 @@
     "strawberry",
     "chocolate",
     "banana",
-    "cream"
+    "cream",
+    "blueberry"
    ],
-   "moves": 10,
+   "moves": 26,
    "orders": [
     {
-     "banana": 7
+     "crepe": 9,
+     "banana": 7,
+     "strawberry": 7
     },
     {
-     "banana": 6
+     "strawberry": 10,
+     "blueberry": 8,
+     "cream": 8
     },
     {
-     "crepe": 7,
-     "banana": 7
+     "cream": 9
+    },
+    {
+     "cream": 8
+    },
+    {
+     "strawberry": 8
     }
    ],
    "seed": 2036183,
@@ -350,7 +602,29 @@
      "type": "popcorn",
      "r": 0,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
     }
    ]
   },
@@ -365,19 +639,28 @@
     "strawberry",
     "chocolate",
     "banana",
-    "cream"
+    "cream",
+    "blueberry"
    ],
-   "moves": 10,
+   "moves": 25,
    "orders": [
     {
-     "chocolate": 6,
-     "banana": 6
+     "chocolate": 8,
+     "cream": 10,
+     "banana": 8
     },
     {
-     "crepe": 7,
-     "strawberry": 6
+     "banana": 10
     },
     {
+     "strawberry": 8
+    },
+    {
+     "crepe": 9,
+     "chocolate": 10
+    },
+    {
+     "banana": 7,
      "chocolate": 7
     }
    ],
@@ -409,7 +692,30 @@
      "type": "popcorn",
      "r": 3,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 0,
+     "hp": 2
     }
    ]
   },
@@ -424,20 +730,25 @@
     "strawberry",
     "chocolate",
     "banana",
-    "cream"
+    "cream",
+    "blueberry"
    ],
-   "moves": 12,
+   "moves": 13,
    "orders": [
     {
-     "crepe": 7,
-     "strawberry": 7
+     "crepe": 10
     },
     {
-     "chocolate": 7,
-     "crepe": 7
+     "blueberry": 7
     },
     {
-     "crepe": 6
+     "banana": 8
+    },
+    {
+     "strawberry": 8
+    },
+    {
+     "blueberry": 7
     }
    ],
    "seed": 2052021,
@@ -469,7 +780,30 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
     }
    ]
   },
@@ -484,23 +818,27 @@
     "strawberry",
     "chocolate",
     "banana",
-    "cream"
+    "cream",
+    "blueberry"
    ],
-   "moves": 11,
+   "moves": 20,
    "orders": [
     {
-     "chocolate": 7
+     "banana": 9
     },
     {
-     "crepe": 7,
-     "strawberry": 6
+     "crepe": 7
     },
     {
-     "cream": 7,
-     "banana": 7
+     "blueberry": 10
     },
     {
-     "banana": 6
+     "banana": 10,
+     "chocolate": 8,
+     "strawberry": 8
+    },
+    {
+     "banana": 10
     }
    ],
    "seed": 2059940,
@@ -532,7 +870,29 @@
      "type": "popcorn",
      "r": 1,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 0
     }
    ]
   },
@@ -549,7 +909,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 7,
+   "moves": 6,
    "orders": [
     {
      "crepe": 8,
@@ -586,7 +946,30 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 0,
+     "hp": 2
     }
    ]
   },
@@ -640,11 +1023,34 @@
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "ice",
      "r": 1,
+     "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 3,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 3,
      "c": 2
     }
    ]
@@ -662,7 +1068,7 @@
     "banana",
     "cream"
    ],
-   "moves": 15,
+   "moves": 16,
    "orders": [
     {
      "chocolate": 8,
@@ -706,7 +1112,29 @@
      "type": "popcorn",
      "r": 0,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
     }
    ]
   },
@@ -723,7 +1151,7 @@
     "banana",
     "cream"
    ],
-   "moves": 16,
+   "moves": 18,
    "orders": [
     {
      "banana": 6,
@@ -774,7 +1202,24 @@
      "type": "popcorn",
      "r": 2,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 0
     }
    ]
   },
@@ -791,7 +1236,7 @@
     "banana",
     "cream"
    ],
-   "moves": 13,
+   "moves": 12,
    "orders": [
     {
      "chocolate": 6
@@ -832,13 +1277,36 @@
      "type": "popcorn",
      "r": 0,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "box",
      "r": 0,
      "c": 1,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 3,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
     }
    ]
   },
@@ -855,7 +1323,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 8,
+   "moves": 7,
    "orders": [
     {
      "blueberry": 9,
@@ -876,7 +1344,7 @@
      "type": "popcorn",
      "r": 3,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "ice",
@@ -891,6 +1359,28 @@
     {
      "type": "ice",
      "r": 2,
+     "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
      "c": 1
     }
    ]
@@ -950,12 +1440,35 @@
      "type": "popcorn",
      "r": 2,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "sauce",
      "r": 1,
      "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 3,
+     "hp": 2
     }
    ],
    "keys": 2
@@ -973,7 +1486,7 @@
     "banana",
     "cream"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "strawberry": 7
@@ -1008,7 +1521,7 @@
      "type": "popcorn",
      "r": 1,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "ice",
@@ -1020,6 +1533,29 @@
      "r": 1,
      "c": 2,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 2,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
     }
    ],
    "keys": 1
@@ -1076,13 +1612,35 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "box",
      "r": 2,
      "c": 3,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 3
     }
    ],
    "keys": 2
@@ -1100,7 +1658,7 @@
     "banana",
     "cream"
    ],
-   "moves": 22,
+   "moves": 21,
    "orders": [
     {
      "strawberry": 8
@@ -1142,7 +1700,7 @@
      "type": "popcorn",
      "r": 1,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "ice",
@@ -1153,6 +1711,29 @@
      "type": "sauce",
      "r": 3,
      "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 2
     }
    ],
    "keys": 1
@@ -1191,7 +1772,7 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "sauce",
@@ -1208,6 +1789,29 @@
      "r": 3,
      "c": 2,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
     }
    ]
   },
@@ -1262,12 +1866,28 @@
      "type": "popcorn",
      "r": 3,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "ice",
      "r": 3,
      "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
     }
    ]
   },
@@ -1284,7 +1904,7 @@
     "banana",
     "cream"
    ],
-   "moves": 20,
+   "moves": 18,
    "orders": [
     {
      "chocolate": 7
@@ -1333,7 +1953,18 @@
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 1
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 3,
+     "hp": 2
     }
    ]
   },
@@ -1350,7 +1981,7 @@
     "banana",
     "cream"
    ],
-   "moves": 11,
+   "moves": 10,
    "orders": [
     {
      "cream": 8
@@ -1388,11 +2019,28 @@
      "type": "popcorn",
      "r": 0,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "ice",
      "r": 0,
+     "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 1,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
      "c": 2
     }
    ]
@@ -1456,7 +2104,17 @@
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 2
     }
    ]
   },
@@ -1536,7 +2194,24 @@
      "type": "popcorn",
      "r": 0,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
     }
    ]
   },
@@ -1603,13 +2278,36 @@
      "type": "popcorn",
      "r": 0,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "box",
      "r": 0,
      "c": 1,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 1,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
     }
    ]
   },
@@ -1626,7 +2324,7 @@
     "banana",
     "cream"
    ],
-   "moves": 23,
+   "moves": 22,
    "orders": [
     {
      "crepe": 9,
@@ -1679,7 +2377,29 @@
      "type": "popcorn",
      "r": 1,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
     }
    ]
   },
@@ -1696,7 +2416,7 @@
     "banana",
     "cream"
    ],
-   "moves": 29,
+   "moves": 26,
    "orders": [
     {
      "crepe": 9,
@@ -1758,7 +2478,24 @@
      "type": "popcorn",
      "r": 0,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
     }
    ]
   },
@@ -1775,7 +2512,7 @@
     "banana",
     "cream"
    ],
-   "moves": 15,
+   "moves": 12,
    "orders": [
     {
      "banana": 8
@@ -1825,6 +2562,29 @@
      "type": "ice",
      "r": 1,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
     }
    ]
   },
@@ -1842,7 +2602,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 25,
+   "moves": 21,
    "orders": [
     {
      "blueberry": 10
@@ -1893,6 +2653,28 @@
      "type": "sauce",
      "r": 3,
      "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 0
     }
    ]
   },
@@ -1910,7 +2692,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 28,
+   "moves": 29,
    "orders": [
     {
      "cream": 9,
@@ -1969,6 +2751,23 @@
      "r": 3,
      "c": 0,
      "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 4,
+     "c": 1,
+     "hp": 2
     }
    ]
   },
@@ -1986,7 +2785,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 32,
+   "moves": 27,
    "orders": [
     {
      "cream": 7,
@@ -2047,6 +2846,23 @@
      "r": 2,
      "c": 0,
      "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 0
     }
    ]
   },
@@ -2064,7 +2880,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 16,
+   "moves": 17,
    "orders": [
     {
      "cream": 10
@@ -2118,6 +2934,22 @@
      "r": 4,
      "c": 4,
      "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 4
+    },
+    {
+     "type": "ice",
+     "r": 4,
+     "c": 1
     }
    ]
   },
@@ -2135,7 +2967,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 36,
+   "moves": 33,
    "orders": [
     {
      "chocolate": 9,
@@ -2198,6 +3030,23 @@
      "r": 1,
      "c": 0,
      "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 1,
+     "hp": 2
     }
    ]
   },
@@ -2273,6 +3122,23 @@
      "type": "ice",
      "r": 1,
      "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 4,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 3,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 4
     }
    ]
   },
@@ -2290,7 +3156,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 22,
+   "moves": 19,
    "orders": [
     {
      "crepe": 9,
@@ -2351,6 +3217,22 @@
      "r": 2,
      "c": 0,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 4
     }
    ]
   },
@@ -2433,6 +3315,23 @@
      "type": "ice",
      "r": 2,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 2,
+     "hp": 2
     }
    ]
   },
@@ -2511,6 +3410,23 @@
      "type": "sauce",
      "r": 1,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 0
     }
    ]
   },
@@ -2528,7 +3444,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 20,
+   "moves": 16,
    "orders": [
     {
      "banana": 9
@@ -2590,6 +3506,22 @@
      "type": "ice",
      "r": 0,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 4
     }
    ]
   },
@@ -2667,6 +3599,23 @@
      "r": 3,
      "c": 4,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 4,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 4,
+     "c": 1,
+     "hp": 2
     }
    ]
   },
@@ -2739,6 +3688,23 @@
      "type": "ice",
      "r": 4,
      "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 4,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 3,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 2
     }
    ]
   },
@@ -2812,6 +3778,22 @@
      "r": 0,
      "c": 1,
      "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 4
     }
    ],
    "mode": "vip"
@@ -2886,6 +3868,23 @@
      "type": "ice",
      "r": 0,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 1,
+     "hp": 2
     }
    ]
   },
@@ -2903,7 +3902,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 28,
+   "moves": 25,
    "orders": [
     {
      "chocolate": 7
@@ -2964,6 +3963,23 @@
      "type": "sauce",
      "r": 4,
      "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 4,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
     }
    ],
    "mode": "vip"
@@ -2982,7 +3998,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 22,
+   "moves": 20,
    "orders": [
     {
      "strawberry": 8,
@@ -3055,6 +4071,22 @@
      "r": 0,
      "c": 3,
      "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 2,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 4,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 1
     }
    ],
    "keys": 1
@@ -3073,7 +4105,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 24,
+   "moves": 25,
    "orders": [
     {
      "banana": 10,
@@ -3142,6 +4174,23 @@
      "r": 2,
      "c": 3,
      "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 4,
+     "c": 1,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 4,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 0,
+     "hp": 2
     }
    ]
   },
@@ -3236,6 +4285,23 @@
      "r": 2,
      "c": 1,
      "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 2,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 0
     }
    ],
    "keys": 1
@@ -3254,7 +4320,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 27,
+   "moves": 22,
    "orders": [
     {
      "strawberry": 8,
@@ -3329,6 +4395,22 @@
      "r": 0,
      "c": 0,
      "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
     }
    ]
   },
@@ -3346,7 +4428,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 25,
+   "moves": 24,
    "orders": [
     {
      "chocolate": 8
@@ -3427,6 +4509,23 @@
      "r": 4,
      "c": 3,
      "fuse": 4
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 4,
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 1,
+     "hp": 2
     }
    ],
    "keys": 1

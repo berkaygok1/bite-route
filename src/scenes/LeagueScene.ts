@@ -39,7 +39,7 @@ export class LeagueScene extends BaseScene {
       if (cup && this.textures.exists(cup)) { const c = this.add.image(-this.W / 2 + 110, 0, cup); c.setScale((rh * 0.8) / c.height); row.add(c); }
       else row.add(ink(this, -this.W / 2 + 110, 0, String(i + 1), Math.round(rh * 0.42)).setFontFamily(NUMFONT));
       const av = this.add.image(-this.W / 2 + 210, 2, `${r.avatar}_idle`); av.setScale((rh * 0.78) / av.height);
-      row.add([av, ink(this, -this.W / 2 + 270, 0, r.name, Math.round(rh * 0.32), r.me ? '#B75C05' : '#0A2A66').setOrigin(0, 0.5)]);
+      row.add([av, ink(this, -this.W / 2 + 270, 0, r.me ? d.restaurantName || t('you') : r.name, Math.round(rh * 0.32), r.me ? '#B75C05' : '#0A2A66').setOrigin(0, 0.5)]);
       row.add(ink(this, this.W / 2 - 90, 0, String(r.points), Math.round(rh * 0.36), '#0A2A66').setOrigin(1, 0.5).setFontFamily(NUMFONT));
       row.setAlpha(0).setX(this.W / 2 + 80);
       this.tweens.add({ targets: row, alpha: 1, x: this.W / 2, duration: 300, delay: list.indexOf(i) * 60, ease: 'Back.out' });

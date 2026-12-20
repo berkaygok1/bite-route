@@ -761,7 +761,7 @@
     "basil",
     "cheese"
    ],
-   "moves": 11,
+   "moves": 10,
    "orders": [
     {
      "olive": 6
@@ -1087,7 +1087,7 @@
     "basil",
     "cheese"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "pepperoni": 5
@@ -1432,7 +1432,7 @@
     "basil",
     "cheese"
    ],
-   "moves": 13,
+   "moves": 12,
    "orders": [
     {
      "basil": 6
@@ -1494,7 +1494,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 16,
+   "moves": 15,
    "orders": [
     {
      "tomato": 6
@@ -1538,7 +1538,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 21,
+   "moves": 20,
    "orders": [
     {
      "cheese": 7,
@@ -1879,7 +1879,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 15,
+   "moves": 14,
    "orders": [
     {
      "mushroom": 7,
@@ -1940,7 +1940,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 15,
+   "moves": 14,
    "orders": [
     {
      "pepperoni": 4,
@@ -1992,7 +1992,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "mushroom": 8
@@ -2054,7 +2054,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 17,
+   "moves": 16,
    "orders": [
     {
      "basil": 7
@@ -2117,7 +2117,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "mushroom": 3,
@@ -2163,7 +2163,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 15,
+   "moves": 13,
    "orders": [
     {
      "mushroom": 5
@@ -2296,7 +2296,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 18,
+   "moves": 16,
    "orders": [
     {
      "cheese": 5
@@ -2363,7 +2363,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 18,
    "orders": [
     {
      "pepperoni": 5
@@ -2434,7 +2434,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 18,
+   "moves": 16,
    "orders": [
     {
      "olive": 6,
@@ -2524,7 +2524,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 20,
+   "moves": 19,
    "orders": [
     {
      "basil": 8,
@@ -2610,7 +2610,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 17,
    "orders": [
     {
      "mushroom": 5,
@@ -2706,7 +2706,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 20,
+   "moves": 19,
    "orders": [
     {
      "olive": 6,
@@ -2797,7 +2797,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "pepperoni": 4

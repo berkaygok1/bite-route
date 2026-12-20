@@ -122,17 +122,21 @@ export class ResultScene extends BaseScene {
     p = this.P(280, 548);
     valuePill(this, p.x, p.y, this.S(395), this.S(112), 'obs_box', `${d.progress}/${d.total}`, { size: this.S(58) });
     if (d.mode !== 'vip') {
+      // each extra-move purchase in the same level costs double (no cheap way through a hard level)
+      const gpS = this.scene.get('Gameplay') as GameplayScene;
+      const cost = ECONOMY.extraMoves.gems * 2 ** (gpS?.extraBought ?? 0);
       p = this.P(278, 715);
       const offer = this.add.container(p.x, p.y);
       offer.add(nine(this, 0, 0, 'panel_ivory', this.S(400), this.S(150), 60));
       offer.add(ink(this, 0, -this.S(30), t('plus_moves', { n: ECONOMY.extraMoves.count }), this.S(40)));
       const price = this.add.container(0, this.S(34));
-      price.add([nine(this, 0, 0, 'btn_pink', this.S(200), this.S(60), 30), fit(this.add.image(-this.S(50), -4, 'gem'), this.S(44)), label(this, this.S(30), -4, String(ECONOMY.extraMoves.gems), this.S(36), '#FFFFFF', { font: NUMFONT, stroke: '#7E0866' })]);
+      price.add([nine(this, 0, 0, 'btn_pink', this.S(200), this.S(60), 30), fit(this.add.image(-this.S(50), -4, 'gem'), this.S(44)), label(this, this.S(30), -4, String(cost), this.S(36), '#FFFFFF', { font: NUMFONT, stroke: '#7E0866' })]);
       offer.add(price);
       offer.setSize(this.S(400), this.S(150));
       pressFx(this, offer, () => {
-        if (!save().spendGems(ECONOMY.extraMoves.gems)) { this.toast(t('not_enough_gems'), '#FF8A7C'); return; }
+        if (!save().spendGems(cost)) { this.toast(t('not_enough_gems'), '#FF8A7C'); return; }
         const gp = this.scene.get('Gameplay') as GameplayScene;
+        gp.extraBought++;
         this.scene.stop();
         this.scene.resume('Gameplay');
         gp.continueWithMoves(ECONOMY.extraMoves.count);

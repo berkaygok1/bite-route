@@ -280,5 +280,6 @@
  "league_rewards": "Top 3: 50 / 30 / 20 gems · Top 10: 10 gems",
  "league_paid": "Last week you were #{r}: +{n} gems!",
  "league_up": "+{n} LEAGUE POINTS · #{a} → #{b}!",
- "league_points": "+{n} LEAGUE POINTS · you are #{b}"
+ "league_points": "+{n} LEAGUE POINTS · you are #{b}",
+ "quit_costs_life": "Quitting costs 1 life"
 }
