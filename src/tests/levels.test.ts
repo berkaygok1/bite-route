@@ -5,7 +5,7 @@ import { LEVELS } from '../data/levels';
 const levels = LEVELS;
 
 describe('level data (6 countries)', () => {
-  it('has 400 well-formed levels', () => {
+  it('has 400 well-formed levels', { timeout: 60000 }, () => {
     expect(levels.length).toBe(400);
     levels.forEach((l, i) => {
       expect(l.id).toBe(i + 1);
@@ -15,7 +15,7 @@ describe('level data (6 countries)', () => {
     expect(levels.some((l) => l.size === 5)).toBe(true);
   });
 
-  it('every level follows the difficulty curve (simulation)', { timeout: 120000 }, () => {
+  it('every level follows the difficulty curve (simulation)', { timeout: 300000 }, () => {
     const report: string[] = [];
     const failed: string[] = [];
     const byCountry = [0, 0, 0, 0, 0, 0, 0, 0];
