@@ -5,8 +5,8 @@ import { LEVELS } from '../data/levels';
 const levels = LEVELS;
 
 describe('level data (6 countries)', () => {
-  it('has 300 well-formed levels', () => {
-    expect(levels.length).toBe(300);
+  it('has 400 well-formed levels', () => {
+    expect(levels.length).toBe(400);
     levels.forEach((l, i) => {
       expect(l.id).toBe(i + 1);
       expect(l.orders.length).toBeGreaterThan(0);
@@ -18,7 +18,7 @@ describe('level data (6 countries)', () => {
   it('every level follows the difficulty curve (simulation)', { timeout: 120000 }, () => {
     const report: string[] = [];
     const failed: string[] = [];
-    const byCountry = [0, 0, 0, 0, 0, 0];
+    const byCountry = [0, 0, 0, 0, 0, 0, 0, 0];
     for (const l of levels) {
       const seeds = seedsFor(l, 24); // same seeds the tuner used, so the check is exact
       const rate = seeds.filter((s) => botPlay(l, s)).length / seeds.length;
@@ -31,6 +31,6 @@ describe('level data (6 countries)', () => {
     console.log('bot win rates', report.join(' '));
     console.log('avg per country', byCountry.map((r) => Math.round(r * 100) + '%').join(' '));
     expect(failed).toEqual([]);
-    expect(byCountry[5]).toBeLessThan(byCountry[0]); // later countries are harder
+    expect(byCountry[7]).toBeLessThan(byCountry[0]); // later countries are harder
   });
 });

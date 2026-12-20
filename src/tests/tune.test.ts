@@ -11,7 +11,7 @@ const SEEDS = 24;
 
 describe.skipIf(!process.env.TUNE)('tune level moves', () => {
   it('fits every level to the difficulty curve', { timeout: 1800000 }, () => {
-    for (let ch = 1; ch <= 6; ch++) {
+    for (let ch = 1; ch <= 8; ch++) {
       const file = `src/data/levels/chapter${ch}.json`;
       const data = JSON.parse(fs.readFileSync(file, 'utf8')) as { levels: LevelData[] };
       for (const l of data.levels) {

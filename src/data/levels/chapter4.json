@@ -148,7 +148,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "green_pepper": 5,
@@ -656,7 +656,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "doner": 6
@@ -1549,7 +1549,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 18,
+   "moves": 17,
    "orders": [
     {
      "lemon": 9
@@ -1608,7 +1608,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 29,
+   "moves": 28,
    "orders": [
     {
      "parsley": 8,
@@ -1719,7 +1719,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 18,
+   "moves": 17,
    "orders": [
     {
      "lavash": 8,
@@ -1818,7 +1818,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 16,
+   "moves": 15,
    "orders": [
     {
      "lavash": 9
@@ -1916,7 +1916,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 21,
+   "moves": 20,
    "orders": [
     {
      "lavash": 6,

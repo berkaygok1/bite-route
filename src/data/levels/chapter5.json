@@ -658,7 +658,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 15,
+   "moves": 14,
    "orders": [
     {
      "beans": 7
@@ -947,7 +947,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "chili": 8
@@ -1053,7 +1053,7 @@
     "avocado",
     "chili"
    ],
-   "moves": 29,
+   "moves": 28,
    "orders": [
     {
      "chicken": 8,
@@ -1379,7 +1379,7 @@
     "chili",
     "corn"
    ],
-   "moves": 27,
+   "moves": 25,
    "orders": [
     {
      "corn": 10
@@ -1422,7 +1422,7 @@
     "chili",
     "corn"
    ],
-   "moves": 31,
+   "moves": 30,
    "orders": [
     {
      "chili": 9,

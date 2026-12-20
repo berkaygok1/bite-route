@@ -18,10 +18,16 @@ const HDR_W = 557, HDR_Y0 = 58;
 const PIZZA_W = 470; // dish art is laid out at this width, then scaled by DISH_S on the counter
 const DISH_S = 0.53; // three dishes side by side
 
-interface Dish { c: Phaser.GameObjects.Container; tk: Phaser.GameObjects.Container; count: number; top: number; total: number }
+interface Dish { c: Phaser.GameObjects.Container; tk: Phaser.GameObjects.Container; count: number; top: number; total: number; layers: { kind: string; img: Phaser.GameObjects.Image }[]; bunTop?: Phaser.GameObjects.Image }
 type Snapshot = { index: number; needs: (Recipe | null)[]; frozen: number };
 /** burger layer heights (px at full size) */
-const STACK_THICKNESS: Record<string, number> = { patty: 34, bun: 30, lettuce: 16, cheddar: 10, onion: 12, pickle: 10 }; // pizza on the counter, sized to stay clear of the order ticket // header art = reference panel s01_p1 rows 58..344
+const STACK_THICKNESS: Record<string, number> = { patty: 62, bun: 30, lettuce: 30, cheddar: 22, onion: 30, pickle: 28 };
+/** a burger is always built bottom bun -> patty -> cheese -> pickle -> onion -> lettuce -> top bun, whatever order they were matched in */
+const STACK_ORDER = ['patty', 'cheddar', 'pickle', 'onion', 'lettuce'];
+const STACK_W: Record<string, number> = { patty: 0.76, cheddar: 0.74, lettuce: 0.82, onion: 0.7, pickle: 0.68, bun: 0.84 };
+const MAX_PER_LAYER = 2; // more of the same only adds to the order slip, not to the burger height
+/** flat dishes: bases go under everything, garnish on top (rank 0 / 1 / 2) */
+const RANK: Record<string, number> = { cheese: 0, rice: 0, tortilla: 0, crepe: 0, lavash: 0, noodles: 0, naan: 0, basil: 2, parsley: 2, cream: 2, springonion: 2, curry_leaf: 2, chili: 2 }; // pizza on the counter, sized to stay clear of the order ticket // header art = reference panel s01_p1 rows 58..344
 
 export interface GameplayData { levelId?: number; level?: LevelData; preBoosters?: BoosterId[]; event?: string }
 
@@ -67,7 +73,7 @@ export class GameplayScene extends BaseScene {
     const d = this.sys.settings.data as GameplayData;
     const lv = d?.level ?? getLevel(d?.levelId ?? save().data.currentLevel);
     const art = COUNTRY_ART(lv.country);
-    this.loadLazy([...lv.ingredients.map((i) => INGREDIENT_TEX[i]), art.dish, art.pack, art.header]);
+    this.loadLazy([...lv.ingredients.flatMap((i) => [INGREDIENT_TEX[i], `top_${i}`, `lay_${lv.country}_${i}`]), `lay_${lv.country}_bun_top`, `veh_${save().data.vehicles.selected}`, art.dish, `${art.dish}_base`, art.pack, art.header]);
   }
 
   /** cross-fade between Piko poses: the idle pose hides while the happy pose shows */
@@ -509,14 +515,7 @@ export class GameplayScene extends BaseScene {
   /** where the i-th ordered ingredient sits on the dish (relative to its centre); null once the dish is full */
   private dishSlot(d: Dish, i: number, kind: string): { x: number; y: number; w: number; flat: number } | null {
     const L = this.art.layout, W = PIZZA_W, N = Math.max(1, d.total);
-    if (L.kind === 'stack') {
-      // real burger proportions: thick patty, thin cheese; the whole stack stays under ~150 px
-      const th = STACK_THICKNESS[kind] ?? 18;
-      const k = Math.min(1, 150 / (N * 20));
-      const y = L.baseY - d.top - (th * k) / 2;
-      d.top += th * k;
-      return { x: ((i * 37) % 9) - 4, y, w: W * (kind === 'patty' ? 0.64 : 0.58), flat: (th * k) / (W * 0.3) + 0.25 };
-    }
+    if (L.kind === 'stack') return { x: 0, y: L.baseY - this.stackHeight(d) - 20, w: W * (STACK_W[kind] ?? 0.6), flat: 0.3 }; // lands on top, then the stack sorts itself
     if (L.kind === 'rows') {
       if (i >= 10) return null;
       const perRow = Math.min(5, Math.ceil(N / 2)), row = Math.floor(i / perRow), col = i % perRow;
@@ -534,10 +533,14 @@ export class GameplayScene extends BaseScene {
   /** the ingredient lands in its slot: pizza-style dishes slice it first, burgers stack whole layers, rows pop in */
   private addTopping(d: Dish, kind: IngredientId, fromX: number, fromY: number, slot: { x: number; y: number; w: number; flat: number }) {
     const L = this.art.layout.kind, c = d.c;
+    if (L === 'stack') { this.addLayer(d, kind, fromX, fromY, slot); return; }
     const key = this.textures.exists(`top_${kind}`) ? `top_${kind}` : INGREDIENT_TEX[kind];
     const img = this.add.image((fromX - c.x) / DISH_S, (fromY - c.y) / DISH_S, key); // dish-local coordinates
-    const sc = slot.w / (L === 'stack' ? img.width : Math.max(img.width, img.height));
-    c.add(img);
+    const sc = slot.w / Math.max(img.width, img.height);
+    const rank = RANK[kind] ?? 1;
+    img.setData('rank', rank);
+    const at = c.list.findIndex((o) => ((o as Phaser.GameObjects.Image).getData?.('rank') ?? -1) > rank);
+    if (at < 0) c.add(img); else c.addAt(img, at); // bases under, garnish over, whatever the match order
     if (L === 'ring') {
       this.sliceFx(fromX, fromY);
       img.setScale(sc * 1.2);
@@ -547,15 +550,63 @@ export class GameplayScene extends BaseScene {
     }
     audio.play('land');
     img.setScale(sc, sc * slot.flat).setX(slot.x);
-    if (L === 'stack') {
-      // a whole layer drops onto the burger and squashes it a little
-      this.tweens.add({ targets: img, y: slot.y, duration: 260, ease: 'Quad.in', onComplete: () => {
-        this.tweens.add({ targets: img, scaleY: sc * slot.flat * 0.75, scaleX: sc * 1.06, duration: 80, yoyo: true });
-        this.tweens.add({ targets: c, scaleY: DISH_S * 0.95, duration: 80, yoyo: true });
-      } });
+    this.tweens.add({ targets: img, y: slot.y, duration: 280, ease: 'Back.out' });
+  }
+
+  /** height of the burger above the bottom bun (dish-local px) */
+  private stackHeight(d: Dish) {
+    const raw = d.layers.reduce((a, l) => a + (STACK_THICKNESS[l.kind] ?? 18), 0);
+    return Math.min(raw, 280);
+  }
+
+  /** burger: a new layer drops in, then every layer slides to its proper place; the top bun always crowns it */
+  private addLayer(d: Dish, kind: IngredientId, fromX: number, fromY: number, slot: { x: number; y: number; w: number }) {
+    const c = d.c, country = this.level.country;
+    const lx = (fromX - c.x) / DISH_S, ly = (fromY - c.y) / DISH_S;
+    const make = (key: string, fb: string, w: number) => {
+      const tex = this.textures.exists(key) ? key : fb;
+      const img = this.add.image(lx, ly, tex);
+      const sc = w / img.width;
+      img.setScale(sc, tex === key ? sc : sc * 0.32); // fallback board icons are squashed into a layer
+      c.add(img);
+      return img;
+    };
+    audio.play('land');
+    if (kind === 'bun') {
+      if (d.bunTop) { // already crowned: a little hop back onto its resting spot
+        const rest = d.bunTop.getData('restY') as number;
+        this.tweens.killTweensOf(d.bunTop);
+        this.tweens.add({ targets: d.bunTop, y: { from: rest - 18, to: rest }, duration: 220, ease: 'Bounce.out' });
+        return;
+      }
+      d.bunTop = make(`lay_${country}_bun_top`, INGREDIENT_TEX.bun, PIZZA_W * STACK_W.bun);
+    } else if (d.layers.filter((l) => l.kind === kind).length < MAX_PER_LAYER) {
+      d.layers.push({ kind, img: make(`lay_${country}_${kind}`, INGREDIENT_TEX[kind], slot.w) });
+      d.layers.sort((a, b) => STACK_ORDER.indexOf(a.kind) - STACK_ORDER.indexOf(b.kind));
     } else {
-      this.tweens.add({ targets: img, y: slot.y, duration: 280, ease: 'Back.out' });
+      this.tweens.add({ targets: c, scaleY: DISH_S * 0.95, duration: 80, yoyo: true });
+      return;
     }
+    // restack: bottom to top, compressed when tall; draw order follows the stack
+    const L = this.art.layout as { baseY: number };
+    const raw = d.layers.reduce((a, l) => a + (STACK_THICKNESS[l.kind] ?? 18), 0);
+    const k = raw > 280 ? 280 / raw : 1;
+    let y = L.baseY;
+    for (const l of d.layers) {
+      const th = (STACK_THICKNESS[l.kind] ?? 18) * k;
+      c.bringToTop(l.img);
+      this.tweens.killTweensOf(l.img);
+      this.tweens.add({ targets: l.img, x: 0, y: y - th / 2, duration: 260, ease: 'Quad.in' });
+      y -= th;
+    }
+    if (d.bunTop) {
+      c.bringToTop(d.bunTop);
+      const rest = y - d.bunTop.displayHeight * 0.3;
+      d.bunTop.setData('restY', rest);
+      this.tweens.killTweensOf(d.bunTop);
+      this.tweens.add({ targets: d.bunTop, x: 0, y: rest, duration: 260, ease: 'Quad.in' });
+    }
+    this.time.delayedCall(260, () => this.tweens.add({ targets: c, scaleY: DISH_S * 0.95, duration: 80, yoyo: true }));
   }
 
   /** order completion: sparkle, oven glow, dish into box, box flies to the counter pill, next order's dish pops in */
@@ -594,11 +645,12 @@ export class GameplayScene extends BaseScene {
     if (!sl) { this.dishes[s] = null; return; }
     const x = this.W * (0.405 + 0.232 * s); // clear of the chef on the left
     const c = this.add.container(x, this.pz.y).setScale(DISH_S);
-    const base = this.add.image(0, 0, this.art.dish);
+    const baseKey = this.textures.exists(`${this.art.dish}_base`) ? `${this.art.dish}_base` : this.art.dish; // burger: bottom bun, cut side up
+    const base = this.add.image(0, 0, baseKey);
     c.add(base.setScale(PIZZA_W / base.width));
     const tk = this.add.container(x, this.ticketY);
     const total = Object.values(om.orders[sl.order]).reduce((a: number, b) => a + (b ?? 0), 0);
-    this.dishes[s] = { c, tk, count: 0, top: 0, total };
+    this.dishes[s] = { c, tk, count: 0, top: 0, total, layers: [] };
     this.renderTicket(s);
     if (animate) {
       c.setScale(0); tk.setScale(0);
@@ -820,8 +872,25 @@ export class GameplayScene extends BaseScene {
     // scooter departure: Piko rides off with the boxes
     const card = this.add.container(this.W / 2, this.H * 0.45).setDepth(200);
     const frame = nine(this, 0, 0, 'panel_blue', this.W * 0.96, 560, 60);
-    const art = this.add.image(0, 20, this.ck('vehicle'));
-    art.setScale(560 / art.width);
+    // the courier hops onto the garage scooter (falls back to the courier's own scooter art)
+    const vk = `veh_${save().data.vehicles.selected}`;
+    let art: Phaser.GameObjects.Image | Phaser.GameObjects.Container;
+    if (this.textures.exists(vk)) {
+      const ride = this.add.container(0, 0);
+      const sc = this.add.image(0, 200, vk).setOrigin(0.5, 1);
+      sc.setScale(500 / sc.width);
+      const rider = this.add.image(-40, 200 - sc.displayHeight * 0.34, this.ck('happy')).setOrigin(0.5, 1);
+      rider.setScale((sc.displayHeight * 1.05) / rider.height);
+      ride.add([rider, sc]); // scooter in front hides the legs: reads as riding
+      rider.setPosition(-330, 200).setAlpha(0);
+      this.tweens.add({ targets: rider, alpha: 1, duration: 150 });
+      this.tweens.add({ targets: rider, x: -40, duration: 420, ease: 'Sine.out' });
+      this.tweens.add({ targets: rider, y: { from: 200, to: 200 - sc.displayHeight * 0.34 - 120 }, duration: 210, ease: 'Quad.out', yoyo: false, onComplete: () => this.tweens.add({ targets: rider, y: 200 - sc.displayHeight * 0.34, duration: 210, ease: 'Bounce.out' }) });
+      art = ride;
+    } else {
+      art = this.add.image(0, 20, this.ck('vehicle'));
+      art.setScale(560 / (art as Phaser.GameObjects.Image).width);
+    }
     card.add([frame, art]);
     card.setScale(0.6).setAlpha(0);
     this.tweens.add({ targets: card, scale: 1, alpha: 1, duration: 300, ease: 'Back.out' });

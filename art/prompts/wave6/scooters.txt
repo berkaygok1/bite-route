@@ -1,0 +1,8 @@
+Use your image generation tool. Create SIX separate brand-new delivery scooters for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as couriers/ and ingredients/ in this folder (compare the scooter in couriers/gigi_vehicle.png). Each: NO rider, side view facing RIGHT, both wheels resting on the same flat invisible ground line at the very bottom of the image, a delivery box on the rear rack, LANDSCAPE 3:2, TRANSPARENT background, no shadow, no text, no letters.
+1. vehicles/classic.png - a red retro Italian-style scooter with chrome trim and a red box
+2. vehicles/mint.png - a mint-green retro scooter with a cream seat and a white box
+3. vehicles/sport.png - a sporty blue scooter with white racing stripes and a blue box
+4. vehicles/gold.png - a luxurious gold-and-white scooter with a gold-trimmed box
+5. vehicles/pizza.png - a sunny yellow scooter carrying a big round pizza-shaped box
+6. vehicles/electric.png - a futuristic purple electric scooter with glowing cyan lights and a sleek box
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

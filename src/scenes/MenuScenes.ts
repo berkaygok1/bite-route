@@ -3,6 +3,7 @@ import { BoosterId } from '../core/types';
 import { getLevel, LAST_PLAYABLE } from '../data/levels';
 import MAP_NODES from '../data/mapNodes.json';
 import { COUNTRIES, countryOf, COUNTRY_ART } from '../data/gameData';
+import { audio } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
@@ -59,11 +60,20 @@ export class HomeScene extends BaseScene {
     logo.setScale(Math.min((W * 0.72) / logo.width, (this.H * 0.24) / logo.height));
     logo.y = logoTop;
     this.tweens.add({ targets: logo, scale: logo.scale * 1.02, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    // selected courier on its vehicle, big, standing on the street just above the level button
-    const riderH = Math.min(this.H * 0.3, btnY - 85 - 20 - (logo.y + logo.displayHeight) - 30);
-    const rider = this.add.image(W * 0.5, btnY - 85 - 20, this.ck('vehicle')).setOrigin(0.5, 1);
+    // selected courier standing on the street (no scooter here), as big as the space between logo and button allows
+    const id = save().data.couriers.selected;
+    const key = this.textures.exists(`${id}_stand`) ? `${id}_stand` : this.ck('idle');
+    const riderH = Math.min(this.H * 0.4, btnY - 85 - 10 - (logo.y + logo.displayHeight) - 10);
+    const rider = this.add.image(W * 0.5, btnY - 85 - 10, key).setOrigin(0.5, 1);
     rider.setScale(riderH / rider.height);
-    this.tweens.add({ targets: rider, y: rider.y - 8, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    const shadow = this.add.ellipse(rider.x, rider.y - 6, rider.displayWidth * 0.7, 34, 0x000000, 0.25);
+    this.children.moveBelow(shadow as any, rider as any);
+    if (!d.settings.reducedFx) {
+      this.tweens.add({ targets: rider, scaleY: rider.scaleY * 1.03, scaleX: rider.scaleX * 0.985, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      this.tweens.add({ targets: rider, angle: { from: -1.5, to: 1.5 }, duration: 2400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
+    const y0 = rider.y; // tap: a happy hop
+    rider.setInteractive({ useHandCursor: true }).on('pointerup', () => { audio.play('select'); this.tweens.add({ targets: rider, y: y0 - 40, duration: 180, yoyo: true, ease: 'Quad.out' }); });
     // daily gift (left) and world tour (right) beside the logo
     const iconY = logoTop + 70;
     const gift = imgButton(this, 85, iconY, 'icon_gift', 110, () => this.go('Daily'), null);

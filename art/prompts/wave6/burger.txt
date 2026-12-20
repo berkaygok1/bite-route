@@ -1,0 +1,11 @@
+Use your image generation tool. Create SEVEN separate brand-new food assets for assembling a burger in the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/ in this folder. TRANSPARENT background, no plate unless stated, no shadow, no text.
+Burger layers seen from the SIDE with the camera slightly above (about 20 degrees), each a wide flat horizontal layer centred in a LANDSCAPE 3:1 canvas, filling the width, so they can be stacked on top of each other:
+1. layers/usa/bun_top.png - a domed toasted sesame-seed top bun, flat underside
+2. layers/usa/patty.png - one thick juicy grilled beef patty with grill marks
+3. layers/usa/cheddar.png - one square slice of melted cheddar draping over, with drips at the corners
+4. layers/usa/lettuce.png - one ruffled fresh green lettuce leaf layer
+5. layers/usa/onion.png - a layer of crisp red onion rings
+6. layers/usa/pickle.png - a layer of four overlapping round pickle slices
+Dish base, LANDSCAPE 2:1, seen from a 3/4 top view like dishes/usa.png:
+7. dishes/usa_base.png - the BOTTOM half of a burger bun, soft toasted cut side facing up (NO sesame seeds, flat top), on a small round wooden serving board
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

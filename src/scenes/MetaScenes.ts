@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { DAILY_REWARDS, ECONOMY, IAP_ENABLED, PACKS } from '../config/economyConfig';
 import { BoosterId } from '../core/types';
-import { ACHIEVEMENTS, COUNTRIES, COURIERS, RENOVATION } from '../data/gameData';
+import { ACHIEVEMENTS, COUNTRIES, COURIERS, INTERIOR, RENOVATION, VEHICLES } from '../data/gameData';
 import { PROP_TASKS } from '../systems/assets';
 import { eventLevel, LAST_PLAYABLE } from '../data/levels';
 import { audio } from '../systems/AudioManager';
@@ -18,32 +18,38 @@ type Spot = { x: number; y: number; h?: number; w?: number; origin?: number };
 
 export class RestaurantScene extends BaseScene {
   constructor() { super('Restaurant'); }
-  preload() { this.loadLazy(PROP_TASKS.flatMap((k) => [0, 1, 2].map((i) => `prop_${k}_${i}`))); }
+  preload() { this.loadLazy([...PROP_TASKS.flatMap((k) => [0, 1, 2].map((i) => `prop_${k}_${i}`)), 'rest_interior', ...INTERIOR.map((k) => `int_${k}`)]); }
+  private room: 'outside' | 'inside' = 'outside';
   private stage() {
     const done = save().data.renovation.done;
     if (['clean', 'walls', 'door', 'windows', 'awning'].every((x) => done.includes(x))) return 2;
     return 0;
   }
   private props: Record<string, Phaser.GameObjects.Image> = {};
-  create(data: { celebrate?: string } = {}) {
+  create(data: { celebrate?: string; room?: 'outside' | 'inside' } = {}) {
+    this.room = data.room ?? (data.celebrate?.startsWith('in_') ? 'inside' : 'outside');
+    const inside = this.room === 'inside' && this.textures.exists('rest_interior');
     const st = this.stage();
-    const art = this.bg(`rest_stage${st}`);
+    const art = this.bg(inside ? 'rest_interior' : `rest_stage${st}`);
     this.props = {};
-    this.drawLayers(art);
+    if (inside) this.drawInterior(art); else this.drawLayers(art);
     this.actor(this.ck(st === 2 ? 'happy' : 'idle'), 60, 612, 150);
     this.addHud('menu');
     const d = save().data;
     const rowY = this.safeTop + 220;
     this.backButton().setY(rowY);
     starPill(this, 290, rowY).setDepth(20);
+    // outside (storefront) / inside (dining room): two stages to decorate
+    if (this.textures.exists('rest_interior')) new Button(this, this.W - 170, rowY + 116, 300, 84, t(inside ? 'room_outside' : 'room_inside'), 'gold', () => this.scene.restart({ room: inside ? 'outside' : 'inside' }), { size: 38 }).setDepth(50);
     new Button(this, this.W - 170, rowY, 260, 100, t('play'), 'green', () => this.go('LevelIntro', { levelId: Math.min(d.currentLevel, LAST_PLAYABLE) }), { size: 44 }).setDepth(50);
     // compact task panel at the bottom: the next two open tasks (keeps the storefront and its props visible)
     const pw = this.W - 80, ph = 330;
     const panel = this.add.container(this.W / 2, this.H - this.safeBottom - ph / 2 - 16).setDepth(40);
     panel.add(nine(this, 0, 0, 'panel_ivory', pw, ph, 60));
     panel.add(ink(this, -pw / 2 + 60, -ph / 2 + 40, t('tasks'), 40).setOrigin(0, 0.5));
-    panel.add(ink(this, pw / 2 - 60, -ph / 2 + 40, `${d.renovation.done.length}/${RENOVATION.length}`, 40, '#B75C05').setOrigin(1, 0.5));
-    const open = RENOVATION.filter((x) => !d.renovation.done.includes(x.id)).slice(0, 2);
+    const roomTasks = RENOVATION.filter((x) => (x.room === 'inside') === inside);
+    panel.add(ink(this, pw / 2 - 60, -ph / 2 + 40, `${roomTasks.filter((x) => d.renovation.done.includes(x.id)).length}/${roomTasks.length}`, 40, '#B75C05').setOrigin(1, 0.5));
+    const open = roomTasks.filter((x) => !d.renovation.done.includes(x.id)).slice(0, 2);
     if (!open.length) panel.add(ink(this, 0, 30, t('restaurant_done'), 46));
     open.forEach((task, i) => {
       const row = this.add.container(0, -ph / 2 + 140 + i * 116);
@@ -62,6 +68,7 @@ export class RestaurantScene extends BaseScene {
 
   static taskIcon(id: string) {
     if (id === 'sign') return 'sign_red';
+    if (id.startsWith('in_')) return `int_${id.slice(3)}`;
     if ((PROP_TASKS as readonly string[]).includes(id)) return `prop_${id}_0`;
     return 'nav_restaurant';
   }
@@ -79,6 +86,34 @@ export class RestaurantScene extends BaseScene {
     lights: [{ x: 0.62, y: 0.36, w: 0.62, origin: 0.5 }, { x: 0.47, y: 0.46, h: 0.1 }, { x: 0.53, y: 0.66, h: 0.3 }],
     grand: [{ x: 0.5, y: 0.1, w: 0.95, origin: 0.5 }, { x: 0.12, y: 0.5, h: 0.2 }, { x: 0.6, y: 0.14, w: 0.6, origin: 0.5 }],
   };
+
+  /** dining room props: (x, feet y) as fractions of the interior art; options recolour the prop */
+  private static INT_SPOT: Record<string, Spot> = {
+    chandelier: { x: 0.5, y: 0.17, w: 0.2, origin: 0 },
+    painting: { x: 0.27, y: 0.42, h: 0.1 },
+    piano: { x: 0.3, y: 0.6, h: 0.13 },
+    jukebox: { x: 0.69, y: 0.6, h: 0.14 },
+    aquarium: { x: 0.85, y: 0.7, h: 0.18 },
+    cakes: { x: 0.6, y: 0.71, h: 0.1 },
+    dining: { x: 0.4, y: 0.8, h: 0.13 },
+    bar: { x: 0.76, y: 0.81, h: 0.12 },
+  };
+  private drawInterior(art: Phaser.GameObjects.Image) {
+    const at = (fx: number, fy: number) => ({ x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight });
+    const d = save().data;
+    for (const k of INTERIOR) {
+      const id = `in_${k}`;
+      if (!d.renovation.done.includes(id) || !this.textures.exists(`int_${k}`)) continue;
+      const spot = RestaurantScene.INT_SPOT[k], q = at(spot.x, spot.y);
+      const img = this.add.image(q.x, q.y, `int_${k}`).setOrigin(0.5, spot.origin ?? 1);
+      img.setScale(spot.w ? (art.displayWidth * spot.w) / img.width : (art.displayHeight * spot.h!) / img.height);
+      const tint = RENOVATION.find((x) => x.id === id)!.options[d.renovation.choices[id] ?? 0].tint;
+      if (tint !== 0xffffff) img.setTint(tint);
+      this.props[id] = img;
+      if (k === 'chandelier') this.tweens.add({ targets: img, angle: { from: -1.2, to: 1.2 }, duration: 2200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      if (k === 'aquarium' || k === 'jukebox') this.tweens.add({ targets: img, alpha: 0.88, duration: 1100, yoyo: true, repeat: -1 });
+    }
+  }
 
   /** renovation layers placed relative to the restaurant art (fractions of the image) */
   private drawLayers(art: Phaser.GameObjects.Image) {
@@ -117,8 +152,8 @@ export class RestaurantScene extends BaseScene {
         const card = this.add.container((i - 1) * 300, -60);
         const bgc = nine(this, 0, 0, 'btn_sq_ivory', 280, 380, 50);
         card.add(bgc);
-        const tex = o.texture ?? ((PROP_TASKS as readonly string[]).includes(task.id) ? `prop_${task.id}_${i}` : null);
-        if (tex) { const im = this.add.image(0, -30, tex); im.setScale(220 / Math.max(im.width, im.height)); card.add(im); }
+        const tex = o.texture ?? ((PROP_TASKS as readonly string[]).includes(task.id) ? `prop_${task.id}_${i}` : task.room ? `int_${task.layer}` : null);
+        if (tex && this.textures.exists(tex)) { const im = this.add.image(0, -30, tex); im.setScale(220 / Math.max(im.width, im.height)); if (task.room && o.tint !== 0xffffff) im.setTint(o.tint); card.add(im); }
         else {
           const sw = this.add.container(0, -30);
           sw.add([this.add.circle(0, 0, 90, o.tint).setStrokeStyle(10, 0xffc52b), this.add.image(0, 0, 'glow').setScale(0.6).setAlpha(0.5)]);
@@ -168,9 +203,14 @@ export class RestaurantScene extends BaseScene {
 // ===================================================================== 24-26 Couriers
 export class CouriersScene extends BaseScene {
   constructor() { super('Couriers'); }
+  preload() { this.loadLazy(VEHICLES.map((v) => `veh_${v.id}`)); }
   create() {
     this.bg('bg_collection');
-    this.actor(this.ck('vehicle'), 280, 470, 300, false);
+    // the courier stands next to its parked scooter, both on the same street line
+    const id = save().data.couriers.selected;
+    this.actor(this.textures.exists(`${id}_stand`) ? `${id}_stand` : this.ck('idle'), 190, 470, 250);
+    const veh = `veh_${save().data.vehicles.selected}`;
+    if (this.textures.exists(veh)) this.actor(veh, 375, 470, 150, false);
     this.addHud('menu');
     let p = this.P(278, 545);
     banner(this, p.x, p.y, this.S(480), t('couriers'), this.S(40));
@@ -197,8 +237,31 @@ export class CouriersScene extends BaseScene {
     });
     p = this.P(278, 857);
     const sel = COURIERS.find((c) => c.id === d.couriers.selected)!;
-    new Button(this, p.x, p.y, this.S(480), this.S(102), sel.name, 'green', () => this.details(sel.id), { size: this.S(52) });
+    new Button(this, p.x - this.S(122), p.y, this.S(236), this.S(102), sel.name, 'green', () => this.details(sel.id), { size: this.S(40) });
+    new Button(this, p.x + this.S(122), p.y, this.S(236), this.S(102), t('garage'), 'blue', () => this.garage(), { size: this.S(34) });
     this.backButton().setPosition(80, this.safeTop + 250);
+  }
+  /** garage: scooters bought with coins; the selected one is parked here and rides every delivery */
+  private garage() {
+    const d = save().data;
+    this.popup(940, 1320, t('garage'), (box) => {
+      VEHICLES.forEach((v, i) => {
+        const x = (i % 2 ? 1 : -1) * 215, y = -390 + Math.floor(i / 2) * 370;
+        const owned = d.vehicles.owned.includes(v.id), sel = d.vehicles.selected === v.id;
+        const c = this.add.container(x, y);
+        if (sel) c.add(this.add.image(0, 0, 'tile_glow').setDisplaySize(440, 380));
+        c.add(nine(this, 0, 0, 'btn_sq_ivory', 400, 340, 40));
+        if (this.textures.exists(`veh_${v.id}`)) c.add(fit(this.add.image(0, -40, `veh_${v.id}`), 330));
+        c.add(ink(this, 0, 70, t(`veh_${v.id}`), 34));
+        c.add(new Button(this, 0, 130, 300, 76, sel ? t('selected') : owned ? t('select') : String(v.price), sel ? 'gold' : owned ? 'green' : 'blue', () => {
+          if (sel) return;
+          if (!save().buyVehicle(v.id)) { this.toast(t('not_enough_coins'), '#FF8A7C'); return; }
+          audio.play(owned ? 'select' : 'coin');
+          this.scene.restart();
+        }, { size: 32, icon: owned ? undefined : 'coin' }));
+        box.add(c);
+      });
+    });
   }
   /** 25 courier details */
   private details(id: string) {
@@ -382,11 +445,13 @@ export class WorldTourScene extends BaseScene {
     new Button(this, p.x, p.y, this.S(460), this.S(112), t('country_italy'), 'green', () => this.go('LevelMap', { country: 'italy' }), { primary: true, size: this.S(50) });
     this.backButton(); // top-left like every other screen
     const others = COUNTRIES.filter((x) => x.id !== 'italy');
-    others.forEach((x, i) => {
-      const bx = 110 + i * ((this.W - 220) / (others.length - 1));
-      const by = p.y - this.S(105);
-      const b = new Button(this, bx, by, 200, 90, t(x.name), d.countries.includes(x.id) ? 'blue' : 'gray', () => this.go('WorldTour', { country: x.id }), { size: 24 });
-      if (!d.countries.includes(x.id)) b.add(this.add.image(80, -30, 'lock_small').setScale(0.45));
+    const perRow = Math.ceil(others.length / 2), bw = (this.W - 60) / perRow - 14;
+    others.forEach((x, i) => { // two rows of country buttons above the Italy button
+      const row = Math.floor(i / perRow), inRow = row ? others.length - perRow : perRow, col = i % perRow;
+      const bx = this.W / 2 + (col - (inRow - 1) / 2) * (bw + 14);
+      const by = p.y - this.S(105) - (1 - row) * 106;
+      const b = new Button(this, bx, by, bw, 90, t(x.name), d.countries.includes(x.id) ? 'blue' : 'gray', () => this.go('WorldTour', { country: x.id }), { size: 24 });
+      if (!d.countries.includes(x.id)) b.add(this.add.image(bw / 2 - 20, -30, 'lock_small').setScale(0.45));
     });
   }
   private preview(id: string) {

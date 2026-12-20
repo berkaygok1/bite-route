@@ -1256,7 +1256,7 @@
     "banana",
     "cream"
    ],
-   "moves": 30,
+   "moves": 29,
    "orders": [
     {
      "crepe": 9,
@@ -1880,7 +1880,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 23,
+   "moves": 22,
    "orders": [
     {
      "banana": 9
@@ -2442,7 +2442,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 27,
+   "moves": 25,
    "orders": [
     {
      "strawberry": 8,

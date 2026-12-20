@@ -233,7 +233,7 @@
     "basil",
     "cheese"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "pepperoni": 4,
@@ -269,7 +269,7 @@
     "basil",
     "cheese"
    ],
-   "moves": 13,
+   "moves": 12,
    "orders": [
     {
      "mushroom": 5,
@@ -627,7 +627,7 @@
     "basil",
     "cheese"
    ],
-   "moves": 17,
+   "moves": 15,
    "orders": [
     {
      "mushroom": 5
@@ -679,7 +679,7 @@
     "basil",
     "cheese"
    ],
-   "moves": 11,
+   "moves": 10,
    "orders": [
     {
      "olive": 5
@@ -725,7 +725,7 @@
     "basil",
     "cheese"
    ],
-   "moves": 13,
+   "moves": 12,
    "orders": [
     {
      "olive": 6
@@ -914,7 +914,7 @@
     "basil",
     "cheese"
    ],
-   "moves": 15,
+   "moves": 14,
    "orders": [
     {
      "pepperoni": 5
@@ -1398,7 +1398,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 17,
+   "moves": 16,
    "orders": [
     {
      "tomato": 6
@@ -1442,7 +1442,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 25,
+   "moves": 24,
    "orders": [
     {
      "cheese": 7,
@@ -1503,7 +1503,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 24,
+   "moves": 23,
    "orders": [
     {
      "cheese": 5,
@@ -1689,7 +1689,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "mushroom": 5
@@ -1735,7 +1735,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 18,
+   "moves": 17,
    "orders": [
     {
      "mushroom": 7,
@@ -1882,7 +1882,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 18,
    "orders": [
     {
      "basil": 7
@@ -1931,7 +1931,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 13,
+   "moves": 12,
    "orders": [
     {
      "mushroom": 3,
@@ -1977,7 +1977,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 17,
+   "moves": 16,
    "orders": [
     {
      "mushroom": 5
@@ -2086,7 +2086,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 20,
+   "moves": 19,
    "orders": [
     {
      "cheese": 5
@@ -2352,7 +2352,7 @@
     "cheese",
     "tomato"
    ],
-   "moves": 18,
+   "moves": 17,
    "orders": [
     {
      "mushroom": 5,

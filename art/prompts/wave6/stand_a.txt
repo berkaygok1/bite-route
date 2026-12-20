@@ -1,0 +1,6 @@
+Use your image generation tool. Create FOUR new full-body standing poses of couriers for the mobile game "Bite Route". Each character must look IDENTICAL to its reference image in this folder (open it first: same species, fur/feather colours, eyes, helmet, scarf, outfit and chubby proportions). Same glossy stylized 3D cartoon render style, thin dark outline, warm top-left light, rich saturation. Pose: standing upright and proud on both feet, full body from helmet to toes, slight 3/4 view facing the viewer, holding a closed red delivery box tucked under one arm, the other paw giving a cheerful thumbs-up, big smile. The feet rest flat at the very bottom edge of the image. Portrait 2:3, TRANSPARENT background, no ground, no shadow, no text, no vehicle.
+1. couriers/gigi_stand.png - reference couriers/gigi.png
+2. couriers/piko_stand.png - reference characters/piko_idle.png
+3. couriers/miso_stand.png - reference couriers/miso.png
+4. couriers/turbo_stand.png - reference couriers/turbo.png
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

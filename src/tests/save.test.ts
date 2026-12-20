@@ -47,10 +47,10 @@ describe('save system and economy', () => {
     expect(s.data.lives).toBe(ECONOMY.maxLives);
     for (let i = 0; i < 9; i++) s.loseLife(t0 + 11 * step);
     expect(s.data.lives).toBe(0);
-    s.data.gems = ECONOMY.refillLivesGems;
+    s.data.coins = ECONOMY.refillLivesCoins;
     expect(s.refillLives()).toBe(true);
     expect(s.data.lives).toBe(ECONOMY.maxLives);
-    expect(s.data.gems).toBe(0);
+    expect(s.data.coins).toBe(0);
     expect(validate({ version: 3, lives: 99 }).lives).toBe(ECONOMY.maxLives);
     s.failLevel(false);
     expect(s.data.lives).toBe(ECONOMY.maxLives); // events do not cost lives

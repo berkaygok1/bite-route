@@ -1,0 +1,13 @@
+Use your image generation tool. Create TEN separate brand-new assets for a new country (India) in the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/, dishes/ and backgrounds/ in this folder. STRICT: NO characters, NO people, NO animals, NO text, NO letters, NO numbers, NO logos.
+1. backgrounds/countries/india.png - PORTRAIT 2:3, same composition as backgrounds/countries/usa.png: a colourful Indian curry house with carved wooden balconies, marigold garlands, brass lamps, palm trees, the Taj Mahal in the distance, warm golden sky. Keep the top 35% mostly sky and the centre calm; the bottom 30% a calm street surface.
+2. headers/india.png - LANDSCAPE 2:1, same composition as headers/usa.png: a spice-market curry counter with brass pots and spice sacks, a palace view outside, a warm EMPTY counter top across the bottom third.
+3. dishes/india.png - LANDSCAPE 2:1, empty and ready for toppings, 3/4 top view like dishes/usa.png: a round shiny steel thali plate with an empty curry bowl, empty and ready
+4. packs/india.png - square 1:1, closed, 3/4 view like packs/usa.png: a brass tiffin carrier stacked three high (no letters)
+Match-puzzle ingredient tiles, same family and scale as ingredients/mushroom.png (one subject filling ~85%, slight top-down 3/4 view, square 1:1, TRANSPARENT background, no plate, no shadow):
+5. ingredients/naan.png - a golden piece of naan bread
+6. ingredients/paneer.png - three cubes of grilled paneer
+7. ingredients/chickpea.png - a small pile of chickpeas
+8. ingredients/curry_leaf.png - a sprig of curry leaves
+9. ingredients/mango.png - a ripe mango
+10. ingredients/pepper.png - a long red chili pepper
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

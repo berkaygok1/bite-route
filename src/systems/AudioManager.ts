@@ -11,6 +11,7 @@ const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 15
 class AudioManager {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  private bus: GainNode | null = null; // tonal sounds: dry + a small room reverb
   private lastAt: Record<string, number> = {};
 
   unlock() {
@@ -23,6 +24,14 @@ class AudioManager {
     this.master = this.ctx.createGain();
     this.master.gain.value = 0.45;
     this.master.connect(soft).connect(this.ctx.destination);
+    // short generated room impulse (no files): gives the chimes air and depth
+    const c = this.ctx, len = Math.floor(c.sampleRate * 1.3), ir = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    const verb = c.createConvolver(), wet = c.createGain();
+    verb.buffer = ir; wet.gain.value = 0.22;
+    this.bus = c.createGain();
+    this.bus.connect(this.master);
+    this.bus.connect(verb).connect(wet).connect(this.master);
   }
   suspend() { void this.ctx?.suspend(); }
   resume() { if (this.ctx?.state === 'suspended') void this.ctx.resume(); }
@@ -36,8 +45,35 @@ class AudioManager {
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(g).connect(this.master!);
+    o.connect(g).connect(this.bus!);
     o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+
+  /** plucked note: two detuned voices through a closing low-pass (warmer than a bare sine) */
+  private pluck(freq: number, dur: number, vol = 0.12, delay = 0) {
+    const c = this.ctx!, t0 = c.currentTime + delay;
+    const f = c.createBiquadFilter(), g = c.createGain();
+    f.type = 'lowpass'; f.Q.value = 2;
+    f.frequency.setValueAtTime(freq * 8, t0); f.frequency.exponentialRampToValueAtTime(freq * 1.5, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    for (const [type, det] of [['triangle', -6], ['sawtooth', 7]] as const) {
+      const o = c.createOscillator(); o.type = type; o.frequency.value = freq; o.detune.value = det;
+      const v = c.createGain(); v.gain.value = type === 'sawtooth' ? 0.35 : 1;
+      o.connect(v).connect(f); o.start(t0); o.stop(t0 + dur + 0.05);
+    }
+    f.connect(g).connect(this.bus!);
+  }
+
+  /** filtered noise whose band sweeps: knife swish, whoosh */
+  private sweep(dur: number, from: number, to: number, vol = 0.08, delay = 0) {
+    const c = this.ctx!, t0 = c.currentTime + delay;
+    const buf = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((Math.PI * i) / d.length);
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf; f.type = 'bandpass'; f.Q.value = 3;
+    f.frequency.setValueAtTime(from, t0); f.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.value = vol;
+    src.connect(f).connect(g).connect(this.master!); src.start(t0);
   }
 
   private chime(freq: number, dur: number, vol = 0.16, delay = 0) {
@@ -95,17 +131,17 @@ class AudioManager {
     switch (name) {
       case 'button': this.tone(740, 0.09, 'sine', 0.12, 990); break;
       case 'select': this.chime(PENTA[Math.min(step, PENTA.length - 1)], 0.22, 0.13); break;
-      case 'collect': this.tone(660, 0.16, 'sine', 0.11, 1320); break;
-      case 'land': this.tone(260, 0.07, 'sine', 0.05, 190); break;
+      case 'collect': this.pluck(PENTA[2 + Math.floor(Math.random() * 4)], 0.22, 0.1); this.tone(1320, 0.12, 'sine', 0.04, 1760, 0.03); break;
+      case 'land': this.tone(420, 0.12, 'sine', 0.09, 130); this.noise(0.07, 0.07, 240, 'lowpass', 0, 0.8); break; // soft plop
       case 'ice': this.chime(2093, 0.25, 0.08); this.chime(2637, 0.25, 0.06, 0.05); this.noise(0.12, 0.04, 5000, 'highpass'); break;
       case 'lock': this.chime(1046.5, 0.25, 0.12); this.chime(1568, 0.35, 0.1, 0.08); break;
-      case 'cut': this.noise(0.16, 0.07, 2600, 'bandpass', 0, 0.8); break;
+      case 'cut': this.sweep(0.16, 1400, 6000, 0.1); this.tone(2400, 0.05, 'sine', 0.03, 0, 0.12); break; // swish + tiny ting
       case 'oven': [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.chime(f, 0.45, 0.12, i * 0.08)); this.noise(0.35, 0.04, 500, 'lowpass'); break;
-      case 'box': this.tone(330, 0.12, 'triangle', 0.1, 220); break;
+      case 'box': this.noise(0.12, 0.14, 380, 'lowpass', 0, 0.9); this.tone(200, 0.14, 'triangle', 0.1, 120); this.pluck(784, 0.18, 0.05, 0.06); break; // cardboard thud + close
       case 'scooter': this.engine(); break;
       case 'coin': this.tone(988, 0.08, 'sine', 0.1); this.chime(1318.5, 0.28, 0.1, 0.07); break;
       case 'chest': [783.99, 987.77, 1174.66, 1567.98, 2093].forEach((f, i) => this.chime(f, 0.4, 0.11, i * 0.07)); break;
-      case 'confetti': this.noise(0.25, 0.05, 4000, 'highpass'); break;
+      case 'confetti': this.sweep(0.45, 900, 7000, 0.06); [1568, 2093, 2637].forEach((f, i) => this.chime(f, 0.3, 0.05, 0.1 + i * 0.06)); break;
       case 'invalid': this.tone(392, 0.16, 'sine', 0.1, 294); break;
       case 'star': this.chime(PENTA[4 + Math.min(step, 4)], 0.45, 0.14); break;
     }

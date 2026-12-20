@@ -148,7 +148,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "nori": 5,
@@ -183,7 +183,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "nori": 6
@@ -254,7 +254,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "rice": 6,
@@ -799,7 +799,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 9,
+   "moves": 8,
    "orders": [
     {
      "rice": 7,
@@ -935,7 +935,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "cucumber": 7
@@ -984,7 +984,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "tuna": 6
@@ -1041,7 +1041,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 29,
+   "moves": 28,
    "orders": [
     {
      "tuna": 7,
@@ -1114,7 +1114,7 @@
     "nori",
     "cucumber"
    ],
-   "moves": 25,
+   "moves": 23,
    "orders": [
     {
      "nori": 7,
@@ -1366,7 +1366,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 25,
+   "moves": 24,
    "orders": [
     {
      "shrimp": 9
@@ -1472,7 +1472,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 30,
+   "moves": 29,
    "orders": [
     {
      "cucumber": 6,
@@ -1904,7 +1904,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 26,
+   "moves": 24,
    "orders": [
     {
      "rice": 6,
@@ -2062,7 +2062,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 21,
+   "moves": 20,
    "orders": [
     {
      "cucumber": 6
@@ -2117,7 +2117,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 24,
+   "moves": 23,
    "orders": [
     {
      "tuna": 6
@@ -2257,7 +2257,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 28,
+   "moves": 27,
    "orders": [
     {
      "nori": 9,
@@ -2333,7 +2333,7 @@
     "cucumber",
     "shrimp"
    ],
-   "moves": 23,
+   "moves": 22,
    "orders": [
     {
      "rice": 6,

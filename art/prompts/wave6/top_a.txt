@@ -1,0 +1,15 @@
+Use your image generation tool. Create ELEVEN separate brand-new assets for the mobile game "Bite Route". Ready-to-serve prepared food pieces placed on a dish, in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/ and toppings/ in this folder (match toppings/mushroom.png and toppings/basil.png). Seen from above at a 3/4 angle, one piece filling ~85% of a square 1:1 canvas, TRANSPARENT background, no plate, no shadow, no text.
+Japan (served on a sushi board):
+1. toppings/rice.png - a small oval nigiri rice bed
+2. toppings/salmon.png - one salmon nigiri piece
+3. toppings/tuna.png - one red tuna nigiri piece
+4. toppings/nori.png - one maki roll slice wrapped in nori, rice and filling visible on top
+5. toppings/cucumber.png - one cucumber maki slice
+6. toppings/shrimp.png - one shrimp nigiri piece
+Turkey (served on a lahmacun):
+7. toppings/lavash.png - a small rolled lavash wrap cut in half
+8. toppings/doner.png - a few thin shaved döner meat slices
+9. toppings/parsley.png - a small bunch of fresh chopped parsley leaves
+10. toppings/green_pepper.png - a long thin roasted green pepper
+11. toppings/lemon.png - a juicy lemon wedge
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

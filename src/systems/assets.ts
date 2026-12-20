@@ -31,20 +31,28 @@ export const IMAGES: Record<string, string> = {
   bg_world_tour: 'backgrounds/v2/world.webp', bg_italy: 'backgrounds/v2/menu.webp',
   bg_usa: 'backgrounds/v2/countries/usa.webp', bg_japan: 'backgrounds/v2/countries/japan.webp', bg_turkey: 'backgrounds/v2/countries/turkey.webp',
   bg_mexico: 'backgrounds/v2/countries/mexico.webp', bg_france: 'backgrounds/v2/countries/france.webp',
+  bg_china: 'backgrounds/v2/countries/china.webp', bg_india: 'backgrounds/v2/countries/india.webp',
+  rest_interior: 'backgrounds/v2/restaurant_interior.webp', dish_usa_base: 'food/usa/dish_base.webp',
 };
 // every courier has the same pose set: <id>_idle / _happy / _sad / _vehicle
-for (const id of COURIER_IDS) for (const p of POSES) IMAGES[`${id}_${p}`] = `characters/${id}/${id}_${p}.webp`;
+for (const id of COURIER_IDS) for (const p of [...POSES, 'stand']) IMAGES[`${id}_${p}`] = `characters/${id}/${id}_${p}.webp`;
+export const VEHICLE_IDS = ['classic', 'mint', 'sport', 'pizza', 'electric', 'gold'] as const;
+for (const v of VEHICLE_IDS) IMAGES[`veh_${v}`] = `vehicles/${v}.webp`;
+for (const k of ['dining', 'chandelier', 'painting', 'bar', 'aquarium', 'piano', 'jukebox', 'cakes']) IMAGES[`int_${k}`] = `interior/${k}.webp`;
+for (const k of ['bun_top', 'patty', 'cheddar', 'lettuce', 'onion', 'pickle']) IMAGES[`lay_usa_${k}`] = `layers/usa/${k}.webp`;
+// prepared pieces placed on each country's dish
+for (const k of ['rice', 'salmon', 'tuna', 'nori', 'cucumber', 'shrimp', 'lavash', 'doner', 'parsley', 'green_pepper', 'lemon', 'tortilla', 'beans', 'chicken', 'avocado', 'chili', 'corn', 'crepe', 'strawberry', 'chocolate', 'banana', 'cream', 'blueberry']) IMAGES[`top_${k}`] = `toppings/${k}.webp`;
 for (const k of ['mushroom', 'olive', 'pepperoni', 'basil', 'cheese', 'tomato']) IMAGES[`top_${k}`] = `toppings/${k}.webp`;
 /** renovation props: prop_<task>_<option> (see RENOVATION in data/gameData.ts) */
 export const PROP_TASKS = ['plants', 'tables', 'lights', 'fountain', 'kitchen', 'counter', 'oven', 'garden', 'grand'] as const;
 for (const k of PROP_TASKS) for (let i = 0; i < 3; i++) IMAGES[`prop_${k}_${i}`] = `props/${k}_${i}.webp`;
 // per-country board ingredients, dish bases, packaging and counter headers
-for (const id of ['bun', 'patty', 'lettuce', 'cheddar', 'onion', 'pickle', 'rice', 'salmon', 'tuna', 'nori', 'cucumber', 'shrimp', 'lavash', 'doner', 'parsley', 'green_pepper', 'lemon', 'tortilla', 'beans', 'chicken', 'avocado', 'chili', 'corn', 'crepe', 'strawberry', 'chocolate', 'banana', 'cream', 'blueberry']) IMAGES[`ing_${id}`] = `ingredients/${id}.webp`;
-for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france']) {
+for (const id of ['bun', 'patty', 'lettuce', 'cheddar', 'onion', 'pickle', 'rice', 'salmon', 'tuna', 'nori', 'cucumber', 'shrimp', 'lavash', 'doner', 'parsley', 'green_pepper', 'lemon', 'tortilla', 'beans', 'chicken', 'avocado', 'chili', 'corn', 'crepe', 'strawberry', 'chocolate', 'banana', 'cream', 'blueberry', 'noodles', 'dumpling', 'bokchoy', 'egg', 'springonion', 'shiitake', 'naan', 'paneer', 'chickpea', 'curry_leaf', 'mango', 'pepper']) IMAGES[`ing_${id}`] = `ingredients/${id}.webp`;
+for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india']) {
   IMAGES[`dish_${c}`] = `food/${c}/dish.webp`;
   IMAGES[`pack_${c}`] = `food/${c}/pack.webp`;
   IMAGES[`hdr_${c}`] = `backgrounds/v2/headers/${c}.webp`;
 }
 
 /** loaded on demand by the screen that needs them (keeps start-up fast and memory low) */
-export const isLazy = (k: string) => /^(prop_|dish_|pack_|hdr_|coins_|gems_)/.test(k) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));
+export const isLazy = (k: string) => /^(prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_interior)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));

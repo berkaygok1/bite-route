@@ -1,0 +1,14 @@
+Use your image generation tool. Create TEN separate background segments of a long vertical level-progression map for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/, couriers/ and backgrounds/ in this folder, seen from above at a steep angle, set in India.
+Every segment: portrait 2:3; ONE wide cream stone road winds through it in an S-curve. CRITICAL: the road enters at the BOTTOM edge exactly in the horizontal centre and exits at the TOP edge exactly in the horizontal centre, same width (about 18% of the image width) at both edges.
+STRICT: NO characters, NO text, NO letters, NO numbers, NO level markers, NO pins, NO UI.
+1. backgrounds/map_india/seg01.png - a colourful bazaar street with a curry stall
+2. backgrounds/map_india/seg02.png - green tea hills with terraces
+3. backgrounds/map_india/seg03.png - a palm-lined backwater river with houseboats
+4. backgrounds/map_india/seg04.png - a pink desert city with a fort
+5. backgrounds/map_india/seg05.png - golden sand dunes around a palm oasis
+6. backgrounds/map_india/seg06.png - a temple with stepwells and lotus ponds
+7. backgrounds/map_india/seg07.png - a jungle with a waterfall
+8. backgrounds/map_india/seg08.png - a riverside ghat with steps and lamps
+9. backgrounds/map_india/seg09.png - a Mughal garden with fountains
+10. backgrounds/map_india/seg10.png - the Taj Mahal garden plaza with a grand curry restaurant
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

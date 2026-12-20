@@ -1,0 +1,13 @@
+Use your image generation tool. Create TEN separate brand-new assets for a new country (China) in the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/, dishes/ and backgrounds/ in this folder. STRICT: NO characters, NO people, NO animals, NO text, NO letters, NO numbers, NO logos.
+1. backgrounds/countries/china.png - PORTRAIT 2:3, same composition as backgrounds/countries/usa.png: a red-and-gold Chinese noodle and dumpling restaurant with round lanterns, curved tiled roofs, a moon gate, bamboo, the Great Wall on green hills in the distance, warm sunset sky. Keep the top 35% mostly sky and the centre calm; the bottom 30% a calm street surface.
+2. headers/china.png - LANDSCAPE 2:1, same composition as headers/usa.png: a noodle shop counter with hanging red lanterns and a bamboo steamer stack, a misty mountain view outside, a warm EMPTY counter top across the bottom third.
+3. dishes/china.png - LANDSCAPE 2:1, empty and ready for toppings, 3/4 top view like dishes/usa.png: a big round porcelain bowl of noodles in clear broth (blue-white pattern), empty on top
+4. packs/china.png - square 1:1, closed, 3/4 view like packs/usa.png: a white takeaway noodle box with red wire handle and a gold dragon-scale band (no letters)
+Match-puzzle ingredient tiles, same family and scale as ingredients/mushroom.png (one subject filling ~85%, slight top-down 3/4 view, square 1:1, TRANSPARENT background, no plate, no shadow):
+5. ingredients/noodles.png - a twirl of golden egg noodles
+6. ingredients/dumpling.png - a plump steamed dumpling
+7. ingredients/bokchoy.png - a fresh bok choy
+8. ingredients/egg.png - a halved soft-boiled egg
+9. ingredients/springonion.png - a bundle of chopped spring onions
+10. ingredients/shiitake.png - a brown shiitake mushroom
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

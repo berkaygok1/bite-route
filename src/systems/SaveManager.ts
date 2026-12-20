@@ -1,6 +1,7 @@
 import { CHEST_CONTENTS, ECONOMY, RewardItem } from '../config/economyConfig';
 import { BoosterId } from '../core/types';
-import { ACHIEVEMENTS, COUNTRIES, COURIERS, RENOVATION } from '../data/gameData';
+import { ACHIEVEMENTS, COUNTRIES, COURIERS, RENOVATION, VEHICLES } from '../data/gameData';
+import { LAST_PLAYABLE } from '../data/levels';
 
 export const SAVE_VERSION = 3;
 const KEY = 'biteroute.save';
@@ -17,6 +18,7 @@ export interface SaveData {
   livesTs: number; // when the refill timer for the next life started (ms epoch)
   boosters: Record<BoosterId, number>;
   couriers: { unlocked: string[]; selected: string };
+  vehicles: { owned: string[]; selected: string };
   renovation: { done: string[]; choices: Record<string, number> };
   countries: string[];
   daily: { next: number; last: string };
@@ -40,6 +42,7 @@ export function defaults(): SaveData {
     livesTs: 0,
     boosters: { ...ECONOMY.startBoosters },
     couriers: { unlocked: ['gigi'], selected: 'gigi' },
+    vehicles: { owned: ['classic'], selected: 'classic' },
     renovation: { done: [], choices: {} },
     countries: ['italy'],
     daily: { next: 0, last: '' },
@@ -66,7 +69,7 @@ export function validate(raw: any): SaveData {
   if (!raw || typeof raw !== 'object') return d;
   let v = raw;
   while (typeof v.version === 'number' && v.version < SAVE_VERSION && MIGRATIONS[v.version]) v = MIGRATIONS[v.version](v);
-  d.currentLevel = num(v.currentLevel, 1, 1, 300);
+  d.currentLevel = num(v.currentLevel, 1, 1, LAST_PLAYABLE);
   if (v.completed && typeof v.completed === 'object') for (const [k, s] of Object.entries(v.completed)) if (/^\d+$/.test(k)) d.completed[k] = num(s, 1, 1, 3);
   d.stars = num(v.stars, d.stars);
   d.coins = num(v.coins, d.coins);
@@ -78,6 +81,9 @@ export function validate(raw: any): SaveData {
   const ids = COURIERS.map((c) => c.id);
   if (Array.isArray(v.couriers?.unlocked)) d.couriers.unlocked = [...new Set(['gigi', ...v.couriers.unlocked.filter((x: string) => ids.includes(x))])];
   if (d.couriers.unlocked.includes(v.couriers?.selected)) d.couriers.selected = v.couriers.selected;
+  const vids = VEHICLES.map((x) => x.id);
+  if (Array.isArray(v.vehicles?.owned)) d.vehicles.owned = [...new Set(['classic', ...v.vehicles.owned.filter((x: string) => vids.includes(x))])];
+  if (d.vehicles.owned.includes(v.vehicles?.selected)) d.vehicles.selected = v.vehicles.selected;
   const tasks = RENOVATION.map((t) => t.id);
   if (Array.isArray(v.renovation?.done)) d.renovation.done = v.renovation.done.filter((x: string) => tasks.includes(x));
   if (v.renovation?.choices) for (const t of tasks) if (v.renovation.choices[t] !== undefined) d.renovation.choices[t] = num(v.renovation.choices[t], 0, 0, 2);
@@ -194,8 +200,16 @@ export class SaveManager {
     this.data.lives = Math.max(0, this.data.lives - 1);
     this.save();
   }
+  /** garage: buy a scooter with coins (selects it), or select one already owned */
+  buyVehicle(id: string): boolean {
+    const v = VEHICLES.find((x) => x.id === id);
+    if (!v) return false;
+    if (!this.data.vehicles.owned.includes(id)) { if (!this.spendCoins(v.price)) return false; this.data.vehicles.owned.push(id); }
+    this.data.vehicles.selected = id; this.save(); return true;
+  }
+
   refillLives(): boolean {
-    if (this.data.lives >= ECONOMY.maxLives || !this.spendGems(ECONOMY.refillLivesGems)) return false;
+    if (this.data.lives >= ECONOMY.maxLives || !this.spendCoins(ECONOMY.refillLivesCoins)) return false;
     this.data.lives = ECONOMY.maxLives; this.save(); return true;
   }
 

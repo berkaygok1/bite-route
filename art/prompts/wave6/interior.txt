@@ -1,0 +1,12 @@
+Use your image generation tool. Create NINE separate brand-new assets for the restaurant interior of the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as backgrounds/restaurant_new.png and props/ in this folder. STRICT: NO characters, NO people, NO text, NO letters, NO numbers.
+1. backgrounds/restaurant_interior.png - PORTRAIT 2:3: an EMPTY cozy restaurant dining room seen from the front, warm wooden floor in the bottom half, cream walls with wainscoting, two big windows, a doorway to the kitchen; the floor and walls are mostly EMPTY (furniture is added on top later)
+Props, each one object, centred, fully visible, square 1:1, TRANSPARENT background, no shadow, slight 3/4 front view:
+2. interior/dining.png - two small round dining tables with checkered cloths and four chairs
+3. interior/chandelier.png - a warm brass chandelier with glowing bulbs
+4. interior/painting.png - a framed oil painting of a pizza on a wall (no letters)
+5. interior/bar.png - a wooden bar counter with three stools and a coffee machine
+6. interior/jukebox.png - a glowing retro jukebox
+7. interior/aquarium.png - a tall rounded aquarium with colourful fish and plants
+8. interior/piano.png - a shiny black upright piano
+9. interior/cakes.png - a glass dessert display case full of cakes
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

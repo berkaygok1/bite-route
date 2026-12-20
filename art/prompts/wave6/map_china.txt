@@ -1,0 +1,14 @@
+Use your image generation tool. Create TEN separate background segments of a long vertical level-progression map for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/, couriers/ and backgrounds/ in this folder, seen from above at a steep angle, set in China.
+Every segment: portrait 2:3; ONE wide cream stone road winds through it in an S-curve. CRITICAL: the road enters at the BOTTOM edge exactly in the horizontal centre and exits at the TOP edge exactly in the horizontal centre, same width (about 18% of the image width) at both edges.
+STRICT: NO characters, NO text, NO letters, NO numbers, NO level markers, NO pins, NO UI.
+1. backgrounds/map_china/seg01.png - a lantern-lit old town street with a noodle shop
+2. backgrounds/map_china/seg02.png - terraced rice fields on green hills
+3. backgrounds/map_china/seg03.png - a bamboo forest with a stream
+4. backgrounds/map_china/seg04.png - karst limestone peaks along a river
+5. backgrounds/map_china/seg05.png - a section of the Great Wall over the hills
+6. backgrounds/map_china/seg06.png - a pagoda temple garden with a koi pond
+7. backgrounds/map_china/seg07.png - a tea plantation on rolling hills
+8. backgrounds/map_china/seg08.png - a stone bridge over a canal town
+9. backgrounds/map_china/seg09.png - a red palace courtyard
+10. backgrounds/map_china/seg10.png - a modern harbour skyline plaza with a grand noodle restaurant
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

@@ -21,7 +21,7 @@ export const ECONOMY = {
   streakForBooster: 3, // first clears in a row (a lost level resets the streak)
   maxLives: 5,
   lifeRegenMin: 30, // one life back every 30 minutes
-  refillLivesGems: 20,
+  refillLivesCoins: 500, // lives are bought with coins, not gems
 };
 
 export type RewardItem = { coins?: number; gems?: number; booster?: BoosterId; boosterCount?: number; chest?: 'premium' | 'normal' };
