@@ -2,13 +2,14 @@ import Phaser from 'phaser';
 import { ECONOMY } from '../config/economyConfig';
 import { Board } from '../core/Board';
 import { ConnectionManager } from '../core/ConnectionManager';
-import { LevelRunner, MoveResult, VIP_PATIENCE } from '../core/LevelRunner';
+import { LevelRunner, MoveResult } from '../core/LevelRunner';
 import { SeededRandom } from '../core/seededRandom';
 import { BoosterId, IngredientId, LevelData, Piece, Pos, Recipe } from '../core/types';
 import { COUNTRY_ART, INGREDIENT_TEX } from '../data/gameData';
 import { getLevel } from '../data/levels';
 import { audio, haptic } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
+import { levelPoints } from '../systems/League';
 import { save } from '../systems/SaveManager';
 import { Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
 import { setFrameRate } from '../utils/responsiveLayout';
@@ -99,6 +100,7 @@ export class GameplayScene extends BaseScene {
     this.addHud('game', () => this.pauseMenu());
     this.updateHudLeft();
     this.syncBoard(false);
+    this.introDrop();
     this.run.orders.slots.forEach((_, s) => this.makeDish(s, false));
     this.renderFrozen();
     this.input.on('pointerdown', this.onDown, this);
@@ -375,11 +377,17 @@ export class GameplayScene extends BaseScene {
     this.renderSelection();
     if (path.length < 2) return;
     const before = this.snapshotOrder();
+    const mistakes0 = this.run.mistakes;
     const res = this.run.release(path);
     if (!res.valid) {
       audio.play('invalid');
       for (const p of path) { const s = this.sprites.get(this.run.board.at(p).piece?.id ?? -1); if (s) this.tweens.add({ targets: s, x: s.x + 8, duration: 50, yoyo: true, repeat: 2 }); }
-      if (this.level.mode === 'vip' && path.length > 1 && this.run.state === 'playing') this.toast(t('vip_warning', { n: VIP_PATIENCE - this.run.mistakes }), '#FF8A7C');
+      // a wrong link costs a move: floating "-1" over the moves card
+      this.updateMoves();
+      if (this.run.mistakes === mistakes0) { if (this.run.state === 'lost') this.time.delayedCall(400, () => this.onLost()); return; }
+      const m = label(this, this.badge.x, this.badge.y + 40, '-1', 64, '#FF4A3A', { stroke: '#FFFFFF' }).setDepth(70);
+      this.tweens.add({ targets: m, y: m.y - 90, alpha: 0, duration: 800, ease: 'Quad.out', onComplete: () => m.destroy() });
+      this.cameras.main.shake(save().data.settings.reducedFx ? 0 : 90, 0.003);
       if (this.run.state === 'lost') this.time.delayedCall(400, () => this.onLost());
       return;
     }
@@ -735,9 +743,33 @@ export class GameplayScene extends BaseScene {
     for (const c of cells) { const p = this.cellXY(c); this.burst(p.x, p.y, 0xffffff, 3, 50); }
   }
 
+  /** level start: the pieces pour onto the board row by row and settle with a bounce */
+  private introDrop() {
+    if (save().data.settings.reducedFx) return;
+    this.busy = true;
+    // falling pieces are clipped to the board, so they never pass over the order slips
+    const mask = this.make.graphics({}).fillRect(this.bx - 30, this.by - 30, this.pitch * this.size + 60, this.pitch * this.size + 60).createGeometryMask();
+    this.pieceLayer.setMask(mask);
+    let last = 0;
+    for (let r = 0; r < this.size; r++) for (let c = 0; c < this.size; c++) {
+      const s = this.sprites.get(this.run.board.cells[r][c].piece?.id ?? -1);
+      if (!s) continue;
+      const y = s.y, delay = (this.size - 1 - r) * 70 + c * 35;
+      s.setY(y - this.pitch * (this.size + 1)).setAlpha(0);
+      this.tweens.add({ targets: s, alpha: 1, duration: 120, delay });
+      this.tweens.add({ targets: s, y, duration: 420, delay, ease: 'Bounce.out' });
+      last = Math.max(last, delay + 420);
+    }
+    this.time.delayedCall(last, () => { this.busy = false; this.pieceLayer.clearMask(true); });
+  }
+
   private showCombo(len: number) {
-    const tx = label(this, this.W / 2 + 180, this.by - 10, t('combo', { n: len - 2 }), 74, '#FFE680', { stroke: '#8A1A0A' }).setDepth(60).setAngle(-6).setScale(0.3);
-    this.tweens.add({ targets: tx, scale: 1, duration: 260, ease: 'Back.out' });
+    // a 3D pop: the word flips in edge-on (scaleX 0 -> 1) while it grows, with a drop shadow behind
+    const sh = label(this, this.W / 2 + 188, this.by - 2, t('combo', { n: len - 2 }), 74, '#3A1200', { stroke: '#3A1200' }).setDepth(59).setAngle(-6).setAlpha(0.35).setScale(0.3);
+    const tx = label(this, this.W / 2 + 180, this.by - 10, t('combo', { n: len - 2 }), 74, '#FFE680', { stroke: '#8A1A0A' }).setDepth(60).setAngle(-6).setScale(0, 0.3);
+    this.tweens.add({ targets: sh, scale: 1, duration: 260, ease: 'Back.out' });
+    this.tweens.add({ targets: sh, alpha: 0, y: sh.y - 60, delay: 800, duration: 300, onComplete: () => sh.destroy() });
+    this.tweens.add({ targets: tx, scaleX: 1, scaleY: 1, duration: 300, ease: 'Back.out' });
     this.tweens.add({ targets: tx, alpha: 0, y: tx.y - 60, delay: 800, duration: 300, onComplete: () => tx.destroy() });
     this.burst(tx.x, tx.y, 0xffc52b, 16, 160);
   }
@@ -878,6 +910,7 @@ export class GameplayScene extends BaseScene {
   private startTutorial() {
     const tut = this.level.tutorial ?? (this.level.obstacles?.some((o) => o.type === 'popcorn') ? 'popcorn' : undefined);
     if (!tut || save().data.tutorials.includes(tut)) return;
+    if (!this.level.tutorial) { save().data.tutorials.push(tut); save().save(); } // a new element is explained once, the first time it appears
     const txt = ink(this, 0, 0, t(`tut_${tut}`), 40, '#0A2A66').setWordWrapWidth(this.W - 220);
     // over the lower part of the board, clear of the order slips (the hand tutorials demo on the top rows)
     const bubble = this.add.container(this.W / 2, this.by + this.pitch * this.size - txt.height / 2 - 30).setDepth(80);
@@ -990,7 +1023,7 @@ export class GameplayScene extends BaseScene {
   private onLost() {
     if (this.paused) return;
     this.paused = true;
-    this.scene.launch('Result', { win: false, levelId: this.level.id, progress: this.run.orders.index, total: this.run.orders.orders.length, mode: this.level.mode, event: this.data0.event, reason: this.run.mistakes >= VIP_PATIENCE && this.level.mode === 'vip' ? 'vip' : this.level.timer ? 'time' : 'moves' });
+    this.scene.launch('Result', { win: false, levelId: this.level.id, progress: this.run.orders.index, total: this.run.orders.orders.length, mode: this.level.mode, event: this.data0.event, reason: this.level.timer ? 'time' : 'moves' });
     this.scene.pause();
   }
 
@@ -1016,8 +1049,10 @@ export class GameplayScene extends BaseScene {
     else if (ev === 'customer') { const c = 60 + r.orders.orders.length * 20 + r.coinsEarned; save().grant({ coins: c }); reward.coinReward = c; } // served a restaurant customer
     else if (ev === 'giant') { save().data.events.giantDone = true; save().grant({ coins: ECONOMY.giantCoins }); reward.coinReward = ECONOMY.giantCoins; }
     else reward = save().completeLevel(this.level.id, r.rating(), coins, r.orders.orders.length, r.longestChain);
+    // weekly league: story wins score by speed and stars, other wins a little
+    const league = win ? save().addLeaguePoints(ev ? 30 : levelPoints(r.rating(), r.movesLeft, reward.first)) : undefined;
     this.paused = true;
-    this.scene.launch('Result', { win, levelId: this.level.id, rating: r.rating(), coins: reward.coinReward, stars: reward.stars, first: reward.first, unlocked: reward.unlocked, gems: reward.gems, booster: reward.booster, streak: reward.streak, infLives: reward.infLives, progress: r.orders.orders.length, total: r.orders.orders.length, event: ev });
+    this.scene.launch('Result', { win, levelId: this.level.id, rating: r.rating(), coins: reward.coinReward, stars: reward.stars, first: reward.first, unlocked: reward.unlocked, gems: reward.gems, booster: reward.booster, streak: reward.streak, infLives: reward.infLives, league, progress: r.orders.orders.length, total: r.orders.orders.length, event: ev });
     this.scene.pause();
   }
 

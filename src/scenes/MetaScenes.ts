@@ -116,9 +116,9 @@ export class RestaurantScene extends BaseScene {
 
   /** sidewalk spots for a country restaurant's six decorations: back row smaller, front row larger (perspective) */
   private static CSPOT: Spot[] = [ // inside the part of the art every phone shows (x 0.22-0.78)
-    { x: 0.25, y: 0.675, h: 0.11 }, { x: 0.75, y: 0.675, h: 0.11 },
-    { x: 0.37, y: 0.7, h: 0.1 }, { x: 0.63, y: 0.7, h: 0.1 },
-    { x: 0.28, y: 0.8, h: 0.13 }, { x: 0.72, y: 0.8, h: 0.13 },
+    { x: 0.27, y: 0.665, h: 0.16 }, { x: 0.73, y: 0.665, h: 0.16 }, // back row, against the facade
+    { x: 0.4, y: 0.72, h: 0.15 }, { x: 0.6, y: 0.72, h: 0.15 },
+    { x: 0.29, y: 0.82, h: 0.2 }, { x: 0.71, y: 0.82, h: 0.2 }, // front row: closest to the camera, biggest
   ];
   private drawCountry(art: Phaser.GameObjects.Image) {
     const at = (fx: number, fy: number) => ({ x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight });
@@ -144,7 +144,7 @@ export class RestaurantScene extends BaseScene {
     if (!ids.length) return;
     const pool = COUNTRY_INGREDIENTS[this.country] ?? COUNTRY_INGREDIENTS.italy;
     const at = (fx: number, fy: number) => ({ x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight });
-    const spots = [at(0.44, 0.775), at(0.58, 0.785)]; // front centre, between the decorations
+    const spots = [at(0.45, 0.8), at(0.56, 0.81)]; // front centre, between the decorations
     const taken: boolean[] = [false, false];
     let n = 0;
     const spawn = () => {
@@ -155,7 +155,7 @@ export class RestaurantScene extends BaseScene {
       const fromLeft = si === 0;
       const sh = this.add.ellipse(fromLeft ? -120 : this.W + 120, q.y - 4, 120, 22, 0x000000, 0.28).setDepth(17);
       const c = this.add.image(sh.x, q.y, `cust_${k}`).setOrigin(0.5, 1).setDepth(18);
-      c.setScale((art.displayHeight * 0.13) / c.height).setFlipX(!fromLeft);
+      c.setScale((art.displayHeight * 0.17) / c.height).setFlipX(!fromLeft);
       // walk in with a bobbing step
       const bob = this.tweens.add({ targets: c, y: q.y - 14, duration: 160, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       this.tweens.add({ targets: [c, sh], x: q.x, duration: 1500, ease: 'Sine.out', onComplete: () => {
@@ -191,13 +191,13 @@ export class RestaurantScene extends BaseScene {
 
   /** where each prop stands in front of the storefront: (x, feet y) as fractions of the art, size by height or width */
   private static PROP_SPOT: Record<string, Spot | Spot[]> = {
-    oven: { x: 0.07, y: 0.665, h: 0.15 },
-    fountain: { x: 0.24, y: 0.715, h: 0.12 },
-    tables: { x: 0.42, y: 0.695, h: 0.11 },
-    counter: { x: 0.6, y: 0.665, h: 0.095 },
-    garden: { x: 0.735, y: 0.64, h: 0.31 },
-    plants: { x: 0.95, y: 0.67, h: 0.13 },
-    kitchen: { x: 0.86, y: 0.715, h: 0.075 },
+    oven: { x: 0.2, y: 0.67, h: 0.19 },
+    fountain: { x: 0.3, y: 0.79, h: 0.17 },
+    tables: { x: 0.45, y: 0.74, h: 0.16 },
+    counter: { x: 0.62, y: 0.68, h: 0.13 },
+    garden: { x: 0.77, y: 0.66, h: 0.33 },
+    plants: { x: 0.8, y: 0.79, h: 0.17 },
+    kitchen: { x: 0.66, y: 0.8, h: 0.11 },
     // options differ in shape, so each has its own spot
     lights: [{ x: 0.62, y: 0.36, w: 0.62, origin: 0.5 }, { x: 0.47, y: 0.46, h: 0.1 }, { x: 0.53, y: 0.66, h: 0.3 }],
     grand: [{ x: 0.5, y: 0.1, w: 0.95, origin: 0.5 }, { x: 0.12, y: 0.5, h: 0.2 }, { x: 0.6, y: 0.14, w: 0.6, origin: 0.5 }],

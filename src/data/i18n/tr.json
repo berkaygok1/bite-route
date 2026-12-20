@@ -72,7 +72,7 @@
  "rush_info": "60 saniyede olabildiğince çok sipariş!",
  "race_info": "Bölüm kazan, kuryen ilerlesin!",
  "chef_info": "Arka arkaya 5 bölüm kazan!",
- "vip_info": "En fazla 2 yanlış bağlantı yapabilirsin!",
+ "vip_info": "VIP siparişi: az hamle, her yanlış bağlantı bir hamle!",
  "giant_info": "10 pizzalık dev sipariş!",
  "orders_done": "SİPARİŞ: {n}",
  "best": "EN İYİ: {n}",
@@ -274,5 +274,11 @@
  "task_india_elephant": "Fil Heykeli",
  "task_india_garland": "Kadife Çiçeği Kemeri",
  "task_india_lamp": "Pirinç Kandil",
- "task_india_mango_tree": "Mango Ağacı"
+ "task_india_mango_tree": "Mango Ağacı",
+ "league": "HAFTALIK LİG",
+ "league_ends": "Bitişe {d}g {h}s",
+ "league_rewards": "İlk 3: 50 / 30 / 20 elmas · İlk 10: 10 elmas",
+ "league_paid": "Geçen hafta {r}. oldun: +{n} elmas!",
+ "league_up": "+{n} LİG PUANI · {a}. → {b}.!",
+ "league_points": "+{n} LİG PUANI · {b}. sıradasın"
 }

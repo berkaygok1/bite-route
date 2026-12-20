@@ -4,6 +4,7 @@ import { getLevel, LAST_PLAYABLE } from '../data/levels';
 import MAP_NODES from '../data/mapNodes.json';
 import { COUNTRIES, countryOf, COUNTRY_ART } from '../data/gameData';
 import { audio } from '../systems/AudioManager';
+import { rankOf } from '../systems/League';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
@@ -92,6 +93,11 @@ export class HomeScene extends BaseScene {
     const gift = imgButton(this, 85, iconY, 'icon_gift', 110, () => this.go('Daily'), null);
     if (save().canClaimDaily()) { this.tweens.add({ targets: gift, angle: { from: -8, to: 8 }, duration: 160, yoyo: true, repeat: -1, repeatDelay: 1400 }); dot(this, 128, iconY - 45); }
     imgButton(this, W - 85, iconY, 'nav_world', 110, () => this.go('WorldTour'), null);
+    // weekly league: trophy with the player's current rank
+    const lg = imgButton(this, W - 85, iconY + 150, 'nav_trophy', 110, () => this.go('League'), null);
+    const rk = rankOf(save().leagueRows());
+    lg.add(label(this, 0, 52, `#${rk}`, 34, '#FFE680', { stroke: '#0A2A66', font: NUMFONT }));
+    if (rk <= 3) this.tweens.add({ targets: lg, angle: { from: -6, to: 6 }, duration: 180, yoyo: true, repeat: -1, repeatDelay: 1600 });
     // level button
     const lvl = Math.min(d.currentLevel, LAST_PLAYABLE);
     const bw = W * 0.8;

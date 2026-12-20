@@ -22,11 +22,13 @@ export function winRate(l: LevelData, n: number) {
   return seeds.filter((s) => botPlay(l, s)).length / seeds.length;
 }
 
-/** Difficulty curve as the bot's intended win rate: each country starts easier and ends harder,
- *  later countries are harder overall, every 10th level is a spike. */
+/** Difficulty curve as the bot's intended win rate; every 10th level is a spike. */
 export function targetRate(id: number) {
-  const ci = Math.floor((id - 1) / 50), k = ((id - 1) % 50) / 49;
-  let r = 0.7 - ci * 0.05 - k * 0.3; // Italy 70% -> 40%, India 35% -> 18% (the bot plays far worse than a person)
-  if (id % 10 === 0) r -= 0.1;
-  return Math.max(0.18, r);
+  // one continuous climb over all 400 levels: a new country never restarts easy (bot win rate; people do far better)
+  const k = (id - 1) / 399;
+  let r = 0.62 - 0.5 * Math.pow(k, 0.7); // 62% -> 12%
+  if (id <= 10) r = Math.max(r, 0.8); // the first levels teach the game
+  if (id % 10 === 0) r -= 0.08;
+  return Math.max(0.1, r);
 }
+

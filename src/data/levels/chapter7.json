@@ -23,7 +23,30 @@
    "seed": 2370496,
    "boosters": [],
    "coins": 92,
-   "difficulty": 5
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 1,
+     "c": 1,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
+    }
+   ]
   },
   {
    "id": 302,
@@ -50,7 +73,30 @@
    "seed": 2378415,
    "boosters": [],
    "coins": 94,
-   "difficulty": 5
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 2
+    }
+   ]
   },
   {
    "id": 303,
@@ -76,7 +122,30 @@
    "seed": 2386334,
    "boosters": [],
    "coins": 96,
-   "difficulty": 5
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 2,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
+    }
+   ]
   },
   {
    "id": 304,
@@ -103,7 +172,36 @@
    "seed": 2394253,
    "boosters": [],
    "coins": 98,
-   "difficulty": 5
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 1,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    },
+    {
+     "type": "sauce",
+     "r": 2,
+     "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 0,
+     "fuse": 5
+    }
+   ]
   },
   {
    "id": 305,
@@ -133,7 +231,36 @@
    "seed": 2402172,
    "boosters": [],
    "coins": 100,
-   "difficulty": 5
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 3,
+     "c": 3,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 2,
+     "fuse": 5
+    }
+   ]
   },
   {
    "id": 306,
@@ -148,7 +275,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "egg": 6,
@@ -168,7 +295,36 @@
     "magnet"
    ],
    "coins": 102,
-   "difficulty": 6
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 0
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 2,
+     "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 5
+    }
+   ]
   },
   {
    "id": 307,
@@ -183,7 +339,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 12,
+   "moves": 10,
    "orders": [
     {
      "egg": 7
@@ -203,7 +359,36 @@
     "magnet"
    ],
    "coins": 104,
-   "difficulty": 6
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 1,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 2,
+     "fuse": 5
+    }
+   ]
   },
   {
    "id": 308,
@@ -218,7 +403,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "bokchoy": 6,
@@ -239,7 +424,36 @@
     "magnet"
    ],
    "coins": 106,
-   "difficulty": 6
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 2,
+     "fuse": 5
+    }
+   ]
   },
   {
    "id": 309,
@@ -275,7 +489,36 @@
     "magnet"
    ],
    "coins": 108,
-   "difficulty": 6
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 1,
+     "c": 3,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 1,
+     "fuse": 5
+    }
+   ]
   },
   {
    "id": 310,
@@ -314,7 +557,36 @@
     "magnet"
    ],
    "coins": 110,
-   "difficulty": 6
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
+    },
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 0
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 2,
+     "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 5
+    }
+   ]
   },
   {
    "id": 311,
@@ -329,7 +601,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 9,
+   "moves": 8,
    "orders": [
     {
      "noodles": 8,
@@ -344,7 +616,36 @@
     "magnet"
    ],
    "coins": 112,
-   "difficulty": 7
+   "difficulty": 7,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 5
+    }
+   ]
   },
   {
    "id": 312,
@@ -396,7 +697,18 @@
      "type": "popcorn",
      "r": 3,
      "c": 0,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 1,
+     "hp": 2
     }
    ]
   },
@@ -413,7 +725,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "bokchoy": 8,
@@ -457,7 +769,13 @@
      "type": "popcorn",
      "r": 0,
      "c": 0,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 2
     }
    ]
   },
@@ -523,7 +841,7 @@
      "type": "popcorn",
      "r": 0,
      "c": 2,
-     "fuse": 8
+     "fuse": 5
     }
    ]
   },
@@ -582,7 +900,17 @@
      "type": "popcorn",
      "r": 0,
      "c": 2,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "sauce",
+     "r": 2,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 0
     }
    ]
   },
@@ -599,7 +927,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 8,
+   "moves": 9,
    "orders": [
     {
      "shiitake": 9,
@@ -620,7 +948,28 @@
      "type": "popcorn",
      "r": 0,
      "c": 0,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 3,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 2
+    },
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 1
     }
    ]
   },
@@ -637,7 +986,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 17,
+   "moves": 18,
    "orders": [
     {
      "noodles": 7
@@ -678,7 +1027,18 @@
      "type": "popcorn",
      "r": 3,
      "c": 1,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 3,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
     }
    ],
    "keys": 2
@@ -731,7 +1091,22 @@
      "type": "popcorn",
      "r": 1,
      "c": 2,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 0
+    },
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
     }
    ],
    "keys": 1
@@ -749,7 +1124,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 11,
+   "moves": 12,
    "orders": [
     {
      "dumpling": 8
@@ -789,7 +1164,17 @@
      "type": "popcorn",
      "r": 3,
      "c": 1,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "sauce",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
     }
    ],
    "keys": 2
@@ -807,7 +1192,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 20,
+   "moves": 21,
    "orders": [
     {
      "dumpling": 8
@@ -848,7 +1233,23 @@
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 1,
+     "c": 3,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
     }
    ],
    "keys": 1
@@ -866,7 +1267,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 7,
+   "moves": 8,
    "orders": [
     {
      "noodles": 8,
@@ -887,7 +1288,28 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
     }
    ]
   },
@@ -904,7 +1326,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 13,
+   "moves": 12,
    "orders": [
     {
      "noodles": 6
@@ -942,7 +1364,17 @@
      "type": "popcorn",
      "r": 3,
      "c": 1,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 2
     }
    ]
   },
@@ -1006,7 +1438,12 @@
      "type": "popcorn",
      "r": 0,
      "c": 1,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "sauce",
+     "r": 2,
+     "c": 3
     }
    ]
   },
@@ -1061,7 +1498,18 @@
      "type": "popcorn",
      "r": 2,
      "c": 3,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 2,
+     "hp": 2
     }
    ]
   },
@@ -1078,7 +1526,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "bokchoy": 7
@@ -1124,7 +1572,13 @@
      "type": "popcorn",
      "r": 0,
      "c": 3,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 3,
+     "hp": 2
     }
    ]
   },
@@ -1141,7 +1595,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 27,
+   "moves": 26,
    "orders": [
     {
      "bokchoy": 8,
@@ -1202,7 +1656,7 @@
      "type": "popcorn",
      "r": 3,
      "c": 1,
-     "fuse": 8
+     "fuse": 5
     }
    ]
   },
@@ -1219,7 +1673,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 24,
+   "moves": 25,
    "orders": [
     {
      "egg": 8,
@@ -1269,7 +1723,17 @@
      "type": "popcorn",
      "r": 3,
      "c": 0,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 1
     }
    ]
   },
@@ -1286,7 +1750,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 20,
+   "moves": 21,
    "orders": [
     {
      "noodles": 9,
@@ -1338,7 +1802,12 @@
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 8
+     "fuse": 5
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 2
     }
    ]
   },
@@ -1355,7 +1824,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 26,
+   "moves": 25,
    "orders": [
     {
      "noodles": 9,
@@ -1417,7 +1886,7 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 8
+     "fuse": 5
     }
    ]
   },
@@ -1434,7 +1903,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 16,
+   "moves": 17,
    "orders": [
     {
      "egg": 8
@@ -1479,7 +1948,17 @@
      "type": "popcorn",
      "r": 1,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 2
     }
    ]
   },
@@ -1530,7 +2009,28 @@
      "type": "popcorn",
      "r": 4,
      "c": 4,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 4
+    },
+    {
+     "type": "box",
+     "r": 4,
+     "c": 1,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 4
     }
    ]
   },
@@ -1548,7 +2048,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 26,
+   "moves": 28,
    "orders": [
     {
      "springonion": 9,
@@ -1598,13 +2098,18 @@
      "type": "popcorn",
      "r": 2,
      "c": 4,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 4,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
     }
    ]
   },
@@ -1675,13 +2180,19 @@
      "type": "popcorn",
      "r": 4,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 4,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 0,
+     "hp": 2
     }
    ]
   },
@@ -1699,7 +2210,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 17,
+   "moves": 18,
    "orders": [
     {
      "springonion": 10
@@ -1747,13 +2258,18 @@
      "type": "popcorn",
      "r": 4,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 2,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 4
     }
    ]
   },
@@ -1826,13 +2342,18 @@
      "type": "popcorn",
      "r": 4,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 4
     }
    ]
   },
@@ -1885,13 +2406,34 @@
      "type": "popcorn",
      "r": 0,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 4
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 0
     }
    ]
   },
@@ -1909,7 +2451,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 18,
+   "moves": 19,
    "orders": [
     {
      "noodles": 9,
@@ -1946,13 +2488,34 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 4,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 4
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 0
     }
    ]
   },
@@ -1970,7 +2533,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 22,
+   "moves": 23,
    "orders": [
     {
      "bokchoy": 8,
@@ -2013,13 +2576,34 @@
      "type": "popcorn",
      "r": 3,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 2,
      "c": 4,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 4,
+     "hp": 2
     }
    ]
   },
@@ -2037,7 +2621,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 11,
+   "moves": 13,
    "orders": [
     {
      "noodles": 10
@@ -2075,13 +2659,34 @@
      "type": "popcorn",
      "r": 1,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 1,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 4
     }
    ]
   },
@@ -2099,7 +2704,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 21,
+   "moves": 19,
    "orders": [
     {
      "egg": 9
@@ -2138,13 +2743,34 @@
      "type": "popcorn",
      "r": 2,
      "c": 4,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 0,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 1,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 4
     }
    ]
   },
@@ -2162,7 +2788,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 19,
+   "moves": 20,
    "orders": [
     {
      "noodles": 7,
@@ -2197,13 +2823,34 @@
      "type": "popcorn",
      "r": 4,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 2,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 4,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 4,
+     "c": 2
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 4
     }
    ]
   },
@@ -2221,7 +2868,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 18,
+   "moves": 17,
    "orders": [
     {
      "noodles": 7
@@ -2264,13 +2911,23 @@
      "type": "popcorn",
      "r": 1,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 4,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 1
     }
    ]
   },
@@ -2288,7 +2945,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 18,
+   "moves": 19,
    "orders": [
     {
      "dumpling": 10
@@ -2330,13 +2987,23 @@
      "type": "popcorn",
      "r": 1,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 4,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 3
     }
    ],
    "mode": "vip"
@@ -2400,13 +3067,24 @@
      "type": "popcorn",
      "r": 0,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 4,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 4
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 1,
+     "hp": 2
     }
    ]
   },
@@ -2471,13 +3149,24 @@
      "type": "popcorn",
      "r": 1,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 4,
      "c": 3,
-     "fuse": 6
+     "fuse": 4
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 4,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 4,
+     "c": 2
     }
    ],
    "mode": "vip"
@@ -2563,13 +3252,13 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 2,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
     }
    ],
    "keys": 1
@@ -2651,13 +3340,13 @@
      "type": "popcorn",
      "r": 0,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
     }
    ]
   },
@@ -2675,7 +3364,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 20,
+   "moves": 19,
    "orders": [
     {
      "noodles": 7,
@@ -2746,13 +3435,13 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 0,
      "c": 4,
-     "fuse": 6
+     "fuse": 4
     }
    ],
    "keys": 1
@@ -2771,7 +3460,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 21,
+   "moves": 22,
    "orders": [
     {
      "dumpling": 8,
@@ -2838,13 +3527,13 @@
      "type": "popcorn",
      "r": 3,
      "c": 4,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 0,
      "c": 0,
-     "fuse": 6
+     "fuse": 4
     }
    ]
   },
@@ -2862,7 +3551,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 19,
+   "moves": 17,
    "orders": [
     {
      "bokchoy": 8
@@ -2935,13 +3624,13 @@
      "type": "popcorn",
      "r": 0,
      "c": 1,
-     "fuse": 6
+     "fuse": 4
     },
     {
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 4
     }
    ],
    "keys": 1

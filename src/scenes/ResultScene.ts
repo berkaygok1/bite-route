@@ -9,7 +9,7 @@ import { BaseScene } from './BaseScene';
 import type { GameplayScene } from './GameplayScene';
 
 interface ResultData {
-  win: boolean; levelId: number; rating?: number; coins?: number; stars?: number; first?: boolean; unlocked?: string[]; gems?: number; booster?: string; streak?: number; infLives?: number;
+  win: boolean; levelId: number; rating?: number; coins?: number; stars?: number; first?: boolean; unlocked?: string[]; gems?: number; booster?: string; streak?: number; infLives?: number; league?: { points: number; before: number; after: number };
   progress: number; total: number; rush?: boolean; mode?: string; event?: string; reason?: 'moves' | 'time' | 'vip';
 }
 
@@ -22,7 +22,11 @@ export class ResultScene extends BaseScene {
     this.addHud('menu');
   }
 
+  private exiting = false;
   private leave(key: string, data?: object) {
+    if (this.exiting) return; // one transition at a time (fast taps on "next")
+    this.exiting = true;
+    this.events.once('shutdown', () => { this.exiting = false; });
     this.cameras.main.fadeEffect.start(true, 200, 6, 32, 75, true); // force: a fade-in still running must not swallow the transition
     this.cameras.main.once('camerafadeoutcomplete', () => { this.scene.stop('Gameplay'); this.scene.start(key, data ?? {}); }); // see BaseScene.go
   }
@@ -72,6 +76,13 @@ export class ResultScene extends BaseScene {
       this.tweens.add({ targets: strip, alpha: 1, delay: 1900, duration: 300 });
     }
     if (d.booster) this.time.delayedCall(2100, () => { audio.play('chest'); this.toast(t('streak_bonus', { n: d.streak ?? 3, b: t(`booster_${d.booster}`) }), '#FFE680'); });
+    if (d.league) this.time.delayedCall(1200, () => { // league climb: points fly up, the new rank pops
+      const lg = d.league!, up = lg.after < lg.before;
+      const tx = label(this, this.W / 2, this.H * 0.62, t(up ? 'league_up' : 'league_points', { n: lg.points, a: lg.before, b: lg.after }), 46, up ? '#7CFF8A' : '#FFE680', { stroke: '#0A2A66' }).setDepth(700).setScale(0);
+      this.tweens.add({ targets: tx, scale: 1, duration: 320, ease: 'Back.out' });
+      this.tweens.add({ targets: tx, y: tx.y - 60, alpha: 0, delay: 1800, duration: 400, onComplete: () => tx.destroy() });
+      if (up) audio.play('star', 4);
+    });
     if (d.infLives) this.time.delayedCall(d.booster ? 3600 : 2100, () => { audio.play('chest'); this.toast(t('inf_gift', { n: d.infLives ?? 0 }), '#FF9AC8'); });
     this.time.delayedCall(500, () => this.confetti());
     p = this.P(278, 857);

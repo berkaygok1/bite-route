@@ -1,0 +1,7 @@
+Use your image generation tool. Create FOUR new assets for the competitive weekly league of the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ui/heart.png, currencies/coin.png and backgrounds/ in this folder. STRICT: NO characters, NO text, NO letters, NO numbers.
+1. backgrounds/league.png - PORTRAIT 2:3: a festive food-festival arena at golden hour: a big plaza with colourful food stalls around, string lights, confetti in the air, a podium with three steps in the centre-bottom; the top 30% is sky, the middle is calm (a list is shown over it)
+Trophies, square 1:1, TRANSPARENT background, one object centred, no shadow:
+2. ui/cup_gold.png - a shiny golden trophy cup with a small pizza slice emblem
+3. ui/cup_silver.png - the same trophy in polished silver
+4. ui/cup_bronze.png - the same trophy in warm bronze
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

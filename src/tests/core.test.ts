@@ -42,7 +42,7 @@ describe('connections', () => {
 });
 
 describe('moves, gravity, refill', () => {
-  it('invalid release does not consume a move', () => {
+  it('a too-short link of one kind does not consume a move', () => {
     const run = new LevelRunner(base());
     const r = run.release([{ r: 0, c: 0 }, { r: 0, c: 1 }]);
     expect(r.valid).toBe(false);
@@ -197,11 +197,11 @@ describe('orders and level end', () => {
     lose.addMoves(5);
     expect(lose.state).toBe('playing');
   });
-  it('VIP mode fails after three wrong links, never on moves alone', () => {
-    const run = new LevelRunner(base({ mode: 'vip' }));
-    for (let i = 0; i < 2; i++) run.release([{ r: 0, c: 0 }, { r: 0, c: 3 }]);
+  it('a wrong link costs a move and can lose the level', () => {
+    const run = new LevelRunner(base({ moves: 2 }));
+    run.release([{ r: 0, c: 0 }, { r: 0, c: 3 }]);
+    expect(run.movesLeft).toBe(1);
     expect(run.state).toBe('playing');
-    expect(run.movesLeft).toBe(base().moves);
     run.release([{ r: 0, c: 0 }, { r: 0, c: 3 }]);
     expect(run.state).toBe('lost');
   });

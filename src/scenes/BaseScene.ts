@@ -57,7 +57,11 @@ export class BaseScene extends Phaser.Scene {
   P(x: number, y: number) { return { x: this.bgX0 + x * this.bgS, y: this.bgY0 + y * this.bgS }; }
   S(v: number) { return v * this.bgS; }
 
+  private leaving = false;
   go(key: string, data?: object) {
+    if (this.leaving) return; // a fast double tap used to start two transitions and leave a blank screen
+    this.leaving = true;
+    this.events.once('shutdown', () => { this.leaving = false; });
     if (this.input) this.input.enabled = false;
     this.cameras.main.fadeEffect.start(true, 220, 6, 32, 75, true); // force: a fade-in still running must not swallow the transition
     // always pass an object: Phaser keeps a scene's PREVIOUS data when start() gets undefined, which made

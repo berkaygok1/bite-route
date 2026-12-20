@@ -23,7 +23,14 @@
    "seed": 404869,
    "boosters": [],
    "coins": 62,
-   "difficulty": 2
+   "difficulty": 2,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 1
+    }
+   ]
   },
   {
    "id": 52,
@@ -50,7 +57,14 @@
    "seed": 412788,
    "boosters": [],
    "coins": 64,
-   "difficulty": 2
+   "difficulty": 2,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 1
+    }
+   ]
   },
   {
    "id": 53,
@@ -76,7 +90,15 @@
    "seed": 420707,
    "boosters": [],
    "coins": 66,
-   "difficulty": 2
+   "difficulty": 2,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 1,
+     "c": 2,
+     "hp": 2
+    }
+   ]
   },
   {
    "id": 54,
@@ -103,7 +125,20 @@
    "seed": 428626,
    "boosters": [],
    "coins": 68,
-   "difficulty": 2
+   "difficulty": 2,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 55,
@@ -133,7 +168,20 @@
    "seed": 436545,
    "boosters": [],
    "coins": 70,
-   "difficulty": 2
+   "difficulty": 2,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 3,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 56,
@@ -148,7 +196,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 9,
+   "moves": 7,
    "orders": [
     {
      "cheddar": 4,
@@ -168,7 +216,20 @@
     "magnet"
    ],
    "coins": 72,
-   "difficulty": 3
+   "difficulty": 3,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 2,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 57,
@@ -183,7 +244,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 10,
+   "moves": 8,
    "orders": [
     {
      "cheddar": 5
@@ -203,7 +264,21 @@
     "magnet"
    ],
    "coins": 74,
-   "difficulty": 3
+   "difficulty": 3,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 58,
@@ -218,7 +293,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 9,
+   "moves": 8,
    "orders": [
     {
      "lettuce": 4,
@@ -239,7 +314,20 @@
     "magnet"
    ],
    "coins": 76,
-   "difficulty": 3
+   "difficulty": 3,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 59,
@@ -254,7 +342,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 12,
+   "moves": 10,
    "orders": [
     {
      "bun": 5,
@@ -275,7 +363,20 @@
     "magnet"
    ],
    "coins": 78,
-   "difficulty": 3
+   "difficulty": 3,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 2,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 60,
@@ -314,7 +415,20 @@
     "magnet"
    ],
    "coins": 80,
-   "difficulty": 3
+   "difficulty": 3,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 61,
@@ -343,7 +457,21 @@
     "magnet"
    ],
    "coins": 82,
-   "difficulty": 4
+   "difficulty": 4,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 1,
+     "fuse": 8
+    }
+   ]
   },
   {
    "id": 62,
@@ -616,6 +744,11 @@
      "r": 2,
      "c": 2,
      "fuse": 8
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
     }
    ]
   },
@@ -632,7 +765,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "bun": 5
@@ -690,7 +823,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "patty": 5
@@ -878,6 +1011,11 @@
      "r": 1,
      "c": 3,
      "fuse": 8
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 1
     }
    ]
   },
@@ -894,7 +1032,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "bun": 4
@@ -1420,7 +1558,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 14,
+   "moves": 15,
    "orders": [
     {
      "cheddar": 6
@@ -1518,6 +1656,12 @@
      "r": 3,
      "c": 1,
      "fuse": 6
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 4,
+     "hp": 2
     }
    ]
   },
@@ -1879,6 +2023,11 @@
      "r": 0,
      "c": 1,
      "fuse": 6
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 0
     }
    ]
   },
@@ -1940,6 +2089,11 @@
      "r": 2,
      "c": 2,
      "fuse": 6
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 4
     }
    ]
   },
@@ -1957,7 +2111,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 19,
+   "moves": 20,
    "orders": [
     {
      "lettuce": 6,
@@ -2006,6 +2160,11 @@
      "r": 3,
      "c": 3,
      "fuse": 6
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
     }
    ]
   },
@@ -2068,6 +2227,12 @@
      "r": 0,
      "c": 4,
      "fuse": 6
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 1,
+     "hp": 2
     }
    ]
   },
@@ -2085,7 +2250,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 16,
+   "moves": 17,
    "orders": [
     {
      "cheddar": 7
@@ -2131,6 +2296,11 @@
      "r": 0,
      "c": 2,
      "fuse": 6
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 1
     }
    ]
   },
@@ -2148,7 +2318,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 21,
+   "moves": 22,
    "orders": [
     {
      "bun": 5,
@@ -2193,6 +2363,11 @@
      "r": 2,
      "c": 4,
      "fuse": 6
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 2
     }
    ]
   },
@@ -2277,7 +2452,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 17,
+   "moves": 18,
    "orders": [
     {
      "patty": 8
@@ -2483,7 +2658,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 15,
+   "moves": 16,
    "orders": [
     {
      "patty": 6,
@@ -2573,7 +2748,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 17,
+   "moves": 18,
    "orders": [
     {
      "cheddar": 8,

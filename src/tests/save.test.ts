@@ -135,3 +135,21 @@ describe('save system and economy', () => {
     expect(s.claimAchievement('ach_first_win')).toBe(false);
   });
 });
+
+describe('weekly league', () => {
+  it('table is deterministic, rivals grow through the week, the week pays out by rank and resets', async () => {
+    const { leagueTable, rankOf, weekStart, WEEK, weekId } = await import('../systems/League');
+    const w = 3000, t0 = weekStart(w);
+    expect(weekId(t0 + 1000)).toBe(w);
+    const early = leagueTable(w, 0, t0 + 3600000, 'me', 'gigi'), late = leagueTable(w, 0, t0 + WEEK - 1, 'me', 'gigi');
+    expect(JSON.stringify(leagueTable(w, 0, t0 + 3600000, 'me', 'gigi'))).toBe(JSON.stringify(early));
+    expect(late[0].points).toBeGreaterThan(early[0].points);
+    expect(rankOf(leagueTable(w, 1e6, t0 + WEEK - 1, 'me', 'gigi'))).toBe(1);
+    const s = new SaveManager();
+    s.data.league = { week: w, points: 1e6, lastRank: 0, lastGems: 0 };
+    const gems = s.data.gems;
+    s.rollLeague(t0 + WEEK + 1000);
+    expect(s.data.league).toMatchObject({ week: w + 1, points: 0, lastRank: 1, lastGems: 50 });
+    expect(s.data.gems).toBe(gems + 50);
+  });
+});

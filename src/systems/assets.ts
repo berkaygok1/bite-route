@@ -34,7 +34,7 @@ export const IMAGES: Record<string, string> = {
   bg_usa: 'backgrounds/v2/countries/usa.webp', bg_japan: 'backgrounds/v2/countries/japan.webp', bg_turkey: 'backgrounds/v2/countries/turkey.webp',
   bg_mexico: 'backgrounds/v2/countries/mexico.webp', bg_france: 'backgrounds/v2/countries/france.webp',
   bg_china: 'backgrounds/v2/countries/china.webp', bg_india: 'backgrounds/v2/countries/india.webp',
-  rest_interior: 'backgrounds/v2/restaurant_interior.webp', special_popcorn: 'specials/popcorn.webp', fx_kernel: 'fx/kernel.webp', heart_inf: 'ui/heart_inf.webp', dish_usa_base: 'food/usa/dish_base.webp',
+  rest_interior: 'backgrounds/v2/restaurant_interior.webp', special_popcorn: 'specials/popcorn.webp', bg_league: 'backgrounds/v2/league.webp', cup_gold: 'ui/cup_gold.webp', cup_silver: 'ui/cup_silver.webp', cup_bronze: 'ui/cup_bronze.webp', fx_kernel: 'fx/kernel.webp', heart_inf: 'ui/heart_inf.webp', dish_usa_base: 'food/usa/dish_base.webp',
 };
 // every courier has the same pose set: <id>_idle / _happy / _sad / _vehicle
 for (const id of COURIER_IDS) for (const p of [...POSES, 'stand', 'ride']) IMAGES[`${id}_${p}`] = `characters/${id}/${id}_${p}.webp`;
@@ -61,4 +61,4 @@ for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india']
 }
 
 /** loaded on demand by the screen that needs them (keeps start-up fast and memory low) */
-export const isLazy = (k: string) => /^(prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_(?!stage)|cprop_|cust_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));
+export const isLazy = (k: string) => /^(bg_league|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_(?!stage)|cprop_|cust_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));

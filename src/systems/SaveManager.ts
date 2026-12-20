@@ -2,6 +2,7 @@ import { CHEST_CONTENTS, ECONOMY, RewardItem } from '../config/economyConfig';
 import { BoosterId } from '../core/types';
 import { ACHIEVEMENTS, COUNTRIES, COURIERS, RENOVATION, VEHICLES } from '../data/gameData';
 import { LAST_PLAYABLE } from '../data/levels';
+import { leagueReward, leagueTable, rankOf, WEEK, weekId, weekStart } from './League';
 
 export const SAVE_VERSION = 3;
 const KEY = 'biteroute.save';
@@ -21,6 +22,7 @@ export interface SaveData {
   couriers: { unlocked: string[]; selected: string };
   vehicles: { owned: string[]; selected: string };
   restaurantName: string;
+  league: { week: number; points: number; lastRank: number; lastGems: number }; // weekly league (see systems/League.ts)
   renovation: { done: string[]; choices: Record<string, number> };
   countries: string[];
   daily: { next: number; last: string };
@@ -47,6 +49,7 @@ export function defaults(): SaveData {
     couriers: { unlocked: ['gigi'], selected: 'gigi' },
     vehicles: { owned: ['classic'], selected: 'classic' },
     restaurantName: '',
+    league: { week: 0, points: 0, lastRank: 0, lastGems: 0 },
     renovation: { done: [], choices: {} },
     countries: ['italy'],
     daily: { next: 0, last: '' },
@@ -86,6 +89,8 @@ export function validate(raw: any): SaveData {
   const ids = COURIERS.map((c) => c.id);
   if (Array.isArray(v.couriers?.unlocked)) d.couriers.unlocked = [...new Set(['gigi', ...v.couriers.unlocked.filter((x: string) => ids.includes(x))])];
   if (d.couriers.unlocked.includes(v.couriers?.selected)) d.couriers.selected = v.couriers.selected;
+  const lg = v.league ?? {};
+  d.league = { week: num(lg.week, 0, 0, 1e6), points: num(lg.points, 0, 0, 1e7), lastRank: num(lg.lastRank, 0, 0, 20), lastGems: num(lg.lastGems, 0, 0, 100) };
   d.restaurantName = typeof v.restaurantName === 'string' ? v.restaurantName.replace(/[<>]/g, '').slice(0, 18) : '';
   const vids = VEHICLES.map((x) => x.id);
   if (Array.isArray(v.vehicles?.owned)) d.vehicles.owned = [...new Set(['classic', ...v.vehicles.owned.filter((x: string) => vids.includes(x))])];
@@ -219,6 +224,28 @@ export class SaveManager {
     this.data.lives = Math.max(0, this.data.lives - 1);
     this.save();
   }
+  /** the player's line in the league table */
+  leagueName() { return this.data.restaurantName || this.data.settings.name || 'PİKO'; }
+  leagueRows(now = Date.now()) { this.rollLeague(now); return leagueTable(this.data.league.week, this.data.league.points, now, this.leagueName(), this.data.couriers.selected); }
+  /** a new week: the finished week pays out by final rank, then points start from zero */
+  rollLeague(now = Date.now()) {
+    const lg = this.data.league, cur = weekId(now);
+    if (lg.week === cur) return;
+    if (lg.week && lg.points > 0) {
+      const rank = rankOf(leagueTable(lg.week, lg.points, weekStart(lg.week) + WEEK, this.leagueName(), this.data.couriers.selected));
+      lg.lastRank = rank; lg.lastGems = leagueReward(rank); this.data.gems += lg.lastGems;
+    }
+    lg.week = cur; lg.points = 0;
+    this.save();
+  }
+  /** league points for a win; returns the rank before and after */
+  addLeaguePoints(n: number, now = Date.now()) {
+    const before = rankOf(this.leagueRows(now));
+    this.data.league.points += n;
+    this.save();
+    return { points: n, before, after: rankOf(this.leagueRows(now)) };
+  }
+
   /** garage: buy a scooter with coins (selects it), or select one already owned */
   buyVehicle(id: string): boolean {
     const v = VEHICLES.find((x) => x.id === id);

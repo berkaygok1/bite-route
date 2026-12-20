@@ -72,7 +72,7 @@
  "rush_info": "As many orders as you can in 60 seconds!",
  "race_info": "Win levels to move your courier!",
  "chef_info": "Win 5 levels in a row!",
- "vip_info": "You may make at most 2 wrong links!",
+ "vip_info": "VIP order: few moves, every wrong link costs one!",
  "giant_info": "A giant 10-pizza order!",
  "orders_done": "ORDERS: {n}",
  "best": "BEST: {n}",
@@ -274,5 +274,11 @@
  "task_india_elephant": "Elephant Statue",
  "task_india_garland": "Marigold Arch",
  "task_india_lamp": "Brass Lamp",
- "task_india_mango_tree": "Mango Tree"
+ "task_india_mango_tree": "Mango Tree",
+ "league": "WEEKLY LEAGUE",
+ "league_ends": "Ends in {d}d {h}h",
+ "league_rewards": "Top 3: 50 / 30 / 20 gems · Top 10: 10 gems",
+ "league_paid": "Last week you were #{r}: +{n} gems!",
+ "league_up": "+{n} LEAGUE POINTS · #{a} → #{b}!",
+ "league_points": "+{n} LEAGUE POINTS · you are #{b}"
 }

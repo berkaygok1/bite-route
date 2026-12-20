@@ -27,9 +27,6 @@ export interface MoveResult {
   counts: Recipe;
 }
 
-/** wrong links a VIP customer tolerates */
-export const VIP_PATIENCE = 3;
-
 const key = (p: Pos) => p.r * 100 + p.c;
 const unkey = (k: number): Pos => ({ r: Math.floor(k / 100), c: k % 100 });
 
@@ -70,13 +67,16 @@ export class LevelRunner {
     return Board.chainType(path.map((p) => this.board.at(p).piece!.kind));
   }
 
-  /** Player released a connection. Invalid connections cost nothing (except a VIP mistake). */
+  /** Player released a connection. A wrong link (different ingredients) costs a move. */
   release(path: Pos[]): MoveResult {
     if (this.state !== 'playing') return this.empty(false, path);
     const type = this.validate(path);
     if (!type) {
-      if (path.length > 1) this.mistakes++;
-      if (this.level.mode === 'vip' && this.mistakes >= VIP_PATIENCE) this.state = 'lost'; // the VIP walks out after 3 wrong links
+      const kinds = new Set(path.map((p) => this.board.at(p).piece?.kind).filter((k) => k && k !== 'gold'));
+      if (path.length > 1 && kinds.size > 1) { // mixed ingredients = a wrong link; a too-short drag of one kind is free
+        this.mistakes++;
+        if (!this.level.timer) { this.movesLeft--; if (this.movesLeft <= 0) this.state = 'lost'; }
+      }
       return this.empty(false, path);
     }
     const res = this.empty(true, path);

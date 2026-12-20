@@ -25,6 +25,7 @@ for (const k of ['mushroom', 'olive', 'pepperoni', 'basil', 'cheese', 'tomato'])
 for (const k of ['coins_s', 'coins_m', 'coins_l', 'gems_s', 'gems_m', 'gems_l']) jobs.push([`shop/${k}.png`, `shop/${k}.png`, 300, 'png']);
 for (const k of ['plants', 'tables', 'lights', 'fountain', 'kitchen', 'counter', 'oven', 'garden', 'grand']) for (let i = 0; i < 3; i++) jobs.push([`props/${k}_${i}.png`, `props/${k}_${i}.png`, 600, 'png']);
 for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india']) jobs.push([`backgrounds/countries/${c}.png`, `backgrounds/v2/countries/${c}.webp`, 1080, 'webp']);
+jobs.push(['backgrounds/league.png', 'backgrounds/v2/league.webp', 1080, 'webp'], ['ui/cup_gold.png', 'ui/cup_gold.png', 300, 'png'], ['ui/cup_silver.png', 'ui/cup_silver.png', 300, 'png'], ['ui/cup_bronze.png', 'ui/cup_bronze.png', 300, 'png']);
 jobs.push(['specials/popcorn.png', 'specials/popcorn.png', 360, 'png'], ['fx/kernel.png', 'fx/kernel.png', 128, 'png'], ['ui/heart_inf.png', 'ui/heart_inf.png', 256, 'png']);
 const CPROPS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/countryProps.json'), 'utf8'));
 for (const [c, list] of Object.entries(CPROPS)) { jobs.push([`backgrounds/restaurants/${c}.png`, `backgrounds/v2/restaurants/${c}.webp`, 1080, 'webp']); for (const k of list) jobs.push([`cprops/${c}/${k}.png`, `cprops/${c}/${k}.png`, 500, 'png']); }

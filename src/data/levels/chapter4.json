@@ -23,7 +23,19 @@
    "seed": 1196769,
    "boosters": [],
    "coins": 82,
-   "difficulty": 4
+   "difficulty": 4,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
+    }
+   ]
   },
   {
    "id": 152,
@@ -50,7 +62,20 @@
    "seed": 1204688,
    "boosters": [],
    "coins": 84,
-   "difficulty": 4
+   "difficulty": 4,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
+    },
+    {
+     "type": "box",
+     "r": 0,
+     "c": 0,
+     "hp": 2
+    }
+   ]
   },
   {
    "id": 153,
@@ -76,7 +101,20 @@
    "seed": 1212607,
    "boosters": [],
    "coins": 86,
-   "difficulty": 4
+   "difficulty": 4,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 1,
+     "c": 2,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 2
+    }
+   ]
   },
   {
    "id": 154,
@@ -103,7 +141,25 @@
    "seed": 1220526,
    "boosters": [],
    "coins": 88,
-   "difficulty": 4
+   "difficulty": 4,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 2
+    },
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 3,
+     "fuse": 7
+    }
+   ]
   },
   {
    "id": 155,
@@ -133,7 +189,25 @@
    "seed": 1228445,
    "boosters": [],
    "coins": 90,
-   "difficulty": 4
+   "difficulty": 4,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 7
+    }
+   ]
   },
   {
    "id": 156,
@@ -168,7 +242,26 @@
     "magnet"
    ],
    "coins": 92,
-   "difficulty": 5
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 2
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 0,
+     "c": 0,
+     "fuse": 7
+    }
+   ]
   },
   {
    "id": 157,
@@ -183,7 +276,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 11,
+   "moves": 10,
    "orders": [
     {
      "green_pepper": 6
@@ -203,7 +296,26 @@
     "magnet"
    ],
    "coins": 94,
-   "difficulty": 5
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 1,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 0,
+     "fuse": 7
+    }
+   ]
   },
   {
    "id": 158,
@@ -239,7 +351,25 @@
     "magnet"
    ],
    "coins": 96,
-   "difficulty": 5
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 3,
+     "fuse": 7
+    }
+   ]
   },
   {
    "id": 159,
@@ -254,7 +384,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 12,
+   "moves": 11,
    "orders": [
     {
      "lavash": 6,
@@ -275,7 +405,25 @@
     "magnet"
    ],
    "coins": 98,
-   "difficulty": 5
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "sauce",
+     "r": 3,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 0
+    },
+    {
+     "type": "popcorn",
+     "r": 2,
+     "c": 1,
+     "fuse": 7
+    }
+   ]
   },
   {
    "id": 160,
@@ -314,7 +462,26 @@
     "magnet"
    ],
    "coins": 100,
-   "difficulty": 5
+   "difficulty": 5,
+   "obstacles": [
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 1
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "popcorn",
+     "r": 1,
+     "c": 3,
+     "fuse": 7
+    }
+   ]
   },
   {
    "id": 161,
@@ -329,7 +496,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 8,
+   "moves": 7,
    "orders": [
     {
      "lavash": 7,
@@ -344,7 +511,26 @@
     "magnet"
    ],
    "coins": 102,
-   "difficulty": 6
+   "difficulty": 6,
+   "obstacles": [
+    {
+     "type": "box",
+     "r": 1,
+     "c": 0,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 1
+    },
+    {
+     "type": "popcorn",
+     "r": 3,
+     "c": 0,
+     "fuse": 7
+    }
+   ]
   },
   {
    "id": 162,
@@ -359,7 +545,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 8,
+   "moves": 7,
    "orders": [
     {
      "lemon": 7
@@ -395,7 +581,7 @@
      "type": "popcorn",
      "r": 3,
      "c": 2,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -412,7 +598,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "parsley": 7,
@@ -456,7 +642,7 @@
      "type": "popcorn",
      "r": 0,
      "c": 0,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -473,7 +659,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 16,
+   "moves": 15,
    "orders": [
     {
      "green_pepper": 5,
@@ -523,7 +709,7 @@
      "type": "popcorn",
      "r": 1,
      "c": 2,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -580,7 +766,7 @@
      "type": "popcorn",
      "r": 1,
      "c": 2,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -618,7 +804,17 @@
      "type": "popcorn",
      "r": 1,
      "c": 2,
-     "fuse": 8
+     "fuse": 7
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 3
+    },
+    {
+     "type": "sauce",
+     "r": 2,
+     "c": 2
     }
    ]
   },
@@ -635,7 +831,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "lavash": 6
@@ -676,7 +872,7 @@
      "type": "popcorn",
      "r": 1,
      "c": 1,
-     "fuse": 8
+     "fuse": 7
     }
    ],
    "keys": 2
@@ -729,7 +925,12 @@
      "type": "popcorn",
      "r": 1,
      "c": 0,
-     "fuse": 8
+     "fuse": 7
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 0
     }
    ],
    "keys": 1
@@ -786,7 +987,7 @@
      "type": "popcorn",
      "r": 2,
      "c": 1,
-     "fuse": 8
+     "fuse": 7
     }
    ],
    "keys": 2
@@ -804,7 +1005,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 17,
+   "moves": 18,
    "orders": [
     {
      "doner": 7
@@ -844,7 +1045,12 @@
      "type": "popcorn",
      "r": 1,
      "c": 0,
-     "fuse": 8
+     "fuse": 7
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
     }
    ],
    "keys": 1
@@ -882,7 +1088,17 @@
      "type": "popcorn",
      "r": 0,
      "c": 1,
-     "fuse": 8
+     "fuse": 7
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "ice",
+     "r": 2,
+     "c": 0
     }
    ]
   },
@@ -899,7 +1115,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 11,
+   "moves": 10,
    "orders": [
     {
      "lavash": 5
@@ -937,7 +1153,7 @@
      "type": "popcorn",
      "r": 3,
      "c": 2,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -1003,7 +1219,7 @@
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -1058,7 +1274,7 @@
      "type": "popcorn",
      "r": 0,
      "c": 2,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -1121,7 +1337,7 @@
      "type": "popcorn",
      "r": 0,
      "c": 3,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -1200,7 +1416,7 @@
      "type": "popcorn",
      "r": 0,
      "c": 3,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -1266,7 +1482,7 @@
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -1283,7 +1499,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 20,
+   "moves": 19,
    "orders": [
     {
      "lavash": 8,
@@ -1335,7 +1551,7 @@
      "type": "popcorn",
      "r": 1,
      "c": 1,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -1415,7 +1631,7 @@
      "type": "popcorn",
      "r": 1,
      "c": 0,
-     "fuse": 8
+     "fuse": 7
     }
    ]
   },
@@ -1477,7 +1693,7 @@
      "type": "popcorn",
      "r": 3,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
     }
    ]
   },
@@ -1495,7 +1711,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 26,
+   "moves": 25,
    "orders": [
     {
      "tomato": 9
@@ -1530,7 +1746,18 @@
      "type": "popcorn",
      "r": 0,
      "c": 4,
-     "fuse": 6
+     "fuse": 5
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 4,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 1
     }
    ]
   },
@@ -1548,7 +1775,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 25,
+   "moves": 27,
    "orders": [
     {
      "lemon": 8,
@@ -1599,13 +1826,13 @@
      "type": "popcorn",
      "r": 3,
      "c": 2,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 3,
      "c": 0,
-     "fuse": 6
+     "fuse": 5
     }
    ]
   },
@@ -1623,7 +1850,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 25,
+   "moves": 24,
    "orders": [
     {
      "lemon": 6,
@@ -1675,13 +1902,13 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 3,
      "c": 4,
-     "fuse": 6
+     "fuse": 5
     }
    ]
   },
@@ -1746,13 +1973,13 @@
      "type": "popcorn",
      "r": 2,
      "c": 4,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 4,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
     }
    ]
   },
@@ -1770,7 +1997,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 30,
+   "moves": 29,
    "orders": [
     {
      "parsley": 8,
@@ -1824,13 +2051,13 @@
      "type": "popcorn",
      "r": 3,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 4,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
     }
    ]
   },
@@ -1883,13 +2110,23 @@
      "type": "popcorn",
      "r": 0,
      "c": 3,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 2,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 0
+    },
+    {
+     "type": "sauce",
+     "r": 2,
+     "c": 4
     }
    ]
   },
@@ -1907,7 +2144,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 15,
+   "moves": 17,
    "orders": [
     {
      "lavash": 8,
@@ -1944,13 +2181,23 @@
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 0,
      "c": 4,
-     "fuse": 6
+     "fuse": 5
+    },
+    {
+     "type": "sauce",
+     "r": 0,
+     "c": 3
+    },
+    {
+     "type": "ice",
+     "r": 1,
+     "c": 3
     }
    ]
   },
@@ -2010,13 +2257,24 @@
      "type": "popcorn",
      "r": 0,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 3,
-     "fuse": 6
+     "fuse": 5
+    },
+    {
+     "type": "ice",
+     "r": 3,
+     "c": 1
+    },
+    {
+     "type": "box",
+     "r": 2,
+     "c": 4,
+     "hp": 2
     }
    ]
   },
@@ -2034,7 +2292,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 12,
+   "moves": 13,
    "orders": [
     {
      "lavash": 9
@@ -2072,13 +2330,24 @@
      "type": "popcorn",
      "r": 2,
      "c": 2,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 6
+     "fuse": 5
+    },
+    {
+     "type": "box",
+     "r": 3,
+     "c": 2,
+     "hp": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
     }
    ]
   },
@@ -2096,7 +2365,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 18,
    "orders": [
     {
      "green_pepper": 8
@@ -2136,13 +2405,23 @@
      "type": "popcorn",
      "r": 0,
      "c": 3,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 2,
-     "fuse": 6
+     "fuse": 5
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 0
+    },
+    {
+     "type": "sauce",
+     "r": 1,
+     "c": 0
     }
    ]
   },
@@ -2160,7 +2439,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 18,
+   "moves": 20,
    "orders": [
     {
      "lavash": 6,
@@ -2196,13 +2475,23 @@
      "type": "popcorn",
      "r": 0,
      "c": 0,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
+    },
+    {
+     "type": "sauce",
+     "r": 2,
+     "c": 2
+    },
+    {
+     "type": "ice",
+     "r": 0,
+     "c": 2
     }
    ]
   },
@@ -2262,13 +2551,13 @@
      "type": "popcorn",
      "r": 4,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 3,
      "c": 2,
-     "fuse": 6
+     "fuse": 5
     }
    ]
   },
@@ -2286,7 +2575,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 17,
+   "moves": 18,
    "orders": [
     {
      "doner": 9
@@ -2329,13 +2618,13 @@
      "type": "popcorn",
      "r": 4,
      "c": 4,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 2,
      "c": 3,
-     "fuse": 6
+     "fuse": 5
     }
    ],
    "mode": "vip"
@@ -2354,7 +2643,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 20,
    "orders": [
     {
      "lemon": 6
@@ -2398,13 +2687,13 @@
      "type": "popcorn",
      "r": 3,
      "c": 0,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 6
+     "fuse": 5
     }
    ]
   },
@@ -2470,13 +2759,13 @@
      "type": "popcorn",
      "r": 3,
      "c": 0,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 2,
-     "fuse": 6
+     "fuse": 5
     }
    ],
    "mode": "vip"
@@ -2562,13 +2851,13 @@
      "type": "popcorn",
      "r": 1,
      "c": 0,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 3,
      "c": 4,
-     "fuse": 6
+     "fuse": 5
     }
    ],
    "keys": 1
@@ -2649,13 +2938,13 @@
      "type": "popcorn",
      "r": 0,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 0,
      "c": 0,
-     "fuse": 6
+     "fuse": 5
     }
    ]
   },
@@ -2673,7 +2962,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 20,
    "orders": [
     {
      "lavash": 6,
@@ -2745,13 +3034,13 @@
      "type": "popcorn",
      "r": 1,
      "c": 2,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 3,
      "c": 0,
-     "fuse": 6
+     "fuse": 5
     }
    ],
    "keys": 1
@@ -2837,13 +3126,13 @@
      "type": "popcorn",
      "r": 3,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 1,
      "c": 1,
-     "fuse": 6
+     "fuse": 5
     }
    ]
   },
@@ -2936,13 +3225,13 @@
      "type": "popcorn",
      "r": 4,
      "c": 4,
-     "fuse": 6
+     "fuse": 5
     },
     {
      "type": "popcorn",
      "r": 3,
      "c": 3,
-     "fuse": 6
+     "fuse": 5
     }
    ],
    "keys": 1

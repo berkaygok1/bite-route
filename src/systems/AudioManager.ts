@@ -64,6 +64,17 @@ class AudioManager {
     f.connect(g).connect(this.bus!);
   }
 
+  /** struck metal / bell: inharmonic partials decaying at different rates (coins, timers, stars ring like the real thing) */
+  private bell(freq: number, dur: number, vol = 0.12, delay = 0, ratios = [1, 2.76, 5.4, 8.93]) {
+    ratios.forEach((r, i) => this.tone(freq * r, dur / (1 + i * 0.6), 'sine', vol / (1 + i * 1.4), 0, delay + i * 0.002));
+  }
+
+  /** wooden knock: a damped low thump plus a short bright tick */
+  private knock(freq = 180, vol = 0.12, delay = 0) {
+    this.tone(freq, 0.09, 'sine', vol, freq * 0.6, delay);
+    this.noise(0.03, vol * 0.8, 1800, 'bandpass', delay, 2.5);
+  }
+
   /** filtered noise whose band sweeps: knife swish, whoosh */
   private sweep(dur: number, from: number, to: number, vol = 0.08, delay = 0) {
     const c = this.ctx!, t0 = c.currentTime + delay;
@@ -129,21 +140,21 @@ class AudioManager {
     if (now - (this.lastAt[name] ?? 0) < 35) return; // avoid stacking identical sounds
     this.lastAt[name] = now;
     switch (name) {
-      case 'button': this.tone(740, 0.09, 'sine', 0.12, 990); break;
+      case 'button': this.noise(0.02, 0.08, 3200, 'bandpass', 0, 3); this.tone(620, 0.07, 'sine', 0.08, 880); break; // soft click
       case 'select': this.chime(PENTA[Math.min(step, PENTA.length - 1)], 0.22, 0.13); break;
-      case 'collect': this.pluck(PENTA[2 + Math.floor(Math.random() * 4)], 0.22, 0.1); this.tone(1320, 0.12, 'sine', 0.04, 1760, 0.03); break;
-      case 'land': this.tone(420, 0.12, 'sine', 0.09, 130); this.noise(0.07, 0.07, 240, 'lowpass', 0, 0.8); break; // soft plop
+      case 'collect': { const f = PENTA[2 + Math.floor(Math.random() * 4)]; this.tone(f * 0.5, 0.12, 'sine', 0.09, f * 1.1); this.pluck(f, 0.2, 0.07, 0.02); break; } // bubbly bloop
+      case 'land': this.knock(150 + Math.random() * 60, 0.1); break; // a piece set down on wood
       case 'ice': this.chime(2093, 0.25, 0.08); this.chime(2637, 0.25, 0.06, 0.05); this.noise(0.12, 0.04, 5000, 'highpass'); break;
       case 'lock': this.chime(1046.5, 0.25, 0.12); this.chime(1568, 0.35, 0.1, 0.08); break;
       case 'cut': this.sweep(0.16, 1400, 6000, 0.1); this.tone(2400, 0.05, 'sine', 0.03, 0, 0.12); break; // swish + tiny ting
-      case 'oven': [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.chime(f, 0.45, 0.12, i * 0.08)); this.noise(0.35, 0.04, 500, 'lowpass'); break;
+      case 'oven': this.bell(1318.5, 1.1, 0.14, 0, [1, 2.4, 4.5, 6.8]); this.bell(1318.5, 0.9, 0.08, 0.16, [1, 2.4, 4.5]); [523.25, 659.25, 783.99].forEach((f, i) => this.chime(f, 0.4, 0.07, 0.05 + i * 0.07)); break; // kitchen timer ding
       case 'box': this.noise(0.12, 0.14, 380, 'lowpass', 0, 0.9); this.tone(200, 0.14, 'triangle', 0.1, 120); this.pluck(784, 0.18, 0.05, 0.06); break; // cardboard thud + close
       case 'scooter': this.engine(); break;
-      case 'coin': this.tone(988, 0.08, 'sine', 0.1); this.chime(1318.5, 0.28, 0.1, 0.07); break;
-      case 'chest': [783.99, 987.77, 1174.66, 1567.98, 2093].forEach((f, i) => this.chime(f, 0.4, 0.11, i * 0.07)); break;
+      case 'coin': this.bell(1975, 0.35, 0.09); this.bell(2637, 0.45, 0.08, 0.06); break; // two metal coins clinking
+      case 'chest': this.knock(110, 0.14); [783.99, 987.77, 1174.66, 1567.98, 2093].forEach((f, i) => this.bell(f, 0.6, 0.08, 0.08 + i * 0.07)); this.sweep(0.6, 2000, 8000, 0.04, 0.1); break; // lid + sparkle
       case 'confetti': this.sweep(0.45, 900, 7000, 0.06); [1568, 2093, 2637].forEach((f, i) => this.chime(f, 0.3, 0.05, 0.1 + i * 0.06)); break;
-      case 'invalid': this.tone(392, 0.16, 'sine', 0.1, 294); break;
-      case 'star': this.chime(PENTA[4 + Math.min(step, 4)], 0.45, 0.14); break;
+      case 'invalid': this.tone(330, 0.12, 'triangle', 0.1, 260); this.tone(247, 0.18, 'triangle', 0.1, 196, 0.1); this.knock(120, 0.06); break; // soft "uh-oh"
+      case 'star': this.bell(PENTA[4 + Math.min(step, 4)], 0.9, 0.12, 0, [1, 2, 3.01, 4.2]); break; // glassy bell, rising per star
       case 'pop': for (let i = 0; i < 6; i++) { this.noise(0.04, 0.12, 900 + i * 260, 'bandpass', i * 0.045 + Math.random() * 0.02, 4); this.tone(500 + Math.random() * 500, 0.05, 'sine', 0.04, 260, i * 0.045); } break; // popping kernels
     }
   }
