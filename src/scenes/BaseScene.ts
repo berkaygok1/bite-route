@@ -60,13 +60,18 @@ export class BaseScene extends Phaser.Scene {
   go(key: string, data?: object) {
     if (this.input) this.input.enabled = false;
     this.cameras.main.fadeEffect.start(true, 220, 6, 32, 75, true); // force: a fade-in still running must not swallow the transition
-    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(key, data));
+    // always pass an object: Phaser keeps a scene's PREVIOUS data when start() gets undefined, which made
+    // e.g. the world tour's back button reopen the same country preview forever
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(key, data ?? {}));
   }
 
   addHud(mode: 'menu' | 'game' = 'menu', onGear?: () => void) {
     this.hud = new Hud(this, mode, onGear ?? (() => this.go('Settings', { from: this.scene.key })));
     return this.hud;
   }
+
+  /** widest a title banner may be in the top row: it must clear the 120px back/gear buttons at both edges */
+  get titleW() { return this.W - 340; }
 
   backButton(onBack?: () => void) {
     const b = new IconButton(this, 80, this.safeTop + 230, 120, 'arrow', onBack ?? (() => this.go('Home')), { color: 'blue', iconScale: 0.4 });

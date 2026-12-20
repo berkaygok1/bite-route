@@ -27,5 +27,6 @@ async function boot() {
     if (document.hidden) { game.loop.sleep(); audio.suspend(); } else { game.loop.wake(); audio.resume(); }
   });
   (window as any).__game = game;
+  if (import.meta.env.DEV) void import('./qa'); // automated navigation/overlap checks, dev builds only
 }
 boot();

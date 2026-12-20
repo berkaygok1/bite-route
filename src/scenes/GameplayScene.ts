@@ -134,7 +134,7 @@ export class GameplayScene extends BaseScene {
     this.pizza.add(base);
 
     // order ticket (covers the baked mockup ticket)
-    this.ticket = this.add.container(this.W * 0.6, this.hy + hh * 0.29);
+    this.ticket = this.add.container(this.W * 0.6, this.hy + hh * 0.29 + 10); // +10: top edge cleared the HUD bar
     // moves badge
     const mb = this.add.container(this.badge.x, this.badge.y);
     mb.add(nine(this, 0, 0, 'panel_ivory', 196, 164, 56));

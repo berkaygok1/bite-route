@@ -24,7 +24,7 @@ export class ResultScene extends BaseScene {
 
   private leave(key: string, data?: object) {
     this.cameras.main.fadeEffect.start(true, 200, 6, 32, 75, true); // force: a fade-in still running must not swallow the transition
-    this.cameras.main.once('camerafadeoutcomplete', () => { this.scene.stop('Gameplay'); this.scene.start(key, data); });
+    this.cameras.main.once('camerafadeoutcomplete', () => { this.scene.stop('Gameplay'); this.scene.start(key, data ?? {}); }); // see BaseScene.go
   }
 
   private victory(d: ResultData) {

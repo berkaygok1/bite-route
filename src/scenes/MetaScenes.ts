@@ -424,7 +424,7 @@ export class EventsScene extends BaseScene {
     this.bg('bg_home');
     this.add.rectangle(this.W / 2, this.H / 2, this.W, this.H, 0x06204b, 0.78);
     this.addHud('menu');
-    banner(this, this.W / 2, this.safeTop + 290, this.W - 120, t('events'), 80);
+    banner(this, this.W / 2, this.safeTop + 290, this.titleW, t('events'), 80);
     const d = save().data;
     EVENTS.forEach((e, i) => {
       const y = this.safeTop + 500 + i * 230;
@@ -460,7 +460,7 @@ export class EventsScene extends BaseScene {
     this.addHud('menu');
     const bannerY = kind === 'vip' || kind === 'giant' ? 545 : 130;
     let p = this.P(278, bannerY);
-    banner(this, p.x, p.y, this.S(480), t(ev.title), this.S(38));
+    banner(this, p.x, p.y, bannerY < 300 ? Math.min(this.S(480), this.titleW) : this.S(480), t(ev.title), this.S(38));
     const info = this.add.container(this.W / 2, kind === 'vip' || kind === 'giant' ? this.P(0, 470).y : this.P(0, 205).y);
     info.add([nine(this, 0, 0, 'hud_pill_ivory', 760, 84, 40), ink(this, 0, 0, t(ev.info), 32)]);
     p = this.P(278, 857);
@@ -500,7 +500,7 @@ export class EventsScene extends BaseScene {
         this.add.circle(q.x, q.y, this.S(33), i < e.chef ? 0x13c832 : 0xd9dee6).setStrokeStyle(this.S(6), 0xffc52b);
         if (i < e.chef) this.add.image(q.x, q.y, 'check').setScale(this.S(0.5));
       }
-      const q = this.P(395, 692);
+      const q = this.P(278, 692); // centred under the steps: the ref frame is wider than tall phones, right-side x overflowed
       valuePill(this, q.x, q.y, this.S(330), this.S(92), 'chest_gold', `${e.chef}/${ECONOMY.chefSteps}`, { size: this.S(48) });
       if (e.chef >= ECONOMY.chefSteps) btn(t('chest_open'), () => this.openChest('chest_gold', [{ coins: 250 }, { booster: 'magnet', boosterCount: 1 }], () => {
         save().grant({ coins: 250, booster: 'magnet', boosterCount: 1 }); e.chef = 0; e.chefClaimed++; save().save(); this.scene.restart({ kind });
@@ -508,7 +508,7 @@ export class EventsScene extends BaseScene {
       else btn(t('continue'), () => this.go('LevelIntro', { levelId: Math.min(save().data.currentLevel, LAST_PLAYABLE) }));
     }
     if (kind === 'vip' || kind === 'giant') {
-      const q = this.P(kind === 'vip' ? 418 : 438, kind === 'vip' ? 690 : 690);
+      const q = this.P(kind === 'vip' ? 395 : 410, 690); // keep the panel inside tall (narrow) screens
       const pill = this.add.container(q.x, q.y);
       pill.add([nine(this, 0, 0, 'panel_ivory', this.S(kind === 'vip' ? 240 : 200), this.S(150), 50), ink(this, 0, 0, t('pizza_n', { n: kind === 'vip' ? 5 : 10 }), this.S(30))]);
       btn(kind === 'vip' ? t('start') : t('prepare'), () => this.go('Gameplay', { level: eventLevel(kind), event: kind }));
@@ -525,7 +525,7 @@ export class ProfileScene extends BaseScene {
     this.add.rectangle(this.W / 2, this.H / 2, this.W, this.H, 0x06204b, 0.35);
     this.addHud('menu');
     const d = save().data;
-    banner(this, this.W / 2, this.safeTop + 280, this.W - 160, t('profile'), 76);
+    banner(this, this.W / 2, this.safeTop + 280, this.titleW, t('profile'), 76);
     const top = this.safeTop + 400;
     const stats = this.add.container(this.W / 2, top + 170);
     stats.add(nine(this, 0, 0, 'panel_ivory', this.W - 100, 340, 56));
@@ -539,7 +539,7 @@ export class ProfileScene extends BaseScene {
     });
     banner(this, this.W / 2, top + 430, this.W - 260, t('achievements'), 60).setScale(0.85);
     ACHIEVEMENTS.forEach((a, i) => {
-      const y = top + 560 + i * 150;
+      const y = top + 575 + i * 150; // clears the achievements banner above
       const row = this.add.container(this.W / 2, y);
       row.add(nine(this, 0, 0, 'btn_sq_ivory', this.W - 110, 138, 46));
       const v = Math.min(save().statValue(a.stat), a.goal);

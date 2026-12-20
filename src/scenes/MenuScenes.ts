@@ -87,7 +87,7 @@ export class HomeScene extends BaseScene {
     items.forEach(([icon, cap, fn, badge], i) => {
       const x = 30 + navW / 2 + (i % cols) * (navW + gap), y = navTop + navH / 2 + Math.floor(i / cols) * (navH + gap);
       navButton(this, x, y, navW, navH, icon, cap, fn);
-      if (badge) dot(this, x + navW / 2 - 18, y - navH / 2 + 12);
+      if (badge) dot(this, x + navW / 2 - 18, y - navH / 2 + 26); // lower: at +12 it poked into the button above
     });
   }
 }
@@ -142,10 +142,6 @@ export class LevelMapScene extends BaseScene {
         const glow = this.add.image(0, 0, 'glow').setTint(0xffd84a).setScale(1.6).setAlpha(0.7).setBlendMode(Phaser.BlendModes.ADD);
         c.addAt(glow, 0);
         this.tweens.add({ targets: glow, alpha: 0.3, duration: 700, yoyo: true, repeat: -1 });
-        const pin = this.add.container(0, -90 * tileS);
-        pin.add([this.add.circle(0, 0, 30 * tileS, 0xf52b21).setStrokeStyle(8, 0xffffff), this.add.triangle(0, 34 * tileS, -18, 0, 18, 0, 0, 30, 0xf52b21)]);
-        c.add(pin);
-        this.tweens.add({ targets: pin, y: pin.y - 18, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       }
       if (!locked) {
         c.setSize(140 * tileS, 120 * tileS).setInteractive({ useHandCursor: true });
@@ -157,7 +153,7 @@ export class LevelMapScene extends BaseScene {
     const hud = this.addHud('menu');
     hud.setScrollFactor(0);
     hud.each((o: any) => o.setScrollFactor?.(0));
-    const b = banner(this, W / 2, this.safeTop + 250, W - 120, `${t(COUNTRIES.find((c) => c.id === this.country)!.name)} · ${t('level_n', { n: Math.min(d.currentLevel, LAST_PLAYABLE) })}`, 64).setScrollFactor(0).setDepth(400);
+    const b = banner(this, W / 2, this.safeTop + 250, this.titleW, `${t(COUNTRIES.find((c) => c.id === this.country)!.name)} · ${t('level_n', { n: Math.min(d.currentLevel, LAST_PLAYABLE) })}`, 64).setScrollFactor(0).setDepth(400);
     b.each((o: any) => o.setScrollFactor?.(0));
     const back = this.backButton(); back.setScrollFactor(0); back.each((o: any) => o.setScrollFactor?.(0));
     // drag scrolling with inertia
@@ -191,7 +187,7 @@ export class LevelIntroScene extends BaseScene {
     this.actor(this.ck('vehicle'), 280, 470, 270, false);
     this.addHud('menu');
     let p = this.P(278, 135);
-    banner(this, p.x, p.y, this.S(420), t('level_n', { n: level.id }), this.S(40));
+    banner(this, p.x, p.y, Math.min(this.S(420), this.titleW), t('level_n', { n: level.id }), this.S(40));
     // goal
     p = this.P(278, 563);
     const goal = this.add.container(p.x, p.y);
