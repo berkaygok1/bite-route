@@ -17,7 +17,8 @@ async function boot() {
     width: DESIGN_W,
     height,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-    render: { antialias: true, mipmapFilter: 'LINEAR_MIPMAP_LINEAR', roundPixels: false, powerPreference: 'low-power' },
+    // phones: no MSAA at full 1080p (textures stay smoothly filtered), and ask for the fast GPU path (mid-range Android stuttered)
+    render: { antialias: false, antialiasGL: false, mipmapFilter: 'LINEAR_MIPMAP_LINEAR', roundPixels: false, powerPreference: 'high-performance' },
     input: { activePointers: 1 },
     physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 0 }, debug: false } }, // arcade side games (top-down: no gravity)
     disableContextMenu: true,

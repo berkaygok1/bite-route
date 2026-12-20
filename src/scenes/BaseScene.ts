@@ -6,6 +6,8 @@ import { save } from '../systems/SaveManager';
 import { Button, IconButton, banner, fit, ink, label, nine, NUMFONT, valuePill } from '../ui/components';
 import { layout, setFrameRate } from '../utils/responsiveLayout';
 
+const TOUCH = typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0;
+
 /** scenes with continuous motion: they need the full 60 fps (the arcade games stuttered at the menus' 30) */
 const FAST_SCENES = new Set(['Gameplay', 'Dash', 'Catch', 'Stack', 'Slice', 'Simon', 'Wheel']);
 import { IMAGES } from '../systems/assets';
@@ -153,6 +155,7 @@ export class BaseScene extends Phaser.Scene {
 
   burst(x: number, y: number, tint = 0xffe680, count = 14, spread = 160) {
     if (save().data.settings.reducedFx) count = Math.ceil(count / 3);
+    else if (TOUCH) count = Math.ceil(count * 0.6); // phones: fewer sparks, same look
     for (let i = 0; i < count; i++) {
       const p = this.add.image(x, y, i % 3 ? 'spark' : 'dot').setTint(tint).setBlendMode(Phaser.BlendModes.ADD).setScale(0.3 + Math.random() * 0.5).setDepth(800);
       const a = Math.random() * Math.PI * 2, d = spread * (0.4 + Math.random() * 0.6);

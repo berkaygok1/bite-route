@@ -66,6 +66,8 @@ export class GameplayScene extends BaseScene {
   pointerPos?: { x: number; y: number };
   tutorialHand?: Phaser.GameObjects.Image;
   completedShown = 0;
+  moveSeq = 0; // latest move id (an older move's timer must not unlock a newer one)
+  animating = 0; // moves whose animations are still running
   extraBought = 0; // extra-move packs bought in this attempt (each costs double)
   adUsed = false; // the rewarded-ad continue is offered once per attempt
 
@@ -89,7 +91,7 @@ export class GameplayScene extends BaseScene {
     this.run = new LevelRunner(this.level);
     this.conn = new ConnectionManager(this.run.board);
     this.size = this.level.size;
-    this.sprites.clear(); this.glows = []; this.busy = false; this.paused = false; this.targeting = null;
+    this.sprites.clear(); this.glows = []; this.busy = false; this.moveSeq = 0; this.animating = 0; this.paused = false; this.targeting = null;
     this.dishes = []; this.frozenBadge = undefined; this.completedShown = 0; this.extraBought = 0; this.adUsed = false;
     this.applyPreBoosters(data.preBoosters ?? []);
 
@@ -311,6 +313,8 @@ export class GameplayScene extends BaseScene {
         } else s.setPosition(x, y);
       } else if (s.x !== x || s.y !== y) {
         if (animate) {
+          this.tweens.killTweensOf(s); // a fast next move: drop from where the piece is now, no fighting tweens
+          s.setAlpha(1);
           const dist = Math.hypot(s.x - x, s.y - y) / this.pitch;
           const d = (longer ? 420 : 160) + dist * 70, delay = c * 20;
           this.tweens.add({ targets: s, x, y, duration: d, delay, ease: longer ? 'Cubic.inOut' : 'Bounce.out' });
@@ -414,19 +418,29 @@ export class GameplayScene extends BaseScene {
     void this.playResult(res, before);
   }
 
+  private selKey = '';
+  /** the drag line follows the finger every move; glows, piece lifts and sparkles change only when the chain itself changes
+   *  (rebuilding them on every pointermove was the main cost while dragging on phones) */
   private renderSelection() {
     const g = this.line;
     g.clear();
-    this.glows.forEach((x) => x.destroy());
-    this.glows = [];
     const path = this.conn.path;
-    for (const s of this.sprites.values()) if (s.scale > 1.05 && !path.length) this.tweens.add({ targets: s, scale: 1, duration: 100 });
-    if (!path.length) return;
+    const key = path.map((p) => p.r * 100 + p.c).join(',');
+    const changed = key !== this.selKey, grew = path.length > (this.selKey ? this.selKey.split(',').length : 0);
+    this.selKey = key;
+    if (changed) {
+      this.glows.forEach((x) => x.destroy());
+      this.glows = [];
+    }
+    if (!path.length) {
+      if (changed) for (const s of this.sprites.values()) if (s.scale > 1.05) this.tweens.add({ targets: s, scale: 1, duration: 100 });
+      return;
+    }
     const pts = path.map((p) => this.cellXY(p));
     const draw = (w: number, color: number, a: number) => {
       g.lineStyle(w, color, a);
       g.beginPath(); g.moveTo(pts[0].x, pts[0].y);
-      for (const q of pts.slice(1)) g.lineTo(q.x, q.y);
+      for (let i = 1; i < pts.length; i++) g.lineTo(pts[i].x, pts[i].y);
       if (this.pointerPos) g.lineTo(this.pointerPos.x, this.pointerPos.y);
       g.strokePath();
     };
@@ -434,18 +448,15 @@ export class GameplayScene extends BaseScene {
     draw(24, 0xffc52b, 1);
     draw(8, 0xfffbe0, 1);
     for (const q of pts) g.fillStyle(0xfff2a4, 1).fillCircle(q.x, q.y, 18);
+    if (!changed) return;
     const inPath = new Set(path.map((p) => this.run.board.at(p).piece!.id));
     for (const [id, s] of this.sprites) {
       const sel = inPath.has(id);
       if (sel && s.scale < 1.1) this.tweens.add({ targets: s, scale: 1.12, duration: 90, ease: 'Back.out' });
       if (!sel && s.scale > 1.01) this.tweens.add({ targets: s, scale: 1, duration: 90 });
     }
-    for (const q of pts) {
-      const glow = this.add.image(q.x, q.y, 'tile_glow').setDisplaySize(this.pitch * 1.02, this.pitch * 1.02).setDepth(1.5);
-      this.glows.push(glow);
-    }
-    const last = pts[pts.length - 1];
-    if (Math.random() < 0.5) this.burst(last.x, last.y, 0xffe680, 2, 50);
+    for (const q of pts) this.glows.push(this.add.image(q.x, q.y, 'tile_glow').setDisplaySize(this.pitch * 1.02, this.pitch * 1.02).setDepth(1.5));
+    if (grew) { const last = pts[pts.length - 1]; this.burst(last.x, last.y, 0xffe680, 3, 50); }
   }
 
   // ---------------------------------------------------------------- move playback
@@ -457,6 +468,8 @@ export class GameplayScene extends BaseScene {
 
   private async playResult(res: MoveResult, before: Snapshot) {
     this.busy = true;
+    const seq = ++this.moveSeq;
+    this.animating++;
     this.updateMoves();
     if (res.chain.length >= 4) this.showCombo(res.chain.length);
     // effect visuals
@@ -486,8 +499,10 @@ export class GameplayScene extends BaseScene {
     }
     // created special: remove from sprite map so it is (re)created with its look
     if (res.created) this.sprites.get(res.created.piece.id)?.destroy(), this.sprites.delete(res.created.piece.id);
-    await this.wait(180);
+    await this.wait(120);
     const dropT = this.syncBoard(true, res.spawned, res.shuffled || res.conveyor);
+    // the board is settling: the player may link again now; flights and plate animations finish on their own
+    this.time.delayedCall(Math.max(150, dropT * 0.5), () => { if (this.moveSeq === seq) this.busy = false; });
     if (res.created) {
       const { x, y } = this.cellXY(res.created.at);
       this.burst(x, y, 0xffd84a, 20, 160);
@@ -500,10 +515,9 @@ export class GameplayScene extends BaseScene {
     this.dishes.forEach((_, s) => { if (!res.finished.includes(s)) this.renderTicket(s); });
     this.renderFrozen();
     for (const s of res.finished) await this.completePizza(s);
-    await this.wait(Math.max(0, dropT - 300));
     if (res.shuffled) this.toast(t('shuffle'));
-    this.busy = false;
-    this.afterMove();
+    // the level ends (win / lose / rush over) only once every move's animations are done
+    if (--this.animating === 0) { if (this.moveSeq === seq) this.busy = false; this.afterMove(); }
   }
 
   private afterMove() {
@@ -667,6 +681,7 @@ export class GameplayScene extends BaseScene {
     const d = this.dishes[slotIdx];
     if (!d) return;
     const { c, tk } = d;
+    this.makeDish(slotIdx, true, fast ? 600 : 1100); // the next order's plate takes the slot now, pops in once this one has left
     audio.play('oven');
     this.burst(c.x, c.y, 0xffe680, 20, 180);
     this.ovenGlow.setPosition(c.x, c.y).setScale(1.6, 1);
@@ -692,12 +707,11 @@ export class GameplayScene extends BaseScene {
     await this.wait(fast ? 260 : 420);
     c.destroy();
     this.tweens.add({ targets: box, x: bx, y: byy, scale: boxS * 0.4, duration: fast ? 220 : 360, ease: 'Cubic.in', onComplete: () => { box.destroy(); this.completedShown++; this.updateMoves(); this.burst(bx, byy, 0xffe680, 10, 80); } });
-    this.makeDish(slotIdx, true);
     await this.wait(fast ? 160 : 300);
   }
 
   /** the dish (and its order slip) for whatever order now sits in counter slot s; nothing once the queue is empty */
-  private makeDish(s: number, animate: boolean) {
+  private makeDish(s: number, animate: boolean, delay = 0) {
     const om = this.run.orders, sl = om.slots[s];
     if (!sl) { this.dishes[s] = null; return; }
     const x = this.W * (0.405 + 0.232 * s); // clear of the chef on the left
@@ -711,8 +725,8 @@ export class GameplayScene extends BaseScene {
     this.renderTicket(s);
     if (animate) {
       c.setScale(0); tk.setScale(0);
-      this.tweens.add({ targets: c, scale: DISH_S, duration: 320, ease: 'Back.out' });
-      this.tweens.add({ targets: tk, scale: 1, duration: 320, delay: 80, ease: 'Back.out' });
+      this.tweens.add({ targets: c, scale: DISH_S, duration: 320, delay, ease: 'Back.out' });
+      this.tweens.add({ targets: tk, scale: 1, duration: 320, delay: delay + 80, ease: 'Back.out' });
     }
   }
 
@@ -847,7 +861,7 @@ export class GameplayScene extends BaseScene {
       this.hud?.setLeft(String(Math.ceil(this.run.timeLeft ?? 0)));
     }
     // time is up: end as soon as the current animation finishes (used to wait forever if it ran out mid-animation)
-    if ((this.run.timeLeft ?? 1) <= 0 && this.run.state !== 'playing' && this.run.state !== 'deliver' && !this.busy) {
+    if ((this.run.timeLeft ?? 1) <= 0 && this.run.state !== 'playing' && this.run.state !== 'deliver' && !this.busy && this.animating === 0) {
       this.conn.clear(); this.renderSelection();
       if (this.level.mode === 'rush') this.endRush(); else this.onLost();
     }
