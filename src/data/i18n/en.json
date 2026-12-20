@@ -325,5 +325,17 @@
  "simon_watch": "Watch! ({n} steps)",
  "simon_go": "Your turn!",
  "country_brazil": "BRAZIL",
- "country_korea": "KOREA"
+ "country_korea": "KOREA",
+ "task_brazil_parasol": "Parasol Table",
+ "task_brazil_juice_cart": "Juice Cart",
+ "task_brazil_palm": "Palm Tree",
+ "task_brazil_surfboard": "Surfboards",
+ "task_brazil_fruit_stand": "Fruit Stand",
+ "task_brazil_samba_drum": "Samba Drum",
+ "task_korea_kimchi_jars": "Kimchi Jars",
+ "task_korea_lantern": "Paper Lantern",
+ "task_korea_bench": "Platform Bench",
+ "task_korea_pine": "Pine Tree",
+ "task_korea_stall": "Street Stall",
+ "task_korea_drum": "Korean Drum"
 }

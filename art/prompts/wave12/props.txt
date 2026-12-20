@@ -1,0 +1,16 @@
+Use your image generation tool. Create TWELVE new restaurant decorations for the mobile game "Bite Route". Each is ONE free-standing decoration that stands on the sidewalk in front of a restaurant, in the SAME glossy stylized 3D cartoon render style, slight 3/4 front view, warm top-left light and scale feeling as cprops/usa/patio.png and cprops/japan/bonsai.png in this folder. Centered, fully visible, standing on its base at the bottom of the image, square 1:1, TRANSPARENT background, no ground, no shadow, no text, no letters, no characters.
+Brazilian açaí bar:
+1. cprops/brazil/parasol.png - a small table with a green-yellow beach parasol and two chairs
+2. cprops/brazil/juice_cart.png - a colourful tropical juice cart with fruit
+3. cprops/brazil/palm.png - a palm tree in a painted pot
+4. cprops/brazil/surfboard.png - a surfboard rack with two colourful surfboards
+5. cprops/brazil/fruit_stand.png - a wooden stand stacked with tropical fruit
+6. cprops/brazil/samba_drum.png - a festive samba drum on a stand with ribbons
+Korean bibimbap house:
+7. cprops/korea/kimchi_jars.png - a group of brown onggi kimchi jars
+8. cprops/korea/lantern.png - a tall red paper lantern on a wooden post
+9. cprops/korea/bench.png - a low wooden pyeongsang platform bench with cushions
+10. cprops/korea/pine.png - a sculpted pine tree in a ceramic pot
+11. cprops/korea/stall.png - a small street-food stall with skewers and a red awning
+12. cprops/korea/drum.png - a traditional Korean drum on a stand
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

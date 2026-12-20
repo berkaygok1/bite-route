@@ -55,6 +55,20 @@
   "lamp",
   "mango_tree"
  ],
- "brazil": [],
- "korea": []
+ "brazil": [
+  "parasol",
+  "juice_cart",
+  "palm",
+  "surfboard",
+  "fruit_stand",
+  "samba_drum"
+ ],
+ "korea": [
+  "kimchi_jars",
+  "lantern",
+  "bench",
+  "pine",
+  "stall",
+  "drum"
+ ]
 }

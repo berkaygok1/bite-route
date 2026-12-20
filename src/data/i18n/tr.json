@@ -325,5 +325,17 @@
  "simon_watch": "İzle! ({n} adım)",
  "simon_go": "Şimdi sen!",
  "country_brazil": "BREZİLYA",
- "country_korea": "KORE"
+ "country_korea": "KORE",
+ "task_brazil_parasol": "Şemsiyeli Masa",
+ "task_brazil_juice_cart": "Meyve Suyu Arabası",
+ "task_brazil_palm": "Palmiye",
+ "task_brazil_surfboard": "Sörf Tahtaları",
+ "task_brazil_fruit_stand": "Meyve Tezgâhı",
+ "task_brazil_samba_drum": "Samba Davulu",
+ "task_korea_kimchi_jars": "Kimçi Küpleri",
+ "task_korea_lantern": "Kâğıt Fener",
+ "task_korea_bench": "Pyeongsang Sedir",
+ "task_korea_pine": "Çam Ağacı",
+ "task_korea_stall": "Sokak Tezgâhı",
+ "task_korea_drum": "Kore Davulu"
 }
