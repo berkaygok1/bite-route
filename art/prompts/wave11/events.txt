@@ -1,0 +1,8 @@
+Use your image generation tool. Create SIX new assets for new arcade events of the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as arcade/cone.png, ingredients/ and ui/ in this folder. Each: one object centred, square 1:1, TRANSPARENT background, no shadow, NO text, NO letters, NO numbers.
+1. arcade/icon_stack.png - an icon: a tall wobbly tower of stacked pizza doughs (menu button)
+2. arcade/icon_slice.png - an icon: a chef's knife slicing a tomato with a sparkle trail (menu button)
+3. arcade/icon_simon.png - an icon: four glowing round buttons, each with an ingredient (tomato, cheese, mushroom, basil) (menu button)
+4. arcade/tray.png - a wide wooden serving tray seen from the side (the base a tower stands on)
+5. arcade/dough.png - one round pizza dough with tomato sauce and cheese seen from the side, wide and flat (a stackable layer), landscape 3:1
+6. arcade/knife.png - a shiny chef's knife pointing up-right
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

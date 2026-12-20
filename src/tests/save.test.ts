@@ -165,7 +165,7 @@ describe('endless achievements', () => {
     expect(s.claimTrack('ach_t_wins')?.coins).toBe(120);
     expect(s.claimTrack('ach_t_wins')?.gems).toBe(5); // every third tier also pays gems
     expect(s.claimTrack('ach_t_wins')).toBeNull(); // next goal is 50
-    expect(achGoal(wins, 20)).toBe(400); // capped at the number of levels
+    expect(achGoal(wins, 20)).toBe(500); // capped at the number of levels
     const dishes = ACH_TRACKS.find((x) => x.id === 'ach_t_dishes')!;
     expect(achGoal(dishes, 8)).toBeGreaterThan(achGoal(dishes, 7)); // never runs out
   });

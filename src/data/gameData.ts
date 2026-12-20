@@ -62,6 +62,8 @@ export const COUNTRIES: CountryDef[] = [
   { id: 'france', name: 'country_france', levels: [251, 300], restaurant: 'bakery', bg: 'bg_france', playable: true, accent: 0x1689f8 },
   { id: 'china', name: 'country_china', levels: [301, 350], restaurant: 'noodles', bg: 'bg_china', playable: true, accent: 0xf52b21 },
   { id: 'india', name: 'country_india', levels: [351, 400], restaurant: 'curry', bg: 'bg_india', playable: true, accent: 0xff9a1a },
+  { id: 'brazil', name: 'country_brazil', levels: [401, 450], restaurant: 'acai', bg: 'bg_brazil', playable: true, accent: 0x13c832 },
+  { id: 'korea', name: 'country_korea', levels: [451, 500], restaurant: 'bibimbap', bg: 'bg_korea', playable: true, accent: 0x1689f8 },
 ];
 
 /** the country a level belongs to */
@@ -70,7 +72,7 @@ export const countryOf = (level: number) => COUNTRIES.find((c) => level >= c.lev
 /** endless achievement tracks: each claim moves the track to its next, higher goal (past the list: +step forever) */
 export interface AchTrack { id: string; stat: string; goals: number[]; step: number; max?: number }
 export const ACH_TRACKS: AchTrack[] = [
-  { id: 'ach_t_wins', stat: 'levelsWon', goals: [1, 10, 25, 50, 100, 150, 200, 300, 400], step: 100, max: 400 },
+  { id: 'ach_t_wins', stat: 'levelsWon', goals: [1, 10, 25, 50, 100, 150, 200, 300, 400, 500], step: 100, max: 500 },
   { id: 'ach_t_dishes', stat: 'pizzas', goals: [25, 100, 250, 500, 1000, 2000], step: 1500 },
   { id: 'ach_t_chain', stat: 'longestChain', goals: [5, 6, 7, 8, 9, 10, 12], step: 2, max: 49 },
   { id: 'ach_t_decor', stat: 'renovations', goals: [3, 10, 20, 40, 60], step: 10, max: 65 },
@@ -108,6 +110,8 @@ export const COUNTRY_INGREDIENTS: Record<string, IngredientId[]> = {
   france: ['crepe', 'strawberry', 'chocolate', 'banana', 'cream', 'blueberry'],
   china: ['noodles', 'dumpling', 'bokchoy', 'egg', 'springonion', 'shiitake'],
   india: ['naan', 'paneer', 'chickpea', 'curry_leaf', 'mango', 'pepper'],
+  brazil: ['acai', 'granola', 'kiwi', 'coconut', 'papaya', 'passionfruit'],
+  korea: ['kimchi', 'bulgogi', 'sprouts', 'carrot', 'gochujang', 'fried_egg'],
 };
 
 /** delivery scooters: bought with coins in the garage, shown on deliveries */

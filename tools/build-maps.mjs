@@ -9,7 +9,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const W = 1080, BLEND = 260, SEGS = 10, LEVELS = 50;
 // italy's segments were painted with plain grass strips at top/bottom: crop them so seams blend landscape-to-landscape
 const CROP = { italy: 0.07 };
-const SRC = { italy: 'art/generated/backgrounds/map', usa: 'art/generated/backgrounds/map_usa', japan: 'art/generated/backgrounds/map_japan', turkey: 'art/generated/backgrounds/map_turkey', mexico: 'art/generated/backgrounds/map_mexico', france: 'art/generated/backgrounds/map_france', china: 'art/generated/backgrounds/map_china', india: 'art/generated/backgrounds/map_india' };
+const SRC = { italy: 'art/generated/backgrounds/map', usa: 'art/generated/backgrounds/map_usa', japan: 'art/generated/backgrounds/map_japan', turkey: 'art/generated/backgrounds/map_turkey', mexico: 'art/generated/backgrounds/map_mexico', france: 'art/generated/backgrounds/map_france', china: 'art/generated/backgrounds/map_china', india: 'art/generated/backgrounds/map_india', brazil: 'art/generated/backgrounds/map_brazil', korea: 'art/generated/backgrounds/map_korea' };
 const isRoad = (r, g, b) => r > 190 && g > 165 && b > 115 && r - b > 25 && r - b < 110 && r >= g && g - b > 10;
 
 // alpha ramp for the bottom BLEND rows of an upper segment: 0 at its bottom edge -> 1 above
@@ -66,7 +66,8 @@ async function build(country, dir) {
 
 const result = {};
 const only = process.argv[2];
-for (const [c, dir] of Object.entries(SRC)) {
+const ONLY = process.argv.slice(2); // optional: node tools/build-maps.mjs brazil korea
+for (const [c, dir] of Object.entries(SRC).filter(([c]) => !ONLY.length || ONLY.includes(c))) {
   if (only && c !== only) continue;
   const r = await build(c, dir);
   if (r) { result[c] = r; console.log(c, 'ok', r.total); } else console.log(c, 'segments missing');

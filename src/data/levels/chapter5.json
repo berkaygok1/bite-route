@@ -16,7 +16,7 @@
     "chili",
     "corn"
    ],
-   "moves": 19,
+   "moves": 20,
    "orders": [
     {
      "corn": 10
@@ -458,7 +458,7 @@
     "chili",
     "corn"
    ],
-   "moves": 16,
+   "moves": 18,
    "orders": [
     {
      "tortilla": 9

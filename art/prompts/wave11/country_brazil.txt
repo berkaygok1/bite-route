@@ -1,0 +1,15 @@
+Use your image generation tool. Create TWELVE separate brand-new assets for a new country (Brazil) in the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/, dishes/, backgrounds/ and flags/ in this folder. STRICT: NO characters, NO people, NO animals, NO text, NO letters, NO numbers, NO logos.
+1. backgrounds/countries/brazil.png - PORTRAIT 2:3, same composition as backgrounds/countries/usa.png: a colourful Brazilian açaí and juice bar with tropical plants, colourful tiles, palm trees, Sugarloaf Mountain and Rio's bay in the distance, bright sunny sky. Keep the top 35% mostly sky and the centre calm; the bottom 30% a calm street surface.
+2. headers/brazil.png - LANDSCAPE 2:1, same composition as headers/usa.png: a tropical juice bar counter with fruit baskets and a beach view with mountains outside, a warm EMPTY counter top across the bottom third.
+3. dishes/brazil.png - LANDSCAPE 2:1, empty and ready for toppings, 3/4 top view like dishes/china.png: a big round wooden bowl filled with smooth purple açaí, empty on top
+4. packs/brazil.png - square 1:1, closed, 3/4 view like packs/usa.png: a green-yellow takeaway cup with a lid and straw (no letters)
+Match-puzzle ingredient tiles, same family and scale as ingredients/mushroom.png (one subject filling ~85%, slight top-down 3/4 view, square 1:1, TRANSPARENT background, no plate, no shadow):
+5. ingredients/acai.png - a pile of dark purple açaí berries
+6. ingredients/granola.png - a small heap of golden granola
+7. ingredients/kiwi.png - a kiwi cut in half
+8. ingredients/coconut.png - an open coconut
+9. ingredients/papaya.png - a halved papaya with black seeds
+10. ingredients/passionfruit.png - a halved passion fruit
+11. backgrounds/restaurants/brazil.png - PORTRAIT 2:3, SAME camera, perspective, scale and composition as backgrounds/restaurants/usa.png: a cheerful Brazilian açaí bar with a striped awning, colourful tiles and tropical plants; the sidewalk in the lower 42% is EMPTY flat paving
+12. flags/brazil.png - square 1:1, TRANSPARENT, same style as flags/italy.png: the flag of Brazil on a short golden pole
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

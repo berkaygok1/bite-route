@@ -2081,7 +2081,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 11,
+   "moves": 12,
    "orders": [
     {
      "green_pepper": 7,
@@ -2260,7 +2260,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 16,
+   "moves": 17,
    "orders": [
     {
      "lavash": 8,
@@ -2366,7 +2366,7 @@
     "green_pepper",
     "lemon"
    ],
-   "moves": 7,
+   "moves": 8,
    "orders": [
     {
      "green_pepper": 7
@@ -2446,7 +2446,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 20,
+   "moves": 22,
    "orders": [
     {
      "tomato": 9
@@ -2537,7 +2537,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 21,
    "orders": [
     {
      "lemon": 8,
@@ -2632,7 +2632,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 15,
+   "moves": 16,
    "orders": [
     {
      "lemon": 6,
@@ -2719,7 +2719,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 12,
+   "moves": 13,
    "orders": [
     {
      "lemon": 9
@@ -3072,7 +3072,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 20,
    "orders": [
     {
      "parsley": 7,
@@ -3160,7 +3160,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 10,
+   "moves": 11,
    "orders": [
     {
      "lavash": 9
@@ -3244,7 +3244,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 17,
+   "moves": 18,
    "orders": [
     {
      "green_pepper": 8
@@ -3330,7 +3330,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 12,
+   "moves": 14,
    "orders": [
     {
      "lavash": 6,
@@ -3411,7 +3411,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 11,
+   "moves": 12,
    "orders": [
     {
      "lavash": 6
@@ -3497,7 +3497,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 13,
+   "moves": 14,
    "orders": [
     {
      "doner": 9
@@ -3586,7 +3586,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 14,
+   "moves": 16,
    "orders": [
     {
      "lemon": 6
@@ -3665,7 +3665,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 20,
    "orders": [
     {
      "parsley": 6
@@ -3758,7 +3758,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 19,
+   "moves": 20,
    "orders": [
     {
      "doner": 7,
@@ -3968,7 +3968,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 16,
+   "moves": 17,
    "orders": [
     {
      "lavash": 6,
@@ -4085,7 +4085,7 @@
     "lemon",
     "tomato"
    ],
-   "moves": 14,
+   "moves": 15,
    "orders": [
     {
      "doner": 7,

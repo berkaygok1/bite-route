@@ -315,5 +315,15 @@
  "dash_help": "Swipe or tap a side to change lanes. Dodge cones, puddles and crates; grab coins and boxes! Three crashes and the run is over.",
  "catch_help": "Drag the board to catch falling ingredients. Streaks score more! Avoid fish bones, rotten tomatoes and hot chili: three mistakes allowed.",
  "game_over": "GAME OVER",
- "score_n": "Score: {n}"
+ "score_n": "Score: {n}",
+ "ev_stack": "PIZZA TOWER",
+ "ev_slice": "CHEF'S KNIFE",
+ "ev_simon": "CHEF'S RECIPE",
+ "stack_help": "The dough swings back and forth: tap at the right moment to drop it on the tower! The overhang is cut off; a perfect drop keeps the width and pays a bonus. Miss the tower and it is over.",
+ "slice_help": "Ingredients fly up: swipe to slice them all! Quick slices in a row score more. Do not cut the hot chili: three mistakes allowed.",
+ "simon_help": "The chef lights up ingredients in order. Tap them in the same order! Each round the recipe grows by one step; one mistake ends it.",
+ "simon_watch": "Watch! ({n} steps)",
+ "simon_go": "Your turn!",
+ "country_brazil": "BRAZIL",
+ "country_korea": "KOREA"
 }

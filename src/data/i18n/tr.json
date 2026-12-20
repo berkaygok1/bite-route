@@ -315,5 +315,15 @@
  "dash_help": "Şerit değiştirmek için kaydır ya da ekranın bir yanına dokun. Dubalardan, su birikintilerinden ve kasalardan kaç; altın ve paketleri topla! 3 çarpmada oyun biter.",
  "catch_help": "Tahtayı parmağınla sürükle, düşen malzemeleri yakala. Seri yakaladıkça puan artar! Balık kılçığı, çürük domates ve kızgın biberden kaç: 3 hata hakkın var.",
  "game_over": "OYUN BİTTİ",
- "score_n": "Puan: {n}"
+ "score_n": "Puan: {n}",
+ "ev_stack": "PİZZA KULESİ",
+ "ev_slice": "ŞEF BIÇAĞI",
+ "ev_simon": "ŞEFİN TARİFİ",
+ "stack_help": "Hamur sağa sola gidiyor: doğru anda dokun, kulenin üstüne bıraksın! Taşan kısım kesilir; tam ortaladığında genişlik korunur ve bonus kazanırsın. Kuleyi kaçırırsan oyun biter.",
+ "slice_help": "Malzemeler havaya fırlıyor: parmağını kaydırıp hepsini dilimle! Art arda kesince puan katlanır. Kızgın biberi kesme: 3 hakkın var.",
+ "simon_help": "Şef malzemeleri sırayla yakar. Aynı sırayla dokun! Her turda tarif bir adım uzar; tek hata oyunu bitirir.",
+ "simon_watch": "İzle! ({n} adım)",
+ "simon_go": "Şimdi sen!",
+ "country_brazil": "BREZİLYA",
+ "country_korea": "KORE"
 }

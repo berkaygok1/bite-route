@@ -32,12 +32,16 @@ export interface SaveData {
   achievements: string[];
   stats: { levelsWon: number; pizzas: number; longestChain: number; renovations: number; customers: number; minigames: number };
   achTier: Record<string, number>; // endless achievement tracks: next tier to claim
-  mini: { day: string; wheel: number; memory: number; dash: number; catch: number; wheelBonus: number; memoryBonus: number; dashBonus: number; catchBonus: number }; // mini-game plays today
+  mini: MiniDay; // side-game plays today
 }
 
-export type MiniKind = 'wheel' | 'memory' | 'dash' | 'catch';
+export const MINI_KINDS = ['wheel', 'memory', 'dash', 'catch', 'stack', 'slice', 'simon'] as const;
+export type MiniKind = (typeof MINI_KINDS)[number];
 /** free plays per day for each side game (an ad gives one more) */
-export const MINI_FREE: Record<MiniKind, number> = { wheel: 1, memory: 3, dash: 3, catch: 3 };
+export const MINI_FREE: Record<MiniKind, number> = { wheel: 1, memory: 3, dash: 3, catch: 3, stack: 3, slice: 3, simon: 3 };
+/** plays used today and the one ad bonus, per side game */
+export type MiniDay = { day: string } & Record<MiniKind, number> & Record<`${MiniKind}Bonus`, number>;
+const freshMini = (day: string) => Object.fromEntries([['day', day], ...MINI_KINDS.flatMap((k) => [[k, 0], [`${k}Bonus`, 0]])]) as MiniDay;
 
 export function defaults(): SaveData {
   return {
@@ -65,7 +69,7 @@ export function defaults(): SaveData {
     achievements: [],
     stats: { levelsWon: 0, pizzas: 0, longestChain: 0, renovations: 0, customers: 0, minigames: 0 },
     achTier: {},
-    mini: { day: '', wheel: 0, memory: 0, dash: 0, catch: 0, wheelBonus: 0, memoryBonus: 0, dashBonus: 0, catchBonus: 0 },
+    mini: freshMini(''),
   };
 }
 
@@ -121,7 +125,8 @@ export function validate(raw: any): SaveData {
   const st = v.stats ?? {};
   d.stats = { levelsWon: num(st.levelsWon, 0), pizzas: num(st.pizzas, 0), longestChain: num(st.longestChain, 0, 0, 99), renovations: num(st.renovations, 0), customers: num(st.customers, 0), minigames: num(st.minigames, 0) };
   const mi = v.mini ?? {};
-  d.mini = { day: typeof mi.day === 'string' ? mi.day : '', wheel: num(mi.wheel, 0, 0, 99), memory: num(mi.memory, 0, 0, 99), dash: num(mi.dash, 0, 0, 99), catch: num(mi.catch, 0, 0, 99), wheelBonus: num(mi.wheelBonus, 0, 0, 1), memoryBonus: num(mi.memoryBonus, 0, 0, 1), dashBonus: num(mi.dashBonus, 0, 0, 1), catchBonus: num(mi.catchBonus, 0, 0, 1) };
+  d.mini = freshMini(typeof mi.day === 'string' ? mi.day : '');
+  for (const k of MINI_KINDS) { d.mini[k] = num(mi[k], 0, 0, 99); d.mini[`${k}Bonus`] = num(mi[`${k}Bonus`], 0, 0, 1); }
   for (const tr of ACH_TRACKS) if (v.achTier?.[tr.id] !== undefined) d.achTier[tr.id] = num(v.achTier[tr.id], 0, 0, 999);
   return d;
 }
@@ -289,7 +294,7 @@ export class SaveManager {
 
   /** mini-game plays today (resets at midnight) */
   miniToday(today = new Date().toISOString().slice(0, 10)) {
-    if (this.data.mini.day !== today) this.data.mini = { day: today, wheel: 0, memory: 0, dash: 0, catch: 0, wheelBonus: 0, memoryBonus: 0, dashBonus: 0, catchBonus: 0 };
+    if (this.data.mini.day !== today) this.data.mini = freshMini(today);
     return this.data.mini;
   }
   /** spend one play (free ones + one bonus from an ad); false when none left today */

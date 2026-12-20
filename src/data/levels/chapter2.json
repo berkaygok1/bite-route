@@ -2171,7 +2171,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 23,
+   "moves": 24,
    "orders": [
     {
      "onion": 5,
@@ -2256,7 +2256,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 14,
+   "moves": 15,
    "orders": [
     {
      "onion": 8
@@ -2336,7 +2336,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 25,
+   "moves": 26,
    "orders": [
     {
      "lettuce": 7,
@@ -2422,7 +2422,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 11,
+   "moves": 12,
    "orders": [
     {
      "bun": 7
@@ -2553,7 +2553,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 16,
+   "moves": 17,
    "orders": [
     {
      "lettuce": 6,
@@ -2692,7 +2692,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 13,
+   "moves": 14,
    "orders": [
     {
      "cheddar": 7

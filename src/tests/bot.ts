@@ -28,7 +28,7 @@ export function targetRate(id: number) {
   let r: number;
   if (id <= 10) r = 0.8;
   else if (id <= 50) r = 0.6 - ((id - 11) / 39) * 0.3; // 60% -> 30%
-  else r = 0.2 - 0.14 * Math.pow((id - 51) / 349, 0.6); // 20% -> 6%
+  else r = 0.2 - 0.14 * Math.pow((id - 51) / 449, 0.6); // 20% -> 6% at level 500
   if (id % 10 === 0) r -= id > 50 ? 0.04 : 0.08;
   return Math.max(0.05, r);
 }

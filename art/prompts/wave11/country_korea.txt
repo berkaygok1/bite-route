@@ -1,0 +1,15 @@
+Use your image generation tool. Create TWELVE separate brand-new assets for a new country (Korea) in the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/, dishes/, backgrounds/ and flags/ in this folder. STRICT: NO characters, NO people, NO animals, NO text, NO letters, NO numbers, NO logos.
+1. backgrounds/countries/korea.png - PORTRAIT 2:3, same composition as backgrounds/countries/usa.png: a modern-traditional Korean bibimbap restaurant with a hanok tiled roof, paper lanterns, cherry trees, a palace gate and Seoul tower in the distance, soft evening sky. Keep the top 35% mostly sky and the centre calm; the bottom 30% a calm street surface.
+2. headers/korea.png - LANDSCAPE 2:1, same composition as headers/usa.png: a Korean restaurant counter with stone pots and banchan dishes, a hanok courtyard view outside, a warm EMPTY counter top across the bottom third.
+3. dishes/korea.png - LANDSCAPE 2:1, empty and ready for toppings, 3/4 top view like dishes/china.png: a hot black stone pot (dolsot) of white rice, empty on top
+4. packs/korea.png - square 1:1, closed, 3/4 view like packs/usa.png: a red Korean lunch box with a golden knot (no letters)
+Match-puzzle ingredient tiles, same family and scale as ingredients/mushroom.png (one subject filling ~85%, slight top-down 3/4 view, square 1:1, TRANSPARENT background, no plate, no shadow):
+5. ingredients/kimchi.png - a heap of red kimchi
+6. ingredients/bulgogi.png - slices of grilled bulgogi beef
+7. ingredients/sprouts.png - a small bunch of bean sprouts
+8. ingredients/carrot.png - julienned carrot sticks
+9. ingredients/gochujang.png - a dollop of red gochujang paste
+10. ingredients/fried_egg.png - a sunny-side-up fried egg
+11. backgrounds/restaurants/korea.png - PORTRAIT 2:3, SAME camera, perspective, scale and composition as backgrounds/restaurants/usa.png: a Korean bibimbap restaurant with a hanok tiled roof, wooden lattice windows and paper lanterns; the sidewalk in the lower 42% is EMPTY flat paving
+12. flags/korea.png - square 1:1, TRANSPARENT, same style as flags/italy.png: the flag of South Korea on a short golden pole
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

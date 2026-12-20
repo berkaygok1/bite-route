@@ -6,7 +6,7 @@ import { CUSTOMER_IDS, IMAGES, PROP_TASKS } from '../systems/assets';
 import { customerLevel, eventLevel, LAST_PLAYABLE } from '../data/levels';
 import { audio } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
-import { MINI_FREE, save } from '../systems/SaveManager';
+import { MINI_FREE, MINI_KINDS, MiniKind, save } from '../systems/SaveManager';
 import { banner, Button, fit, IconButton, ink, label, nine, NUMFONT, pressFx, progressBar, valuePill } from '../ui/components';
 import { BaseScene } from './BaseScene';
 import { dot } from './MenuScenes';
@@ -625,11 +625,14 @@ export class WorldTourScene extends BaseScene {
 }
 
 // ===================================================================== 35-37, 27, 28 Events
-type EventKind = 'rush' | 'race' | 'chef' | 'vip' | 'giant' | 'dash' | 'catch' | 'wheel' | 'memory';
+type EventKind = 'rush' | 'race' | 'chef' | 'vip' | 'giant' | MiniKind;
 const EVENTS: { id: EventKind; title: string; bg: string; info: string; icon: string; unlock: number; scene?: string }[] = [
   // arcade side games (their own scenes), then the puzzle events
   { id: 'dash', title: 'ev_dash', bg: 'bg_home', info: 'dash_help', icon: 'arc_icon_dash', unlock: 1, scene: 'Dash' },
   { id: 'catch', title: 'ev_catch', bg: 'bg_home', info: 'catch_help', icon: 'arc_icon_catch', unlock: 1, scene: 'Catch' },
+  { id: 'stack', title: 'ev_stack', bg: 'bg_home', info: 'stack_help', icon: 'arc_icon_stack', unlock: 1, scene: 'Stack' },
+  { id: 'slice', title: 'ev_slice', bg: 'bg_home', info: 'slice_help', icon: 'arc_icon_slice', unlock: 1, scene: 'Slice' },
+  { id: 'simon', title: 'ev_simon', bg: 'bg_home', info: 'simon_help', icon: 'arc_icon_simon', unlock: 1, scene: 'Simon' },
   { id: 'wheel', title: 'wheel', bg: 'bg_home', info: 'wheel', icon: 'mini_icon_wheel', unlock: 1, scene: 'Wheel' },
   { id: 'memory', title: 'memory', bg: 'bg_home', info: 'memory', icon: 'mini_icon_memory', unlock: 1, scene: 'Memory' },
   { id: 'rush', title: 'rush_hour', bg: 'bg_rush_hour', info: 'rush_info', icon: 'stopwatch', unlock: 1 },
@@ -641,7 +644,7 @@ const EVENTS: { id: EventKind; title: string; bg: string; info: string; icon: st
 
 export class EventsScene extends BaseScene {
   constructor() { super('Events'); }
-  preload() { this.loadLazy(['arc_icon_dash', 'arc_icon_catch', 'mini_icon_wheel', 'mini_icon_memory']); }
+  preload() { this.loadLazy(['arc_icon_dash', 'arc_icon_catch', 'arc_icon_stack', 'arc_icon_slice', 'arc_icon_simon', 'mini_icon_wheel', 'mini_icon_memory']); }
   create(data: { kind?: EventKind } = {}) {
     if (data.kind) return this.detail(data.kind);
     this.bg('bg_home');
@@ -655,7 +658,7 @@ export class EventsScene extends BaseScene {
       const y = top + rh / 2 + i * rh;
       const row = this.add.container(this.W / 2, y);
       row.add(nine(this, 0, 0, 'panel_ivory', this.W - 120, rh - 16, 46));
-      const ic = this.add.image(-this.W / 2 + 160, 0, this.textures.exists(e.icon) ? e.icon : e.id === 'dash' ? 'turbo_vehicle' : e.id === 'catch' ? 'booster_magnet' : 'stopwatch'); ic.setScale((rh * 0.66) / Math.max(ic.width, ic.height));
+      const ic = this.add.image(-this.W / 2 + 160, 0, this.textures.exists(e.icon) ? e.icon : e.id === 'dash' ? 'turbo_vehicle' : e.id === 'catch' ? 'booster_magnet' : e.id === 'slice' ? 'booster_cutter' : e.id === 'stack' ? 'pizza_base' : 'stopwatch'); ic.setScale((rh * 0.66) / Math.max(ic.width, ic.height));
       const locked = d.currentLevel < e.unlock;
       row.add([ic, ink(this, -this.W / 2 + 250, -rh * 0.15, t(e.title), Math.round(rh * 0.21)).setOrigin(0, 0.5), ink(this, -this.W / 2 + 250, rh * 0.17, locked ? t('requires_level', { n: e.unlock }) : this.status(e.id), Math.round(rh * 0.14), '#B75C05').setOrigin(0, 0.5)]);
       if (locked) { ic.setTint(0x777777); row.add(this.add.image(this.W / 2 - 130, 0, 'lock_small').setScale(0.8)); }
@@ -667,7 +670,7 @@ export class EventsScene extends BaseScene {
   }
   private status(id: EventKind) {
     const e = save().data.events;
-    if (id === 'dash' || id === 'catch' || id === 'wheel' || id === 'memory') { const m = save().miniToday(); const left = MINI_FREE[id] + m[`${id}Bonus`] - m[id]; return left > 0 ? t('plays_left', { n: left }) : t('come_back_tomorrow'); }
+    if ((MINI_KINDS as readonly string[]).includes(id)) { const k = id as MiniKind, m = save().miniToday(); const left = MINI_FREE[k] + m[`${k}Bonus`] - m[k]; return left > 0 ? t('plays_left', { n: left }) : t('come_back_tomorrow'); }
     if (id === 'rush') return t('best', { n: e.rushBest });
     if (id === 'race') return `${Math.min(e.race, ECONOMY.raceFinish)}/${ECONOMY.raceFinish}`;
     if (id === 'chef') return `${e.chef}/${ECONOMY.chefSteps}`;
@@ -676,7 +679,7 @@ export class EventsScene extends BaseScene {
   }
   private ready(id: EventKind) {
     const e = save().data.events;
-    if (id === 'dash' || id === 'catch' || id === 'wheel' || id === 'memory') return save().miniToday()[id] === 0; // a free play is waiting
+    if ((MINI_KINDS as readonly string[]).includes(id)) return save().miniToday()[id as MiniKind] === 0; // a free play is waiting
     return (id === 'chef' && e.chef >= ECONOMY.chefSteps) || (id === 'race' && e.race >= ECONOMY.raceFinish && !e.raceClaimed);
   }
 

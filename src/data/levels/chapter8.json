@@ -16,7 +16,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 15,
+   "moves": 18,
    "orders": [
     {
      "pepper": 10
@@ -102,7 +102,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 20,
+   "moves": 22,
    "orders": [
     {
      "mango": 9,
@@ -192,7 +192,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 21,
+   "moves": 22,
    "orders": [
     {
      "mango": 7,
@@ -367,7 +367,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 25,
+   "moves": 29,
    "orders": [
     {
      "chickpea": 9,
@@ -461,7 +461,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 15,
+   "moves": 16,
    "orders": [
     {
      "naan": 9
@@ -559,7 +559,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 19,
+   "moves": 20,
    "orders": [
     {
      "naan": 9,
@@ -650,7 +650,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 20,
+   "moves": 21,
    "orders": [
     {
      "chickpea": 8,
@@ -751,7 +751,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 9,
+   "moves": 10,
    "orders": [
     {
      "naan": 10
@@ -1021,7 +1021,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 7,
+   "moves": 8,
    "orders": [
     {
      "mango": 8
@@ -1289,7 +1289,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 7,
+   "moves": 8,
    "orders": [
     {
      "chickpea": 6
@@ -1913,7 +1913,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 8,
+   "moves": 9,
    "orders": [
     {
      "naan": 6
@@ -2182,7 +2182,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 8,
+   "moves": 9,
    "orders": [
     {
      "chickpea": 7
@@ -2372,7 +2372,7 @@
     "curry_leaf",
     "mango"
    ],
-   "moves": 16,
+   "moves": 17,
    "orders": [
     {
      "curry_leaf": 8,
@@ -2772,7 +2772,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 20,
+   "moves": 21,
    "orders": [
     {
      "pepper": 10
@@ -2881,7 +2881,7 @@
     "mango",
     "pepper"
    ],
-   "moves": 23,
+   "moves": 24,
    "orders": [
     {
      "mango": 9,

@@ -134,6 +134,12 @@ class AudioManager {
     [0.35, 0.8, 1.25, 1.6].forEach((d, i) => this.noise(0.06, 0.16 - i * 0.03, 260, 'bandpass', d, 2));
   }
 
+  /** one bell-like note at a given pitch (recipe game pads) */
+  playTone(freq: number) {
+    if (!save().data.settings.sound || !this.ctx || this.ctx.state !== 'running') return;
+    this.bell(freq, 0.5, 0.12, 0, [1, 2, 3.01]);
+  }
+
   play(name: Sfx, step = 0) {
     if (!save().data.settings.sound || !this.ctx || this.ctx.state !== 'running') return;
     const now = performance.now();

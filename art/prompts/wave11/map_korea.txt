@@ -1,0 +1,14 @@
+Use your image generation tool. Create TEN separate background segments of a long vertical level-progression map for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as ingredients/, couriers/ and backgrounds/ in this folder, seen from above at a steep angle, set in Korea.
+Every segment: portrait 2:3; ONE wide cream stone road winds through it in an S-curve. CRITICAL: the road enters at the BOTTOM edge exactly in the horizontal centre and exits at the TOP edge exactly in the horizontal centre, same width (about 18% of the image width) at both edges.
+STRICT: NO characters, NO text, NO letters, NO numbers, NO level markers, NO pins, NO UI.
+1. backgrounds/map_korea/seg01.png - a hanok village street
+2. backgrounds/map_korea/seg02.png - a cherry blossom park
+3. backgrounds/map_korea/seg03.png - a bamboo forest path
+4. backgrounds/map_korea/seg04.png - a palace courtyard
+5. backgrounds/map_korea/seg05.png - a mountain temple with lanterns
+6. backgrounds/map_korea/seg06.png - a rice terrace valley
+7. backgrounds/map_korea/seg07.png - a seaside fish market
+8. backgrounds/map_korea/seg08.png - a stone bridge over a stream
+9. backgrounds/map_korea/seg09.png - a lantern festival street
+10. backgrounds/map_korea/seg10.png - a city rooftop plaza with a grand bibimbap restaurant
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

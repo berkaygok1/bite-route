@@ -5,6 +5,9 @@ import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { Button, IconButton, banner, fit, ink, label, nine, NUMFONT, valuePill } from '../ui/components';
 import { layout, setFrameRate } from '../utils/responsiveLayout';
+
+/** scenes with continuous motion: they need the full 60 fps (the arcade games stuttered at the menus' 30) */
+const FAST_SCENES = new Set(['Gameplay', 'Dash', 'Catch', 'Stack', 'Slice', 'Simon', 'Wheel']);
 import { IMAGES } from '../systems/assets';
 
 export const REF_W = 557, REF_H = 941;
@@ -21,7 +24,7 @@ export class BaseScene extends Phaser.Scene {
   init() {
     this.W = this.scale.width; this.H = this.scale.height;
     this.cameras.main.fadeIn(260, 6, 32, 75);
-    setFrameRate(this.game, this.scene.key === 'Gameplay' ? 60 : 30);
+    setFrameRate(this.game, FAST_SCENES.has(this.scene.key) ? 60 : 30); // menus idle at 30 fps (battery), action scenes run at 60
   }
 
   bgY0 = 0;
