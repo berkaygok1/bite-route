@@ -145,7 +145,7 @@ describe('weekly league', () => {
     expect(JSON.stringify(leagueTable(w, 0, t0 + 3600000, 'me', 'gigi'))).toBe(JSON.stringify(early));
     expect(late[0].points).toBeGreaterThan(early[0].points);
     expect(rankOf(leagueTable(w, 1e6, t0 + WEEK - 1, 'me', 'gigi'))).toBe(1);
-    const s = new SaveManager();
+    const s = new SaveManager(memory());
     s.data.league = { week: w, points: 1e6, lastRank: 0, lastGems: 0 };
     const gems = s.data.gems;
     s.rollLeague(t0 + WEEK + 1000);
