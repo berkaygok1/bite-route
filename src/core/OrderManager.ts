@@ -1,14 +1,11 @@
 import { IngredientId, Recipe } from './types';
 
-export const PANTRY_CAP = 6;
-
 export interface AddResult { completed: number; overflow: number; thawed: boolean }
 
-/** Pizza order queue. Extra ingredients go to a capped pantry that auto-feeds the next pizza. */
+/** Order queue. Only the front order takes ingredients; extras become coins and never carry over to the next order. */
 export class OrderManager {
   index = 0;
   progress: Recipe = {};
-  pantry: Recipe = {};
   frozenNeed: number;
 
   constructor(public orders: Recipe[], public frozen?: { ingredient: IngredientId; count: number }) {
@@ -48,29 +45,17 @@ export class OrderManager {
       if (this.done) { overflow += n; continue; }
       const take = Math.min(this.remaining(ing), n);
       this.progress[ing] = (this.progress[ing] ?? 0) + take;
-      const rest = n - take;
-      const room = PANTRY_CAP - (this.pantry[ing] ?? 0);
-      const toPantry = Math.min(room, rest);
-      this.pantry[ing] = (this.pantry[ing] ?? 0) + toPantry;
-      overflow += rest - toPantry;
+      overflow += n - take;
     }
     return { completed: this.advance(), overflow, thawed };
   }
 
-  /** move to next pizzas while satisfied (and oven working); pantry feeds new pizza */
+  /** move to the next order once the current one is full (and the oven works); the next order starts empty */
   private advance(): number {
-    let completed = 0;
-    while (!this.done && !this.ovenFrozen && this.isCurrentSatisfied()) {
-      this.index++; completed++;
-      this.progress = {};
-      const cur = this.current;
-      if (!cur) break;
-      for (const ing of Object.keys(cur) as IngredientId[]) {
-        const take = Math.min(this.remaining(ing), this.pantry[ing] ?? 0);
-        if (take) { this.progress[ing] = take; this.pantry[ing]! -= take; }
-      }
-    }
-    return completed;
+    if (this.done || this.ovenFrozen || !this.isCurrentSatisfied()) return 0;
+    this.index++;
+    this.progress = {};
+    return 1;
   }
 
   /** Super oven: finish the current pizza instantly */

@@ -14,7 +14,7 @@
     "chocolate",
     "banana"
    ],
-   "moves": 14,
+   "moves": 6,
    "orders": [
     {
      "crepe": 3
@@ -38,7 +38,7 @@
     "banana",
     "crepe"
    ],
-   "moves": 8,
+   "moves": 6,
    "orders": [
     {
      "strawberry": 3
@@ -64,7 +64,7 @@
     "chocolate",
     "banana"
    ],
-   "moves": 8,
+   "moves": 6,
    "orders": [
     {
      "crepe": 4
@@ -91,7 +91,7 @@
     "banana",
     "cream"
    ],
-   "moves": 8,
+   "moves": 6,
    "orders": [
     {
      "banana": 4
@@ -118,7 +118,7 @@
     "banana",
     "cream"
    ],
-   "moves": 8,
+   "moves": 6,
    "orders": [
     {
      "strawberry": 3
@@ -148,7 +148,7 @@
     "banana",
     "cream"
    ],
-   "moves": 9,
+   "moves": 8,
    "orders": [
     {
      "banana": 3,
@@ -218,7 +218,7 @@
     "banana",
     "cream"
    ],
-   "moves": 11,
+   "moves": 9,
    "orders": [
     {
      "chocolate": 3,
@@ -254,7 +254,7 @@
     "banana",
     "cream"
    ],
-   "moves": 12,
+   "moves": 10,
    "orders": [
     {
      "crepe": 4,
@@ -290,7 +290,7 @@
     "banana",
     "cream"
    ],
-   "moves": 13,
+   "moves": 10,
    "orders": [
     {
      "chocolate": 4
@@ -329,7 +329,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 13,
+   "moves": 6,
    "orders": [
     {
      "crepe": 5,
@@ -358,7 +358,7 @@
     "banana",
     "cream"
    ],
-   "moves": 10,
+   "moves": 9,
    "orders": [
     {
      "cream": 5
@@ -405,7 +405,7 @@
     "banana",
     "cream"
    ],
-   "moves": 14,
+   "moves": 13,
    "orders": [
     {
      "chocolate": 5,
@@ -458,7 +458,7 @@
     "banana",
     "cream"
    ],
-   "moves": 16,
+   "moves": 13,
    "orders": [
     {
      "banana": 3,
@@ -517,7 +517,7 @@
     "banana",
     "cream"
    ],
-   "moves": 13,
+   "moves": 10,
    "orders": [
     {
      "chocolate": 3
@@ -568,7 +568,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 16,
+   "moves": 6,
    "orders": [
     {
      "blueberry": 6,
@@ -597,7 +597,7 @@
     "banana",
     "cream"
    ],
-   "moves": 16,
+   "moves": 15,
    "orders": [
     {
      "crepe": 4
@@ -649,7 +649,7 @@
     "banana",
     "cream"
    ],
-   "moves": 13,
+   "moves": 11,
    "orders": [
     {
      "strawberry": 4
@@ -695,7 +695,7 @@
     "banana",
     "cream"
    ],
-   "moves": 13,
+   "moves": 12,
    "orders": [
     {
      "strawberry": 5
@@ -746,7 +746,7 @@
     "banana",
     "cream"
    ],
-   "moves": 19,
+   "moves": 15,
    "orders": [
     {
      "strawberry": 5
@@ -797,7 +797,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 15,
+   "moves": 6,
    "orders": [
     {
      "crepe": 5,
@@ -875,7 +875,7 @@
     "banana",
     "cream"
    ],
-   "moves": 18,
+   "moves": 13,
    "orders": [
     {
      "chocolate": 4
@@ -932,7 +932,7 @@
     "banana",
     "cream"
    ],
-   "moves": 11,
+   "moves": 10,
    "orders": [
     {
      "cream": 5
@@ -981,7 +981,7 @@
     "banana",
     "cream"
    ],
-   "moves": 12,
+   "moves": 10,
    "orders": [
     {
      "chocolate": 4
@@ -1038,7 +1038,7 @@
     "banana",
     "cream"
    ],
-   "moves": 22,
+   "moves": 18,
    "orders": [
     {
      "chocolate": 4,
@@ -1108,7 +1108,7 @@
     "banana",
     "cream"
    ],
-   "moves": 20,
+   "moves": 18,
    "orders": [
     {
      "banana": 4,
@@ -1166,7 +1166,7 @@
     "banana",
     "cream"
    ],
-   "moves": 17,
+   "moves": 16,
    "orders": [
     {
      "crepe": 5,
@@ -1228,7 +1228,7 @@
     "banana",
     "cream"
    ],
-   "moves": 23,
+   "moves": 18,
    "orders": [
     {
      "crepe": 5,
@@ -1298,7 +1298,7 @@
     "banana",
     "cream"
    ],
-   "moves": 13,
+   "moves": 10,
    "orders": [
     {
      "banana": 4
@@ -1354,7 +1354,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 15,
+   "moves": 18,
    "orders": [
     {
      "blueberry": 6
@@ -1397,7 +1397,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 19,
+   "moves": 22,
    "orders": [
     {
      "cream": 5,
@@ -1458,7 +1458,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 20,
+   "moves": 21,
    "orders": [
     {
      "cream": 3,
@@ -1579,7 +1579,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 22,
+   "moves": 21,
    "orders": [
     {
      "chocolate": 5,
@@ -1642,7 +1642,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 11,
+   "moves": 14,
    "orders": [
     {
      "crepe": 5
@@ -1687,7 +1687,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 14,
+   "moves": 16,
    "orders": [
     {
      "crepe": 5,
@@ -1733,7 +1733,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 16,
+   "moves": 19,
    "orders": [
     {
      "chocolate": 4,
@@ -1832,7 +1832,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 14,
+   "moves": 18,
    "orders": [
     {
      "banana": 5
@@ -1881,7 +1881,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 16,
+   "moves": 14,
    "orders": [
     {
      "crepe": 3,
@@ -1980,7 +1980,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 18,
+   "moves": 15,
    "orders": [
     {
      "strawberry": 6
@@ -2035,7 +2035,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 15,
+   "moves": 18,
    "orders": [
     {
      "cream": 3
@@ -2090,7 +2090,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 21,
+   "moves": 17,
    "orders": [
     {
      "chocolate": 3
@@ -2148,7 +2148,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 16,
+   "moves": 14,
    "orders": [
     {
      "strawberry": 4,
@@ -2226,7 +2226,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 18,
+   "moves": 17,
    "orders": [
     {
      "banana": 6,
@@ -2299,7 +2299,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 17,
+   "moves": 13,
    "orders": [
     {
      "crepe": 3,
@@ -2382,7 +2382,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 18,
+   "moves": 15,
    "orders": [
     {
      "strawberry": 4,
@@ -2460,7 +2460,7 @@
     "cream",
     "blueberry"
    ],
-   "moves": 24,
+   "moves": 19,
    "orders": [
     {
      "chocolate": 4

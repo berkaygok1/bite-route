@@ -15,7 +15,9 @@ import { setFrameRate } from '../utils/responsiveLayout';
 import { BaseScene } from './BaseScene';
 
 const HDR_W = 557, HDR_Y0 = 58;
-const PIZZA_W = 470; // pizza on the counter, sized to stay clear of the order ticket // header art = reference panel s01_p1 rows 58..344
+const PIZZA_W = 470;
+/** burger layer heights (px at full size) */
+const STACK_THICKNESS: Record<string, number> = { patty: 34, bun: 30, lettuce: 16, cheddar: 10, onion: 12, pickle: 10 }; // pizza on the counter, sized to stay clear of the order ticket // header art = reference panel s01_p1 rows 58..344
 
 export interface GameplayData { levelId?: number; level?: LevelData; preBoosters?: BoosterId[]; event?: string }
 
@@ -36,6 +38,8 @@ export class GameplayScene extends BaseScene {
   glows: Phaser.GameObjects.Image[] = [];
   pizza!: Phaser.GameObjects.Container;
   toppingCount = 0;
+  dishTotal = 1;
+  stackTop = 0; // burger: height already stacked
   ticket!: Phaser.GameObjects.Container;
   movesText!: Phaser.GameObjects.Text;
   movesCaption!: Phaser.GameObjects.Text;
@@ -416,6 +420,7 @@ export class GameplayScene extends BaseScene {
     }
     // collected pieces fly to the pizza
     const wanted = new Set<string>(Object.keys(before.recipe ?? {}));
+    this.dishTotal = Object.values(before.recipe ?? {}).reduce((a: number, b) => a + (b ?? 0), 0); // the layout spreads this many pieces
     const flights = res.collected.map((cl, i) => this.flyToPizza(cl.piece, cl.from, i * 35, wanted));
     if (res.sauceSpread) { const { x, y } = this.cellXY(res.sauceSpread); this.burst(x, y, 0xff3a2a, 16, 90); }
     // created special: remove from sprite map so it is (re)created with its look
@@ -451,7 +456,7 @@ export class GameplayScene extends BaseScene {
 
   /**
    * Ingredients the current pizza asks for fly to the pizza, get sliced mid-air and the slices drop onto it.
-   * Everything else goes to the pantry (the order ticket) and is not drawn on the pizza.
+   * Everything else is surplus: it flies to the ticket as coins and is not drawn on the pizza.
    */
   private flyToPizza(piece: Piece, from: Pos, delay: number, wanted: Set<string>): Promise<void> {
     return new Promise((resolve) => {
@@ -463,9 +468,10 @@ export class GameplayScene extends BaseScene {
       s.setDepth(30);
       const kind = (piece.kind === 'gold' ? [...wanted][0] ?? 'cheese' : piece.kind) as IngredientId;
       const onPizza = piece.kind !== 'key' && wanted.has(kind);
+      const slot = onPizza ? this.dishSlot(this.toppingCount++, kind) : null; // null: the dish is visually full
       const start = this.cellXY(from);
       const end = onPizza
-        ? { x: this.pz.x + (Math.random() - 0.5) * PIZZA_W * 0.4, y: this.pz.y - 110 }
+        ? { x: this.pz.x + (slot?.x ?? 0), y: this.pz.y + (slot?.y ?? 0) - 90 }
         : { x: this.ticket.x, y: this.ticket.y };
       const ctrl = { x: (start.x + end.x) / 2 + (start.x < this.W / 2 ? -160 : 160), y: Math.min(start.y, end.y) - 160 };
       const curve = new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(start.x, start.y), new Phaser.Math.Vector2(ctrl.x, ctrl.y), new Phaser.Math.Vector2(end.x, end.y));
@@ -480,9 +486,8 @@ export class GameplayScene extends BaseScene {
             this.tweens.add({ targets: this.ticket, scale: { from: 1.05, to: 1 }, duration: 140 });
             return resolve();
           }
-          this.sliceFx(s.x, s.y);
           s.destroy();
-          this.addTopping(kind, s.x, s.y);
+          if (slot) this.addTopping(kind, s.x, s.y, slot);
           resolve();
         },
       });
@@ -498,20 +503,56 @@ export class GameplayScene extends BaseScene {
     this.burst(x, y, 0xffffff, 4, 40);
   }
 
-  /** sliced topping pieces drop from (fromX, fromY) onto a free spot of the pizza */
-  private addTopping(kind: IngredientId, fromX: number, fromY: number) {
-    if (this.toppingCount >= 20) return;
-    const i = this.toppingCount++;
-    const ang = i * 2.399963, rad = Math.sqrt((i + 0.6) / 20) * 0.9;
-    const rx = PIZZA_W * 0.34, ry = PIZZA_W * 0.15;
+  /** where the i-th ordered ingredient sits on the dish (relative to its centre); null once the dish is full */
+  private dishSlot(i: number, kind: string): { x: number; y: number; w: number; flat: number } | null {
+    const L = this.art.layout, W = PIZZA_W, N = Math.max(1, this.dishTotal);
+    if (L.kind === 'stack') {
+      // real burger proportions: thick patty, thin cheese; the whole stack stays under ~150 px
+      const th = STACK_THICKNESS[kind] ?? 18;
+      const k = Math.min(1, 150 / (N * 20));
+      const y = L.baseY - this.stackTop - (th * k) / 2;
+      this.stackTop += th * k;
+      return { x: ((i * 37) % 9) - 4, y, w: W * (kind === 'patty' ? 0.64 : 0.58), flat: (th * k) / (W * 0.3) + 0.25 };
+    }
+    if (L.kind === 'rows') {
+      if (i >= 10) return null;
+      const perRow = Math.min(5, Math.ceil(N / 2)), row = Math.floor(i / perRow), col = i % perRow;
+      return { x: (col - (perRow - 1) / 2) * W * 0.17, y: L.rowY[Math.min(row, 1)], w: W * 0.19, flat: 0.9 };
+    }
+    // ring (pizza, lahmacun, crepe): spread the order evenly, same way up: one ring for small orders, two for big ones
+    const n = Math.min(N, 19);
+    if (i >= n) return null;
+    const inner = n <= 8 ? 0 : Math.round(n * 0.35);
+    const [cnt, k, rad, off] = i < inner ? [inner, i, 0.42, 0] : [n - inner, i - inner, inner ? 0.86 : 0.8, 0.5];
+    const a = ((k + off) / cnt) * Math.PI * 2 - Math.PI / 2;
+    return { x: Math.cos(a) * rad * W * 0.34, y: Math.sin(a) * rad * W * 0.15 - 6, w: W * 0.17, flat: 0.62 };
+  }
+
+  /** the ingredient lands in its slot: pizza-style dishes slice it first, burgers stack whole layers, rows pop in */
+  private addTopping(kind: IngredientId, fromX: number, fromY: number, slot: { x: number; y: number; w: number; flat: number }) {
+    const L = this.art.layout.kind;
     const key = this.textures.exists(`top_${kind}`) ? `top_${kind}` : INGREDIENT_TEX[kind];
     const img = this.add.image(fromX - this.pizza.x, fromY - this.pizza.y, key);
-    const sc = (PIZZA_W * 0.2) / Math.max(img.width, img.height);
-    img.setScale(sc * 1.2).setAngle((i * 47) % 360 - 180);
+    const sc = slot.w / (L === 'stack' ? img.width : Math.max(img.width, img.height));
     this.pizza.add(img);
-    const tx = Math.cos(ang) * rad * rx, ty = Math.sin(ang) * rad * ry - 6;
-    this.tweens.add({ targets: img, x: tx, y: ty, scaleX: sc, scaleY: sc * 0.62, duration: 300, ease: 'Bounce.out' });
-    this.tweens.add({ targets: this.pizza, scaleY: 0.97, duration: 70, delay: 260, yoyo: true });
+    if (L === 'ring') {
+      this.sliceFx(fromX, fromY);
+      img.setScale(sc * 1.2);
+      this.tweens.add({ targets: img, x: slot.x, y: slot.y, scaleX: sc, scaleY: sc * slot.flat, duration: 300, ease: 'Bounce.out' });
+      this.tweens.add({ targets: this.pizza, scaleY: 0.97, duration: 70, delay: 260, yoyo: true });
+      return;
+    }
+    audio.play('land');
+    img.setScale(sc, sc * slot.flat).setX(slot.x);
+    if (L === 'stack') {
+      // a whole layer drops onto the burger and squashes it a little
+      this.tweens.add({ targets: img, y: slot.y, duration: 260, ease: 'Quad.in', onComplete: () => {
+        this.tweens.add({ targets: img, scaleY: sc * slot.flat * 0.75, scaleX: sc * 1.06, duration: 80, yoyo: true });
+        this.tweens.add({ targets: this.pizza, scaleY: 0.95, duration: 80, yoyo: true });
+      } });
+    } else {
+      this.tweens.add({ targets: img, y: slot.y, duration: 280, ease: 'Back.out' });
+    }
   }
 
   /** order completion: sparkle, oven glow, pizza into box, box closes, counter, next pizza */
@@ -539,7 +580,7 @@ export class GameplayScene extends BaseScene {
     this.tweens.add({ targets: box, x: bx, y: byy, scale: boxS * 0.3, duration: fast ? 220 : 380, ease: 'Cubic.in', onComplete: () => { box.destroy(); this.completedShown++; this.updateMoves(); this.burst(bx, byy, 0xffe680, 10, 80); } });
     // new base pizza slides in
     old.destroy();
-    this.toppingCount = 0;
+    this.toppingCount = 0; this.stackTop = 0;
     this.pizza = this.add.container(-300, this.pz.y);
     const base = this.add.image(0, 0, this.art.dish);
     base.setScale(PIZZA_W / base.width);
@@ -814,12 +855,12 @@ export class GameplayScene extends BaseScene {
     const ev = this.data0.event;
     let coins = this.level.coins + r.coinsEarned;
     if (save().data.couriers.selected === 'miso') coins = Math.round(coins * 1.1);
-    let reward: { coinReward: number; stars: number; first: boolean; unlocked: string[] } = { coinReward: coins, stars: 0, first: false, unlocked: [] };
+    let reward: { coinReward: number; stars: number; first: boolean; unlocked: string[]; gems?: number; booster?: string; streak?: number } = { coinReward: coins, stars: 0, first: false, unlocked: [] };
     if (ev === 'vip') { save().data.events.vipDone = true; save().grant({ coins: ECONOMY.vipChestCoins }); reward.coinReward = ECONOMY.vipChestCoins; }
     else if (ev === 'giant') { save().data.events.giantDone = true; save().grant({ coins: ECONOMY.giantCoins }); reward.coinReward = ECONOMY.giantCoins; }
     else reward = save().completeLevel(this.level.id, r.rating(), coins, r.orders.orders.length, r.longestChain);
     this.paused = true;
-    this.scene.launch('Result', { win, levelId: this.level.id, rating: r.rating(), coins: reward.coinReward, stars: reward.stars, first: reward.first, unlocked: reward.unlocked, progress: r.orders.orders.length, total: r.orders.orders.length, event: ev });
+    this.scene.launch('Result', { win, levelId: this.level.id, rating: r.rating(), coins: reward.coinReward, stars: reward.stars, first: reward.first, unlocked: reward.unlocked, gems: reward.gems, booster: reward.booster, streak: reward.streak, progress: r.orders.orders.length, total: r.orders.orders.length, event: ev });
     this.scene.pause();
   }
 

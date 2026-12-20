@@ -1,0 +1,5 @@
+Use your image generation tool. Create ONE brand-new original game asset for the mobile puzzle game "Bite Route".
+Style anchor: match currencies/coin.png, currencies/gem.png and currencies/star.png in this folder EXACTLY (glossy stylized 3D cartoon look, thin dark outline, soft warm key light from top-left, rich saturation, slight 3/4 view).
+The asset: one object only, centered, fully visible, square 1:1, TRANSPARENT background (no plate, no cast shadow, no text, no numbers).
+1. ui/heart.png - a plump glossy red heart (the "lives" icon), bright highlight on the upper left, slightly darker red edge
+Save the file at exactly the path given (relative to the current directory), check the PNG has an alpha channel, then reply only with the saved path.

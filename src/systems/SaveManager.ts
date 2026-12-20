@@ -12,6 +12,9 @@ export interface SaveData {
   stars: number;
   coins: number;
   gems: number;
+  lives: number;
+  streak: number; // levels cleared for the first time in a row
+  livesTs: number; // when the refill timer for the next life started (ms epoch)
   boosters: Record<BoosterId, number>;
   couriers: { unlocked: string[]; selected: string };
   renovation: { done: string[]; choices: Record<string, number> };
@@ -32,6 +35,9 @@ export function defaults(): SaveData {
     stars: ECONOMY.startStars,
     coins: ECONOMY.startCoins,
     gems: ECONOMY.startGems,
+    lives: ECONOMY.maxLives,
+    streak: 0,
+    livesTs: 0,
     boosters: { ...ECONOMY.startBoosters },
     couriers: { unlocked: ['gigi'], selected: 'gigi' },
     renovation: { done: [], choices: {} },
@@ -65,6 +71,9 @@ export function validate(raw: any): SaveData {
   d.stars = num(v.stars, d.stars);
   d.coins = num(v.coins, d.coins);
   d.gems = num(v.gems, d.gems);
+  d.lives = num(v.lives, d.lives, 0, ECONOMY.maxLives);
+  d.streak = num(v.streak, 0, 0, 9999);
+  d.livesTs = num(v.livesTs, 0, 0, 1e14);
   for (const b of Object.keys(d.boosters) as BoosterId[]) d.boosters[b] = num(v.boosters?.[b], d.boosters[b], 0, 999);
   const ids = COURIERS.map((c) => c.id);
   if (Array.isArray(v.couriers?.unlocked)) d.couriers.unlocked = [...new Set(['gigi', ...v.couriers.unlocked.filter((x: string) => ids.includes(x))])];
@@ -135,8 +144,21 @@ export class SaveManager {
     const key = String(id);
     const first = !this.data.completed[key];
     this.data.completed[key] = Math.max(this.data.completed[key] ?? 0, rating);
-    const coinReward = first ? coins : Math.round(coins * ECONOMY.replayCoinFactor);
+    const coinReward = Math.round((first ? coins : coins * ECONOMY.replayCoinFactor) * ECONOMY.levelCoinFactor);
     this.data.coins += coinReward;
+    let gems = 0;
+    let booster: BoosterId | undefined;
+    if (first) {
+      if (rating === 3) gems += ECONOMY.gemsFor3Stars;
+      if (id % 10 === 0) gems += ECONOMY.gemsPerMilestone;
+      this.data.gems += gems;
+      this.data.streak++;
+      if (this.data.streak % ECONOMY.streakForBooster === 0) {
+        const cycle: BoosterId[] = ['cutter', 'magnet', 'mixer', 'oven'];
+        booster = cycle[Math.floor(id / ECONOMY.streakForBooster) % cycle.length]; // rotates as the player advances
+        this.data.boosters[booster]++;
+      }
+    }
     let stars = 0;
     if (first) { stars = ECONOMY.firstClearStars; this.data.stars += stars; this.data.stats.levelsWon++; }
     this.data.currentLevel = Math.max(this.data.currentLevel, id + 1);
@@ -151,10 +173,31 @@ export class SaveManager {
     // finishing a country's last level opens the next country
     for (const c of COUNTRIES) if (id >= c.levels[0] - 1 && !this.data.countries.includes(c.id)) this.data.countries.push(c.id);
     this.save();
-    return { coinReward, stars, first, unlocked };
+    return { coinReward, stars, first, unlocked, gems, booster, streak: this.data.streak };
   }
 
-  failLevel() { this.data.events.chef = 0; this.save(); }
+  /** a lost story level costs a life; event levels are free */
+  failLevel(costsLife = true) { this.data.events.chef = 0; if (costsLife) { this.data.streak = 0; this.loseLife(); } else this.save(); }
+
+  /** refills one life per ECONOMY.lifeRegenMin while below the max; returns ms until the next life (0 when full) */
+  syncLives(now = Date.now()): number {
+    const d = this.data, max = ECONOMY.maxLives, step = ECONOMY.lifeRegenMin * 60000;
+    if (d.lives >= max) return 0;
+    if (now < d.livesTs) d.livesTs = now; // clock moved back: restart the timer instead of stalling it
+    const gained = Math.floor((now - d.livesTs) / step);
+    if (gained > 0) { d.lives = Math.min(max, d.lives + gained); d.livesTs += gained * step; this.save(); }
+    return d.lives >= max ? 0 : step - (now - d.livesTs);
+  }
+  loseLife(now = Date.now()) {
+    this.syncLives(now);
+    if (this.data.lives >= ECONOMY.maxLives) this.data.livesTs = now; // timer starts with the first missing life
+    this.data.lives = Math.max(0, this.data.lives - 1);
+    this.save();
+  }
+  refillLives(): boolean {
+    if (this.data.lives >= ECONOMY.maxLives || !this.spendGems(ECONOMY.refillLivesGems)) return false;
+    this.data.lives = ECONOMY.maxLives; this.save(); return true;
+  }
 
   totalRatingStars() { return Object.values(this.data.completed).reduce((a, b) => a + b, 0); }
 

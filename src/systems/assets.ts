@@ -7,7 +7,7 @@ export const IMAGES: Record<string, string> = {
   ing_basil: 'ingredients/basil.webp', ing_cheese: 'ingredients/cheese.webp', ing_tomato: 'ingredients/tomato.webp',
   obs_lock: 'obstacles/lock.webp', obs_key: 'obstacles/key.webp', obs_sauce: 'obstacles/sauce.webp', obs_box: 'obstacles/box.webp', obs_burnt: 'obstacles/burnt.webp', ice: 'obstacles/ice.webp',
   booster_cutter: 'boosters/cutter.webp', booster_magnet: 'boosters/magnet.webp', booster_mixer: 'boosters/mixer.webp', booster_oven: 'boosters/oven.webp',
-  coin: 'currencies/coin.webp', gem: 'currencies/gem.webp', star: 'currencies/star.webp', star_empty: 'currencies/star_empty.webp', stopwatch: 'ui/navigation/stopwatch.webp', gear: 'ui/navigation/gear.webp',
+  coin: 'currencies/coin.webp', gem: 'currencies/gem.webp', star: 'currencies/star.webp', star_empty: 'currencies/star_empty.webp', stopwatch: 'ui/navigation/stopwatch.webp', heart: 'ui/heart.webp', gear: 'ui/navigation/gear.webp',
   chest_red: 'rewards/chest.webp', chest_gold: 'rewards/chest.webp', chest_blue: 'rewards/chest.webp', chest_purple: 'rewards/chest.webp',
   sign_red: 'decorations/sign_red.webp', sign_wood: 'decorations/sign_wood.webp', sign_blue: 'decorations/sign_blue.webp',
   nav_shop: 'ui/nav/shop.webp', nav_trophy: 'ui/nav/trophy.webp', nav_friends: 'ui/nav/friends.webp', nav_tasks: 'ui/nav/tasks.webp',

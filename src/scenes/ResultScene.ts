@@ -9,7 +9,7 @@ import { BaseScene } from './BaseScene';
 import type { GameplayScene } from './GameplayScene';
 
 interface ResultData {
-  win: boolean; levelId: number; rating?: number; coins?: number; stars?: number; first?: boolean; unlocked?: string[];
+  win: boolean; levelId: number; rating?: number; coins?: number; stars?: number; first?: boolean; unlocked?: string[]; gems?: number; booster?: string; streak?: number;
   progress: number; total: number; rush?: boolean; mode?: string; event?: string;
 }
 
@@ -57,6 +57,21 @@ export class ResultScene extends BaseScene {
       s.add([fit(this.add.image(0, 0, 'star'), 90), label(this, 0, 6, `+${d.stars}`, 40, '#FFFFFF', { font: NUMFONT })]);
       this.tweens.add({ targets: s, scale: 1, delay: 1600, duration: 300, ease: 'Back.out' });
     }
+    // extra rewards strip: gems and the streak booster
+    const extras: [string, string][] = [];
+    if (d.gems) extras.push(['gem', `+${d.gems}`]);
+    if (d.booster) extras.push([`booster_${d.booster}`, '+1']);
+    if (extras.length) {
+      p = this.P(280, 776);
+      const strip = this.add.container(p.x, p.y).setAlpha(0);
+      const step = this.S(170);
+      extras.forEach(([icon, txt], i) => {
+        const x = (i - (extras.length - 1) / 2) * step;
+        strip.add([fit(this.add.image(x - this.S(30), 0, icon), this.S(48)), label(this, x + this.S(28), 0, txt, this.S(34), '#FFFFFF', { font: NUMFONT })]);
+      });
+      this.tweens.add({ targets: strip, alpha: 1, delay: 1900, duration: 300 });
+    }
+    if (d.booster) this.time.delayedCall(2100, () => { audio.play('chest'); this.toast(t('streak_bonus', { n: d.streak ?? 3, b: t(`booster_${d.booster}`) }), '#FFE680'); });
     this.time.delayedCall(500, () => this.confetti());
     p = this.P(278, 857);
     const isEvent = !!d.event;
@@ -113,11 +128,10 @@ export class ResultScene extends BaseScene {
     }
     p = this.P(278, 857);
     new Button(this, p.x, p.y, this.S(480), this.S(102), t('retry'), 'green', () => {
-      save().failLevel();
+      save().failLevel(!d.event);
       const gp = this.scene.get('Gameplay') as GameplayScene;
-      const data = gp.data0;
-      this.leave('Gameplay', data);
+      this.playLevel(gp.data0, (data) => this.leave('Gameplay', data));
     }, { primary: true, size: this.S(48) });
-    new Button(this, 130, this.safeTop + 250, 200, 96, t('map'), 'blue', () => { save().failLevel(); this.leave(d.event ? 'Events' : 'LevelMap'); }, { size: 34 }).setDepth(10);
+    new Button(this, 130, this.safeTop + 250, 200, 96, t('map'), 'blue', () => { save().failLevel(!d.event); this.leave(d.event ? 'Events' : 'LevelMap'); }, { size: 34 }).setDepth(10);
   }
 }

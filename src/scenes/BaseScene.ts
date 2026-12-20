@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
-import { RewardItem } from '../config/economyConfig';
+import { ECONOMY, RewardItem } from '../config/economyConfig';
 import { audio } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
-import { Button, IconButton, banner, fit, ink, label, nine, NUMFONT } from '../ui/components';
+import { Button, IconButton, banner, fit, ink, label, nine, NUMFONT, valuePill } from '../ui/components';
 import { layout, setFrameRate } from '../utils/responsiveLayout';
 import { IMAGES } from '../systems/assets';
 
@@ -72,6 +72,36 @@ export class BaseScene extends Phaser.Scene {
 
   /** widest a title banner may be in the top row: it must clear the 120px back/gear buttons at both edges */
   get titleW() { return this.W - 340; }
+
+  /** start a story level, or ask for lives first when there are none */
+  playLevel(data: object, start = (d: object) => this.go('Gameplay', d)) {
+    save().syncLives();
+    if (save().data.lives > 0) start(data);
+    else this.livesPopup(() => start(data));
+  }
+
+  /** lives count, time to the next life and a gem refill; onReady runs once a life is available */
+  livesPopup(onReady?: () => void) {
+    const mmss = (ms: number) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    let tick: Phaser.Time.TimerEvent | undefined;
+    this.popup(760, 640, save().data.lives > 0 ? t('lives') : t('no_lives'), (c, close) => {
+      const pill = valuePill(this, 0, -110, 300, 130, 'heart', '', { size: 76 });
+      const info = ink(this, 0, 40, '', 44);
+      const btn = new Button(this, 0, 190, 560, 120, t('refill_n', { n: ECONOMY.refillLivesGems }), 'pink', () => {
+        if (!save().refillLives()) { this.toast(save().data.lives >= ECONOMY.maxLives ? t('lives_full') : t('not_enough_gems'), '#FF8A7C'); return; }
+        audio.play('coin'); close(); onReady?.();
+      }, { size: 40 });
+      c.add([pill, info, btn]);
+      const update = () => {
+        const wait = save().syncLives();
+        (pill.getData('text') as Phaser.GameObjects.Text).setText(`${save().data.lives}/${ECONOMY.maxLives}`);
+        info.setText(wait ? t('next_life', { t: mmss(wait) }) : t('lives_full'));
+        btn.setAlpha(wait ? 1 : 0.5);
+      };
+      update();
+      tick = this.time.addEvent({ delay: 1000, loop: true, callback: update });
+    }, { onClose: () => tick?.remove() });
+  }
 
   backButton(onBack?: () => void) {
     const b = new IconButton(this, 80, this.safeTop + 230, 120, 'arrow', onBack ?? (() => this.go('Home')), { color: 'blue', iconScale: 0.4 });
@@ -185,6 +215,7 @@ export class Hud extends Phaser.GameObjects.Container {
   private coinIcon: Phaser.GameObjects.Image;
   private leftIcon!: Phaser.GameObjects.Image;
   private coinBase = 1;
+  private lives?: Phaser.GameObjects.Container;
   private unsub: () => void;
   constructor(scene: BaseScene, public mode: 'menu' | 'game', onGear: () => void) {
     super(scene, 0, 0);
@@ -211,6 +242,13 @@ export class Hud extends Phaser.GameObjects.Container {
     const gear = scene.add.image(W - 90, y, 'gear');
     gear.setScale(112 / Math.max(gear.width, gear.height));
     this.add([left, mid, gear]);
+    if (mode === 'menu') {
+      // lives: tap for the refill timer; the 1s tick lets lives come back while a menu is open
+      this.lives = valuePill(scene, W - 250, y, 170, 92, 'heart', '');
+      this.add(this.lives);
+      this.lives.setSize(170, 92).setInteractive({ useHandCursor: true }).on('pointerup', () => { audio.play('button'); scene.livesPopup(); });
+      scene.time.addEvent({ delay: 1000, loop: true, callback: () => save().syncLives() });
+    }
     gear.setInteractive({ useHandCursor: true }).on('pointerup', () => { audio.play('button'); onGear(); });
     this.setDepth(500);
     scene.add.existing(this);
@@ -223,6 +261,7 @@ export class Hud extends Phaser.GameObjects.Container {
     const d = save().data;
     this.coinText.setText(String(d.coins));
     if (this.mode === 'menu') this.leftText.setText(String(d.gems));
+    (this.lives?.getData('text') as Phaser.GameObjects.Text | undefined)?.setText(String(d.lives));
   }
   setLeft(s: string) { this.leftText.setText(s); }
   /** icon-less text badge (e.g. "BÖLÜM 14") centred in the left pill */

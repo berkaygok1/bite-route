@@ -1,3 +1,4 @@
+import { eventLevel } from '../data/levels';
 import { describe, expect, it } from 'vitest';
 import { Board } from '../core/Board';
 import { ConnectionManager } from '../core/ConnectionManager';
@@ -161,11 +162,19 @@ describe('power-ups and boosters', () => {
 });
 
 describe('orders and level end', () => {
-  it('pantry stores extras and feeds next pizza', () => {
+  it('extras do not carry over: every new order starts empty', () => {
     const om = new OrderManager([{ mushroom: 3 }, { mushroom: 2 }]);
     const r = om.add({ mushroom: 5 });
-    expect(r.completed).toBe(2);
-    expect(om.done).toBe(true);
+    expect(r.completed).toBe(1);
+    expect(r.overflow).toBe(2);
+    expect(om.done).toBe(false);
+    expect(om.remaining('mushroom')).toBe(2);
+  });
+  it('event orders only ask for ingredients that are on the board', () => {
+    for (const kind of ['rush', 'vip', 'giant'] as const) {
+      const lv = eventLevel(kind);
+      for (const o of lv.orders) for (const k of Object.keys(o)) expect(lv.ingredients).toContain(k);
+    }
   });
   it('frozen oven blocks completion until thawed', () => {
     const om = new OrderManager([{ cheese: 3 }], { ingredient: 'basil', count: 3 });

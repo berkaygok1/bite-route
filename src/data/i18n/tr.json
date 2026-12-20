@@ -196,5 +196,11 @@
  "dish_mexico": "BURRİTO",
  "dish_france": "KREP",
  "coins": "ALTIN",
- "gems": "ELMAS"
+ "gems": "ELMAS",
+ "lives": "CANLAR",
+ "no_lives": "CANIN KALMADI",
+ "next_life": "Sonraki can: {t}",
+ "lives_full": "Canların dolu!",
+ "refill_n": "{n} ELMASLA DOLDUR",
+ "streak_bonus": "{n} BÖLÜMLÜK SERİ! +1 {b}"
 }

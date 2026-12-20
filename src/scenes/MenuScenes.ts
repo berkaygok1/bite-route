@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { BoosterId } from '../core/types';
 import { getLevel, LAST_PLAYABLE } from '../data/levels';
 import MAP_NODES from '../data/mapNodes.json';
-import { COUNTRIES, COUNTRY_ART } from '../data/gameData';
+import { COUNTRIES, countryOf, COUNTRY_ART } from '../data/gameData';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
@@ -44,7 +44,7 @@ export function navButton(scene: BaseScene, x: number, y: number, w: number, h: 
 export class HomeScene extends BaseScene {
   constructor() { super('Home'); }
   create() {
-    this.bg('bg_home');
+    this.bg(countryOf(save().data.currentLevel).bg); // home follows the country the player is in
     this.addHud('menu');
     const d = save().data;
     const W = this.W, bottom = this.H - this.safeBottom;
@@ -107,7 +107,7 @@ export class LevelMapScene extends BaseScene {
   init(data: { country?: string } = {}) {
     super.init();
     const cur = save().data.currentLevel;
-    this.country = data.country ?? (COUNTRIES.find((c) => cur >= c.levels[0] && cur <= c.levels[1]) ?? COUNTRIES[0]).id;
+    this.country = data.country ?? countryOf(cur).id;
   }
   create() {
     const W = this.W;
@@ -183,7 +183,7 @@ export class LevelIntroScene extends BaseScene {
   preload() { const d = this.sys.settings.data as { levelId: number }; this.loadLazy([COUNTRY_ART(getLevel(d?.levelId ?? 1).country).dish]); }
   create(data: { levelId: number }) {
     const level = getLevel(data.levelId);
-    this.bg('bg_level_intro');
+    this.bg(countryOf(level.id).bg);
     this.actor(this.ck('vehicle'), 280, 470, 270, false);
     this.addHud('menu');
     let p = this.P(278, 135);
@@ -221,7 +221,7 @@ export class LevelIntroScene extends BaseScene {
       });
     });
     p = this.P(278, 857);
-    new Button(this, p.x, p.y, this.S(480), this.S(102), t('play'), 'green', () => this.go('Gameplay', { levelId: level.id, preBoosters: [...picks] }), { primary: true, size: this.S(54) });
+    new Button(this, p.x, p.y, this.S(480), this.S(102), t('play'), 'green', () => this.playLevel({ levelId: level.id, preBoosters: [...picks] }), { primary: true, size: this.S(54) });
     this.backButton(() => this.go('LevelMap')).setPosition(80, this.safeTop + 250);
   }
 }

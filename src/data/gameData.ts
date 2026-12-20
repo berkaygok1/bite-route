@@ -49,6 +49,9 @@ export const COUNTRIES: CountryDef[] = [
   { id: 'france', name: 'country_france', levels: [251, 300], restaurant: 'bakery', bg: 'bg_france', playable: true, accent: 0x1689f8 },
 ];
 
+/** the country a level belongs to */
+export const countryOf = (level: number) => COUNTRIES.find((c) => level >= c.levels[0] && level <= c.levels[1]) ?? COUNTRIES[COUNTRIES.length - 1];
+
 export interface AchievementDef { id: string; stat: 'levelsWon' | 'pizzas' | 'longestChain' | 'renovations' | 'stars'; goal: number; coins: number }
 export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'ach_first_win', stat: 'levelsWon', goal: 1, coins: 50 },
@@ -75,6 +78,17 @@ export const COUNTRY_INGREDIENTS: Record<string, IngredientId[]> = {
   france: ['crepe', 'strawberry', 'chocolate', 'banana', 'cream', 'blueberry'],
 };
 /** dish base, finished-order package and counter header per country (Italy uses the pizza art) */
-export const COUNTRY_ART = (c: string) => c === 'italy' || !c
-  ? { dish: 'pizza_base', pack: 'obs_box', header: 'bg_gameplay_header' }
-  : { dish: `dish_${c}`, pack: `pack_${c}`, header: `hdr_${c}` };
+/** how ordered ingredients are laid on the dish: ring = pizza-style toppings, stack = burger layers, rows = pieces lined up */
+export type DishLayout = { kind: 'ring' } | { kind: 'stack'; baseY: number } | { kind: 'rows'; rowY: [number, number] };
+// y offsets are measured on each dish image at 470 px wide (bun top, board surface, tortilla centre)
+const LAYOUT: Record<string, DishLayout> = {
+  usa: { kind: 'stack', baseY: -50 },
+  japan: { kind: 'rows', rowY: [-74, -44] },
+  mexico: { kind: 'rows', rowY: [-45, 25] },
+};
+export const COUNTRY_ART = (c: string) => ({
+  ...(c === 'italy' || !c
+    ? { dish: 'pizza_base', pack: 'obs_box', header: 'bg_gameplay_header' }
+    : { dish: `dish_${c}`, pack: `pack_${c}`, header: `hdr_${c}` }),
+  layout: LAYOUT[c] ?? ({ kind: 'ring' } as DishLayout),
+});

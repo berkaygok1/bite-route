@@ -196,5 +196,11 @@
  "dish_mexico": "BURRITO",
  "dish_france": "CRÊPE",
  "coins": "COINS",
- "gems": "GEMS"
+ "gems": "GEMS",
+ "lives": "LIVES",
+ "no_lives": "OUT OF LIVES",
+ "next_life": "Next life: {t}",
+ "lives_full": "Lives are full!",
+ "refill_n": "REFILL FOR {n} GEMS",
+ "streak_bonus": "{n}-LEVEL STREAK! +1 {b}"
 }

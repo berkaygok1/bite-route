@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DAILY_REWARDS } from '../config/economyConfig';
+import { DAILY_REWARDS, ECONOMY } from '../config/economyConfig';
 import { SaveManager, validate } from '../systems/SaveManager';
 
 const memory = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), m }; };
@@ -34,6 +34,45 @@ describe('save system and economy', () => {
     expect(d.couriers.unlocked).toEqual(expect.arrayContaining(['gigi', 'piko', 'miso']));
     expect(validate({ version: 2, couriers: { unlocked: ['piko', 'miso'], selected: 'miso' } }).couriers.selected).toBe('miso');
   });
+  it('lives: losing costs one, they refill over time, gems refill all', () => {
+    const s = new SaveManager(memory());
+    const step = ECONOMY.lifeRegenMin * 60000, t0 = 1_000_000;
+    expect(s.data.lives).toBe(ECONOMY.maxLives);
+    s.loseLife(t0); s.loseLife(t0 + 1000);
+    expect(s.data.lives).toBe(ECONOMY.maxLives - 2);
+    expect(s.syncLives(t0 + step - 1)).toBe(1); // timer started at the first loss
+    s.syncLives(t0 + step);
+    expect(s.data.lives).toBe(ECONOMY.maxLives - 1);
+    expect(s.syncLives(t0 + 10 * step)).toBe(0); // capped at max
+    expect(s.data.lives).toBe(ECONOMY.maxLives);
+    for (let i = 0; i < 9; i++) s.loseLife(t0 + 11 * step);
+    expect(s.data.lives).toBe(0);
+    s.data.gems = ECONOMY.refillLivesGems;
+    expect(s.refillLives()).toBe(true);
+    expect(s.data.lives).toBe(ECONOMY.maxLives);
+    expect(s.data.gems).toBe(0);
+    expect(validate({ version: 3, lives: 99 }).lives).toBe(ECONOMY.maxLives);
+    s.failLevel(false);
+    expect(s.data.lives).toBe(ECONOMY.maxLives); // events do not cost lives
+  });
+  it('rewards: gems for 3 stars and every 10th level, a booster every 3 first clears in a row', () => {
+    const s = new SaveManager(memory());
+    const gems0 = s.data.gems, boosters = () => Object.values(s.data.boosters).reduce((a, b) => a + b, 0), b0 = boosters();
+    expect(s.completeLevel(8, 3, 100, 1, 3).gems).toBe(ECONOMY.gemsFor3Stars);
+    expect(s.completeLevel(9, 1, 100, 1, 3).booster).toBeUndefined();
+    const r = s.completeLevel(10, 2, 100, 1, 3);
+    expect(r.gems).toBe(ECONOMY.gemsPerMilestone);
+    expect(r.booster).toBe('oven'); // floor(10 / 3) % 4
+    expect(r.coinReward).toBe(150);
+    expect(s.data.gems).toBe(gems0 + ECONOMY.gemsFor3Stars + ECONOMY.gemsPerMilestone);
+    expect(boosters()).toBe(b0 + 1);
+    expect(s.completeLevel(10, 3, 100, 1, 3).gems).toBe(0); // replays give no gems and do not extend the streak
+    s.completeLevel(11, 1, 100, 1, 3); s.failLevel(); // streak broken
+    s.completeLevel(12, 1, 100, 1, 3); s.completeLevel(13, 1, 100, 1, 3);
+    expect(boosters()).toBe(b0 + 1);
+    expect(s.completeLevel(14, 1, 100, 1, 3).booster).toBe('cutter'); // floor(14 / 3) % 4
+    expect(boosters()).toBe(b0 + 2);
+  });
   it('prevents negative balances', () => {
     const s = new SaveManager(memory());
     expect(s.spendCoins(10000)).toBe(false);
@@ -48,7 +87,7 @@ describe('save system and economy', () => {
     const b = s.completeLevel(1, 3, 100, 1, 3);
     expect(a.stars).toBe(1);
     expect(b.stars).toBe(0);
-    expect(b.coinReward).toBe(25);
+    expect(b.coinReward).toBe(Math.round(100 * ECONOMY.replayCoinFactor * ECONOMY.levelCoinFactor));
     expect(s.data.stars).toBe(1);
   });
   it('daily reward cannot be claimed twice per day', () => {

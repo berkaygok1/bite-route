@@ -19,7 +19,7 @@ for (const id of COURIERS) {
 for (const n of ['shop', 'trophy', 'friends', 'tasks', 'map', 'calendar', 'gift', 'helmet', 'kitchen', 'restaurant', 'profile', 'world']) jobs.push([`nav/${n}.png`, `ui/nav/${n}.png`, 256, 'png']);
 for (const n of ['sign_red', 'sign_wood', 'sign_blue']) jobs.push([`decorations/${n}.png`, `decorations/${n}.png`, 600, 'png']);
 jobs.push(['food/pizza_base.png', 'food/pizza/pizza_base.png', 700, 'png']);
-jobs.push(['ui/laurel.png', 'ui/laurel.png', 300, 'png'], ['backgrounds/gameplay.png', 'backgrounds/v2/gameplay.webp', 1080, 'webp']);
+jobs.push(['ui/heart.png', 'ui/heart.png', 256, 'png'], ['ui/laurel.png', 'ui/laurel.png', 300, 'png'], ['backgrounds/gameplay.png', 'backgrounds/v2/gameplay.webp', 1080, 'webp']);
 for (const k of ['mushroom', 'olive', 'pepperoni', 'basil', 'cheese', 'tomato']) jobs.push([`toppings/${k}.png`, `toppings/${k}.png`, 256, 'png']);
 for (const k of ['coins_s', 'coins_m', 'coins_l', 'gems_s', 'gems_m', 'gems_l']) jobs.push([`shop/${k}.png`, `shop/${k}.png`, 300, 'png']);
 for (const k of ['plants', 'tables', 'lights', 'fountain', 'kitchen', 'counter', 'oven', 'garden', 'grand']) for (let i = 0; i < 3; i++) jobs.push([`props/${k}_${i}.png`, `props/${k}_${i}.png`, 600, 'png']);
