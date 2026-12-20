@@ -32,8 +32,12 @@ export interface SaveData {
   achievements: string[];
   stats: { levelsWon: number; pizzas: number; longestChain: number; renovations: number; customers: number; minigames: number };
   achTier: Record<string, number>; // endless achievement tracks: next tier to claim
-  mini: { day: string; wheel: number; memory: number; wheelBonus: number; memoryBonus: number }; // mini-game plays today
+  mini: { day: string; wheel: number; memory: number; dash: number; catch: number; wheelBonus: number; memoryBonus: number; dashBonus: number; catchBonus: number }; // mini-game plays today
 }
+
+export type MiniKind = 'wheel' | 'memory' | 'dash' | 'catch';
+/** free plays per day for each side game (an ad gives one more) */
+export const MINI_FREE: Record<MiniKind, number> = { wheel: 1, memory: 3, dash: 3, catch: 3 };
 
 export function defaults(): SaveData {
   return {
@@ -61,7 +65,7 @@ export function defaults(): SaveData {
     achievements: [],
     stats: { levelsWon: 0, pizzas: 0, longestChain: 0, renovations: 0, customers: 0, minigames: 0 },
     achTier: {},
-    mini: { day: '', wheel: 0, memory: 0, wheelBonus: 0, memoryBonus: 0 },
+    mini: { day: '', wheel: 0, memory: 0, dash: 0, catch: 0, wheelBonus: 0, memoryBonus: 0, dashBonus: 0, catchBonus: 0 },
   };
 }
 
@@ -117,7 +121,7 @@ export function validate(raw: any): SaveData {
   const st = v.stats ?? {};
   d.stats = { levelsWon: num(st.levelsWon, 0), pizzas: num(st.pizzas, 0), longestChain: num(st.longestChain, 0, 0, 99), renovations: num(st.renovations, 0), customers: num(st.customers, 0), minigames: num(st.minigames, 0) };
   const mi = v.mini ?? {};
-  d.mini = { day: typeof mi.day === 'string' ? mi.day : '', wheel: num(mi.wheel, 0, 0, 99), memory: num(mi.memory, 0, 0, 99), wheelBonus: num(mi.wheelBonus, 0, 0, 1), memoryBonus: num(mi.memoryBonus, 0, 0, 1) };
+  d.mini = { day: typeof mi.day === 'string' ? mi.day : '', wheel: num(mi.wheel, 0, 0, 99), memory: num(mi.memory, 0, 0, 99), dash: num(mi.dash, 0, 0, 99), catch: num(mi.catch, 0, 0, 99), wheelBonus: num(mi.wheelBonus, 0, 0, 1), memoryBonus: num(mi.memoryBonus, 0, 0, 1), dashBonus: num(mi.dashBonus, 0, 0, 1), catchBonus: num(mi.catchBonus, 0, 0, 1) };
   for (const tr of ACH_TRACKS) if (v.achTier?.[tr.id] !== undefined) d.achTier[tr.id] = num(v.achTier[tr.id], 0, 0, 999);
   return d;
 }
@@ -285,16 +289,16 @@ export class SaveManager {
 
   /** mini-game plays today (resets at midnight) */
   miniToday(today = new Date().toISOString().slice(0, 10)) {
-    if (this.data.mini.day !== today) this.data.mini = { day: today, wheel: 0, memory: 0, wheelBonus: 0, memoryBonus: 0 };
+    if (this.data.mini.day !== today) this.data.mini = { day: today, wheel: 0, memory: 0, dash: 0, catch: 0, wheelBonus: 0, memoryBonus: 0, dashBonus: 0, catchBonus: 0 };
     return this.data.mini;
   }
   /** spend one play (free ones + one bonus from an ad); false when none left today */
-  useMini(kind: 'wheel' | 'memory') {
-    const m = this.miniToday(), free = kind === 'wheel' ? 1 : 3;
+  useMini(kind: MiniKind) {
+    const m = this.miniToday(), free = MINI_FREE[kind];
     if (m[kind] >= free + m[`${kind}Bonus`]) return false;
     m[kind]++; this.save(); return true;
   }
-  addMiniBonus(kind: 'wheel' | 'memory') { this.miniToday()[`${kind}Bonus`] = 1; this.save(); }
+  addMiniBonus(kind: MiniKind) { this.miniToday()[`${kind}Bonus`] = 1; this.save(); }
 
   /** claim the current tier of an endless track; returns the reward or null */
   claimTrack(id: string) {

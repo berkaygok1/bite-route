@@ -37,17 +37,12 @@ export class ResultScene extends BaseScene {
     this.actor(this.ck('happy'), 278, 500, 250);
     let p = this.P(278, 135);
     banner(this, p.x, p.y, this.S(470), d.rush ? t('rush_hour') : d.event === 'customer' ? t('customer_served') : t('level_done'), this.S(38));
-    const rating = d.rush ? 3 : d.rating ?? 3;
-    [[195, 222, 0.85], [278, 205, 1.05], [362, 222, 0.85]].forEach(([x, y, s], i) => {
-      const q = this.P(x, y);
-      fit(this.add.image(q.x, q.y, 'star_empty'), this.S(s) * 80);
-      if (i < rating) {
-        const st = this.add.image(q.x, q.y, 'star');
-        const full = fit(st, this.S(s) * 80).scale;
-        st.setScale(0).setAngle(-30);
-        this.tweens.add({ targets: st, scale: full, angle: 0, delay: 350 + i * 280, duration: 380, ease: 'Back.out', onStart: () => { audio.play('star', i); this.burst(q.x, q.y, 0xffe680, 12, 120); } });
-      }
-    });
+    // no star rating: a level is simply passed. A big tick stamps in instead
+    const q0 = this.P(278, 212);
+    const tick = fit(this.add.image(q0.x, q0.y, 'check'), this.S(110));
+    const full = tick.scale;
+    tick.setScale(0).setAngle(-25);
+    this.tweens.add({ targets: tick, scale: full, angle: 0, delay: 350, duration: 420, ease: 'Back.out', onStart: () => { audio.play('star', 2); this.burst(q0.x, q0.y, 0x7cff8a, 18, 160); } });
     p = this.P(280, 555);
     valuePill(this, p.x, p.y, this.S(395), this.S(100), 'obs_box', d.rush ? t('orders_done', { n: d.progress }) : `${d.progress}/${d.total}`, { size: this.S(46) });
     p = this.P(280, 693);

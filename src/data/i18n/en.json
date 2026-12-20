@@ -308,5 +308,12 @@
  "update_title": "NEW UPDATE!",
  "update_body": "A new version of Bite Route is ready. Download and install it now; your progress is kept.",
  "update_now": "DOWNLOAD & UPDATE",
- "later": "LATER"
+ "later": "LATER",
+ "stat_customers": "Customers served",
+ "ev_dash": "DELIVERY DASH",
+ "ev_catch": "INGREDIENT RAIN",
+ "dash_help": "Swipe or tap a side to change lanes. Dodge cones, puddles and crates; grab coins and boxes! Three crashes and the run is over.",
+ "catch_help": "Drag the board to catch falling ingredients. Streaks score more! Avoid fish bones, rotten tomatoes and hot chili: three mistakes allowed.",
+ "game_over": "GAME OVER",
+ "score_n": "Score: {n}"
 }

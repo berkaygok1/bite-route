@@ -19,6 +19,7 @@ async function boot() {
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     render: { antialias: true, mipmapFilter: 'LINEAR_MIPMAP_LINEAR', roundPixels: false, powerPreference: 'low-power' },
     input: { activePointers: 1 },
+    physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 0 }, debug: false } }, // arcade side games (top-down: no gravity)
     disableContextMenu: true,
     fps: { limit: 60 }, // stepLimitFPS mode: scenes lower it to save battery (see setFrameRate)
     scene: SCENES,

@@ -840,11 +840,15 @@ export class GameplayScene extends BaseScene {
   }
 
   private tickTimer() {
-    if (this.paused || this.run.state !== 'playing') return;
-    this.run.tick(0.25);
-    this.updateMoves();
-    this.hud?.setLeft(String(Math.ceil(this.run.timeLeft ?? 0)));
-    if (this.run.state !== 'playing' && !this.busy) {
+    if (this.paused) return;
+    if (this.run.state === 'playing') {
+      this.run.tick(0.25);
+      this.updateMoves();
+      this.hud?.setLeft(String(Math.ceil(this.run.timeLeft ?? 0)));
+    }
+    // time is up: end as soon as the current animation finishes (used to wait forever if it ran out mid-animation)
+    if ((this.run.timeLeft ?? 1) <= 0 && this.run.state !== 'playing' && this.run.state !== 'deliver' && !this.busy) {
+      this.conn.clear(); this.renderSelection();
       if (this.level.mode === 'rush') this.endRush(); else this.onLost();
     }
   }

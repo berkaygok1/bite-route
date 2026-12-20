@@ -1,0 +1,7 @@
+Use your image generation tool. Create FIVE new assets for an arcade "ingredient rain" mini game of the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as couriers/gigi_stand.png, ingredients/ and ui/ in this folder. NO text, NO letters, NO numbers. Each: one object centred, square 1:1, TRANSPARENT background, no shadow.
+1. arcade/pan.png - a big round pizza peel / wooden serving board seen slightly from above (the player moves it left and right to catch falling ingredients)
+2. arcade/bone.png - a grey fish bone (a bad item to avoid)
+3. arcade/rotten.png - a squishy rotten green tomato with flies (a bad item to avoid)
+4. arcade/chili_bomb.png - a glowing red-hot chili pepper with sparks (a dangerous item to avoid)
+5. arcade/icon_catch.png - an icon: ingredients raining down onto a wooden board (menu button)
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

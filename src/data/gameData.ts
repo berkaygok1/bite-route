@@ -73,7 +73,6 @@ export const ACH_TRACKS: AchTrack[] = [
   { id: 'ach_t_wins', stat: 'levelsWon', goals: [1, 10, 25, 50, 100, 150, 200, 300, 400], step: 100, max: 400 },
   { id: 'ach_t_dishes', stat: 'pizzas', goals: [25, 100, 250, 500, 1000, 2000], step: 1500 },
   { id: 'ach_t_chain', stat: 'longestChain', goals: [5, 6, 7, 8, 9, 10, 12], step: 2, max: 49 },
-  { id: 'ach_t_stars', stat: 'stars', goals: [30, 90, 200, 400, 700, 1000], step: 100, max: 1200 },
   { id: 'ach_t_decor', stat: 'renovations', goals: [3, 10, 20, 40, 60], step: 10, max: 65 },
   { id: 'ach_t_customers', stat: 'customers', goals: [1, 10, 30, 75, 150], step: 100 },
   { id: 'ach_t_minigames', stat: 'minigames', goals: [1, 10, 25, 50, 100], step: 100 },

@@ -187,11 +187,7 @@ export class LevelMapScene extends BaseScene {
       const node = this.add.image(0, 0, locked ? 'node_gray' : current ? 'node_gold' : 'node_green').setScale(tileS * 0.95);
       const num = label(this, 0, -10 * tileS, String(i), 46 * tileS, locked ? '#E6EAF0' : '#FFFFFF', { font: NUMFONT, stroke: locked ? '#3A4250' : '#0C3A12' });
       c.add([node, num]);
-      if (done || !locked) for (let s = 0; s < 3; s++) {
-        const st = this.add.image((s - 1) * 30 * tileS, 52 * tileS, s < (done ?? 0) ? 'star' : 'star_empty');
-        fit(st, 30 * tileS);
-        c.add(st);
-      }
+      if (done) c.add(fit(this.add.image(46 * tileS, 40 * tileS, 'check'), 40 * tileS)); // passed (no star ratings)
       if (locked) c.add(this.add.image(62 * tileS, 8 * tileS, 'lock_small').setScale(0.5 * tileS));
       if (current) {
         currentY = y;

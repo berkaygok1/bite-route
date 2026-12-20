@@ -143,7 +143,7 @@ function overlapReport() {
 
 async function overlaps() {
   const backup = localStorage.getItem(KEY);
-  const visits: [string, object?][] = [['Home'], ['LevelMap'], ['LevelMap', { country: 'turkey' }], ['LevelIntro', { levelId: 5 }], ['Gameplay', { levelId: 7 }], ['Gameplay', { levelId: 120 }], ['Restaurant'], ['Couriers'], ['Shop'], ['Shop', { tab: 'packs' }], ['Daily'], ['Settings'], ['WorldTour'], ['WorldTour', { country: 'usa' }], ['Events'], ['Events', { kind: 'rush' }], ['Events', { kind: 'race' }], ['Events', { kind: 'chef' }], ['Events', { kind: 'vip' }], ['Events', { kind: 'giant' }], ['Profile'], ['League'], ['Wheel'], ['Memory']];
+  const visits: [string, object?][] = [['Home'], ['LevelMap'], ['LevelMap', { country: 'turkey' }], ['LevelIntro', { levelId: 5 }], ['Gameplay', { levelId: 7 }], ['Gameplay', { levelId: 120 }], ['Restaurant'], ['Couriers'], ['Shop'], ['Shop', { tab: 'packs' }], ['Daily'], ['Settings'], ['WorldTour'], ['WorldTour', { country: 'usa' }], ['Events'], ['Events', { kind: 'rush' }], ['Events', { kind: 'race' }], ['Events', { kind: 'chef' }], ['Events', { kind: 'vip' }], ['Events', { kind: 'giant' }], ['Profile'], ['League'], ['Wheel'], ['Memory'], ['Dash'], ['Catch']];
   const out: Record<string, string[]> = {};
   for (const [k, d] of visits) {
     await open(k, d ?? {});

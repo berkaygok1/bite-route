@@ -308,5 +308,12 @@
  "update_title": "YENİ GÜNCELLEME!",
  "update_body": "Bite Route'un yeni sürümü hazır. İndirip kurarak hemen güncelle; ilerlemen korunur.",
  "update_now": "İNDİR VE GÜNCELLE",
- "later": "SONRA"
+ "later": "SONRA",
+ "stat_customers": "Ağırlanan müşteri",
+ "ev_dash": "KURYE KOŞUSU",
+ "ev_catch": "MALZEME YAĞMURU",
+ "dash_help": "Şerit değiştirmek için kaydır ya da ekranın bir yanına dokun. Dubalardan, su birikintilerinden ve kasalardan kaç; altın ve paketleri topla! 3 çarpmada oyun biter.",
+ "catch_help": "Tahtayı parmağınla sürükle, düşen malzemeleri yakala. Seri yakaladıkça puan artar! Balık kılçığı, çürük domates ve kızgın biberden kaç: 3 hata hakkın var.",
+ "game_over": "OYUN BİTTİ",
+ "score_n": "Puan: {n}"
 }

@@ -1,0 +1,9 @@
+Use your image generation tool. Create SIX new assets for an arcade "delivery dash" mini game of the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as couriers/gigi_stand.png, ingredients/ and ui/ in this folder. NO text, NO letters, NO numbers.
+1. arcade/road.png - PORTRAIT 1:2, NOT transparent: a straight three-lane city street seen from above (top-down), grey asphalt with white dashed lane lines, sidewalks with tiny flower pots on both edges; it must TILE SEAMLESSLY vertically (top edge continues the bottom edge)
+Objects seen from a high 3/4 top-down view, one object centred, square 1:1, TRANSPARENT background, no shadow:
+2. arcade/rider.png - Gigi (exactly like couriers/gigi_stand.png: white cat, red winged helmet, red scarf) riding a red delivery scooter seen FROM BEHIND, driving away up the screen, delivery box on the back
+3. arcade/cone.png - an orange traffic cone
+4. arcade/puddle.png - a blue water puddle
+5. arcade/crate.png - a wooden crate on the road
+6. arcade/icon_dash.png - an icon: a speeding delivery scooter with motion lines (menu button)
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

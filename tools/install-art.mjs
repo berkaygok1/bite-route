@@ -46,7 +46,9 @@ for (const c of ['italy', 'usa', 'japan', 'turkey', 'mexico', 'france', 'china',
 for (const k of ['wheel', 'wheel_stand']) jobs.push([`mini/${k}.png`, `mini/${k}.png`, 900, 'png']);
 for (const k of ['wheel_pointer', 'icon_wheel', 'icon_memory', 'card_back', 'card_front']) jobs.push([`mini/${k}.png`, `mini/${k}.png`, 400, 'png']);
 jobs.push(['backgrounds/mini.png', 'backgrounds/v2/mini.webp', 1080, 'webp']);
-jobs.push(['currencies/gigi_token.png', 'currencies/star.png', 512, 'png']); // the star currency is now Gigi's token
+jobs.push(['arcade/road.png', 'arcade/road.webp', 1080, 'webp']);
+for (const k of ['rider', 'cone', 'puddle', 'crate', 'icon_dash', 'pan', 'bone', 'rotten', 'chili_bomb', 'icon_catch']) jobs.push([`arcade/${k}.png`, `arcade/${k}.png`, 400, 'png']);
+jobs.push(['currencies/gigi_token.png', 'currencies/coin.png', 512, 'png']); // the main gold coin carries Gigi's silhouette
 
 let done = 0, missing = [];
 for (const [src, dst, max, fmt] of jobs) {
@@ -59,7 +61,5 @@ for (const [src, dst, max, fmt] of jobs) {
   else await img.trim({ threshold: 1 }).resize(max, max, { fit: 'inside' }).webp({ quality: 90, alphaQuality: 95, effort: 5 }).toFile(to.replace(/\.png$/, '.webp'));
   done++;
 }
-// greyed token for the "not earned" slots
-if (fs.existsSync(path.join(SRC, 'currencies/gigi_token.png'))) await sharp(path.join(SRC, 'currencies/gigi_token.png')).trim({ threshold: 1 }).resize(512, 512, { fit: 'inside' }).grayscale().linear(0.55, 40).webp({ quality: 90, alphaQuality: 95 }).toFile(path.join(OUT, 'currencies/star_empty.webp'));
 console.log(`installed ${done}/${jobs.length}`);
 if (missing.length) console.log('missing:', missing.join(', '));

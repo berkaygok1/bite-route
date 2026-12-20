@@ -67,6 +67,7 @@ for (const k of ['ad', 'medal_bronze', 'medal_silver', 'medal_gold', 'update']) 
 for (const c of ['italy', 'usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india']) IMAGES[`flag_${c}`] = `flags/${c}.webp`;
 for (const k of ['wheel', 'wheel_stand', 'wheel_pointer', 'icon_wheel', 'icon_memory', 'card_back', 'card_front']) IMAGES[`mini_${k}`] = `mini/${k}.webp`;
 IMAGES.bg_mini = 'backgrounds/v2/mini.webp';
+for (const k of ['road', 'rider', 'cone', 'puddle', 'crate', 'icon_dash', 'pan', 'bone', 'rotten', 'chili_bomb', 'icon_catch']) IMAGES[`arc_${k}`] = `arcade/${k}.webp`;
 
 /** loaded on demand by the screen that needs them (keeps start-up fast and memory low) */
-export const isLazy = (k: string) => /^(bg_league|bg_mini|mini_wheel|mini_card|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_(?!stage)|cprop_|cust_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));
+export const isLazy = (k: string) => /^(arc_|bg_league|bg_mini|mini_wheel|mini_card|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_(?!stage)|cprop_|cust_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));

@@ -1,0 +1,10 @@
+Use your image generation tool. Create EIGHT new assets for two arcade mini games of the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style, thin dark outline, warm top-left light and rich saturation as arcade/cone.png, ingredients/ and ui/ in this folder. Each: one object centred, square 1:1, TRANSPARENT background, no shadow, NO text, NO letters, NO numbers.
+1. arcade/puddle.png - a blue water puddle on asphalt, seen from a high top-down view
+2. arcade/crate.png - a wooden crate on the road, seen from a high 3/4 top-down view
+3. arcade/icon_dash.png - an icon: a speeding red delivery scooter with motion lines (menu button)
+4. arcade/pan.png - a big round wooden pizza peel / serving board seen slightly from above (catches falling food)
+5. arcade/bone.png - a grey fish bone (a bad item to avoid)
+6. arcade/rotten.png - a squishy rotten green tomato with two little flies (a bad item to avoid)
+7. arcade/chili_bomb.png - a glowing red-hot chili pepper with sparks (a dangerous item)
+8. arcade/icon_catch.png - an icon: ingredients raining down onto a wooden board (menu button)
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.
