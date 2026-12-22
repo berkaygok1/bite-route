@@ -87,7 +87,9 @@ describe('save system and economy', () => {
   it('prevents negative balances', () => {
     const s = new SaveManager(memory());
     expect(s.spendCoins(10000)).toBe(false);
-    expect(s.buyBooster('oven')).toBe(true); // 250
+    expect(s.buyBooster('cutter')).toBe(false); // dearer than the starting coins
+    s.grant({ coins: ECONOMY.boosterPrices.oven - s.data.coins });
+    expect(s.buyBooster('oven')).toBe(true);
     expect(s.data.coins).toBe(0);
     expect(s.buyBooster('cutter')).toBe(false);
     expect(s.spendGems(21)).toBe(false);

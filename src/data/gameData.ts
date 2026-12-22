@@ -2,14 +2,15 @@ import { IngredientId } from '../core/types';
 import COUNTRY_PROPS from './countryProps.json';
 
 export interface CourierDef { id: string; name: string; species: string; unlock: number; ability: string; portrait: string; scene: string }
+/** names are common first/last names from the game's countries: Italy, France, Japan, USA, Brazil, Türkiye, India */
 export const COURIERS: CourierDef[] = [
-  { id: 'gigi', name: 'GİGİ', species: 'white cat', unlock: 0, ability: 'ability_gigi', portrait: 'gigi_idle', scene: 'gigi_vehicle' },
-  { id: 'piko', name: 'PİKO', species: 'pigeon', unlock: 5, ability: 'ability_piko', portrait: 'piko_idle', scene: 'piko_vehicle' },
-  { id: 'miso', name: 'MİSO', species: 'cat', unlock: 10, ability: 'ability_miso', portrait: 'miso_idle', scene: 'miso_vehicle' },
-  { id: 'turbo', name: 'TURBO', species: 'rabbit', unlock: 20, ability: 'ability_turbo', portrait: 'turbo_idle', scene: 'turbo_vehicle' },
-  { id: 'bruno', name: 'BRUNO', species: 'bear', unlock: 30, ability: 'ability_bruno', portrait: 'bruno_idle', scene: 'bruno_vehicle' },
-  { id: 'foxy', name: 'FOXY', species: 'fox', unlock: 40, ability: 'ability_foxy', portrait: 'foxy_idle', scene: 'foxy_vehicle' },
-  { id: 'vip', name: 'VIP', species: 'white cat', unlock: 41, ability: 'ability_vip', portrait: 'vip_idle', scene: 'vip_vehicle' },
+  { id: 'gigi', name: 'GIGI', species: 'white cat', unlock: 0, ability: 'ability_gigi', portrait: 'gigi_idle', scene: 'gigi_vehicle' },
+  { id: 'piko', name: 'MARIE', species: 'pigeon', unlock: 5, ability: 'ability_piko', portrait: 'piko_idle', scene: 'piko_vehicle' },
+  { id: 'miso', name: 'YUKI', species: 'cat', unlock: 10, ability: 'ability_miso', portrait: 'miso_idle', scene: 'miso_vehicle' },
+  { id: 'turbo', name: 'JAMES', species: 'rabbit', unlock: 20, ability: 'ability_turbo', portrait: 'turbo_idle', scene: 'turbo_vehicle' },
+  { id: 'bruno', name: 'SILVA', species: 'bear', unlock: 30, ability: 'ability_bruno', portrait: 'bruno_idle', scene: 'bruno_vehicle' },
+  { id: 'foxy', name: 'MEHMET', species: 'fox', unlock: 40, ability: 'ability_foxy', portrait: 'foxy_idle', scene: 'foxy_vehicle' },
+  { id: 'vip', name: 'PRIYA', species: 'white cat', unlock: 41, ability: 'ability_vip', portrait: 'vip_idle', scene: 'vip_vehicle' },
 ];
 
 /** Restaurant renovation: 15 tasks, each with 3 visual options. `layer` drives the restaurant renderer. */
@@ -17,10 +18,10 @@ export interface RenovationTask { id: string; cost: number; layer: string; room?
 const opts3 = (a: string, b: string, c: string, tints = [0xffffff, 0xffd36b, 0x9be37b]) =>
   [a, b, c].map((label, i) => ({ label, tint: tints[i] }));
 export const RENOVATION: RenovationTask[] = [
-  { id: 'clean', cost: 1, layer: 'dirt', options: opts3('opt_basic', 'opt_shiny', 'opt_fresh') },
+  { id: 'clean', cost: 1, layer: 'dirt', options: opts3('opt_pink', 'opt_yellow', 'opt_white') },
   { id: 'walls', cost: 2, layer: 'walls', options: opts3('opt_stone', 'opt_cream', 'opt_terracotta', [0xfff1d6, 0xffe7b0, 0xffc29a]) },
   { id: 'door', cost: 2, layer: 'door', options: opts3('opt_green', 'opt_red', 'opt_wood', [0x3fae5a, 0xd8392b, 0xa0652e]) },
-  { id: 'windows', cost: 2, layer: 'windows', options: opts3('opt_classic', 'opt_arched', 'opt_flower') },
+  { id: 'windows', cost: 2, layer: 'windows', options: opts3('opt_classic', 'opt_green', 'opt_flower') },
   {
     id: 'sign', cost: 3, layer: 'sign', options: [
       { label: 'opt_sign_red', tint: 0xffffff, texture: 'sign_red' },

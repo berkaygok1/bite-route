@@ -17,6 +17,12 @@ export const LAST_PLAYABLE = LEVELS.length;
 
 export const getLevel = (id: number): LevelData => LEVELS[Math.min(Math.max(id, 1), LEVELS.length) - 1];
 
+/** a new random board for every start; a hand-made layout stays only until its lesson has been played */
+export function freshBoard(l: LevelData, lessonsDone: readonly string[]): LevelData {
+  if (l.layout && l.tutorial && !lessonsDone.includes(l.tutorial)) return l;
+  return { ...l, layout: undefined, seed: 1 + Math.floor(Math.random() * 2 ** 31) };
+}
+
 /** orders drawn only from `pool`: the ingredients that are actually on the board */
 function recipes(seed: number, n: number, lo: number, hi: number, pool: readonly string[] = BASE_INGREDIENTS): Recipe[] {
   const rng = new SeededRandom(seed);

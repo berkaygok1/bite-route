@@ -11,6 +11,27 @@ export function stackDrop(prevX: number, prevW: number, curX: number, curW: numb
   return { x: (left + right) / 2, w, cut: curW - w, perfect: false, miss: false };
 }
 
+/** Courier Run steering over a screen `w` wide: a swipe moves one lane as soon as it is long enough, the same finger must travel
+ *  much further for a second lane (so a normal swipe always stops in the middle lane), and a tap picks the lane it touches */
+export class LaneSwipe {
+  private x: number | null = null; private steps = 0;
+  constructor(private w: number) {}
+  down(x: number) { this.x = x; this.steps = 0; }
+  move(x: number, lane: number) {
+    if (this.x === null) return lane;
+    const dx = x - this.x;
+    if (Math.abs(dx) < this.w * (this.steps ? 0.3 : 0.045)) return lane;
+    this.x = x; this.steps++;
+    return Math.max(0, Math.min(2, lane + Math.sign(dx)));
+  }
+  up(x: number, lane: number) {
+    if (this.x === null) return lane; // this finger went down before the run started
+    const next = this.move(x, lane), tap = this.steps === 0;
+    this.x = null;
+    return tap ? Math.max(0, Math.min(2, Math.floor((x / this.w) * 3))) : next;
+  }
+}
+
 /** Chef's Knife: does the swipe segment (x1,y1)-(x2,y2) pass through the circle at (cx,cy) with radius r? */
 export function segmentHitsCircle(x1: number, y1: number, x2: number, y2: number, cx: number, cy: number, r: number) {
   const dx = x2 - x1, dy = y2 - y1, len2 = dx * dx + dy * dy;

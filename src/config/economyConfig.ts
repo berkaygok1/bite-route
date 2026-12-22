@@ -6,7 +6,7 @@ export const ECONOMY = {
   startGems: 20,
   startStars: 0,
   startBoosters: { cutter: 1, magnet: 1, mixer: 1, oven: 1 } as Record<BoosterId, number>,
-  boosterPrices: { cutter: 100, magnet: 150, mixer: 200, oven: 250 } as Record<BoosterId, number>,
+  boosterPrices: { cutter: 450, magnet: 600, mixer: 750, oven: 900 } as Record<BoosterId, number>, // a win pays ~75-200 coins: one booster = 3 to 6 wins
   extraMoves: { count: 5, coins: 300 }, // out of moves: +5 for coins (doubles per pack in the same attempt)
   adMoves: 3, // or watch a rewarded ad for +3 (once per attempt)
   firstClearStars: 1,

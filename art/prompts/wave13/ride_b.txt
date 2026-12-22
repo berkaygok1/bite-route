@@ -1,0 +1,8 @@
+Use your image generation tool. Create THREE new riding poses of couriers for the mobile game "Bite Route". Each character must look IDENTICAL to its reference image in this folder (open it first: same species, colours, eyes, helmet, scarf, outfit, chubby proportions). Same glossy stylized 3D cartoon render style, thin dark outline, warm top-left light, rich saturation.
+Pose: RIDING a scooter but WITHOUT ANY VEHICLE drawn: seen from the side facing RIGHT (head turned a little toward the viewer, big happy smile), sitting with thighs horizontal and knees bent, lower legs angled down-forward resting on an invisible footboard, body leaning slightly forward, scarf flying backwards in the wind.
+VERY IMPORTANT, the arms: ONLY ONE ARM IS VISIBLE. The arm nearest to the viewer is stretched forward to the right at chest height, slightly downward, and ends in ONE closed fist gripping an invisible handlebar. The other arm is on the far side and is COMPLETELY HIDDEN behind the body: do not draw it, no second hand, no second fist anywhere.
+Square 1:1, TRANSPARENT background, no scooter, no seat, no ground, no shadow, no text.
+1. couriers/bruno_ride1.png - reference couriers/bruno_stand.png
+2. couriers/foxy_ride1.png - reference couriers/foxy_stand.png
+3. couriers/vip_ride1.png - reference couriers/vip_stand.png
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

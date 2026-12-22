@@ -6,7 +6,7 @@ import { t } from '../systems/Localization';
 import { MINI_FREE, MiniKind, save } from '../systems/SaveManager';
 import { banner, Button, fit, ink, label, NUMFONT } from '../ui/components';
 import { BaseScene } from './BaseScene';
-import { arcadeCoins, segmentHitsCircle, simonStep, stackDrop } from '../core/arcade';
+import { arcadeCoins, LaneSwipe, segmentHitsCircle, simonStep, stackDrop } from '../core/arcade';
 
 /**
  * Arcade side games (Arcade Physics: velocity-driven bodies, pooled groups, overlaps registered once in create).
@@ -23,9 +23,21 @@ abstract class ArcadeScene extends BaseScene {
   protected score = 0; protected lives = 3; protected over = false;
   protected scoreText!: Phaser.GameObjects.Text;
   protected hearts: Phaser.GameObjects.Image[] = [];
+  /** per-frame step of the running game. A field, not an events.on('update') listener: those outlive the scene, and on the
+   *  second play the old listener touched destroyed objects, which threw every frame and froze the whole game */
+  protected tick?: (dt: number) => void;
+  update(_t: number, dt: number) { if (!this.over) this.tick?.(dt); }
+
+  /** clears the start card and starts one run; input listeners are dropped first so a run can never be wired up twice */
+  private begin() {
+    this.children.removeAll(true); this.tweens.killAll(); this.time.removeAllEvents();
+    for (const e of ['pointerdown', 'pointermove', 'pointerup']) this.input.off(e);
+    this.run();
+  }
 
   /** start card: today's plays, the rules, PLAY (or an ad for one more play) */
   protected startCard() {
+    this.tick = undefined; this.over = false;
     this.addHud('menu');
     this.backButton(() => this.go('Events'));
     banner(this, this.W / 2, this.safeTop + 370, this.titleW, t(this.titleKey), 64);
@@ -34,7 +46,7 @@ abstract class ArcadeScene extends BaseScene {
     label(this, this.W / 2, this.safeTop + 500, left > 0 ? t('plays_left', { n: left }) : t('come_back_tomorrow'), 36, '#FFFFFF', { stroke: '#0A2A66' });
     ink(this, this.W / 2, this.H * 0.5, t(this.helpKey), 40, '#FFFFFF').setWordWrapWidth(this.W - 160).setStroke('#0A2A66', 8);
     new Button(this, this.W / 2, this.H * 0.78, this.W * 0.62, 150, left > 0 ? t('play') : m[`${this.kind}Bonus`] ? t('come_back_tomorrow') : t('watch_ad_play'), left > 0 ? 'green' : m[`${this.kind}Bonus`] ? 'gray' : 'blue', () => {
-      if (save().useMini(this.kind)) { this.children.removeAll(true); this.tweens.killAll(); this.time.removeAllEvents(); this.run(); return; }
+      if (save().useMini(this.kind)) { this.begin(); return; }
       if (m[`${this.kind}Bonus`]) { this.toast(t('come_back_tomorrow'), '#FF8A7C'); return; }
       void showRewardedAd(this).then((ok) => { if (ok) { save().addMiniBonus(this.kind); this.scene.restart(); } });
     }, { primary: left > 0, size: 46 });
@@ -75,11 +87,12 @@ abstract class ArcadeScene extends BaseScene {
     save().data.stats.minigames++; save().save();
     audio.play(coins >= 100 ? 'chest' : 'coin');
     if (coins >= 100) this.confetti(50);
-    this.time.delayedCall(500, () => this.popup(760, 600, t('game_over'), (box) => {
-      box.add(ink(this, 0, -90, t('score_n', { n: this.score }), 48));
-      box.add(ink(this, 0, -10, t('won_n', { n: coins }), 56, '#B75C05'));
-      box.add(new Button(this, 0, 160, 460, 120, t('continue'), 'green', () => this.scene.restart(), { size: 44 }));
-    }));
+    this.time.delayedCall(350, () => this.popup(760, 700, t('game_over'), (box) => {
+      box.add(ink(this, 0, -160, t('score_n', { n: this.score }), 48));
+      box.add(ink(this, 0, -80, t('won_coins', { n: coins }), 56, '#B75C05'));
+      box.add(new Button(this, 0, 70, 460, 120, t('play_again'), 'green', () => this.scene.restart(), { size: 44 }));
+      box.add(new Button(this, 0, 220, 460, 110, t('quit'), 'blue', () => this.go('Events'), { size: 40 }));
+    }, { closable: false })); // closing it with the X left the player on a dead board
   }
 }
 
@@ -149,20 +162,18 @@ export class DashScene extends ArcadeScene {
       this.addScore(1, 0, 0, true);
       for (const g of [obstacles, pickups]) for (const go of g.getChildren() as Phaser.Physics.Arcade.Image[]) if (go.active) (go.body as Body).setVelocityY(this.speed); // speed-ups only when the speed changes
     } });
-    // swipe or tap a side to change lane
-    let downX = 0;
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => { downX = p.x; });
-    this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
-      if (this.over) return;
-      const dx = p.x - downX;
-      const dir = Math.abs(dx) > 40 ? Math.sign(dx) : p.x < W / 2 ? -1 : 1;
-      const nl = Phaser.Math.Clamp(this.lane + dir, 0, 2);
-      if (nl === this.lane) return;
-      this.lane = nl;
+    // the lane changes while the finger is still moving (not on release); a tap goes straight to the tapped lane
+    const track = new LaneSwipe(W);
+    const to = (lane: number) => {
+      if (this.over || lane === this.lane) return;
+      this.player.setAngle(Math.sign(lane - this.lane) * 10);
+      this.lane = lane;
       audio.play('select', 2);
-      (this.player.body as Body).setVelocityX(Math.sign(this.lanes[nl] - this.player.x) * 2600);
-      this.tweens.add({ targets: this.player, angle: dir * 10, duration: 90, yoyo: true });
-    });
+    };
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => track.down(p.x));
+    this.input.on('pointermove', (p: Phaser.Input.Pointer) => { if (p.isDown) to(track.move(p.x, this.lane)); });
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => to(track.up(p.x, this.lane)));
+    this.tick = (dt) => this.step(dt);
   }
 
   private spawnItem(group: Phaser.Physics.Arcade.Group, lane: number, key: string, box: boolean) {
@@ -173,12 +184,12 @@ export class DashScene extends ArcadeScene {
     (it.body as Body).setVelocityY(this.speed);
   }
 
-  update(_t: number, dtMs: number) {
-    if (!this.player || this.over) return;
+  private step(dtMs: number) {
     if (this.road) this.road.tilePositionY -= (this.speed * dtMs) / 1000 / this.road.tileScaleY;
-    // stop exactly on the target lane (the body moves by velocity, not by teleporting)
-    const body = this.player.body as Body, tx = this.lanes[this.lane];
-    if (body.velocity.x !== 0 && Math.sign(tx - this.player.x) !== Math.sign(body.velocity.x)) body.reset(tx, this.player.y); // snap through the body (a plain x= is overwritten by the physics step)
+    // glide to the target lane: the same speed at any frame rate, and it can never shoot past the middle lane
+    const k = 1 - Math.exp(-dtMs / 45);
+    this.player.x += (this.lanes[this.lane] - this.player.x) * k; // the body has no velocity, so it follows the sprite
+    this.player.angle -= this.player.angle * k * 0.5;
     // recycle what left the screen (the groups' own arrays: no per-frame allocation)
     for (const g of [this.obstacles, this.pickups]) {
       if (!g) continue;
@@ -247,16 +258,15 @@ export class CatchScene extends ArcadeScene {
     // drag anywhere: the board glides toward the finger (velocity, not teleport)
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => { if (p.isDown) pan.setData('tx', p.x); });
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => pan.setData('tx', p.x));
-    this.events.on('update', () => {
-      if (this.over) return;
+    this.tick = () => {
       const tx = pan.getData('tx') as number | undefined;
-      (pan.body as Body).setVelocityX(tx === undefined ? 0 : Phaser.Math.Clamp((tx - pan.x) * 14, -2600, 2600));
+      (pan.body as Body).setVelocityX(tx === undefined ? 0 : Phaser.Math.Clamp((tx - pan.x) * 20, -4000, 4000));
       for (const it of items.getChildren() as Phaser.Physics.Arcade.Image[]) {
         if (!it.active || it.y < H + 100) continue;
         if (!it.getData('bad') && !it.getData('gold')) combo = 0; // a dropped ingredient breaks the streak
         it.disableBody(true, true);
       }
-    });
+    };
   }
 }
 
@@ -291,12 +301,11 @@ export class StackScene extends ArcadeScene {
       this.tweens.add({ targets: tower, y: targetY, duration: 300, ease: 'Sine.out' });
     };
     next();
-    this.events.on('update', (_t: number, dt: number) => {
-      if (this.over || !cur) return;
+    this.tick = (dt) => {
       cur.x += dir * speed * dt / 1000;
       if (cur.x > W - cur.displayWidth / 2 - 10) dir = -1;
       if (cur.x < cur.displayWidth / 2 + 10) dir = 1;
-    });
+    };
     this.input.on('pointerdown', () => {
       if (this.over || !cur) return;
       const r = stackDrop(prev.x, prev.w, cur.x, prev.w);
@@ -389,14 +398,14 @@ export class SliceScene extends ArcadeScene {
       }
     });
     this.input.on('pointerup', () => { pts = []; });
-    this.events.on('update', () => {
+    this.tick = () => {
       // fading blade trail and recycling items that fell back down
       const now = this.time.now;
       pts = pts.filter((q) => now - q.t < 140);
       trail.clear();
       for (let i = 1; i < pts.length; i++) { trail.lineStyle(4 + i * 3, 0xffffff, i / pts.length); trail.lineBetween(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y); }
       for (const it of items.getChildren() as Phaser.Physics.Arcade.Image[]) if (it.active && (it.body as Body).velocity.y > 0 && it.y > H + 120) { it.disableBody(true, true); if (!it.getData('bomb')) combo = 0; }
-    });
+    };
     this.time.addEvent({ delay: 1000, repeat: 49, callback: () => {
       if (this.over) return;
       time--; timer.setText(String(time));

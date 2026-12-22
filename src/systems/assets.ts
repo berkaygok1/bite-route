@@ -17,20 +17,17 @@ export const IMAGES: Record<string, string> = {
   icon_calendar: 'ui/nav/calendar.webp', icon_tasks: 'ui/nav/tasks.webp', icon_gift: 'ui/nav/gift.webp',
   nav_restaurant: 'ui/nav/restaurant.webp', nav_profile: 'ui/nav/profile.webp', nav_world: 'ui/nav/world.webp', laurel: 'ui/laurel.webp',
   coins_s: 'shop/coins_s.webp', coins_m: 'shop/coins_m.webp', coins_l: 'shop/coins_l.webp', gems_s: 'shop/gems_s.webp', gems_m: 'shop/gems_m.webp', gems_l: 'shop/gems_l.webp',
-  bg_gameplay: 'backgrounds/v2/gameplay.webp',
   btn_green: 'ui/kit/btn_green.webp', btn_blue: 'ui/kit/btn_blue.webp', btn_gold: 'ui/kit/btn_gold.webp', btn_red: 'ui/kit/btn_red.webp', btn_pink: 'ui/kit/btn_pink.webp', btn_gray: 'ui/kit/btn_gray.webp',
   panel_ivory: 'ui/kit/panel_ivory.webp', banner: 'ui/kit/banner.webp', panel_blue: 'ui/kit/panel_blue.webp', panel_board: 'ui/kit/panel_board.webp', tile: 'ui/kit/tile.webp',
   hud_pill: 'ui/kit/hud_pill.webp', hud_pill_ivory: 'ui/kit/hud_pill_ivory.webp', btn_sq_green: 'ui/kit/btn_sq_green.webp', btn_sq_blue: 'ui/kit/btn_sq_blue.webp', btn_sq_ivory: 'ui/kit/btn_sq_ivory.webp',
   logo: 'ui/logo.webp', pizza_base: 'food/pizza/pizza_base.webp',
   // clean, UI-free backgrounds
   bg_gameplay_header: 'backgrounds/v2/header.webp',
-  bg_main_menu: 'backgrounds/v2/menu.webp', bg_home: 'backgrounds/v2/menu.webp', bg_level_intro: 'backgrounds/v2/menu.webp',
-  bg_level_fail: 'backgrounds/v2/menu.webp', bg_level_win: 'backgrounds/v2/menu.webp', bg_shop: 'backgrounds/v2/menu.webp',
-  bg_daily: 'backgrounds/v2/menu.webp', bg_settings: 'backgrounds/v2/menu.webp', bg_collection: 'backgrounds/v2/menu.webp',
-  bg_rush_hour: 'backgrounds/v2/menu.webp', bg_courier_race: 'backgrounds/v2/maps/italy/t06.webp', bg_giant_order: 'backgrounds/v2/menu.webp',
+  bg_main_menu: 'backgrounds/v2/menu.webp', // every screen without a background of its own uses this one (BaseScene.bg)
+  bg_courier_race: 'backgrounds/v2/maps/italy/t06.webp',
   bg_chef_challenge: 'backgrounds/v2/restaurant_new.webp', bg_vip_order: 'backgrounds/v2/restaurant_new.webp',
-  rest_stage0: 'backgrounds/v2/restaurant_old.webp', rest_stage1: 'backgrounds/v2/restaurant_old.webp', rest_stage2: 'backgrounds/v2/restaurant_new.webp',
-  bg_world_tour: 'backgrounds/v2/world.webp', bg_italy: 'backgrounds/v2/menu.webp',
+  rest_stage0: 'backgrounds/v2/restaurant_old.webp',
+  bg_world_tour: 'backgrounds/v2/world.webp',
   bg_usa: 'backgrounds/v2/countries/usa.webp', bg_japan: 'backgrounds/v2/countries/japan.webp', bg_turkey: 'backgrounds/v2/countries/turkey.webp',
   bg_mexico: 'backgrounds/v2/countries/mexico.webp', bg_france: 'backgrounds/v2/countries/france.webp',
   bg_china: 'backgrounds/v2/countries/china.webp', bg_india: 'backgrounds/v2/countries/india.webp',
@@ -45,6 +42,9 @@ export const CUSTOMER_IDS = ['panda', 'dog', 'sheep', 'raccoon', 'owl', 'hippo']
 for (const k of CUSTOMER_IDS) IMAGES[`cust_${k}`] = `customers/${k}.webp`;
 export const VEHICLE_IDS = ['classic', 'mint', 'sport', 'pizza', 'electric', 'gold'] as const;
 for (const v of VEHICLE_IDS) IMAGES[`veh_${v}`] = `vehicles/${v}.webp`;
+/** see-through layers of the renovated storefront (tools/build-restaurant.mjs) */
+export const REST_LAYERS = ['clean', 'walls', 'door', 'windows', 'awning', 'cleanwall', 'awningwall'] as const;
+for (const k of REST_LAYERS) for (let i = 0; i < 3; i++) IMAGES[`rl_${k}_${i}`] = `backgrounds/v2/restaurant/${k}_${i}.webp`;
 for (const k of ['dining', 'chandelier', 'painting', 'bar', 'aquarium', 'piano', 'jukebox', 'cakes']) IMAGES[`int_${k}`] = `interior/${k}.webp`;
 for (const k of ['bun_top', 'patty', 'cheddar', 'lettuce', 'onion', 'pickle']) IMAGES[`lay_usa_${k}`] = `layers/usa/${k}.webp`;
 // prepared pieces placed on each country's dish
@@ -70,5 +70,8 @@ for (const k of ['wheel', 'wheel_stand', 'wheel_pointer', 'icon_wheel', 'icon_me
 IMAGES.bg_mini = 'backgrounds/v2/mini.webp';
 for (const k of ['road', 'rider', 'cone', 'puddle', 'crate', 'icon_dash', 'pan', 'bone', 'rotten', 'chili_bomb', 'icon_catch', 'icon_stack', 'icon_slice', 'icon_simon', 'tray', 'dough', 'knife']) IMAGES[`arc_${k}`] = `arcade/${k}.webp`;
 
+/** the selected courier's poses; the other couriers only need their portrait (_idle) */
+export const courierArt = (id: string) => [...POSES, 'stand', 'ride'].map((p) => `${id}_${p}`);
+
 /** loaded on demand by the screen that needs them (keeps start-up fast and memory low) */
-export const isLazy = (k: string) => /^(arc_|bg_league|bg_mini|mini_wheel|mini_card|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_(?!stage)|cprop_|cust_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));
+export const isLazy = (k: string) => /_(happy|sad|vehicle|stand|ride)$/.test(k) || /^(arc_|bg_(?!main_menu|gameplay_header)|rl_|mini_wheel|mini_card|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_|cprop_|cust_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));

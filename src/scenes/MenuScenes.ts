@@ -46,6 +46,7 @@ export function navButton(scene: BaseScene, x: number, y: number, w: number, h: 
 /** 03/04 Home hub: the single main screen (logo, courier on the street, level button, uniform navigation) */
 export class HomeScene extends BaseScene {
   constructor() { super('Home'); }
+  preload() { this.loadLazy([countryOf(save().data.currentLevel).bg]); }
   create() {
     this.bg(countryOf(save().data.currentLevel).bg); // home follows the country the player is in
     this.addHud('menu');
@@ -239,7 +240,7 @@ export class LevelMapScene extends BaseScene {
     const hud = this.addHud('menu');
     hud.setScrollFactor(0);
     hud.each((o: any) => o.setScrollFactor?.(0));
-    if (this.textures.exists(`flag_${this.country}`)) fit(this.add.image(W / 2 + this.titleW / 2 - 10, this.safeTop + 205, `flag_${this.country}`), 90).setScrollFactor(0).setDepth(401);
+    if (this.textures.exists(`flag_${this.country}`)) fit(this.add.image(W / 2, this.safeTop + 370, `flag_${this.country}`), 120).setScrollFactor(0).setDepth(400); // under the title
     const b = banner(this, W / 2, this.safeTop + 250, this.titleW, `${t(COUNTRIES.find((c) => c.id === this.country)!.name)} · ${t('level_n', { n: Math.min(d.currentLevel, LAST_PLAYABLE) })}`, 64).setScrollFactor(0).setDepth(400);
     b.each((o: any) => o.setScrollFactor?.(0));
     const back = this.backButton(); back.setScrollFactor(0); back.each((o: any) => o.setScrollFactor?.(0));
@@ -267,16 +268,15 @@ export class LevelMapScene extends BaseScene {
 /** 06 Level introduction + 07 booster selection */
 export class LevelIntroScene extends BaseScene {
   constructor() { super('LevelIntro'); }
-  preload() { const d = this.sys.settings.data as { levelId: number }; this.loadLazy([COUNTRY_ART(getLevel(d?.levelId ?? 1).country).dish]); }
+  preload() { const d = this.sys.settings.data as { levelId: number }; this.loadLazy([COUNTRY_ART(getLevel(d?.levelId ?? 1).country).dish, countryOf(d?.levelId ?? 1).bg]); }
   create(data: { levelId: number }) {
     const level = getLevel(data.levelId);
     this.bg(countryOf(level.id).bg);
     this.actor(this.ck('vehicle'), 280, 470, 270, false);
     this.addHud('menu');
-    let p = this.P(278, 135);
-    banner(this, p.x, p.y, Math.min(this.S(420), this.titleW), t('level_n', { n: level.id }), this.S(40));
+    banner(this, this.W / 2, this.safeTop + 250, this.titleW, t('level_n', { n: level.id }), this.S(40)); // same height as the back button
     // goal
-    p = this.P(278, 563);
+    let p = this.P(278, 563);
     const goal = this.add.container(p.x, p.y);
     goal.add(nine(this, 0, 0, 'panel_ivory', this.S(495), this.S(140), 60));
     const pz = this.add.image(-this.S(120), this.S(4), COUNTRY_ART(level.country).dish); pz.setScale(Math.min(this.S(190) / pz.width, this.S(110) / pz.height));
@@ -301,7 +301,7 @@ export class LevelIntroScene extends BaseScene {
       c.add([bgc, ic, badge, check]);
       c.setSize(this.S(140), this.S(132));
       pressFx(this, c, () => {
-        if (save().data.boosters[id] <= 0) { this.go('Shop', { back: 'LevelIntro', levelId: level.id }); return; }
+        if (save().data.boosters[id] <= 0) { this.go('Shop', { back: 'LevelIntro', backData: data }); return; }
         if (picks.has(id)) picks.delete(id); else picks.add(id);
         check.setVisible(picks.has(id));
         bgc.setTint(picks.has(id) ? 0xfff2a4 : 0xffffff);

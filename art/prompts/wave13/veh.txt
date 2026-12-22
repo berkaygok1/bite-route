@@ -1,0 +1,6 @@
+Use your image generation tool. Redraw TWO existing pictures of couriers riding a scooter for the mobile game "Bite Route". Open the reference picture first and keep EVERYTHING identical (character, scooter, colours, camera angle, style, framing) except the hands.
+The hands: one paw on EACH handlebar. The paw nearest to the viewer holds the near (left) grip. The other arm goes behind the headlight to the far grip, so its paw is visible holding the far handlebar grip on the RIGHT side of the headlight, exactly like in couriers/miso_vehicle.png and couriers/piko_vehicle.png (open them to see it). Never two paws on the same grip.
+Square 1:1, TRANSPARENT background, no ground, no shadow, no text.
+1. couriers/gigi_vehicle2.png - reference couriers/gigi_vehicle.png
+2. couriers/vip_vehicle2.png - reference couriers/vip_vehicle.png
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.

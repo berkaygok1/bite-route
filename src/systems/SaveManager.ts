@@ -27,7 +27,7 @@ export interface SaveData {
   countries: string[];
   daily: { next: number; last: string };
   events: { race: number; raceAi: number[]; raceClaimed: boolean; chef: number; chefClaimed: number; rushBest: number; vipDone: boolean; giantDone: boolean };
-  settings: { lang: 'tr' | 'en'; sound: boolean; vibration: boolean; reducedFx: boolean; name: string };
+  settings: { lang: 'tr' | 'en'; sound: boolean; vibration: boolean; reducedFx: boolean };
   tutorials: string[];
   achievements: string[];
   stats: { levelsWon: number; pizzas: number; longestChain: number; renovations: number; customers: number; minigames: number };
@@ -64,7 +64,7 @@ export function defaults(): SaveData {
     countries: ['italy'],
     daily: { next: 0, last: '' },
     events: { race: 0, raceAi: [0, 0, 0], raceClaimed: false, chef: 0, chefClaimed: 0, rushBest: 0, vipDone: false, giantDone: false },
-    settings: { lang: 'tr', sound: true, vibration: true, reducedFx: false, name: 'PİKO' },
+    settings: { lang: 'tr', sound: true, vibration: true, reducedFx: false },
     tutorials: [],
     achievements: [],
     stats: { levelsWon: 0, pizzas: 0, longestChain: 0, renovations: 0, customers: 0, minigames: 0 },
@@ -119,7 +119,7 @@ export function validate(raw: any): SaveData {
     vipDone: !!e.vipDone, giantDone: !!e.giantDone,
   };
   const s = v.settings ?? {};
-  d.settings = { lang: s.lang === 'en' ? 'en' : 'tr', sound: s.sound !== false, vibration: s.vibration !== false, reducedFx: !!s.reducedFx, name: typeof s.name === 'string' ? s.name.slice(0, 16) : 'PİKO' };
+  d.settings = { lang: s.lang === 'en' ? 'en' : 'tr', sound: s.sound !== false, vibration: s.vibration !== false, reducedFx: !!s.reducedFx };
   if (Array.isArray(v.tutorials)) d.tutorials = v.tutorials.filter((x: unknown) => typeof x === 'string');
   if (Array.isArray(v.achievements)) d.achievements = v.achievements.filter((x: string) => ACHIEVEMENTS.some((a) => a.id === x));
   const st = v.stats ?? {};
@@ -239,7 +239,7 @@ export class SaveManager {
     this.save();
   }
   /** the player's line in the league table */
-  leagueName() { return this.data.restaurantName || this.data.settings.name || 'PİKO'; }
+  leagueName() { return this.data.restaurantName || COURIERS.find((c) => c.id === this.data.couriers.selected)!.name; }
   leagueRows(now = Date.now()) { this.rollLeague(now); return leagueTable(this.data.league.week, this.data.league.points, now, this.leagueName(), this.data.couriers.selected); }
   /** a new week: the finished week pays out by final rank, then points start from zero */
   rollLeague(now = Date.now()) {

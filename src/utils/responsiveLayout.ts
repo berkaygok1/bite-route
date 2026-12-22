@@ -21,7 +21,18 @@ export function computeLayout() {
 }
 
 /** battery: menus redraw at 30 fps, gameplay at 60 (game must be created with fps.limit so the limited stepper runs) */
-export function setFrameRate(game: { loop: { fpsLimit: number; _limitRate?: number } }, fps: number) {
+type Loop = { loop: { fpsLimit: number; _limitRate?: number } };
+export function setFrameRate(game: Loop, fps: number) {
   game.loop.fpsLimit = fps;
-  (game.loop as { _limitRate: number })._limitRate = 1000 / fps;
+  // Phaser draws only once this much time has passed. Exactly 1000/60 made it skip every frame that arrived a hair early:
+  // a third of all frames on a 60 Hz screen, and 40 instead of 60 fps on 120 Hz phones. The slack stops that.
+  (game.loop as { _limitRate: number })._limitRate = (1000 / fps) * (fps >= 60 ? 0.6 : 0.85);
+}
+
+let calm = 0;
+/** 60 fps now; screens that are not `fast` drop back to 30 once nobody has touched them for a while */
+export function touchBoost(game: Loop, fast: boolean) {
+  setFrameRate(game, 60);
+  window.clearTimeout(calm);
+  if (!fast) calm = window.setTimeout(() => setFrameRate(game, 30), 2500);
 }

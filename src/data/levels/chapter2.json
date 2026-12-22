@@ -38,7 +38,11 @@
     }
    ],
    "seed": 404869,
-   "boosters": [],
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
    "coins": 62,
    "difficulty": 2,
    "obstacles": [
@@ -98,7 +102,11 @@
     }
    ],
    "seed": 412788,
-   "boosters": [],
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
    "coins": 64,
    "difficulty": 2,
    "obstacles": [
@@ -161,7 +169,11 @@
     }
    ],
    "seed": 420707,
-   "boosters": [],
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
    "coins": 66,
    "difficulty": 2,
    "obstacles": [
@@ -220,7 +232,11 @@
     }
    ],
    "seed": 428626,
-   "boosters": [],
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
    "coins": 68,
    "difficulty": 2,
    "obstacles": [
@@ -284,7 +300,11 @@
     }
    ],
    "seed": 436545,
-   "boosters": [],
+   "boosters": [
+    "cutter",
+    "oven",
+    "magnet"
+   ],
    "coins": 70,
    "difficulty": 2,
    "obstacles": [

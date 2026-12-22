@@ -21,6 +21,7 @@ export class WheelScene extends BaseScene {
   preload() { this.loadLazy(['bg_mini', 'mini_wheel', 'mini_wheel_stand', 'mini_wheel_pointer']); }
   private spinning = false;
   create() {
+    this.spinning = false; // the scene object is reused: leaving mid-spin (or a second spin from an ad) must not stay locked
     this.bg(this.textures.exists('bg_mini') ? 'bg_mini' : 'bg_home');
     this.addHud('menu');
     this.backButton();
@@ -66,7 +67,7 @@ export class WheelScene extends BaseScene {
         save().data.stats.minigames++; save().save();
         audio.play('chest'); this.confetti(50);
         this.burst(cx, cy - R, 0xffe680, 30, 260);
-        this.toast(p.booster ? t('won_booster', { b: t(`booster_${p.booster}`) }) : t('won_n', { n: p.coins ?? p.gems ?? 0 }), '#FFE680');
+        this.toast(p.booster ? t('won_booster', { b: t(`booster_${p.booster}`) }) : t(p.gems ? 'won_gems' : 'won_coins', { n: p.coins ?? p.gems ?? 0 }), '#FFE680');
         this.time.delayedCall(1600, () => this.scene.restart());
       } });
     };
@@ -126,10 +127,11 @@ export class MemoryScene extends BaseScene {
       save().data.stats.minigames++; save().save();
       audio.play(cleared ? 'chest' : 'coin');
       if (cleared) this.confetti(60);
-      this.popup(760, 560, cleared ? t('memory_clear') : t('time_up'), (box) => {
-        box.add(ink(this, 0, -40, t('won_n', { n: coins }), 56, '#B75C05'));
-        box.add(new Button(this, 0, 140, 460, 120, t('continue'), 'green', () => this.scene.restart(), { size: 44 }));
-      });
+      this.popup(760, 640, cleared ? t('memory_clear') : t('time_up'), (box) => {
+        box.add(ink(this, 0, -110, t('won_coins', { n: coins }), 56, '#B75C05'));
+        box.add(new Button(this, 0, 40, 460, 120, t('play_again'), 'green', () => this.scene.restart(), { size: 44 }));
+        box.add(new Button(this, 0, 190, 460, 110, t('quit'), 'blue', () => this.go('Events'), { size: 40 }));
+      }, { closable: false });
     };
     deck.forEach((k, i) => {
       const c = this.add.container(x0 + (i % cols) * (cw + gap), y0 + Math.floor(i / cols) * (ch + gap));

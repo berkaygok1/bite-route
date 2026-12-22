@@ -3,8 +3,8 @@ import { ECONOMY, RewardItem } from '../config/economyConfig';
 import { audio } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
-import { Button, IconButton, banner, fit, ink, label, nine, NUMFONT, valuePill } from '../ui/components';
-import { layout, setFrameRate } from '../utils/responsiveLayout';
+import { Button, IconButton, banner, fit, ink, label, nine, NUMFONT, pressFx, valuePill } from '../ui/components';
+import { layout, touchBoost } from '../utils/responsiveLayout';
 
 const TOUCH = typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0;
 
@@ -25,8 +25,11 @@ export class BaseScene extends Phaser.Scene {
 
   init() {
     this.W = this.scale.width; this.H = this.scale.height;
-    this.cameras.main.fadeIn(260, 6, 32, 75);
-    setFrameRate(this.game, FAST_SCENES.has(this.scene.key) ? 60 : 30); // menus idle at 30 fps (battery), action scenes run at 60
+    this.leaving = false;
+    this.cameras.main.fadeIn(160, 6, 32, 75);
+    const fast = FAST_SCENES.has(this.scene.key);
+    this.input.on('pointerdown', () => touchBoost(this.game, fast));
+    touchBoost(this.game, fast); // menus idle at 30 fps (battery) and go to 60 while they are touched
   }
 
   bgY0 = 0;
@@ -39,12 +42,19 @@ export class BaseScene extends Phaser.Scene {
     this.bgS = s;
     this.bgX0 = this.W / 2 - (REF_W * s) / 2;
     this.bgY0 = this.H - REF_H * s;
-    const img = this.add.image(this.W / 2, this.H, key).setOrigin(0.5, 1);
+    const img = this.add.image(this.W / 2, this.H, this.textures.exists(key) ? key : 'bg_main_menu').setOrigin(0.5, 1);
     img.setScale(Math.max(this.W / img.width, this.H / img.height));
     return img;
   }
   /** queue on-demand textures (call from a scene's preload) */
-  loadLazy(keys: string[]) { for (const k of keys) if (IMAGES[k] && !this.textures.exists(k)) this.load.image(k, 'assets/' + IMAGES[k]); }
+  loadLazy(keys: string[]) {
+    const missing = keys.filter((k) => IMAGES[k] && !this.textures.exists(k));
+    for (const k of missing) this.load.image(k, 'assets/' + IMAGES[k]);
+    if (!missing.length || !this.textures.exists('logo')) return;
+    const logo = this.add.image(this.W / 2, this.H / 2, 'logo'); // the logo instead of an empty blue screen while the art loads
+    logo.setScale((this.W * 0.5) / logo.width);
+    this.load.once('complete', () => logo.destroy());
+  }
 
   /** texture key of the selected courier in a pose */
   ck(pose: 'idle' | 'happy' | 'sad' | 'vehicle') { return `${save().data.couriers.selected}_${pose}`; }
@@ -66,16 +76,17 @@ export class BaseScene extends Phaser.Scene {
   go(key: string, data?: object) {
     if (this.leaving) return; // a fast double tap used to start two transitions and leave a blank screen
     this.leaving = true;
-    this.events.once('shutdown', () => { this.leaving = false; });
     if (this.input) this.input.enabled = false;
-    this.cameras.main.fadeEffect.start(true, 220, 6, 32, 75, true); // force: a fade-in still running must not swallow the transition
+    this.cameras.main.fadeEffect.start(true, 110, 6, 32, 75, true); // force: a fade-in still running must not swallow the transition
     // always pass an object: Phaser keeps a scene's PREVIOUS data when start() gets undefined, which made
     // e.g. the world tour's back button reopen the same country preview forever
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(key, data ?? {}));
   }
 
   addHud(mode: 'menu' | 'game' = 'menu', onGear?: () => void) {
-    this.hud = new Hud(this, mode, onGear ?? (() => this.go('Settings', { from: this.scene.key })));
+    // screens opened from here get this screen's own data back when they return (a level preview without its level number crashed)
+    const back = { back: this.scene.key, backData: this.sys.settings.data };
+    this.hud = new Hud(this, mode, onGear ?? (() => this.go('Settings', back)), () => this.go('Shop', { ...(this.scene.key === 'Shop' ? back.backData : back), tab: 'packs' }));
     return this.hud;
   }
 
@@ -129,7 +140,8 @@ export class BaseScene extends Phaser.Scene {
     const dim = this.add.rectangle(this.W / 2, this.H / 2, this.W, this.H, 0x020b24, 0.6).setDepth(900).setInteractive();
     const c = this.add.container(this.W / 2, opts.y ?? this.H / 2).setDepth(901);
     c.add(nine(this, 0, 0, 'panel_ivory', w, h, 70));
-    if (title) c.add(banner(this, 0, -h / 2, Math.min(w + 40, this.W - 40), title, 76));
+    const bw = Math.min(w + 40, this.W - 40);
+    if (title) c.add(banner(this, 0, -h / 2, bw, title, 76));
     let closed = false;
     const close = () => {
       if (closed) return;
@@ -140,7 +152,7 @@ export class BaseScene extends Phaser.Scene {
     };
     build(c, close);
     if (opts.closable !== false) {
-      const x = this.add.container(w / 2 - 20, -h / 2 - 20);
+      const x = this.add.container(Math.min(bw / 2, this.W / 2 - 60), -h / 2 - 118); // above the title's right end, never on it
       const circ = this.add.circle(0, 0, 44, 0xf52b21).setStrokeStyle(8, 0xffffff);
       x.add([circ, label(this, 0, -2, '✕', 50, '#FFFFFF', { stroke: '#6A0A06', font: 'Arial' })]);
       x.setSize(90, 90).setInteractive({ useHandCursor: true }).on('pointerup', () => { audio.play('button'); close(); });
@@ -227,7 +239,7 @@ export class Hud extends Phaser.GameObjects.Container {
   private coinBase = 1;
   private lives?: Phaser.GameObjects.Container;
   private unsub: () => void;
-  constructor(scene: BaseScene, public mode: 'menu' | 'game', onGear: () => void) {
+  constructor(scene: BaseScene, public mode: 'menu' | 'game', onGear: () => void, onShop: () => void) {
     super(scene, 0, 0);
     const top = layout.safeTop, W = scene.W;
     const barH = top + 132;
@@ -257,7 +269,10 @@ export class Hud extends Phaser.GameObjects.Container {
       this.lives = valuePill(scene, W - 250, y, 170, 92, 'heart', '');
       this.add(this.lives);
       this.lives.setSize(170, 92).setInteractive({ useHandCursor: true }).on('pointerup', () => { audio.play('button'); scene.livesPopup(); });
-      scene.time.addEvent({ delay: 1000, loop: true, callback: () => { save().syncLives(); this.refresh(); } });
+      const tick = scene.time.addEvent({ delay: 1000, loop: true, callback: () => { save().syncLives(); this.refresh(); } });
+      this.once('destroy', () => tick.remove()); // a HUD removed mid-scene (memory game) kept updating its destroyed texts and froze the game
+      // gems and coins open the store's packs
+      for (const pill of [left, mid]) pressFx(scene, pill.setSize(300, 110), onShop);
     }
     gear.setInteractive({ useHandCursor: true }).on('pointerup', () => { audio.play('button'); onGear(); });
     this.setDepth(500);
@@ -276,6 +291,8 @@ export class Hud extends Phaser.GameObjects.Container {
     const icon = this.lives?.list.find((o) => o instanceof Phaser.GameObjects.Image && (o.texture.key === 'heart' || o.texture.key === 'heart_inf')) as Phaser.GameObjects.Image | undefined;
     if (icon && this.scene.textures.exists('heart_inf')) icon.setTexture(inf ? 'heart_inf' : 'heart');
   }
+  /** counters only: no gear, no shop (the result screen sits on top of a paused level that must not be left half open) */
+  readOnly() { for (const o of this.list) { o.disableInteractive(); if (o instanceof Phaser.GameObjects.Image && o.texture.key === 'gear') o.setVisible(false); } }
   setLeft(s: string) { this.leftText.setText(s); }
   /** icon-less text badge (e.g. "BÖLÜM 14") centred in the left pill */
   setBadge(s: string) {

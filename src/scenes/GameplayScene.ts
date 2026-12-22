@@ -6,17 +6,19 @@ import { LevelRunner, MoveResult } from '../core/LevelRunner';
 import { SeededRandom } from '../core/seededRandom';
 import { BoosterId, IngredientId, LevelData, Piece, Pos, Recipe } from '../core/types';
 import { COUNTRY_ART, INGREDIENT_TEX } from '../data/gameData';
-import { getLevel } from '../data/levels';
+import { freshBoard, getLevel } from '../data/levels';
 import { audio, haptic } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
 import { levelPoints } from '../systems/League';
 import { save } from '../systems/SaveManager';
-import { Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
-import { setFrameRate } from '../utils/responsiveLayout';
+import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
+import { ridingCourier } from '../ui/ride';
+import { touchBoost } from '../utils/responsiveLayout';
 import { BaseScene } from './BaseScene';
 
 const HDR_W = 557, HDR_Y0 = 58;
 const PIZZA_W = 470; // dish art is laid out at this width, then scaled by DISH_S on the counter
+const GHOST_AFTER = 7000; // ms without a touch before a possible link is shown
 const DISH_S = 0.53; // three dishes side by side
 
 interface Dish { c: Phaser.GameObjects.Container; tk: Phaser.GameObjects.Container; count: number; top: number; total: number; layers: { kind: string; img: Phaser.GameObjects.Image }[]; bunTop?: Phaser.GameObjects.Image }
@@ -78,20 +80,52 @@ export class GameplayScene extends BaseScene {
     const d = this.sys.settings.data as GameplayData;
     const lv = d?.level ?? getLevel(d?.levelId ?? save().data.currentLevel);
     const art = COUNTRY_ART(lv.country);
-    this.loadLazy([...lv.ingredients.flatMap((i) => [INGREDIENT_TEX[i], `top_${i}`, `lay_${lv.country}_${i}`]), `lay_${lv.country}_bun_top`, `veh_${save().data.vehicles.selected}`, art.dish, `${art.dish}_base`, art.pack, art.header]);
+    this.loadLazy([...lv.ingredients.flatMap((i) => [INGREDIENT_TEX[i], `top_${i}`, `lay_${lv.country}_${i}`]), `lay_${lv.country}_bun_top`, `veh_${save().data.vehicles.selected}`, 'veh_classic', art.dish, `${art.dish}_base`, art.pack, art.header]);
   }
 
   /** cross-fade between Piko poses: the idle pose hides while the happy pose shows */
-  update() { if (this.pikoIdle) this.pikoIdle.setAlpha(1 - this.pikoHappy.alpha); }
+  update(_t: number, dt: number) {
+    if (this.pikoIdle) this.pikoIdle.setAlpha(1 - this.pikoHappy.alpha);
+    // stuck for a while: a ghost shows one possible link, again every few seconds until the player touches the board
+    const free = this.run?.state === 'playing' && !this.busy && !this.animating && !this.paused && !this.targeting && !this.conn.path.length && !this.tutorialHand;
+    this.idle = free ? this.idle + dt : 0;
+    if (this.idle < GHOST_AFTER) return;
+    this.idle = GHOST_AFTER - 5000;
+    this.ghostHint();
+  }
+  private idle = 0;
+  private ghost: Phaser.GameObjects.GameObject[] = [];
+  private clearGhost() { this.tweens.killTweensOf(this.ghost); this.ghost.forEach((o) => o.destroy()); this.ghost = []; }
+  /** see-through copies of the pieces glide along one possible chain (of an ingredient the orders need, when there is one) */
+  private ghostHint() {
+    const need = new Set<string>(this.run.orders.neededTypes());
+    const path = this.run.board.findMove(3, (k) => (need.has(k) ? 10 : 0))?.slice(0, 4);
+    if (!path) return;
+    this.clearGhost();
+    const pts = path.map((p) => this.cellXY(p));
+    const line = this.add.graphics().setDepth(5).setAlpha(0);
+    line.lineStyle(26, 0xffffff, 0.75).beginPath().moveTo(pts[0].x, pts[0].y);
+    for (const q of pts.slice(1)) line.lineTo(q.x, q.y);
+    line.strokePath();
+    this.ghost.push(line, ...pts.map((q) => this.add.image(q.x, q.y, 'tile_glow').setDisplaySize(this.pitch * 1.05, this.pitch * 1.05).setDepth(5).setAlpha(0)));
+    this.tweens.add({ targets: line, alpha: 0.8, duration: 350, delay: 200, hold: 1700, yoyo: true });
+    this.ghost.slice(1).forEach((o, i) => this.tweens.add({ targets: o, alpha: 1, duration: 260, delay: i * 180, hold: 2100 - i * 180, yoyo: true }));
+    const img = this.sprites.get(this.run.board.at(path[0]).piece!.id)!.getData('img') as Phaser.GameObjects.Image;
+    const g = this.add.image(pts[0].x, pts[0].y, img.texture.key).setScale(img.scaleX * 1.1).setDepth(6).setAlpha(0);
+    this.ghost.push(g);
+    this.tweens.chain({ targets: g, tweens: [{ alpha: 0.75, duration: 250 }, ...pts.slice(1).map((q) => ({ x: q.x, y: q.y, duration: 420, ease: 'Sine.inOut' })), { alpha: 0, duration: 300, delay: 250 }], onComplete: () => this.clearGhost() });
+  }
 
   create(data: GameplayData) {
     this.data0 = data;
-    this.level = data.level ?? getLevel(data.levelId ?? save().data.currentLevel);
+    this.level = freshBoard(data.level ?? getLevel(data.levelId ?? save().data.currentLevel), save().data.tutorials);
     this.art = COUNTRY_ART(this.level.country); // header, dish and package of this country's food
     this.run = new LevelRunner(this.level);
     this.conn = new ConnectionManager(this.run.board);
     this.size = this.level.size;
     this.sprites.clear(); this.glows = []; this.busy = false; this.moveSeq = 0; this.animating = 0; this.paused = false; this.targeting = null;
+    // the scene object is reused: a leftover button of the last level (mixer, when this level has an oven) crashed the start and left an empty board
+    this.boosterBtns = {}; this.ghost = []; this.idle = 0; this.selKey = ''; this.hint = undefined; this.tutorialHand = undefined; this.pointerPos = undefined;
     this.dishes = []; this.frozenBadge = undefined; this.completedShown = 0; this.extraBought = 0; this.adUsed = false;
     this.applyPreBoosters(data.preBoosters ?? []);
 
@@ -368,6 +402,7 @@ export class GameplayScene extends BaseScene {
   // ---------------------------------------------------------------- input
   private onDown(p: Phaser.Input.Pointer) {
     if (this.busy || this.paused || this.run.state !== 'playing') return;
+    this.idle = 0; this.clearGhost();
     const cell = this.cellAt(p.x, p.y, false);
     if (!cell) return;
     if (this.targeting) { this.applyTargetBooster(cell); return; }
@@ -981,77 +1016,40 @@ export class GameplayScene extends BaseScene {
     if (this.run.state !== 'deliver') return;
     this.run.deliver();
     const n = Math.min(this.run.orders.orders.length, 6);
+    this.clearGhost();
     const pk = { x: this.pikoIdle.x, y: this.pikoIdle.y - this.pikoIdle.displayHeight * 0.5 };
     for (let i = 0; i < n; i++) {
       const b = fit(this.add.image(this.ordersPos.x, this.ordersPos.y, this.art.pack), 80).setDepth(60);
-      this.tweens.add({ targets: b, x: pk.x, y: pk.y - i * 18, scale: b.scale * 1.4, delay: i * 90, duration: 420, ease: 'Cubic.out', onComplete: () => { audio.play('box'); this.time.delayedCall(250, () => b.destroy()); } });
+      this.tweens.add({ targets: b, x: pk.x, y: pk.y - i * 18, scale: b.scale * 1.4, delay: i * 60, duration: 320, ease: 'Cubic.out', onComplete: () => { audio.play('box'); this.time.delayedCall(250, () => b.destroy()); } });
     }
     this.tweens.add({ targets: this.pikoHappy, alpha: 1, duration: 200 });
-    await this.wait(n * 90 + 600);
-    // scooter departure: Piko rides off with the boxes
-    const card = this.add.container(this.W / 2, this.H * 0.45).setDepth(200);
-    const frame = nine(this, 0, 0, 'panel_blue', this.W * 0.96, 560, 60);
-    // the courier hops in, jumps onto the garage scooter (switching to the riding pose mid-air), revs and pulls a wheelie away
-    const cid = save().data.couriers.selected;
-    const vk = `veh_${save().data.vehicles.selected}`, rk = `${cid}_ride`;
-    let art: Phaser.GameObjects.Image | Phaser.GameObjects.Container;
-    let sc: Phaser.GameObjects.Image | undefined;
-    if (this.textures.exists(vk)) {
-      const ride = this.add.container(0, 0);
-      sc = this.add.image(0, 200, vk).setOrigin(0.5, 1);
-      sc.setScale(520 / sc.width);
-      const H = sc.displayHeight, Wd = sc.displayWidth;
-      const seat = { x: -Wd * 0.1, y: 200 - H * 0.47 };
-      const shadow = this.add.ellipse(0, 200, Wd * 0.9, 26, 0x000000, 0.3);
-      const rider = this.add.image(-400, 200, this.textures.exists(`${cid}_stand`) ? `${cid}_stand` : this.ck('happy')).setOrigin(0.5, 1);
-      rider.setScale((H * 1.2) / rider.height);
-      ride.add([shadow, sc, rider]); // rider in front of the scooter: sits on the seat, feet on the footboard
-      const s0 = sc;
-      this.tweens.chain({ targets: rider, tweens: [
-        { x: -320, y: 168, duration: 150, ease: 'Quad.out' }, { y: 200, duration: 130, ease: 'Quad.in' },
-        { x: -240, y: 168, duration: 150, ease: 'Quad.out' }, { y: 200, duration: 130, ease: 'Quad.in' },
-      ] });
-      this.time.delayedCall(620, () => {
-        audio.play('select', 4);
-        this.tweens.add({ targets: rider, x: seat.x, duration: 440, ease: 'Sine.inOut' });
-        this.tweens.add({ targets: rider, y: seat.y - 170, angle: -8, duration: 220, ease: 'Quad.out', onComplete: () => {
-          if (this.textures.exists(rk)) { rider.setTexture(rk).setOrigin(0.42, 0.78); rider.setScale((H * 1.12) / rider.height); }
-          this.tweens.add({ targets: rider, y: seat.y, angle: 0, duration: 220, ease: 'Quad.in', onComplete: () => {
-            audio.play('land');
-            this.tweens.add({ targets: s0, scaleY: s0.scaleY * 0.92, duration: 90, yoyo: true });
-            this.tweens.add({ targets: rider, scaleY: rider.scaleY * 0.9, scaleX: rider.scaleX * 1.05, duration: 90, yoyo: true });
-          } });
-        } });
-      });
-      art = ride;
-    } else {
-      art = this.add.image(0, 20, this.ck('vehicle'));
-      art.setScale(560 / (art as Phaser.GameObjects.Image).width);
-    }
-    card.add([frame, art]);
-    card.setScale(0.6).setAlpha(0);
-    this.tweens.add({ targets: card, scale: 1, alpha: 1, duration: 300, ease: 'Back.out' });
-    await this.wait(sc ? 1350 : 700);
+    await this.wait(n * 60 + 300);
+    // the courier rides across the screen towing the "KAZANDINIZ" banner on a rope; the scooter leaves, the banner stays in the middle
+    const W = this.W, y = this.H * 0.45, w = 560, bw = Math.min(900, W - 80), gap = 110;
+    this.add.rectangle(W / 2, this.H / 2, W, this.H, 0x041c52, 0.55).setDepth(199);
+    this.tweens.add({ targets: this.pikoHappy, alpha: 0, duration: 150 });
+    this.pikoIdle.setVisible(false); // he is on the scooter now
+    const cid = save().data.couriers.selected, vk = `veh_${save().data.vehicles.selected}`;
+    const ride = ridingCourier(this, cid, this.textures.exists(vk) ? vk : 'veh_classic', w).setY(150);
+    const sign = banner(this, -w / 2 - gap - bw / 2, 0, bw, t('winner'), 110);
+    const rope = this.add.graphics();
+    rope.lineStyle(9, 0x8a5a2b).beginPath().moveTo(-w / 2 + 30, 10);
+    for (let i = 1; i <= 8; i++) { const q = i / 8; rope.lineTo(-w / 2 + 30 - (gap + 60) * q, 10 - 10 * q + Math.sin(q * Math.PI) * 26); } // sags a little
+    rope.strokePath();
+    const train = this.add.container(-w / 2, y, [rope, sign, ride]).setDepth(200);
     audio.play('scooter');
-    // engine idle shake, then a wheelie and away with dust and speed lines
-    this.tweens.add({ targets: art, y: '+=3', duration: 40, yoyo: true, repeat: 5 });
-    await this.wait(260);
-    const baseY = card.y + 200;
-    for (let i = 0; i < 10; i++) {
-      const d = this.add.image(this.W / 2 - 200, baseY, 'glow').setTint(0xd9c3a0).setScale(0.25).setAlpha(0.8).setDepth(201);
-      this.tweens.add({ targets: d, x: d.x - 160 - i * 40, y: d.y - 20 - Math.random() * 60, scale: 0.9 + Math.random() * 0.4, alpha: 0, delay: i * 60, duration: 650, onComplete: () => d.destroy() });
-    }
-    for (let i = 0; i < 6; i++) {
-      const ln = this.add.rectangle(this.W * (0.2 + Math.random() * 0.3), card.y - 120 + i * 50, 160 + Math.random() * 120, 6, 0xffffff, 0.7).setDepth(201);
-      this.tweens.add({ targets: ln, x: ln.x - 300, alpha: 0, delay: 200 + i * 50, duration: 420, onComplete: () => ln.destroy() });
-    }
-    this.tweens.add({ targets: art, angle: -9, duration: 220, ease: 'Quad.out', yoyo: true, hold: 260 });
-    this.tweens.add({ targets: art, x: this.W * 1.35, duration: 950, ease: 'Cubic.in' });
-    // "KAZANDIN!" swooshes in behind the departing scooter
-    const win = label(this, -this.W * 0.4, this.H * 0.45, t('winner'), 120, '#FFE680', { stroke: '#8A1A0A' }).setDepth(202).setAngle(-6);
-    this.tweens.add({ targets: win, x: this.W / 2, duration: 520, delay: 380, ease: 'Back.out', onStart: () => audio.play('star', 3) });
-    this.time.delayedCall(900, () => { this.burst(this.W / 2, this.H * 0.45, 0xffe680, 30, 320); this.confetti(40); });
-    await this.wait(1900);
+    this.tweens.add({ targets: ride, y: 146, duration: 60, yoyo: true, repeat: 9 }); // engine shake
+    const dust = this.time.addEvent({ delay: 60, repeat: 11, callback: () => {
+      const d = this.add.image(train.x - w * 0.35, y + 140, 'glow').setTint(0xd9c3a0).setScale(0.25).setAlpha(0.8).setDepth(199);
+      this.tweens.add({ targets: d, x: d.x - 120, y: d.y - 50, scale: 0.9, alpha: 0, duration: 450, onComplete: () => d.destroy() });
+    } });
+    this.tweens.add({ targets: train, x: W / 2 - sign.x, duration: 1100, ease: 'Sine.out', onComplete: () => {
+      dust.remove(); rope.destroy();
+      audio.play('star', 3);
+      this.burst(W / 2, y, 0xffe680, 30, 320); this.confetti(40);
+      this.tweens.add({ targets: sign, scale: 1.08, duration: 110, yoyo: true });
+    } });
+    await this.wait(1800);
     this.finishLevel(true);
   }
 
@@ -1092,7 +1090,7 @@ export class GameplayScene extends BaseScene {
 
   /** called by Result scene after buying extra moves */
   continueWithMoves(n: number) {
-    setFrameRate(this.game, 60);
+    touchBoost(this.game, true);
     this.run.addMoves(n);
     this.paused = false;
     this.updateMoves();

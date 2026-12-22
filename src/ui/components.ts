@@ -41,21 +41,21 @@ export function nine(scene: Phaser.Scene, x: number, y: number, key: string, w: 
 
 export function pressFx(scene: Phaser.Scene, target: Phaser.GameObjects.Container | Phaser.GameObjects.Image, onClick: () => void, opts: { silent?: boolean } = {}) {
   target.setInteractive({ useHandCursor: true });
-  let downAt = 0;
+  let down = false;
   const base = { x: target.scaleX, y: target.scaleY };
   target.on('pointerdown', () => {
-    downAt = scene.time.now;
+    down = true;
     scene.tweens.killTweensOf(target);
-    scene.tweens.add({ targets: target, scaleX: base.x * 0.94, scaleY: base.y * 0.94, duration: 70, ease: 'Quad.out' });
+    target.setScale(base.x * 0.94, base.y * 0.94); // pressed on the very next frame
   });
   const release = (fire: boolean) => {
-    if (!downAt) return;
-    downAt = 0;
+    if (!down) return;
+    down = false;
     scene.tweens.add({ targets: target, scaleX: base.x, scaleY: base.y, duration: 90, ease: 'Back.out' });
     if (fire) {
       if (!opts.silent) audio.play('button');
       haptic(8);
-      scene.time.delayedCall(60, onClick);
+      onClick(); // at once: the old 60 ms wait also let a double tap through twice
     }
   };
   target.on('pointerup', () => release(true));

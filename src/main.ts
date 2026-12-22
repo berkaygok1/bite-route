@@ -4,6 +4,7 @@ import { audio } from './systems/AudioManager';
 import { loadFonts } from './systems/fonts';
 import { computeLayout, DESIGN_W } from './utils/responsiveLayout';
 import { SCENES } from './scenes';
+import { crashGuard } from './systems/crashGuard';
 
 async function boot() {
   if (Capacitor.isNativePlatform()) void import('./systems/liveUpdate').then((m) => m.liveUpdate()).catch(() => { /* offline: keep the current build */ });
@@ -30,6 +31,7 @@ async function boot() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { game.loop.sleep(); audio.suspend(); } else { game.loop.wake(); audio.resume(); }
   });
+  crashGuard(game);
   (window as any).__game = game;
   if (import.meta.env.DEV) void import('./qa'); // automated navigation/overlap checks, dev builds only
 }

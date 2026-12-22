@@ -1,0 +1,12 @@
+Use your image generation tool. Create TEN country flags for the mobile game "Bite Route", in the SAME glossy stylized 3D cartoon render style and lighting as flags/italy.png in this folder, but WITHOUT ANY POLE: only the cloth. Each: one rectangular flag (3:2) with a gentle wave in the cloth, softly rounded corners, thin dark outline, centred, seen straight from the front, filling almost the full width of the picture. NO pole, NO stick, NO rope, NO golden ball, no text. TRANSPARENT background, no shadow. Accurate national colours and symbols:
+1. flags2/italy.png - Italy
+2. flags2/usa.png - United States
+3. flags2/japan.png - Japan
+4. flags2/turkey.png - Türkiye (red with white crescent and star)
+5. flags2/mexico.png - Mexico
+6. flags2/france.png - France
+7. flags2/china.png - China
+8. flags2/india.png - India
+9. flags2/brazil.png - Brazil (no text on the band)
+10. flags2/korea.png - South Korea
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.
