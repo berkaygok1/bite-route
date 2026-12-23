@@ -1,0 +1,22 @@
+Use your image generation tool. Create new delivery-courier mascots for the mobile game "Bite Route". First open couriers/gigi_stand.png, couriers/gigi_happy.png, couriers/gigi_sad.png and couriers/gigi_ride1.png in this folder: every new mascot must look like it belongs to the SAME family as this cat: same glossy stylized 3D cartoon render, same chubby proportions (big head about half of the height, short body), big shiny eyes, thin dark outline, warm top-left light, rich saturation, same framing and same pose layout as the matching gigi file.
+Every image: square 1:1, ONE full-body character, nothing cut off, TRANSPARENT background, no ground, no shadow, no text, no letters, no flags. For each mascot make the _stand image first, then open it and use it as the reference for its other three images so that species, colours, helmet and scarf are IDENTICAL in all four.
+RIDING pose: exactly like couriers/gigi_ride1.png, seen from the side facing RIGHT (head turned a little to the viewer, happy), sitting with bent knees, feet forward on an invisible footboard, scarf flying backwards. ONLY ONE ARM (or wing) IS VISIBLE: the near one is stretched forward to the right at chest height and ends in ONE closed fist (birds: feather tips curled like a fist) gripping an invisible handlebar. The far arm is completely hidden, do not draw it. NO vehicle, no seat.
+### TIGER (India) = a young BENGAL TIGER: orange fur with bold black stripes, white cheeks, belly and muzzle, amber eyes, striped tail; saffron-orange-and-gold delivery helmet with a small lotus emblem, emerald green scarf with gold trim
+- couriers/tiger_stand.png : standing on both feet, front view, big smile, one hand giving a thumbs up (birds: wing tip like a thumb), the other holding a small red delivery box
+- couriers/tiger_happy.png : same character celebrating, both arms/wings raised, eyes closed with joy, no box
+- couriers/tiger_sad.png : same character sad, head and arms down, small tear, no box
+- couriers/tiger_ride1.png : RIDING pose (see below)
+
+### TOUCAN (Brazil) = a TOCO TOUCAN bird: black body, white throat and chest, huge glossy ORANGE beak with a black tip, blue skin around the big eyes, short orange feet, wings used as hands; GREEN delivery helmet with a yellow star, yellow scarf
+- couriers/toucan_stand.png : standing on both feet, front view, big smile, one hand giving a thumbs up (birds: wing tip like a thumb), the other holding a small red delivery box
+- couriers/toucan_happy.png : same character celebrating, both arms/wings raised, eyes closed with joy, no box
+- couriers/toucan_sad.png : same character sad, head and arms down, small tear, no box
+- couriers/toucan_ride1.png : RIDING pose (see below)
+
+### BEAR (Korea) = an ASIAN BLACK BEAR (moon bear): glossy BLACK fur, a clear cream-white crescent "V" moon mark on the chest, light brown muzzle, round ears; WHITE delivery helmet with a small red-and-blue swirl circle on the front, blue scarf, small blue delivery backpack
+- couriers/bear_stand.png : standing on both feet, front view, big smile, one hand giving a thumbs up (birds: wing tip like a thumb), the other holding a small red delivery box
+- couriers/bear_happy.png : same character celebrating, both arms/wings raised, eyes closed with joy, no box
+- couriers/bear_sad.png : same character sad, head and arms down, small tear, no box
+- couriers/bear_ride1.png : RIDING pose (see below)
+
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Skip any file that already exists. Then reply only with the saved paths.

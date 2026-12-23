@@ -1,0 +1,12 @@
+Use your image generation tool. Create TEN finished dishes for the mobile game "Bite Route" (shown on the level start card). First open the reference dish of each country in this folder and keep exactly its plate, bowl or board, view angle and glossy stylized 3D cartoon render style, thin dark outline, warm top-left light, rich saturation; now it is a COMPLETE, delicious, generously filled dish. Square 1:1, one dish centred, nothing cut off, TRANSPARENT background, no ground shadow, no text.
+1. goals/italy.png - reference food/pizza_base.png: pizza full of pepperoni, mushrooms, black olives, basil, tomato
+2. goals/usa.png - reference dishes/usa_base.png: tall burger on the wooden board: bottom bun, grilled patty, melted cheddar, pickles, onion rings, lettuce, sesame top bun
+3. goals/japan.png - reference dishes/japan.png: sushi set on the wooden board: salmon and tuna nigiri, shrimp nigiri, cucumber maki rolls
+4. goals/turkey.png - reference dishes/turkey.png: lahmacun topped with doner slices, parsley, tomato, green pepper and lemon wedges
+5. goals/mexico.png - reference dishes/mexico.png: open tortilla on the paper filled with chicken, beans, avocado, corn and red chili
+6. goals/france.png - reference dishes/france.png: crepe on the plate with strawberries, banana, blueberries, chocolate sauce and cream
+7. goals/china.png - reference dishes/china.png: noodle bowl with dumplings, bok choy, a halved egg, shiitake and spring onion
+8. goals/india.png - reference dishes/india.png: steel thali tray with naan, paneer curry, chickpeas, mango and curry leaves
+9. goals/brazil.png - reference dishes/brazil.png: acai bowl with granola, kiwi, coconut, papaya and passion fruit
+10. goals/korea.png - reference dishes/korea.png: bibimbap stone bowl with bulgogi, kimchi, sprouts, carrot, gochujang and a fried egg
+Save each file at exactly the path given (relative to the current directory), copying each finished image there immediately after it is generated. Then reply only with the saved paths.
