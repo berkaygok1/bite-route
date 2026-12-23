@@ -79,7 +79,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 17,
+   "moves": 19,
    "orders": [
     {
      "onion": 7,
@@ -87,7 +87,8 @@
      "patty": 6
     },
     {
-     "bun": 5
+     "bun": 3,
+     "onion": 3
     },
     {
      "pickle": 6,
@@ -143,7 +144,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 22,
+   "moves": 20,
    "orders": [
     {
      "onion": 5,
@@ -160,7 +161,8 @@
      "onion": 7
     },
     {
-     "bun": 8
+     "bun": 3,
+     "lettuce": 6
     },
     {
      "patty": 6,
@@ -344,13 +346,15 @@
    "moves": 13,
    "orders": [
     {
-     "bun": 7
+     "bun": 3,
+     "lettuce": 5
     },
     {
      "patty": 8
     },
     {
-     "bun": 5
+     "bun": 3,
+     "onion": 3
     },
     {
      "bun": 6,
@@ -358,7 +362,8 @@
      "onion": 5
     },
     {
-     "bun": 5
+     "bun": 3,
+     "patty": 3
     }
    ],
    "seed": 444464,
@@ -548,7 +553,8 @@
    "moves": 8,
    "orders": [
     {
-     "bun": 8
+     "bun": 3,
+     "pickle": 6
     },
     {
      "pickle": 5
@@ -605,13 +611,14 @@
     "onion",
     "pickle"
    ],
-   "moves": 16,
+   "moves": 15,
    "orders": [
     {
      "cheddar": 7
     },
     {
-     "bun": 5
+     "bun": 3,
+     "lettuce": 3
     },
     {
      "pickle": 8
@@ -1058,17 +1065,19 @@
     "cheddar",
     "onion"
    ],
-   "moves": 7,
+   "moves": 8,
    "orders": [
     {
-     "bun": 5
+     "bun": 3,
+     "onion": 3
     },
     {
      "cheddar": 6,
      "lettuce": 4
     },
     {
-     "bun": 6
+     "bun": 3,
+     "lettuce": 4
     },
     {
      "onion": 5,
@@ -1122,7 +1131,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 9,
+   "moves": 10,
    "orders": [
     {
      "patty": 5
@@ -1136,7 +1145,8 @@
      "onion": 6
     },
     {
-     "bun": 4
+     "bun": 3,
+     "onion": 3
     }
    ],
    "seed": 539492,
@@ -1376,19 +1386,23 @@
     "cheddar",
     "onion"
    ],
-   "moves": 6,
+   "moves": 7,
    "orders": [
     {
-     "bun": 4
+     "bun": 3,
+     "patty": 3
     },
     {
-     "bun": 4
+     "bun": 3,
+     "lettuce": 3
     },
     {
-     "bun": 6
+     "bun": 3,
+     "cheddar": 4
     },
     {
-     "bun": 6
+     "bun": 3,
+     "onion": 4
     }
    ],
    "seed": 571168,
@@ -1509,13 +1523,14 @@
     "cheddar",
     "onion"
    ],
-   "moves": 6,
+   "moves": 8,
    "orders": [
     {
      "onion": 6
     },
     {
-     "bun": 5
+     "bun": 3,
+     "onion": 3
     },
     {
      "patty": 5
@@ -1586,7 +1601,8 @@
      "onion": 4
     },
     {
-     "bun": 5
+     "bun": 3,
+     "lettuce": 3
     },
     {
      "cheddar": 6
@@ -1749,7 +1765,8 @@
      "onion": 6
     },
     {
-     "bun": 5
+     "bun": 3,
+     "patty": 3
     },
     {
      "patty": 6,
@@ -1976,7 +1993,7 @@
     "cheddar",
     "onion"
    ],
-   "moves": 8,
+   "moves": 9,
    "orders": [
     {
      "cheddar": 6
@@ -1993,7 +2010,8 @@
      "patty": 5
     },
     {
-     "bun": 6
+     "bun": 3,
+     "patty": 4
     }
    ],
    "seed": 634520,
@@ -2109,7 +2127,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 20,
+   "moves": 21,
    "orders": [
     {
      "onion": 7,
@@ -2117,7 +2135,8 @@
      "patty": 6
     },
     {
-     "bun": 5
+     "bun": 3,
+     "onion": 3
     },
     {
      "pickle": 6,
@@ -2191,7 +2210,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 24,
+   "moves": 21,
    "orders": [
     {
      "onion": 5,
@@ -2208,7 +2227,8 @@
      "onion": 7
     },
     {
-     "bun": 8
+     "bun": 3,
+     "lettuce": 6
     },
     {
      "patty": 6,
@@ -2445,13 +2465,15 @@
    "moves": 12,
    "orders": [
     {
-     "bun": 7
+     "bun": 3,
+     "lettuce": 5
     },
     {
      "patty": 8
     },
     {
-     "bun": 5
+     "bun": 3,
+     "onion": 3
     },
     {
      "bun": 6,
@@ -2459,7 +2481,8 @@
      "onion": 5
     },
     {
-     "bun": 5
+     "bun": 3,
+     "patty": 3
     }
    ],
    "seed": 682034,
@@ -2647,7 +2670,8 @@
    "moves": 10,
    "orders": [
     {
-     "bun": 8
+     "bun": 3,
+     "pickle": 6
     },
     {
      "pickle": 5
@@ -2718,7 +2742,8 @@
      "cheddar": 7
     },
     {
-     "bun": 5
+     "bun": 3,
+     "lettuce": 3
     },
     {
      "pickle": 8
@@ -2801,7 +2826,8 @@
      "patty": 5
     },
     {
-     "bun": 5
+     "bun": 3,
+     "patty": 3
     }
    ],
    "seed": 721629,
@@ -2850,7 +2876,8 @@
    "moves": 13,
    "orders": [
     {
-     "bun": 5
+     "bun": 3,
+     "cheddar": 3
     },
     {
      "pickle": 8,
@@ -2858,7 +2885,8 @@
      "bun": 5
     },
     {
-     "bun": 7
+     "bun": 3,
+     "pickle": 5
     },
     {
      "lettuce": 7
@@ -3327,7 +3355,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 16,
+   "moves": 15,
    "orders": [
     {
      "bun": 5,
@@ -3335,14 +3363,16 @@
      "pickle": 5
     },
     {
-     "bun": 5
+     "bun": 3,
+     "pickle": 3
     },
     {
      "pickle": 7,
      "cheddar": 6
     },
     {
-     "bun": 7
+     "bun": 3,
+     "lettuce": 5
     },
     {
      "cheddar": 7
@@ -3530,7 +3560,7 @@
     "onion",
     "pickle"
    ],
-   "moves": 14,
+   "moves": 15,
    "orders": [
     {
      "lettuce": 6
@@ -3540,7 +3570,8 @@
      "patty": 6
     },
     {
-     "bun": 5
+     "bun": 3,
+     "cheddar": 3
     },
     {
      "pickle": 5

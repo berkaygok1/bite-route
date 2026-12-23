@@ -98,7 +98,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
 
 /** texture key for any board piece kind */
 export const INGREDIENT_TEX = new Proxy({} as Record<string, string>, {
-  get: (_, k) => (k === 'key' ? 'obs_key' : k === 'gold' ? 'ing_cheese' : `ing_${String(k)}`),
+  get: (_, k) => (k === 'key' ? 'obs_key' : k === 'gold' ? 'ing_salt' : `ing_${String(k)}`),
 });
 
 /** what each country cooks, and its 6 board ingredients (same slot order as Italy's pizza set) */
@@ -122,10 +122,14 @@ export const VEHICLES: { id: string; price: number }[] = [
 ];
 /** dish base, finished-order package and counter header per country (Italy uses the pizza art) */
 /** how ordered ingredients are laid on the dish: ring = pizza-style toppings, stack = burger layers, rows = pieces lined up */
-export type DishLayout = { kind: 'ring' } | { kind: 'stack'; baseY: number } | { kind: 'rows'; rowY: [number, number] };
-// y offsets are measured on each dish image at 470 px wide (bun top, board surface, tortilla centre)
+export type DishLayout = { kind: 'ring'; cy: number; rx: number; ry: number } | { kind: 'stack'; baseY: number } | { kind: 'rows'; rowY: [number, number] };
+// y offsets are measured on each dish image at 470 px wide (bun top, board surface, tortilla centre, bowl opening)
 const LAYOUT: Record<string, DishLayout> = {
   usa: { kind: 'stack', baseY: -22 },
+  china: { kind: 'ring', cy: -46, rx: 145, ry: 48 },
+  india: { kind: 'ring', cy: 16, rx: 140, ry: 48 },
+  brazil: { kind: 'ring', cy: -50, rx: 145, ry: 46 },
+  korea: { kind: 'ring', cy: -58, rx: 122, ry: 38 },
   japan: { kind: 'rows', rowY: [-74, -44] },
   mexico: { kind: 'rows', rowY: [-45, 25] },
 };
@@ -133,5 +137,5 @@ export const COUNTRY_ART = (c: string) => ({
   ...(c === 'italy' || !c
     ? { dish: 'pizza_base', pack: 'obs_box', header: 'bg_gameplay_header' }
     : { dish: `dish_${c}`, pack: `pack_${c}`, header: `hdr_${c}` }),
-  layout: LAYOUT[c] ?? ({ kind: 'ring' } as DishLayout),
+  layout: LAYOUT[c] ?? ({ kind: 'ring', cy: -6, rx: 137, ry: 60 } as DishLayout),
 });

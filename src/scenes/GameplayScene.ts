@@ -21,7 +21,7 @@ const PIZZA_W = 470; // dish art is laid out at this width, then scaled by DISH_
 const GHOST_AFTER = 7000; // ms without a touch before a possible link is shown
 const DISH_S = 0.53; // three dishes side by side
 
-interface Dish { c: Phaser.GameObjects.Container; tk: Phaser.GameObjects.Container; count: number; top: number; total: number; layers: { kind: string; img: Phaser.GameObjects.Image }[]; bunTop?: Phaser.GameObjects.Image }
+interface Dish { c: Phaser.GameObjects.Container; tk: Phaser.GameObjects.Container; order: Recipe; got: Recipe; count: number; total: number; layers: { kind: string; img: Phaser.GameObjects.Image }[]; bunTop?: Phaser.GameObjects.Image }
 type Snapshot = { index: number; needs: (Recipe | null)[]; frozen: number };
 /** burger layer heights (px at full size) */
 const STACK_THICKNESS: Record<string, number> = { patty: 62, bun: 30, lettuce: 30, cheddar: 22, onion: 30, pickle: 28 };
@@ -284,13 +284,12 @@ export class GameplayScene extends BaseScene {
   private makePiece(p: Piece): Phaser.GameObjects.Container {
     const c = this.add.container(0, 0);
     if (p.special || p.kind === 'gold') {
-      const g = this.add.image(0, 0, 'glow').setTint(p.kind === 'gold' ? 0xffd84a : p.special === 'cheese' ? 0xffe14d : 0xffffff).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.8).setScale(this.pitch / 210);
+      const g = this.add.image(0, 0, 'glow').setTint(p.kind === 'gold' ? 0xffd84a : p.special === 'cheese' ? 0x8fe6ff : 0xffffff).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.8).setScale(this.pitch / 210);
       c.add(g);
       this.tweens.add({ targets: g, alpha: 0.35, duration: 600, yoyo: true, repeat: -1 });
     }
-    const img = this.add.image(0, 0, p.kind === 'gold' ? 'ing_cheese' : INGREDIENT_TEX[p.kind]);
+    const img = this.add.image(0, 0, INGREDIENT_TEX[p.kind]);
     img.setScale(this.pieceScale(img.texture.key) * (p.kind === 'key' ? 0.95 : 1));
-    if (p.kind === 'gold') img.setTint(0xffe27a, 0xffd23a, 0xffb81a, 0xff9a0a);
     c.add(img);
     if (p.special?.startsWith('cutter')) {
       const b = fit(this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'booster_cutter'), this.pitch * 0.42);
@@ -299,7 +298,7 @@ export class GameplayScene extends BaseScene {
       const arrow = this.add.image(0, 0, 'shine').setAlpha(0.35).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(this.pitch * 0.9, 24).setAngle(p.special === 'cutter_v' ? 90 : 0);
       c.addAt(arrow, 0);
     }
-    if (p.special === 'cheese') c.add(this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'ing_cheese').setScale(this.pieceScale('ing_cheese') * 0.42));
+    if (p.special === 'cheese') c.add(this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'fx_salt').setScale(this.pieceScale('fx_salt') * 0.5));
     if (p.kind === 'gold') {
       const s = this.add.image(this.pitch * 0.25, -this.pitch * 0.25, 'star');
       fit(s, this.pitch * 0.3);
@@ -519,7 +518,7 @@ export class GameplayScene extends BaseScene {
     const firstNeed = needs.flatMap((n) => (n ? Object.keys(n).filter((k) => n[k as IngredientId]! > 0) : []))[0] ?? 'cheese';
     let frozen = before.frozen;
     const flights = res.collected.map((cl, i) => {
-      const kind = (cl.piece.kind === 'gold' ? firstNeed : cl.piece.kind) as IngredientId;
+      const kind = (cl.piece.kind === 'gold' ? (res.chainType && res.chainType !== 'gold' ? res.chainType : firstNeed) : cl.piece.kind) as IngredientId;
       let s = -1;
       if (cl.piece.kind === 'key') s = -1;
       else if (frozen > 0 && kind === this.level.frozenOven?.ingredient) frozen--;
@@ -575,6 +574,7 @@ export class GameplayScene extends BaseScene {
       this.add.existing(s);
       s.setDepth(30);
       const dish = this.dishes[slotIdx] ?? null;
+      if (dish) dish.got[kind] = (dish.got[kind] ?? 0) + 1;
       const onPizza = !!dish;
       const slot = dish ? this.dishSlot(dish, dish.count++, kind) : null; // null: the dish is visually full
       const start = this.cellXY(from);
@@ -620,15 +620,19 @@ export class GameplayScene extends BaseScene {
     if (L.kind === 'rows') {
       if (i >= 10) return null;
       const perRow = Math.min(5, Math.ceil(N / 2)), row = Math.floor(i / perRow), col = i % perRow;
-      return { x: (col - (perRow - 1) / 2) * W * 0.17, y: L.rowY[Math.min(row, 1)], w: W * 0.19, flat: 0.9 };
+      const w = perRow <= 3 ? 0.25 : 0.19; // small orders: bigger pieces, so the dish never looks empty
+      return { x: (col - (perRow - 1) / 2) * W * (w - 0.02), y: L.rowY[Math.min(row, 1)], w: W * w, flat: 0.9 };
     }
-    // ring (pizza, lahmacun, crepe): spread the order evenly, same way up: one ring for small orders, two for big ones
+    // ring (pizza, bowls, crepe): spread the order evenly, same way up: one ring for small orders, two for big ones
     const n = Math.min(N, 19);
     if (i >= n) return null;
-    const inner = n <= 8 ? 0 : Math.round(n * 0.35);
-    const [cnt, k, rad, off] = i < inner ? [inner, i, 0.42, 0] : [n - inner, i - inner, inner ? 0.86 : 0.8, 0.5];
+    const inner = n <= 5 ? 0 : Math.round(n * (n <= 8 ? 0.2 : 0.35));
+    let step = Math.max(1, Math.round(n * 0.38)); // skip around the dish so one match does not fill a single corner
+    while (step > 1 && (n % step === 0 || (n % 2 === 0 && step % 2 === 0) || (n % 3 === 0 && step % 3 === 0))) step--;
+    i = (i * step) % n;
+    const [cnt, k, rad, off] = i < inner ? [inner, i, inner === 1 ? 0 : 0.4, 0] : [n - inner, i - inner, inner ? 1 : 0.68, inner ? 0.5 : 0];
     const a = ((k + off) / cnt) * Math.PI * 2 - Math.PI / 2;
-    return { x: Math.cos(a) * rad * W * 0.34, y: Math.sin(a) * rad * W * 0.15 - 6, w: W * 0.17, flat: 0.62 };
+    return { x: Math.cos(a) * rad * L.rx, y: L.cy + Math.sin(a) * rad * L.ry, w: L.rx * (n <= 5 ? 0.8 : n <= 8 ? 0.7 : 0.56), flat: 0.66 };
   }
 
   /** the ingredient lands in its slot: pizza-style dishes slice it first, burgers stack whole layers, rows pop in */
@@ -639,9 +643,10 @@ export class GameplayScene extends BaseScene {
     const img = this.add.image((fromX - c.x) / DISH_S, (fromY - c.y) / DISH_S, key); // dish-local coordinates
     const sc = slot.w / Math.max(img.width, img.height);
     const rank = RANK[kind] ?? 1;
-    img.setData('rank', rank);
-    const at = c.list.findIndex((o) => ((o as Phaser.GameObjects.Image).getData?.('rank') ?? -1) > rank);
-    if (at < 0) c.add(img); else c.addAt(img, at); // bases under, garnish over, whatever the match order
+    const z = rank * 1000 + slot.y;
+    img.setData('z', z);
+    const at = c.list.findIndex((o) => ((o as Phaser.GameObjects.Image).getData('z') ?? -1e9) > z);
+    if (at < 0) c.add(img); else c.addAt(img, at); // bases under, garnish over, nearer pieces in front, whatever the match order
     if (L === 'ring') {
       this.sliceFx(fromX, fromY);
       img.setScale(sc * 1.2);
@@ -710,13 +715,26 @@ export class GameplayScene extends BaseScene {
     this.time.delayedCall(260, () => this.tweens.add({ targets: c, scaleY: DISH_S * 0.95, duration: 80, yoyo: true }));
   }
 
+  /** nothing leaves half made: what the super oven skipped drops in, and a burger always gets its top bun. Returns how long that takes (ms) */
+  private fillDish(d: Dish): number {
+    const todo = Object.entries(d.order).flatMap(([k, n]) => Array<string>(Math.max(0, n! - (d.got[k] ?? 0))).fill(k)).slice(0, Math.max(0, d.total - d.count));
+    if (this.art.layout.kind === 'stack' && !d.bunTop && !todo.includes('bun')) todo.push('bun');
+    todo.forEach((k, i) => this.time.delayedCall(i * 40, () => {
+      const slot = this.dishSlot(d, d.count++, k);
+      if (slot) this.addTopping(d, k, d.c.x, d.c.y - 170, slot);
+    }));
+    return todo.length ? todo.length * 40 + 380 : 0;
+  }
+
   /** order completion: sparkle, oven glow, dish into box, box flies to the counter pill, next order's dish pops in */
   private async completePizza(slotIdx: number) {
     const fast = this.level.mode === 'rush';
     const d = this.dishes[slotIdx];
     if (!d) return;
     const { c, tk } = d;
-    this.makeDish(slotIdx, true, fast ? 600 : 1100); // the next order's plate takes the slot now, pops in once this one has left
+    const fill = this.fillDish(d);
+    this.makeDish(slotIdx, true, fill + (fast ? 600 : 1100)); // the next order's plate takes the slot now, pops in once this one has left
+    if (fill) await this.wait(fill);
     audio.play('oven');
     this.burst(c.x, c.y, 0xffe680, 20, 180);
     this.ovenGlow.setPosition(c.x, c.y).setScale(1.6, 1);
@@ -755,8 +773,8 @@ export class GameplayScene extends BaseScene {
     const base = this.add.image(0, 0, baseKey);
     c.add(base.setScale(PIZZA_W / base.width));
     const tk = this.add.container(x, this.ticketY);
-    const total = Object.values(om.orders[sl.order]).reduce((a: number, b) => a + (b ?? 0), 0);
-    this.dishes[s] = { c, tk, count: 0, top: 0, total, layers: [] };
+    const order = om.orders[sl.order], total = Object.values(order).reduce((a: number, b) => a + (b ?? 0), 0);
+    this.dishes[s] = { c, tk, order, got: {}, count: 0, total, layers: [] };
     this.renderTicket(s);
     if (animate) {
       c.setScale(0); tk.setScale(0);
