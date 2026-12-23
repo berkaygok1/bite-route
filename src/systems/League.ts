@@ -1,4 +1,5 @@
 import { SeededRandom } from '../core/seededRandom';
+import { COURIERS } from '../data/gameData';
 
 /**
  * Weekly league: the player races 19 rival chefs for league points. Rivals are simulated (deterministic per week),
@@ -13,7 +14,7 @@ export const weekStart = (week: number) => (week * 7 - 3) * DAY;
 const RIVALS = ['Kebapçı Ali', 'Pizza Ustası', 'Suşi Kral', 'Tatlı Ece', 'Burger Can', 'Taco Tito', 'Krep Lili', 'Döner Deniz',
   'Usta Mert', 'Çılgın Aşçı', 'Hızlı Kurye', 'Lezzet Avcısı', 'Şef Zeynep', 'Mangalcı Ozan', 'Noodle Nina', 'Köri Kerem',
   'Fırıncı Selin', 'Sos Ustası', 'Baharat Bora'];
-const AVATARS = ['piko', 'miso', 'turbo', 'bruno', 'foxy', 'vip'];
+const AVATARS = COURIERS.map((c) => c.id).slice(1);
 
 export interface LeagueRow { name: string; points: number; me: boolean; avatar: string }
 

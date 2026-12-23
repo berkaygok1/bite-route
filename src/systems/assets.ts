@@ -1,8 +1,8 @@
 import COUNTRY_PROPS from '../data/countryProps.json';
 
 /** Runtime texture keys -> files in public/assets. Art is generated into art/generated and installed by tools/install-art.mjs. */
-export const COURIER_IDS = ['gigi', 'piko', 'miso', 'turbo', 'bruno', 'foxy', 'vip'] as const;
-export const POSES = ['idle', 'happy', 'sad', 'vehicle'] as const;
+export const COURIER_IDS = ['gigi', 'eagle', 'crane', 'wolf', 'xolo', 'rooster', 'panda', 'tiger', 'toucan', 'bear'] as const;
+export const POSES = ['stand', 'happy', 'sad', 'ride'] as const;
 
 export const IMAGES: Record<string, string> = {
   ing_mushroom: 'ingredients/mushroom.webp', ing_olive: 'ingredients/olive.webp', ing_pepperoni: 'ingredients/pepperoni.webp',
@@ -34,8 +34,8 @@ export const IMAGES: Record<string, string> = {
   bg_brazil: 'backgrounds/v2/countries/brazil.webp', bg_korea: 'backgrounds/v2/countries/korea.webp',
   rest_interior: 'backgrounds/v2/restaurant_interior.webp', special_popcorn: 'specials/popcorn.webp', bg_league: 'backgrounds/v2/league.webp', cup_gold: 'ui/cup_gold.webp', cup_silver: 'ui/cup_silver.webp', cup_bronze: 'ui/cup_bronze.webp', fx_kernel: 'fx/kernel.webp', heart_inf: 'ui/heart_inf.webp', dish_usa_base: 'food/usa/dish_base.webp',
 };
-// every courier has the same pose set: <id>_idle / _happy / _sad / _vehicle
-for (const id of COURIER_IDS) for (const p of [...POSES, 'stand', 'ride']) IMAGES[`${id}_${p}`] = `characters/${id}/${id}_${p}.webp`;
+// every courier has the same pose set: <id>_stand (also the portrait) / _happy / _sad / _ride
+for (const id of COURIER_IDS) for (const p of POSES) IMAGES[`${id}_${p}`] = `characters/${id}/${id}_${p}.webp`;
 // each country's own restaurant, its sidewalk decorations, and the customers who visit
 for (const [c, list] of Object.entries(COUNTRY_PROPS)) { IMAGES[`rest_${c}`] = `backgrounds/v2/restaurants/${c}.webp`; for (const k of list) IMAGES[`cprop_${c}_${k}`] = `cprops/${c}/${k}.webp`; }
 export const CUSTOMER_IDS = ['panda', 'dog', 'sheep', 'raccoon', 'owl', 'hippo'] as const;
@@ -65,13 +65,13 @@ for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india',
 export const CX_REPLACE: Record<string, string> = { check: 'check', clip: 'clip', ice_crack: 'ice_crack', arrow: 'arrow', hand: 'hand', lock: 'lock_small', node_green: 'node_green', node_gold: 'node_gold', node_gray: 'node_gray' };
 for (const k of Object.keys(CX_REPLACE)) IMAGES[`cx_${k}`] = `ui/cx/${k}.webp`;
 for (const k of ['ad', 'medal_bronze', 'medal_silver', 'medal_gold', 'update']) IMAGES[k === 'ad' ? 'ui_ad' : k === 'update' ? 'ui_update' : k] = `ui/${k}.webp`;
-for (const c of ['italy', 'usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india', 'brazil', 'korea']) IMAGES[`flag_${c}`] = `flags/${c}.webp`;
+for (const c of ['italy', 'usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india', 'brazil', 'korea']) { IMAGES[`flag_${c}`] = `flags/${c}.webp`; IMAGES[`goal_${c}`] = `food/${c === 'italy' ? 'pizza' : c}/goal.webp`; }
 for (const k of ['wheel', 'wheel_stand', 'wheel_pointer', 'icon_wheel', 'icon_memory', 'card_back', 'card_front']) IMAGES[`mini_${k}`] = `mini/${k}.webp`;
 IMAGES.bg_mini = 'backgrounds/v2/mini.webp';
 for (const k of ['road', 'rider', 'cone', 'puddle', 'crate', 'icon_dash', 'pan', 'bone', 'rotten', 'chili_bomb', 'icon_catch', 'icon_stack', 'icon_slice', 'icon_simon', 'tray', 'dough', 'knife']) IMAGES[`arc_${k}`] = `arcade/${k}.webp`;
 
-/** the selected courier's poses; the other couriers only need their portrait (_idle) */
-export const courierArt = (id: string) => [...POSES, 'stand', 'ride'].map((p) => `${id}_${p}`);
+/** the selected courier's poses; screens that show the other couriers load just their _stand */
+export const courierArt = (id: string) => POSES.map((p) => `${id}_${p}`);
 
 /** loaded on demand by the screen that needs them (keeps start-up fast and memory low) */
-export const isLazy = (k: string) => /_(happy|sad|vehicle|stand|ride)$/.test(k) || /^(arc_|bg_(?!main_menu|gameplay_header)|rl_|mini_wheel|mini_card|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_|cprop_|cust_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));
+export const isLazy = (k: string) => /_(happy|sad|stand|ride)$/.test(k) || /^(arc_|bg_(?!main_menu|gameplay_header)|rl_|mini_wheel|mini_card|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_|cprop_|cust_|goal_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));

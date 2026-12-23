@@ -1,5 +1,4 @@
 import { ECONOMY } from '../config/economyConfig';
-import { COURIERS } from '../data/gameData';
 import { LAST_PLAYABLE } from '../data/levels';
 import { audio } from '../systems/AudioManager';
 import { t } from '../systems/Localization';
@@ -10,7 +9,7 @@ import { BaseScene } from './BaseScene';
 import type { GameplayScene } from './GameplayScene';
 
 interface ResultData {
-  win: boolean; levelId: number; rating?: number; coins?: number; stars?: number; first?: boolean; unlocked?: string[]; gems?: number; booster?: string; streak?: number; infLives?: number; league?: { points: number; before: number; after: number };
+  win: boolean; levelId: number; rating?: number; coins?: number; stars?: number; first?: boolean; gems?: number; booster?: string; streak?: number; infLives?: number; league?: { points: number; before: number; after: number };
   progress: number; total: number; rush?: boolean; mode?: string; event?: string; reason?: 'moves' | 'time' | 'vip';
 }
 
@@ -91,22 +90,6 @@ export class ResultScene extends BaseScene {
     }, { primary: true, size: this.S(52) });
     const home = new Button(this, 130, this.safeTop + 250, 200, 96, t('home'), 'blue', () => this.leave('Home'), { size: 30 });
     home.setDepth(10);
-    // 26 courier unlock
-    for (const id of d.unlocked ?? []) this.time.delayedCall(2300, () => this.courierUnlocked(id));
-  }
-
-  private courierUnlocked(id: string) {
-    const c = COURIERS.find((x) => x.id === id);
-    if (!c) return;
-    audio.play('chest');
-    this.popup(820, 900, t('new_courier'), (box) => {
-      const glow = this.add.image(0, -80, 'glow').setScale(2.4).setTint(0xffd84a).setAlpha(0.6);
-      box.add(glow);
-      this.tweens.add({ targets: glow, angle: 360, duration: 5000, repeat: -1 });
-      if (c.portrait) { const im = this.add.image(0, -80, c.portrait); im.setScale(380 / im.height); box.add(im); }
-      box.add(ink(this, 0, 180, c.name, 64));
-      box.add(ink(this, 0, 250, t(c.ability), 36, '#B75C05'));
-    });
   }
 
   private failure(d: ResultData) {

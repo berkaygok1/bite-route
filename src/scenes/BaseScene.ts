@@ -57,7 +57,7 @@ export class BaseScene extends Phaser.Scene {
   }
 
   /** texture key of the selected courier in a pose */
-  ck(pose: 'idle' | 'happy' | 'sad' | 'vehicle') { return `${save().data.couriers.selected}_${pose}`; }
+  ck(pose: 'stand' | 'happy' | 'sad') { return `${save().data.couriers.selected}_${pose}`; }
 
   /** place a character/prop sprite at reference-frame position (x, y = feet/bottom), h tall, with an idle breathing loop */
   actor(key: string, x: number, y: number, h: number, breathe = true) {

@@ -1,16 +1,19 @@
 import { IngredientId } from '../core/types';
 import COUNTRY_PROPS from './countryProps.json';
 
-export interface CourierDef { id: string; name: string; species: string; unlock: number; ability: string; portrait: string; scene: string }
-/** names are common first/last names from the game's countries: Italy, France, Japan, USA, Brazil, Türkiye, India */
+/** one mascot per country: its best-known animal and a common name from there; bought with coins (Gigi is everyone's first courier) */
+export interface CourierDef { id: string; name: string; country: string; price: number }
 export const COURIERS: CourierDef[] = [
-  { id: 'gigi', name: 'GIGI', species: 'white cat', unlock: 0, ability: 'ability_gigi', portrait: 'gigi_idle', scene: 'gigi_vehicle' },
-  { id: 'piko', name: 'MARIE', species: 'pigeon', unlock: 5, ability: 'ability_piko', portrait: 'piko_idle', scene: 'piko_vehicle' },
-  { id: 'miso', name: 'YUKI', species: 'cat', unlock: 10, ability: 'ability_miso', portrait: 'miso_idle', scene: 'miso_vehicle' },
-  { id: 'turbo', name: 'JAMES', species: 'rabbit', unlock: 20, ability: 'ability_turbo', portrait: 'turbo_idle', scene: 'turbo_vehicle' },
-  { id: 'bruno', name: 'SILVA', species: 'bear', unlock: 30, ability: 'ability_bruno', portrait: 'bruno_idle', scene: 'bruno_vehicle' },
-  { id: 'foxy', name: 'MEHMET', species: 'fox', unlock: 40, ability: 'ability_foxy', portrait: 'foxy_idle', scene: 'foxy_vehicle' },
-  { id: 'vip', name: 'PRIYA', species: 'white cat', unlock: 41, ability: 'ability_vip', portrait: 'vip_idle', scene: 'vip_vehicle' },
+  { id: 'gigi', name: 'GIGI', country: 'italy', price: 0 },
+  { id: 'eagle', name: 'JAMES', country: 'usa', price: 1000 },
+  { id: 'crane', name: 'YUKI', country: 'japan', price: 1500 },
+  { id: 'wolf', name: 'MEHMET', country: 'turkey', price: 2000 },
+  { id: 'xolo', name: 'DIEGO', country: 'mexico', price: 2500 },
+  { id: 'rooster', name: 'PIERRE', country: 'france', price: 3000 },
+  { id: 'panda', name: 'MEI', country: 'china', price: 3500 },
+  { id: 'tiger', name: 'PRIYA', country: 'india', price: 4000 },
+  { id: 'toucan', name: 'SILVA', country: 'brazil', price: 4500 },
+  { id: 'bear', name: 'MINHO', country: 'korea', price: 5000 },
 ];
 
 /** Restaurant renovation: 15 tasks, each with 3 visual options. `layer` drives the restaurant renderer. */

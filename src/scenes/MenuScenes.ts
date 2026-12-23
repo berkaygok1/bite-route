@@ -2,13 +2,14 @@ import Phaser from 'phaser';
 import { BoosterId } from '../core/types';
 import { getLevel, LAST_PLAYABLE } from '../data/levels';
 import MAP_NODES from '../data/mapNodes.json';
-import { COUNTRIES, countryOf, COUNTRY_ART } from '../data/gameData';
+import { COUNTRIES, countryOf } from '../data/gameData';
 import { audio } from '../systems/AudioManager';
 import { rankOf } from '../systems/League';
 import { APK_URL } from '../config/links';
 import { t } from '../systems/Localization';
 import { save } from '../systems/SaveManager';
 import { banner, Button, fit, ink, label, nine, NUMFONT, pressFx } from '../ui/components';
+import { ridingCourier } from '../ui/ride';
 import { BaseScene } from './BaseScene';
 
 /** icon on a sculpted square button (base = null: bare floating icon) */
@@ -65,8 +66,7 @@ export class HomeScene extends BaseScene {
     this.tweens.add({ targets: logo, scale: logo.scale * 1.02, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     // selected courier standing ON the plaza in front of the restaurant: scaled to the scene (a door is ~0.2 of the screen),
     // feet just behind the top edge of the level button, with a soft contact shadow so it never floats
-    const id = save().data.couriers.selected;
-    const key = this.textures.exists(`${id}_stand`) ? `${id}_stand` : this.ck('idle');
+    const key = this.ck('stand');
     const feetY = btnY - 85 - 6; // just above the level button
     const riderH = Math.min(this.H * 0.25, feetY - (logo.y + logo.displayHeight) - 10);
     const shadow = this.add.ellipse(W * 0.5, feetY - 4, riderH * 0.62, riderH * 0.09, 0x1a0f05, 0.38);
@@ -205,7 +205,7 @@ export class LevelMapScene extends BaseScene {
     // the courier stands beside the current level; after progress it hops along the road from the last level it was seen at
     const curLvl = Math.min(d.currentLevel, LAST_PLAYABLE);
     if (curLvl >= first && curLvl < first + info.nodes.length) {
-      const id = d.couriers.selected, key = this.textures.exists(`${id}_stand`) ? `${id}_stand` : this.ck('idle');
+      const key = this.ck('stand');
       const side = (q: { x: number }) => (q.x > W / 2 ? -1 : 1) * 105; // stands on the open side of the node
       const at = (i: number) => { const q = posOf(i); return { x: q.x + side(q), y: q.y + 30 }; };
       const end = at(curLvl);
@@ -240,8 +240,7 @@ export class LevelMapScene extends BaseScene {
     const hud = this.addHud('menu');
     hud.setScrollFactor(0);
     hud.each((o: any) => o.setScrollFactor?.(0));
-    if (this.textures.exists(`flag_${this.country}`)) fit(this.add.image(W / 2, this.safeTop + 370, `flag_${this.country}`), 120).setScrollFactor(0).setDepth(400); // under the title
-    const b = banner(this, W / 2, this.safeTop + 250, this.titleW, `${t(COUNTRIES.find((c) => c.id === this.country)!.name)} · ${t('level_n', { n: Math.min(d.currentLevel, LAST_PLAYABLE) })}`, 64).setScrollFactor(0).setDepth(400);
+    const b = banner(this, W / 2, this.safeTop + 280, this.titleW, `${t(COUNTRIES.find((c) => c.id === this.country)!.name)} · ${t('level_n', { n: Math.min(d.currentLevel, LAST_PLAYABLE) })}`, 60, `flag_${this.country}`).setScrollFactor(0).setDepth(400);
     b.each((o: any) => o.setScrollFactor?.(0));
     const back = this.backButton(); back.setScrollFactor(0); back.each((o: any) => o.setScrollFactor?.(0));
     // drag scrolling with inertia
@@ -268,18 +267,19 @@ export class LevelMapScene extends BaseScene {
 /** 06 Level introduction + 07 booster selection */
 export class LevelIntroScene extends BaseScene {
   constructor() { super('LevelIntro'); }
-  preload() { const d = this.sys.settings.data as { levelId: number }; this.loadLazy([COUNTRY_ART(getLevel(d?.levelId ?? 1).country).dish, countryOf(d?.levelId ?? 1).bg]); }
+  preload() { const d = this.sys.settings.data as { levelId: number }; this.loadLazy([`goal_${countryOf(d?.levelId ?? 1).id}`, countryOf(d?.levelId ?? 1).bg, `veh_${save().data.vehicles.selected}`]); }
   create(data: { levelId: number }) {
     const level = getLevel(data.levelId);
     this.bg(countryOf(level.id).bg);
-    this.actor(this.ck('vehicle'), 280, 470, 270, false);
+    const rp = this.P(280, 470);
+    ridingCourier(this, save().data.couriers.selected, `veh_${save().data.vehicles.selected}`, this.S(270)).setPosition(rp.x, rp.y); // on the scooter chosen in the garage
     this.addHud('menu');
     banner(this, this.W / 2, this.safeTop + 250, this.titleW, t('level_n', { n: level.id }), this.S(40)); // same height as the back button
     // goal
     let p = this.P(278, 563);
     const goal = this.add.container(p.x, p.y);
     goal.add(nine(this, 0, 0, 'panel_ivory', this.S(495), this.S(140), 60));
-    const pz = this.add.image(-this.S(120), this.S(4), COUNTRY_ART(level.country).dish); pz.setScale(Math.min(this.S(190) / pz.width, this.S(110) / pz.height));
+    const pz = this.add.image(-this.S(120), this.S(4), `goal_${level.country}`); pz.setScale(Math.min(this.S(190) / pz.width, this.S(118) / pz.height)); // the finished dish
     goal.add([pz, ink(this, this.S(90), 0, t('dish_n', { n: level.orders.length, dish: t(`dish_${level.country}`) }), this.S(40))]);
     const tagP = this.P(278, 488);
     const tag = this.add.container(tagP.x, tagP.y);

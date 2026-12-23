@@ -49,7 +49,7 @@ export class RestaurantScene extends BaseScene {
     const art = this.bg(inside ? 'rest_interior' : italy ? 'rest_stage0' : `rest_${this.country}`);
     this.props = {};
     if (inside) this.drawInterior(art); else if (italy) this.drawLayers(art); else this.drawCountry(art);
-    const host = italy ? this.actor(this.ck(REPAIRS.every((x) => d.renovation.done.includes(x)) ? 'happy' : 'idle'), 60, 612, 150) : null;
+    const host = italy ? this.actor(this.ck(REPAIRS.every((x) => d.renovation.done.includes(x)) ? 'happy' : 'stand'), 60, 612, 150) : null;
     if (host && inside) host.setPosition(this.W / 2, art.y - 0.32 * art.displayHeight); // in the free aisle, not in front of the furniture
     this.addHud('menu');
     const rowY = this.safeTop + 220;
@@ -366,42 +366,38 @@ export class RestaurantScene extends BaseScene {
 // ===================================================================== 24-26 Couriers
 export class CouriersScene extends BaseScene {
   constructor() { super('Couriers'); }
-  preload() { this.loadLazy([...VEHICLES.map((v) => `veh_${v.id}`), ...COURIERS.map((c) => c.scene), ...courierArt(save().data.couriers.selected)]); }
+  preload() { this.loadLazy([...VEHICLES.map((v) => `veh_${v.id}`), ...COURIERS.map((c) => `${c.id}_stand`), ...courierArt(save().data.couriers.selected)]); }
   create() {
     this.bg('bg_collection');
-    // the courier stands next to its parked scooter, both on the same street line
-    const id = save().data.couriers.selected;
-    this.actor(this.textures.exists(`${id}_stand`) ? `${id}_stand` : this.ck('idle'), 190, 470, 250);
-    const veh = `veh_${save().data.vehicles.selected}`;
-    if (this.textures.exists(veh)) this.actor(veh, 375, 470, 150, false);
     this.addHud('menu');
-    let p = this.P(278, 545);
-    banner(this, p.x, p.y, this.S(480), t('couriers'), this.S(40));
-    const d = save().data;
-    // one row of cards sized to the screen width (6 couriers; VIP is an event courier)
-    const list = COURIERS.filter((c) => c.id !== 'vip');
-    const slot = (this.W - 40) / list.length, cw = slot - 10, ch = cw * 1.45, cy = this.P(0, 701).y;
-    list.forEach((c, i) => {
-      const card = this.add.container(20 + slot * (i + 0.5), cy);
-      const unlocked = d.couriers.unlocked.includes(c.id);
-      if (d.couriers.selected === c.id) card.add(this.add.image(0, 0, 'tile_glow').setDisplaySize(cw * 1.14, ch * 1.1));
+    const d = save().data, bot = this.P(278, 857), bh = this.S(102);
+    // two rows of five mascots, country order; everything above is stacked from the buttons up so it fits every screen height
+    const slot = (this.W - 40) / 5, cw = slot - 12, ch = cw * 1.32, gridTop = bot.y - bh / 2 - 24 - (ch + 14) * 2;
+    const titleY = gridTop - 100, feet = titleY - 100;
+    const actorH = Math.min(this.S(250), feet - this.safeTop - 190);
+    // the courier stands next to its parked scooter, both on the same street line
+    const stand = (key: string, x: number, h: number) => { const i = this.add.image(x, feet, key).setOrigin(0.5, 1); return i.setScale(h / i.height); };
+    const me = stand(this.ck('stand'), this.W * 0.36, actorH), veh = `veh_${d.vehicles.selected}`;
+    this.tweens.add({ targets: me, scaleY: me.scaleY * 1.025, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    if (this.textures.exists(veh)) stand(veh, this.W * 0.67, actorH * 0.62);
+    banner(this, this.W / 2, titleY, this.S(480), t('couriers'), this.S(40));
+    COURIERS.forEach((c, i) => {
+      const card = this.add.container(20 + slot * ((i % 5) + 0.5), gridTop + ch / 2 + Math.floor(i / 5) * (ch + 14));
+      const owned = d.couriers.unlocked.includes(c.id), sel = d.couriers.selected === c.id;
+      if (sel) card.add(this.add.image(0, 0, 'tile_glow').setDisplaySize(cw * 1.14, ch * 1.1));
       card.add(nine(this, 0, 0, 'btn_sq_ivory', cw, ch, 40));
-      const im = this.add.image(0, 2, c.portrait);
-      im.setScale(Math.min((cw * 0.86) / im.width, (ch * 0.84) / im.height));
-      card.add(im);
-      if (!unlocked) {
-        im.setTint(0x555a66);
-        card.add(fit(this.add.image(0, -ch * 0.08, 'lock_small'), cw * 0.4));
-        card.add(label(this, 0, ch * 0.34, `${t('level')} ${c.unlock}`, cw * 0.15, '#FFFFFF'));
-      }
-      if (d.couriers.selected === c.id) card.add(fit(this.add.image(cw * 0.36, -ch * 0.4, 'check'), cw * 0.32));
+      const im = this.add.image(0, -ch * 0.1, `${c.id}_stand`);
+      card.add(im.setScale(Math.min((cw * 0.84) / im.width, (ch * 0.68) / im.height)));
+      card.add(fit(this.add.image(-cw * 0.28, -ch * 0.36, `flag_${c.country}`), cw * 0.28));
+      if (owned) card.add(ink(this, 0, ch * 0.36, c.name, cw * 0.17));
+      else card.add([fit(this.add.image(-cw * 0.24, ch * 0.36, 'coin'), cw * 0.24), ink(this, cw * 0.1, ch * 0.36, String(c.price), cw * 0.19)]);
+      if (sel) card.add(fit(this.add.image(cw * 0.34, -ch * 0.38, 'check'), cw * 0.3));
       card.setSize(cw, ch);
       pressFx(this, card, () => this.details(c.id));
     });
-    p = this.P(278, 857);
     const sel = COURIERS.find((c) => c.id === d.couriers.selected)!;
-    new Button(this, p.x - this.S(122), p.y, this.S(236), this.S(102), sel.name, 'green', () => this.details(sel.id), { size: this.S(40) });
-    new Button(this, p.x + this.S(122), p.y, this.S(236), this.S(102), t('garage'), 'blue', () => this.garage(), { size: this.S(34) });
+    new Button(this, bot.x - this.S(122), bot.y, this.S(236), bh, sel.name, 'green', () => this.details(sel.id), { size: this.S(40) });
+    new Button(this, bot.x + this.S(122), bot.y, this.S(236), bh, t('garage'), 'blue', () => this.garage(), { size: this.S(34) });
     this.backButton().setPosition(80, this.safeTop + 250);
   }
   /** garage: scooters bought with coins; the selected one is parked here and rides every delivery */
@@ -426,22 +422,22 @@ export class CouriersScene extends BaseScene {
       });
     });
   }
-  /** 25 courier details */
+  /** 25 courier details: select an owned mascot or buy it with coins */
   private details(id: string) {
-    const c = COURIERS.find((x) => x.id === id)!;
-    const d = save().data;
-    const unlocked = d.couriers.unlocked.includes(id);
+    const c = COURIERS.find((x) => x.id === id)!, d = save().data;
+    const owned = d.couriers.unlocked.includes(id), sel = d.couriers.selected === id;
     this.popup(900, 1150, c.name, (box, close) => {
-      const art = this.add.image(0, -170, c.scene);
-      art.setScale(Math.min(760 / art.width, 520 / art.height));
-      box.add(art);
-      if (!unlocked) art.setTint(0x666b77);
-      box.add(ink(this, 0, 220, t(c.ability), 44, '#0A2A66'));
-      box.add(ink(this, 0, 272, t('courier_equal'), 30, '#3A8A2A'));
-      box.add(ink(this, 0, 290, unlocked ? '' : t('requires_level', { n: c.unlock }), 38, '#B75C05'));
-      if (unlocked) box.add(new Button(this, 0, 420, 500, 150, d.couriers.selected === id ? t('selected') : t('select'), d.couriers.selected === id ? 'gold' : 'green', () => {
-        d.couriers.selected = id; save().save(); close(); this.scene.restart();
-      }));
+      const art = this.add.image(0, -170, `${id}_stand`);
+      box.add(art.setScale(Math.min(760 / art.width, 520 / art.height)));
+      box.add(fit(this.add.image(-300, -350, `flag_${c.country}`), 150));
+      box.add(ink(this, 0, 170, t(`ability_${id}`), 42, '#0A2A66').setWordWrapWidth(760));
+      box.add(ink(this, 0, 260, t('courier_equal'), 30, '#3A8A2A'));
+      box.add(new Button(this, 0, 400, 500, 150, sel ? t('selected') : owned ? t('select') : String(c.price), sel ? 'gold' : owned ? 'green' : 'blue', () => {
+        if (sel) { close(); return; }
+        if (!save().buyCourier(id)) { this.toast(t('not_enough_coins'), '#FF8A7C'); return; }
+        audio.play(owned ? 'select' : 'chest');
+        close(); this.scene.restart();
+      }, { icon: owned ? undefined : 'coin' }));
     });
   }
 }
@@ -453,7 +449,7 @@ export class ShopScene extends BaseScene {
   create(data: { back?: string; backData?: object; tab?: 'boosters' | 'packs' } = {}) {
     const tab = data.tab ?? 'boosters';
     this.bg('bg_shop');
-    this.actor(this.ck('idle'), 278, 300, 220);
+    this.actor(this.ck('stand'), 278, 300, 220);
     this.addHud('menu');
     let p = this.P(278, 330);
     banner(this, p.x, p.y, this.S(470), t('shop'), this.S(42));
@@ -569,7 +565,7 @@ export class SettingsScene extends BaseScene {
     const pw = this.S(500), ph = this.S(392);
     panel.add(nine(this, 0, 0, 'panel_ivory', pw, ph, 60));
     const prof = this.add.container(0, -ph / 2 + this.S(58));
-    const pic = this.add.image(-pw / 2 + this.S(85), 0, this.ck('idle')); pic.setScale(this.S(84) / pic.height);
+    const pic = this.add.image(-pw / 2 + this.S(85), 0, this.ck('stand')); pic.setScale(this.S(84) / pic.height);
     prof.add([nine(this, this.S(40), 0, 'btn_sq_ivory', pw - this.S(150), this.S(80), 40), pic, ink(this, this.S(40), 0, COURIERS.find((c) => c.id === d.couriers.selected)!.name, this.S(32))]);
     prof.setSize(pw, this.S(90));
     pressFx(this, prof, () => this.go('Profile'));
@@ -601,24 +597,19 @@ export class WorldTourScene extends BaseScene {
   preload() { const id = (this.sys.settings.data as { country?: string }).country; this.loadLazy(['bg_world_tour', ...COUNTRIES.filter((c) => c.id === id).map((c) => c.bg)]); }
   create(data: { country?: string } = {}) {
     const d = save().data;
-    const c = COUNTRIES.find((x) => x.id === data.country);
-    if (c && c.id !== 'italy') return this.preview(c.id);
+    if (COUNTRIES.some((x) => x.id === data.country)) return this.preview(data.country!);
     this.bg('bg_world_tour');
     this.addHud('menu');
     banner(this, this.W / 2, this.safeTop + 230, this.titleW, t('world_tour'), this.S(42)); // top row, right of the back button
-    const p = this.P(278, 855);
-    const it = new Button(this, p.x, p.y, this.S(460), this.S(112), t('country_italy'), 'green', () => this.go('LevelMap', { country: 'italy' }), { primary: true, size: this.S(50) });
-    if (this.textures.exists('flag_italy')) it.add(fit(this.add.image(-this.S(230) + 30, -this.S(40), 'flag_italy'), 90));
     this.backButton(); // top-left like every other screen
-    const others = COUNTRIES.filter((x) => x.id !== 'italy');
-    const perRow = Math.ceil(others.length / 2), bw = (this.W - 60) / perRow - 14;
-    others.forEach((x, i) => { // two rows of country buttons above the Italy button
-      const row = Math.floor(i / perRow), inRow = row ? others.length - perRow : perRow, col = i % perRow;
-      const bx = this.W / 2 + (col - (inRow - 1) / 2) * (bw + 14);
-      const by = p.y - this.S(105) - (1 - row) * 106;
-      const b = new Button(this, bx, by, bw, 90, t(x.name), d.countries.includes(x.id) ? 'blue' : 'gray', () => this.go('WorldTour', { country: x.id }), { size: 24 });
-      if (this.textures.exists(`flag_${x.id}`)) b.add(fit(this.add.image(-bw / 2 + 34, -26, `flag_${x.id}`), 52)); // the country's flag, inside the button's corner
-      if (!d.countries.includes(x.id)) b.add(this.add.image(bw / 2 - 20, -30, 'lock_small').setScale(0.45));
+    // all countries alike, in playing order: Italy first (top left), five to a row
+    const slot = (this.W - 40) / 5, bw = slot - 12, bh = 220;
+    COUNTRIES.forEach((x, i) => {
+      const open = d.countries.includes(x.id);
+      const b = new Button(this, 20 + slot * ((i % 5) + 0.5), this.H - this.safeBottom - 50 - bh / 2 - (1 - Math.floor(i / 5)) * (bh + 16), bw, bh, t(x.name), open ? 'green' : 'gray', () => this.go('WorldTour', { country: x.id }), { size: 30 });
+      b.text.setY(bh * 0.24);
+      const flag = fit(this.add.image(0, -bh * 0.16, `flag_${x.id}`), 120);
+      b.add(open ? flag : [flag.setAlpha(0.75), fit(this.add.image(bw / 2 - 34, -bh / 2 + 38, 'lock_small'), 48)]);
     });
   }
   private preview(id: string) {
@@ -651,15 +642,18 @@ const EVENTS: { id: EventKind; title: string; bg: string; info: string; icon: st
   { id: 'wheel', title: 'wheel', bg: 'bg_home', info: 'wheel', icon: 'mini_icon_wheel', unlock: 1, scene: 'Wheel' },
   { id: 'memory', title: 'memory', bg: 'bg_home', info: 'memory', icon: 'mini_icon_memory', unlock: 1, scene: 'Memory' },
   { id: 'rush', title: 'rush_hour', bg: 'bg_rush_hour', info: 'rush_info', icon: 'stopwatch', unlock: 1 },
-  { id: 'race', title: 'courier_race', bg: 'bg_courier_race', info: 'race_info', icon: 'turbo_idle', unlock: 1 },
+  { id: 'race', title: 'courier_race', bg: 'bg_courier_race', info: 'race_info', icon: 'eagle_stand', unlock: 1 },
   { id: 'chef', title: 'chef_challenge', bg: 'bg_chef_challenge', info: 'chef_info', icon: 'chest_gold', unlock: 1 },
   { id: 'vip', title: 'vip_order', bg: 'bg_vip_order', info: 'vip_info', icon: 'chest_purple', unlock: 41 },
-  { id: 'giant', title: 'giant_order', bg: 'bg_giant_order', info: 'giant_info', icon: 'bruno_idle', unlock: 30 },
+  { id: 'giant', title: 'giant_order', bg: 'bg_giant_order', info: 'giant_info', icon: 'bear_stand', unlock: 30 },
 ];
+
+/** the three computer couriers of the race */
+const RACERS = ['eagle_stand', 'wolf_stand', 'panda_stand'];
 
 export class EventsScene extends BaseScene {
   constructor() { super('Events'); }
-  preload() { this.loadLazy(['arc_icon_dash', 'arc_icon_catch', 'arc_icon_stack', 'arc_icon_slice', 'arc_icon_simon', 'mini_icon_wheel', 'mini_icon_memory', ...EVENTS.filter((e) => e.id === (this.sys.settings.data as { kind?: EventKind }).kind).map((e) => e.bg)]); }
+  preload() { this.loadLazy([...RACERS, 'bear_stand', 'arc_icon_dash', 'arc_icon_catch', 'arc_icon_stack', 'arc_icon_slice', 'arc_icon_simon', 'mini_icon_wheel', 'mini_icon_memory', ...EVENTS.filter((e) => e.id === (this.sys.settings.data as { kind?: EventKind }).kind).map((e) => e.bg)]); }
   create(data: { kind?: EventKind } = {}) {
     if (data.kind) return this.detail(data.kind);
     this.bg('bg_home');
@@ -673,7 +667,7 @@ export class EventsScene extends BaseScene {
       const y = top + rh / 2 + i * rh;
       const row = this.add.container(this.W / 2, y);
       row.add(nine(this, 0, 0, 'panel_ivory', this.W - 120, rh - 16, 46));
-      const ic = this.add.image(-this.W / 2 + 160, 0, this.textures.exists(e.icon) ? e.icon : e.id === 'dash' ? 'turbo_idle' : e.id === 'catch' ? 'booster_magnet' : e.id === 'slice' ? 'booster_cutter' : e.id === 'stack' ? 'pizza_base' : 'stopwatch'); ic.setScale((rh * 0.66) / Math.max(ic.width, ic.height));
+      const ic = this.add.image(-this.W / 2 + 160, 0, this.textures.exists(e.icon) ? e.icon : e.id === 'dash' ? 'eagle_stand' : e.id === 'catch' ? 'booster_magnet' : e.id === 'slice' ? 'booster_cutter' : e.id === 'stack' ? 'pizza_base' : 'stopwatch'); ic.setScale((rh * 0.66) / Math.max(ic.width, ic.height));
       const locked = d.currentLevel < e.unlock;
       row.add([ic, ink(this, -this.W / 2 + 250, -rh * 0.15, t(e.title), Math.round(rh * 0.21)).setOrigin(0, 0.5), ink(this, -this.W / 2 + 250, rh * 0.17, locked ? t('requires_level', { n: e.unlock }) : this.status(e.id), Math.round(rh * 0.14), '#B75C05').setOrigin(0, 0.5)]);
       if (locked) { ic.setTint(0x777777); row.add(this.add.image(this.W / 2 - 130, 0, 'lock_small').setScale(0.8)); }
@@ -720,7 +714,7 @@ export class EventsScene extends BaseScene {
       const q = this.P(278, 690);
       const panel = this.add.container(q.x, q.y);
       panel.add(nine(this, 0, 0, 'panel_ivory', this.W - 100, 470, 56));
-      const racers = [{ n: t('you'), v: e.race, pic: this.ck('idle') }, ...e.raceAi.map((v, i) => ({ n: `${t('cpu')} ${i + 1}`, v, pic: ['miso_idle', 'turbo_idle', 'bruno_idle'][i] }))];
+      const racers = [{ n: t('you'), v: e.race, pic: this.ck('stand') }, ...e.raceAi.map((v, i) => ({ n: `${t('cpu')} ${i + 1}`, v, pic: RACERS[i] }))];
       racers.forEach((r, i) => {
         const y = -170 + i * 112;
         const im = this.add.image(-this.W / 2 + 130, y, r.pic); im.setScale(90 / im.height);
@@ -775,7 +769,7 @@ export class ProfileScene extends BaseScene {
     const stats = this.add.container(this.W / 2, top + 170);
     stats.add(nine(this, 0, 0, 'panel_ivory', this.W - 100, 340, 56));
     const sel = COURIERS.find((c) => c.id === d.couriers.selected)!;
-    const pic = this.add.image(-this.W / 2 + 190, 0, sel.portrait); pic.setScale(250 / pic.height);
+    const pic = this.add.image(-this.W / 2 + 190, 0, `${sel.id}_stand`); pic.setScale(250 / pic.height);
     stats.add(pic);
     const rows: [string, number][] = [['stat_levels', d.stats.levelsWon], ['stat_pizzas', d.stats.pizzas], ['stat_chain', d.stats.longestChain], ['stat_customers', d.stats.customers]];
     rows.forEach(([k, v], i) => {

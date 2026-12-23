@@ -121,15 +121,16 @@ export class IconButton extends Phaser.GameObjects.Container {
   }
 }
 
-export function banner(scene: Phaser.Scene, x: number, y: number, w: number, text: string, size = 84) {
+export function banner(scene: Phaser.Scene, x: number, y: number, w: number, text: string, size = 84, flag?: string) {
   const c = scene.add.container(x, y);
-  const h = 170;
+  const h = flag ? 250 : 170; // with a flag: the title above, the flag right under it, both inside the plate
   const bg = nine(scene, 0, 0, 'banner', w, h, 84);
-  const t = label(scene, 0, -10, upper(text), size, '#FFF8E6');
+  const t = label(scene, 0, flag ? -58 : -10, upper(text), size, '#FFF8E6');
   if (t.width > w - 220) t.setScale((w - 220) / t.width);
-  const l = fit(scene.add.image(-w / 2 + 72, -6, 'laurel'), h * 0.68);
-  const r = fit(scene.add.image(w / 2 - 72, -6, 'laurel'), h * 0.68).setFlipX(true);
+  const l = fit(scene.add.image(-w / 2 + 72, -6, 'laurel'), 116);
+  const r = fit(scene.add.image(w / 2 - 72, -6, 'laurel'), 116).setFlipX(true);
   c.add([bg, l, r, t]);
+  if (flag && scene.textures.exists(flag)) c.add(fit(scene.add.image(0, 40, flag), 150));
   c.setData('text', t);
   return c;
 }

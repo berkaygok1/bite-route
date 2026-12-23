@@ -118,7 +118,7 @@ export class DashScene extends ArcadeScene {
       this.road = this.add.tileSprite(W / 2, H / 2, W, H, 'arc_road').setTileScale(W / src.width);
     } else this.add.rectangle(W / 2, H / 2, W, H, 0x555a66);
     this.runHud();
-    this.player = this.physics.add.image(this.lanes[1], H * 0.8, tex(this, 'arc_rider', `${save().data.couriers.selected}_vehicle`)).setDepth(50);
+    this.player = this.physics.add.image(this.lanes[1], H * 0.8, tex(this, 'arc_rider', `${save().data.couriers.selected}_stand`)).setDepth(50);
     this.player.setScale((W * 0.24) / this.player.width);
     (this.player.body as Body).setSize(this.player.width * 0.5, this.player.height * 0.6); // forgiving hitbox
     const obstacles = this.physics.add.group({ maxSize: 24 }), pickups = this.physics.add.group({ maxSize: 24 });

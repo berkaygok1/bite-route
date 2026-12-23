@@ -28,11 +28,9 @@ describe('save system and economy', () => {
     expect(d.couriers.selected).toBe('gigi'); // miso not unlocked; Gigi is the main character since v3
     expect(d.completed).toEqual({ 3: 3 });
   });
-  it('v2 saves switch from Piko to Gigi but keep their couriers', () => {
-    const d = validate({ version: 2, couriers: { unlocked: ['piko', 'miso'], selected: 'piko' } });
-    expect(d.couriers.selected).toBe('gigi');
-    expect(d.couriers.unlocked).toEqual(expect.arrayContaining(['gigi', 'piko', 'miso']));
-    expect(validate({ version: 2, couriers: { unlocked: ['piko', 'miso'], selected: 'miso' } }).couriers.selected).toBe('miso');
+  it('saves with the retired couriers fall back to Gigi; bought mascots are kept', () => {
+    for (const version of [2, 3]) expect(validate({ version, coins: 900, couriers: { unlocked: ['gigi', 'piko', 'miso'], selected: 'miso' } })).toMatchObject({ coins: 900, couriers: { unlocked: ['gigi'], selected: 'gigi' } });
+    expect(validate({ version: 3, couriers: { unlocked: ['gigi', 'wolf'], selected: 'wolf' } }).couriers).toEqual({ unlocked: ['gigi', 'wolf'], selected: 'wolf' });
   });
   it('lives: losing costs one, they refill over time, gems refill all', () => {
     const s = new SaveManager(memory());
@@ -121,13 +119,19 @@ describe('save system and economy', () => {
     expect(r.data.renovation.choices.sign).toBe(2);
     expect(r.data.stars).toBe(2);
   });
-  it('unlocks couriers by level and the next chapter after level 50', () => {
+  it('level 50 opens the next country but no mascot: those are bought with coins, once', () => {
     const s = new SaveManager(memory());
-    const r = s.completeLevel(10, 3, 50, 2, 4);
-    expect(r.unlocked).toContain('miso');
     s.completeLevel(50, 3, 50, 6, 4);
     expect(s.data.countries).toContain('usa');
-    expect(s.data.couriers.unlocked).toEqual(expect.arrayContaining(['bruno', 'foxy', 'vip']));
+    expect(s.data.couriers).toEqual({ unlocked: ['gigi'], selected: 'gigi' });
+    s.data.coins = 1200;
+    expect(s.buyCourier('bear')).toBe(false); // too expensive
+    expect(s.buyCourier('nobody')).toBe(false);
+    expect(s.buyCourier('eagle')).toBe(true);
+    expect(s.data).toMatchObject({ coins: 200, couriers: { unlocked: ['gigi', 'eagle'], selected: 'eagle' } });
+    expect(s.buyCourier('gigi')).toBe(true); // switching back and forth is free
+    expect(s.buyCourier('eagle')).toBe(true);
+    expect(s.data.coins).toBe(200);
   });
   it('achievements claim once', () => {
     const s = new SaveManager(memory());

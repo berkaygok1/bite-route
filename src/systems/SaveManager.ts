@@ -200,8 +200,6 @@ export class SaveManager {
     this.data.currentLevel = Math.max(this.data.currentLevel, id + 1);
     this.data.stats.pizzas += pizzas;
     this.data.stats.longestChain = Math.max(this.data.stats.longestChain, longestChain);
-    const unlocked = COURIERS.filter((c) => c.unlock > 0 && c.unlock <= id && !this.data.couriers.unlocked.includes(c.id)).map((c) => c.id);
-    this.data.couriers.unlocked.push(...unlocked);
     // events progress on any win
     this.data.events.chef = Math.min(ECONOMY.chefSteps, this.data.events.chef + 1);
     this.data.events.race++;
@@ -209,7 +207,7 @@ export class SaveManager {
     // finishing a country's last level opens the next country
     for (const c of COUNTRIES) if (id >= c.levels[0] - 1 && !this.data.countries.includes(c.id)) this.data.countries.push(c.id);
     this.save();
-    return { coinReward, stars, first, unlocked, gems, booster, streak: this.data.streak, infLives };
+    return { coinReward, stars, first, gems, booster, streak: this.data.streak, infLives };
   }
 
   /** a lost story level costs a life; event levels are free */
@@ -267,6 +265,14 @@ export class SaveManager {
     if (!v) return false;
     if (!this.data.vehicles.owned.includes(id)) { if (!this.spendCoins(v.price)) return false; this.data.vehicles.owned.push(id); }
     this.data.vehicles.selected = id; this.save(); return true;
+  }
+
+  /** couriers: buy one with coins (selects it), or select one already owned */
+  buyCourier(id: string): boolean {
+    const c = COURIERS.find((x) => x.id === id), own = this.data.couriers;
+    if (!c) return false;
+    if (!own.unlocked.includes(id)) { if (!this.spendCoins(c.price)) return false; own.unlocked.push(id); }
+    own.selected = id; this.save(); return true;
   }
 
   refillLives(): boolean {

@@ -7,15 +7,12 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'art/generated');
 const OUT = path.join(ROOT, 'public/assets');
-const COURIERS = ['gigi', 'piko', 'miso', 'turbo', 'bruno', 'foxy', 'vip'];
+const COURIERS = ['gigi', 'eagle', 'crane', 'wolf', 'xolo', 'rooster', 'panda', 'tiger', 'toucan', 'bear'];
 
 const jobs = []; // [src, dst, maxSide, format]
 for (const id of COURIERS) {
   jobs.push([`couriers/${id}_stand.png`, `characters/${id}/${id}_stand.png`, 700, 'png'], [`couriers/${id}_ride1.png`, `characters/${id}/${id}_ride.png`, 700, 'png']);
-  for (const pose of ['idle', 'happy', 'sad', 'vehicle']) {
-    const src = id === 'piko' ? `characters/piko_${pose === 'vehicle' ? 'scooter' : pose}.png` : pose === 'idle' ? `couriers/${id}.png` : `couriers/${id}_${pose === 'vehicle' && (id === 'gigi' || id === 'vip') ? 'vehicle2' : pose}.png`; // vehicle2: one paw on each handlebar
-    jobs.push([src, `characters/${id}/${id}_${pose}.png`, 700, 'png']);
-  }
+  for (const pose of ['happy', 'sad']) jobs.push([`couriers/${id}_${pose}.png`, `characters/${id}/${id}_${pose}.png`, 700, 'png']);
 }
 for (const n of ['shop', 'trophy', 'friends', 'tasks', 'map', 'calendar', 'gift', 'helmet', 'kitchen', 'restaurant', 'profile', 'world']) jobs.push([`nav/${n}.png`, `ui/nav/${n}.png`, 256, 'png']);
 for (const n of ['sign_red', 'sign_wood', 'sign_blue']) jobs.push([`decorations/${n}.png`, `decorations/${n}.png`, 600, 'png']);
@@ -42,7 +39,7 @@ for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india',
 // Codex replacements for the old code-drawn UI pieces: same pixel size as the drawn ones, so every existing scale stays right
 for (const [k, max] of [['check', 100], ['clip', 110], ['ice_crack', 200], ['arrow', 60], ['hand', 170], ['lock', 96], ['node_green', 180], ['node_gold', 180], ['node_gray', 180]]) jobs.push([`ui/${k}.png`, `ui/cx/${k}.png`, max, 'png']);
 for (const k of ['ad', 'medal_bronze', 'medal_silver', 'medal_gold', 'update']) jobs.push([`ui/${k}.png`, `ui/${k}.png`, 256, 'png']);
-for (const c of ['italy', 'usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india', 'brazil', 'korea']) jobs.push([`flags2/${c}.png`, `flags/${c}.png`, 200, 'png']);
+for (const c of ['italy', 'usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india', 'brazil', 'korea']) jobs.push([`flags2/${c}.png`, `flags/${c}.png`, 200, 'png'], [`goals/${c}.png`, `food/${c === 'italy' ? 'pizza' : c}/goal.png`, 500, 'png']);
 for (const k of ['wheel', 'wheel_stand']) jobs.push([`mini/${k}.png`, `mini/${k}.png`, 900, 'png']);
 for (const k of ['wheel_pointer', 'icon_wheel', 'icon_memory', 'card_back', 'card_front']) jobs.push([`mini/${k}.png`, `mini/${k}.png`, 400, 'png']);
 jobs.push(['backgrounds/mini.png', 'backgrounds/v2/mini.webp', 1080, 'webp']);

@@ -166,14 +166,14 @@ export class GameplayScene extends BaseScene {
     g.fillStyle(0x3a1f0a, 0.6); g.fillRect(0, counterBottom + 30, this.W, 8);
 
     // the courier stands on the floor IN FRONT of the counter, full body, like a waiter waiting for the order
-    const feet = counterBottom + 30, cid = save().data.couriers.selected;
+    const feet = counterBottom + 30;
     this.add.ellipse(this.hx(70), feet - 4, 170, 30, 0x000000, 0.3);
     const pose = (key: string) => {
       const img = this.add.image(this.hx(70), feet, key).setOrigin(0.5, 1);
       img.setScale((head.displayHeight * 0.6) / img.height);
       return img;
     };
-    this.pikoIdle = pose(this.textures.exists(`${cid}_stand`) ? `${cid}_stand` : this.ck('idle'));
+    this.pikoIdle = pose(this.ck('stand'));
     this.pikoHappy = pose(this.ck('happy')).setAlpha(0);
     this.tweens.add({ targets: this.pikoIdle, scaleY: this.pikoIdle.scaleY * 1.025, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
@@ -1076,7 +1076,7 @@ export class GameplayScene extends BaseScene {
     const r = this.run;
     const ev = this.data0.event;
     let coins = this.level.coins + r.coinsEarned;
-    let reward: { coinReward: number; stars: number; first: boolean; unlocked: string[]; gems?: number; booster?: string; streak?: number; infLives?: number } = { coinReward: coins, stars: 0, first: false, unlocked: [] };
+    let reward: { coinReward: number; stars: number; first: boolean; gems?: number; booster?: string; streak?: number; infLives?: number } = { coinReward: coins, stars: 0, first: false };
     if (ev === 'vip') { save().data.events.vipDone = true; save().grant({ coins: ECONOMY.vipChestCoins }); reward.coinReward = ECONOMY.vipChestCoins; }
     else if (ev === 'customer') { const c = 60 + r.orders.orders.length * 20 + r.coinsEarned; save().data.stats.customers++; save().grant({ coins: c }); reward.coinReward = c; } // served a restaurant customer
     else if (ev === 'giant') { save().data.events.giantDone = true; save().grant({ coins: ECONOMY.giantCoins }); reward.coinReward = ECONOMY.giantCoins; }
@@ -1084,7 +1084,7 @@ export class GameplayScene extends BaseScene {
     // weekly league: story wins score by speed and stars, other wins a little
     const league = win ? save().addLeaguePoints(ev ? 30 : levelPoints(r.rating(), r.movesLeft, reward.first)) : undefined;
     this.paused = true;
-    this.scene.launch('Result', { win, levelId: this.level.id, rating: r.rating(), coins: reward.coinReward, stars: reward.stars, first: reward.first, unlocked: reward.unlocked, gems: reward.gems, booster: reward.booster, streak: reward.streak, infLives: reward.infLives, league, progress: r.orders.orders.length, total: r.orders.orders.length, event: ev });
+    this.scene.launch('Result', { win, levelId: this.level.id, rating: r.rating(), coins: reward.coinReward, stars: reward.stars, first: reward.first, gems: reward.gems, booster: reward.booster, streak: reward.streak, infLives: reward.infLives, league, progress: r.orders.orders.length, total: r.orders.orders.length, event: ev });
     this.scene.pause();
   }
 
