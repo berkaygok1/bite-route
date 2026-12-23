@@ -113,7 +113,8 @@
      "shiitake": 8
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "shiitake": 5
     },
     {
      "shiitake": 8,
@@ -197,7 +198,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 26,
+   "moves": 25,
    "orders": [
     {
      "springonion": 7,
@@ -215,7 +216,8 @@
      "springonion": 9
     },
     {
-     "noodles": 10
+     "noodles": 3,
+     "egg": 8
     },
     {
      "dumpling": 8,
@@ -294,7 +296,8 @@
    "moves": 13,
    "orders": [
     {
-     "springonion": 10
+     "springonion": 3,
+     "dumpling": 8
     },
     {
      "shiitake": 7
@@ -477,23 +480,26 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 18,
+   "moves": 17,
    "orders": [
     {
-     "noodles": 9
+     "noodles": 3,
+     "egg": 7
     },
     {
      "dumpling": 10
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "dumpling": 5
     },
     {
      "noodles": 8,
      "egg": 7
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "egg": 5
     }
    ],
    "seed": 2410091,
@@ -573,7 +579,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 13,
+   "moves": 14,
    "orders": [
     {
      "noodles": 9,
@@ -585,10 +591,12 @@
      "noodles": 8
     },
     {
-     "springonion": 9
+     "springonion": 3,
+     "bokchoy": 7
     },
     {
-     "springonion": 8
+     "springonion": 3,
+     "egg": 6
     },
     {
      "dumpling": 8
@@ -768,7 +776,8 @@
    "moves": 15,
    "orders": [
     {
-     "noodles": 10
+     "noodles": 3,
+     "bokchoy": 8
     },
     {
      "shiitake": 7
@@ -860,13 +869,14 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 15,
+   "moves": 16,
    "orders": [
     {
      "egg": 9
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "shiitake": 5
     },
     {
      "shiitake": 10
@@ -1036,7 +1046,8 @@
    "moves": 8,
    "orders": [
     {
-     "springonion": 8
+     "springonion": 3,
+     "dumpling": 6
     },
     {
      "egg": 6,
@@ -1136,7 +1147,8 @@
      "noodles": 6
     },
     {
-     "springonion": 8
+     "springonion": 3,
+     "dumpling": 6
     }
    ],
    "seed": 2465524,
@@ -1306,7 +1318,8 @@
      "bokchoy": 6
     },
     {
-     "springonion": 7
+     "springonion": 3,
+     "bokchoy": 5
     },
     {
      "noodles": 7,
@@ -1463,10 +1476,11 @@
     "egg",
     "springonion"
    ],
-   "moves": 10,
+   "moves": 11,
    "orders": [
     {
-     "noodles": 7
+     "noodles": 3,
+     "egg": 5
     },
     {
      "egg": 8,
@@ -1474,11 +1488,12 @@
      "noodles": 6
     },
     {
-     "noodles": 8
+     "noodles": 3,
+     "bokchoy": 6
     },
     {
      "springonion": 7,
-     "noodles": 8
+     "egg": 8
     }
    ],
    "seed": 2497200,
@@ -1559,7 +1574,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 11,
+   "moves": 12,
    "orders": [
     {
      "dumpling": 7
@@ -1573,7 +1588,8 @@
      "springonion": 8
     },
     {
-     "noodles": 6
+     "noodles": 3,
+     "dumpling": 4
     }
    ],
    "seed": 2505119,
@@ -1924,19 +1940,23 @@
     "egg",
     "springonion"
    ],
-   "moves": 9,
+   "moves": 7,
    "orders": [
     {
-     "noodles": 6
+     "noodles": 3,
+     "bokchoy": 4
     },
     {
-     "noodles": 6
+     "noodles": 3,
+     "egg": 4
     },
     {
-     "noodles": 8
+     "noodles": 3,
+     "dumpling": 6
     },
     {
-     "noodles": 8
+     "noodles": 3,
+     "bokchoy": 6
     }
    ],
    "seed": 2536795,
@@ -2108,13 +2128,15 @@
     "egg",
     "springonion"
    ],
-   "moves": 6,
+   "moves": 7,
    "orders": [
     {
-     "springonion": 8
+     "springonion": 3,
+     "dumpling": 6
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "bokchoy": 5
     },
     {
      "dumpling": 7
@@ -2191,22 +2213,25 @@
     "egg",
     "springonion"
    ],
-   "moves": 7,
+   "moves": 9,
    "orders": [
     {
      "bokchoy": 7
     },
     {
-     "springonion": 6
+     "springonion": 3,
+     "egg": 4
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "dumpling": 5
     },
     {
      "egg": 8
     },
     {
-     "springonion": 6
+     "springonion": 3,
+     "egg": 4
     }
    ],
    "seed": 2560552,
@@ -2389,7 +2414,7 @@
     "egg",
     "springonion"
    ],
-   "moves": 17,
+   "moves": 18,
    "orders": [
     {
      "egg": 8,
@@ -2406,7 +2431,8 @@
      "springonion": 8
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "dumpling": 5
     },
     {
      "dumpling": 8,
@@ -2487,7 +2513,7 @@
    "orders": [
     {
      "noodles": 9,
-     "springonion": 8
+     "bokchoy": 8
     },
     {
      "egg": 7,
@@ -2501,7 +2527,8 @@
      "egg": 8
     },
     {
-     "springonion": 9
+     "springonion": 3,
+     "egg": 7
     }
    ],
    "seed": 2584309,
@@ -2686,7 +2713,8 @@
      "egg": 8
     },
     {
-     "springonion": 7
+     "springonion": 3,
+     "bokchoy": 5
     },
     {
      "dumpling": 8
@@ -2697,7 +2725,8 @@
      "bokchoy": 7
     },
     {
-     "noodles": 8
+     "noodles": 3,
+     "bokchoy": 6
     }
    ],
    "seed": 2600147,
@@ -2887,14 +2916,15 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 22,
+   "moves": 20,
    "orders": [
     {
      "springonion": 9,
      "shiitake": 8
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "bokchoy": 5
     },
     {
      "shiitake": 8,
@@ -3006,7 +3036,8 @@
      "springonion": 9
     },
     {
-     "noodles": 10
+     "noodles": 3,
+     "dumpling": 8
     },
     {
      "dumpling": 8,
@@ -3101,10 +3132,11 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 16,
+   "moves": 14,
    "orders": [
     {
-     "springonion": 10
+     "springonion": 3,
+     "egg": 8
     },
     {
      "shiitake": 7
@@ -3318,20 +3350,23 @@
    "moves": 18,
    "orders": [
     {
-     "noodles": 9
+     "noodles": 3,
+     "dumpling": 7
     },
     {
      "dumpling": 10
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "egg": 5
     },
     {
      "noodles": 8,
      "egg": 7
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "dumpling": 5
     }
    ],
    "seed": 2647661,
@@ -3417,7 +3452,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 18,
+   "moves": 19,
    "orders": [
     {
      "noodles": 9,
@@ -3429,10 +3464,12 @@
      "noodles": 8
     },
     {
-     "springonion": 9
+     "springonion": 3,
+     "shiitake": 7
     },
     {
-     "springonion": 8
+     "springonion": 3,
+     "dumpling": 6
     },
     {
      "dumpling": 8
@@ -3631,10 +3668,11 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 12,
+   "moves": 14,
    "orders": [
     {
-     "noodles": 10
+     "noodles": 3,
+     "shiitake": 8
     },
     {
      "shiitake": 7
@@ -3736,13 +3774,14 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 18,
+   "moves": 20,
    "orders": [
     {
      "egg": 9
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "bokchoy": 5
     },
     {
      "shiitake": 10
@@ -3860,7 +3899,8 @@
      "egg": 7
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "bokchoy": 5
     }
    ],
    "seed": 2687256,
@@ -3956,7 +3996,8 @@
    "moves": 20,
    "orders": [
     {
-     "noodles": 7
+     "noodles": 3,
+     "egg": 5
     },
     {
      "shiitake": 10,
@@ -3964,7 +4005,8 @@
      "bokchoy": 7
     },
     {
-     "noodles": 9
+     "noodles": 3,
+     "dumpling": 7
     },
     {
      "bokchoy": 9
@@ -4159,10 +4201,11 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 18,
+   "moves": 20,
    "orders": [
     {
-     "springonion": 7
+     "springonion": 3,
+     "dumpling": 5
     },
     {
      "dumpling": 8
@@ -4615,7 +4658,7 @@
     "springonion",
     "shiitake"
    ],
-   "moves": 19,
+   "moves": 17,
    "orders": [
     {
      "noodles": 7,
@@ -4623,14 +4666,16 @@
      "bokchoy": 7
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "bokchoy": 5
     },
     {
      "shiitake": 9,
      "egg": 8
     },
     {
-     "noodles": 9
+     "noodles": 3,
+     "shiitake": 7
     },
     {
      "egg": 9
@@ -4851,7 +4896,8 @@
      "dumpling": 8
     },
     {
-     "noodles": 7
+     "noodles": 3,
+     "dumpling": 5
     },
     {
      "shiitake": 7

@@ -6,7 +6,7 @@ export const POSES = ['stand', 'happy', 'sad', 'ride'] as const;
 
 export const IMAGES: Record<string, string> = {
   ing_mushroom: 'ingredients/mushroom.webp', ing_olive: 'ingredients/olive.webp', ing_pepperoni: 'ingredients/pepperoni.webp',
-  ing_basil: 'ingredients/basil.webp', ing_cheese: 'ingredients/cheese.webp', ing_tomato: 'ingredients/tomato.webp',
+  ing_basil: 'ingredients/basil.webp', ing_cheese: 'ingredients/cheese.webp', ing_salt: 'ingredients/salt.webp', ing_tomato: 'ingredients/tomato.webp',
   obs_lock: 'obstacles/lock.webp', obs_key: 'obstacles/key.webp', obs_sauce: 'obstacles/sauce.webp', obs_box: 'obstacles/box.webp', obs_burnt: 'obstacles/burnt.webp', ice: 'obstacles/ice.webp',
   booster_cutter: 'boosters/cutter.webp', booster_magnet: 'boosters/magnet.webp', booster_mixer: 'boosters/mixer.webp', booster_oven: 'boosters/oven.webp',
   coin: 'currencies/coin.webp', gem: 'currencies/gem.webp', star: 'currencies/star.webp', star_empty: 'currencies/star_empty.webp', stopwatch: 'ui/navigation/stopwatch.webp', heart: 'ui/heart.webp', gear: 'ui/navigation/gear.webp',
@@ -32,7 +32,7 @@ export const IMAGES: Record<string, string> = {
   bg_mexico: 'backgrounds/v2/countries/mexico.webp', bg_france: 'backgrounds/v2/countries/france.webp',
   bg_china: 'backgrounds/v2/countries/china.webp', bg_india: 'backgrounds/v2/countries/india.webp',
   bg_brazil: 'backgrounds/v2/countries/brazil.webp', bg_korea: 'backgrounds/v2/countries/korea.webp',
-  rest_interior: 'backgrounds/v2/restaurant_interior.webp', special_popcorn: 'specials/popcorn.webp', bg_league: 'backgrounds/v2/league.webp', cup_gold: 'ui/cup_gold.webp', cup_silver: 'ui/cup_silver.webp', cup_bronze: 'ui/cup_bronze.webp', fx_kernel: 'fx/kernel.webp', heart_inf: 'ui/heart_inf.webp', dish_usa_base: 'food/usa/dish_base.webp',
+  rest_interior: 'backgrounds/v2/restaurant_interior.webp', special_popcorn: 'specials/popcorn.webp', fx_salt: 'specials/saltburst.webp', bg_league: 'backgrounds/v2/league.webp', cup_gold: 'ui/cup_gold.webp', cup_silver: 'ui/cup_silver.webp', cup_bronze: 'ui/cup_bronze.webp', fx_kernel: 'fx/kernel.webp', heart_inf: 'ui/heart_inf.webp', dish_usa_base: 'food/usa/dish_base.webp',
 };
 // every courier has the same pose set: <id>_stand (also the portrait) / _happy / _sad / _ride
 for (const id of COURIER_IDS) for (const p of POSES) IMAGES[`${id}_${p}`] = `characters/${id}/${id}_${p}.webp`;
@@ -74,4 +74,4 @@ for (const k of ['road', 'rider', 'cone', 'puddle', 'crate', 'icon_dash', 'pan',
 export const courierArt = (id: string) => POSES.map((p) => `${id}_${p}`);
 
 /** loaded on demand by the screen that needs them (keeps start-up fast and memory low) */
-export const isLazy = (k: string) => /_(happy|sad|stand|ride)$/.test(k) || /^(arc_|bg_(?!main_menu|gameplay_header)|rl_|mini_wheel|mini_card|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_|cprop_|cust_|goal_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato'].includes(k));
+export const isLazy = (k: string) => /_(happy|sad|stand|ride)$/.test(k) || /^(arc_|bg_(?!main_menu|gameplay_header)|rl_|mini_wheel|mini_card|cup_|prop_|dish_|pack_|hdr_|coins_|gems_|veh_|int_|lay_|rest_|cprop_|cust_|goal_)/.test(k) || (/^top_/.test(k) && !['top_mushroom', 'top_olive', 'top_pepperoni', 'top_basil', 'top_cheese', 'top_tomato'].includes(k)) || (k.startsWith('ing_') && !['ing_mushroom', 'ing_olive', 'ing_pepperoni', 'ing_basil', 'ing_cheese', 'ing_tomato', 'ing_salt'].includes(k));

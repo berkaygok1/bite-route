@@ -1,4 +1,5 @@
-import { eventLevel } from '../data/levels';
+import { customerLevel, eventLevel, isPlain, withFilling } from '../data/levels';
+import { COUNTRY_INGREDIENTS } from '../data/gameData';
 import { describe, expect, it } from 'vitest';
 import { Board } from '../core/Board';
 import { ConnectionManager } from '../core/ConnectionManager';
@@ -177,6 +178,21 @@ describe('orders and level end', () => {
       const lv = eventLevel(kind);
       for (const o of lv.orders) for (const k of Object.keys(o)) expect(lv.ingredients).toContain(k);
     }
+  });
+  it('no customer or event order is a bare base or a garnish', () => {
+    for (const kind of ['rush', 'vip', 'giant'] as const) expect(eventLevel(kind).orders.some(isPlain)).toBe(false);
+    for (const [c, pool] of Object.entries(COUNTRY_INGREDIENTS)) for (let s = 0; s < 200; s++) {
+      const lv = customerLevel(c, pool, s);
+      expect(lv.orders.some(isPlain), `${c} ${s}`).toBe(false);
+      for (const o of lv.orders) for (const [k, n] of Object.entries(o)) { expect(lv.ingredients).toContain(k); expect(n).toBeGreaterThanOrEqual(3); }
+    }
+  });
+  it('a plain order gets a filling, a real one stays as it is', () => {
+    const usa = COUNTRY_INGREDIENTS.usa;
+    expect(withFilling({ bun: 6 }, usa, 0)).toEqual({ bun: 3, patty: 4 });
+    expect(withFilling({ noodles: 5, springonion: 4 }, COUNTRY_INGREDIENTS.china, 1)).toEqual({ noodles: 5, bokchoy: 4 });
+    const real = { patty: 4 };
+    expect(withFilling(real, usa, 0)).toBe(real);
   });
   it('frozen oven blocks completion until thawed', () => {
     const om = new OrderManager([{ cheese: 3 }], { ingredient: 'basil', count: 3 });

@@ -32,6 +32,6 @@ for (const [c, tops] of Object.entries(D)) {
 }
 // burger: a tall stack, bottom bun to top bun
 const stack = [['patty', 620], ['cheddar', 640], ['pickle', 540], ['onion', 560], ['lettuce', 660], ['bun_top', 620]];
-let y = 60; const burger = [at(await scaled(`${A}food/usa/dish_base.webp`, 720), 0, 190)];
+let y = 100; const burger = [at(await scaled(`${A}food/usa/dish_base.webp`, 720), 0, 190)];
 for (const [k, w] of stack) { const p = await scaled(`${A}layers/usa/${k}.webp`, w); burger.push(at(p, 0, y)); y -= k === 'patty' ? 58 : k === 'lettuce' ? 88 : 42; }
 await save(burger, 'usa');

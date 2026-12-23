@@ -106,14 +106,15 @@
     "papaya",
     "passionfruit"
    ],
-   "moves": 20,
+   "moves": 22,
    "orders": [
     {
      "papaya": 9,
      "passionfruit": 8
     },
     {
-     "acai": 7
+     "acai": 3,
+     "papaya": 5
     },
     {
      "passionfruit": 8,
@@ -215,7 +216,8 @@
      "papaya": 9
     },
     {
-     "acai": 10
+     "acai": 3,
+     "kiwi": 8
     },
     {
      "granola": 8,
@@ -480,20 +482,23 @@
    "moves": 15,
    "orders": [
     {
-     "acai": 9
+     "acai": 3,
+     "kiwi": 7
     },
     {
      "granola": 10
     },
     {
-     "acai": 7
+     "acai": 3,
+     "papaya": 5
     },
     {
      "acai": 8,
      "coconut": 7
     },
     {
-     "acai": 7
+     "acai": 3,
+     "granola": 5
     }
    ],
    "seed": 2723222,
@@ -768,7 +773,8 @@
    "moves": 14,
    "orders": [
     {
-     "acai": 10
+     "acai": 3,
+     "passionfruit": 8
     },
     {
      "passionfruit": 7
@@ -866,7 +872,8 @@
      "coconut": 9
     },
     {
-     "acai": 7
+     "acai": 3,
+     "kiwi": 5
     },
     {
      "passionfruit": 10
@@ -1463,10 +1470,11 @@
     "coconut",
     "papaya"
    ],
-   "moves": 11,
+   "moves": 10,
    "orders": [
     {
-     "acai": 7
+     "acai": 3,
+     "kiwi": 5
     },
     {
      "coconut": 8,
@@ -1474,7 +1482,8 @@
      "acai": 6
     },
     {
-     "acai": 8
+     "acai": 3,
+     "papaya": 6
     },
     {
      "papaya": 7,
@@ -1573,7 +1582,8 @@
      "papaya": 8
     },
     {
-     "acai": 6
+     "acai": 3,
+     "kiwi": 4
     }
    ],
    "seed": 2818250,
@@ -1924,19 +1934,23 @@
     "coconut",
     "papaya"
    ],
-   "moves": 7,
+   "moves": 6,
    "orders": [
     {
-     "acai": 6
+     "acai": 3,
+     "coconut": 4
     },
     {
-     "acai": 6
+     "acai": 3,
+     "papaya": 4
     },
     {
-     "acai": 8
+     "acai": 3,
+     "granola": 6
     },
     {
-     "acai": 8
+     "acai": 3,
+     "kiwi": 6
     }
    ],
    "seed": 2849926,
@@ -2114,7 +2128,8 @@
      "papaya": 8
     },
     {
-     "acai": 7
+     "acai": 3,
+     "kiwi": 5
     },
     {
      "granola": 7
@@ -2200,7 +2215,8 @@
      "papaya": 6
     },
     {
-     "acai": 7
+     "acai": 3,
+     "papaya": 5
     },
     {
      "coconut": 8
@@ -2406,7 +2422,8 @@
      "papaya": 8
     },
     {
-     "acai": 7
+     "acai": 3,
+     "coconut": 5
     },
     {
      "granola": 8,
@@ -2697,7 +2714,8 @@
      "kiwi": 7
     },
     {
-     "acai": 8
+     "acai": 3,
+     "coconut": 6
     }
    ],
    "seed": 2913278,
@@ -2887,14 +2905,15 @@
     "papaya",
     "passionfruit"
    ],
-   "moves": 22,
+   "moves": 20,
    "orders": [
     {
      "papaya": 9,
      "passionfruit": 8
     },
     {
-     "acai": 7
+     "acai": 3,
+     "papaya": 5
     },
     {
      "passionfruit": 8,
@@ -2988,7 +3007,7 @@
     "papaya",
     "passionfruit"
    ],
-   "moves": 28,
+   "moves": 27,
    "orders": [
     {
      "papaya": 7,
@@ -3006,7 +3025,8 @@
      "papaya": 9
     },
     {
-     "acai": 10
+     "acai": 3,
+     "kiwi": 8
     },
     {
      "granola": 8,
@@ -3315,23 +3335,26 @@
     "papaya",
     "passionfruit"
    ],
-   "moves": 17,
+   "moves": 16,
    "orders": [
     {
-     "acai": 9
+     "acai": 3,
+     "kiwi": 7
     },
     {
      "granola": 10
     },
     {
-     "acai": 7
+     "acai": 3,
+     "papaya": 5
     },
     {
      "acai": 8,
      "coconut": 7
     },
     {
-     "acai": 7
+     "acai": 3,
+     "granola": 5
     }
    ],
    "seed": 2960792,
@@ -3631,10 +3654,11 @@
     "papaya",
     "passionfruit"
    ],
-   "moves": 11,
+   "moves": 13,
    "orders": [
     {
-     "acai": 10
+     "acai": 3,
+     "passionfruit": 8
     },
     {
      "passionfruit": 7
@@ -3736,13 +3760,14 @@
     "papaya",
     "passionfruit"
    ],
-   "moves": 19,
+   "moves": 20,
    "orders": [
     {
      "coconut": 9
     },
     {
-     "acai": 7
+     "acai": 3,
+     "kiwi": 5
     },
     {
      "passionfruit": 10
@@ -3860,7 +3885,8 @@
      "coconut": 7
     },
     {
-     "acai": 7
+     "acai": 3,
+     "granola": 5
     }
    ],
    "seed": 3000387,
@@ -3953,10 +3979,11 @@
     "papaya",
     "passionfruit"
    ],
-   "moves": 19,
+   "moves": 23,
    "orders": [
     {
-     "acai": 7
+     "acai": 3,
+     "coconut": 5
     },
     {
      "passionfruit": 10,
@@ -3964,7 +3991,8 @@
      "kiwi": 7
     },
     {
-     "acai": 9
+     "acai": 3,
+     "passionfruit": 7
     },
     {
      "kiwi": 9
@@ -4615,7 +4643,7 @@
     "papaya",
     "passionfruit"
    ],
-   "moves": 16,
+   "moves": 14,
    "orders": [
     {
      "acai": 7,
@@ -4623,14 +4651,16 @@
      "kiwi": 7
     },
     {
-     "acai": 7
+     "acai": 3,
+     "passionfruit": 5
     },
     {
      "passionfruit": 9,
      "coconut": 8
     },
     {
-     "acai": 9
+     "acai": 3,
+     "kiwi": 7
     },
     {
      "coconut": 9
@@ -4851,7 +4881,8 @@
      "granola": 8
     },
     {
-     "acai": 7
+     "acai": 3,
+     "coconut": 5
     },
     {
      "passionfruit": 7

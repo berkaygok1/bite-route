@@ -295,10 +295,11 @@
     "gochujang",
     "fried_egg"
    ],
-   "moves": 14,
+   "moves": 16,
    "orders": [
     {
-     "gochujang": 10
+     "gochujang": 3,
+     "fried_egg": 8
     },
     {
      "fried_egg": 7
@@ -579,7 +580,7 @@
     "gochujang",
     "fried_egg"
    ],
-   "moves": 20,
+   "moves": 17,
    "orders": [
     {
      "kimchi": 9,
@@ -592,10 +593,12 @@
      "gochujang": 8
     },
     {
-     "gochujang": 9
+     "gochujang": 3,
+     "fried_egg": 7
     },
     {
-     "gochujang": 8
+     "gochujang": 3,
+     "kimchi": 6
     },
     {
      "bulgogi": 8
@@ -1044,7 +1047,8 @@
    "moves": 7,
    "orders": [
     {
-     "gochujang": 8
+     "gochujang": 3,
+     "sprouts": 6
     },
     {
      "carrot": 6,
@@ -1144,7 +1148,8 @@
      "bulgogi": 6
     },
     {
-     "gochujang": 8
+     "gochujang": 3,
+     "bulgogi": 6
     }
    ],
    "seed": 3174605,
@@ -1309,13 +1314,14 @@
     "carrot",
     "gochujang"
    ],
-   "moves": 7,
+   "moves": 8,
    "orders": [
     {
      "sprouts": 6
     },
     {
-     "gochujang": 7
+     "gochujang": 3,
+     "sprouts": 5
     },
     {
      "kimchi": 7,
@@ -2124,7 +2130,8 @@
    "moves": 6,
    "orders": [
     {
-     "gochujang": 8
+     "gochujang": 3,
+     "sprouts": 6
     },
     {
      "kimchi": 7
@@ -2202,13 +2209,14 @@
     "carrot",
     "gochujang"
    ],
-   "moves": 9,
+   "moves": 10,
    "orders": [
     {
      "sprouts": 7
     },
     {
-     "gochujang": 6
+     "gochujang": 3,
+     "kimchi": 4
     },
     {
      "kimchi": 7
@@ -2217,7 +2225,8 @@
      "carrot": 8
     },
     {
-     "gochujang": 6
+     "gochujang": 3,
+     "carrot": 4
     }
    ],
    "seed": 3269633,
@@ -2496,7 +2505,7 @@
     "carrot",
     "gochujang"
    ],
-   "moves": 18,
+   "moves": 19,
    "orders": [
     {
      "kimchi": 9,
@@ -2515,7 +2524,8 @@
      "carrot": 8
     },
     {
-     "gochujang": 9
+     "gochujang": 3,
+     "sprouts": 7
     }
    ],
    "seed": 3293390,
@@ -2693,13 +2703,14 @@
     "carrot",
     "gochujang"
    ],
-   "moves": 8,
+   "moves": 10,
    "orders": [
     {
      "carrot": 8
     },
     {
-     "gochujang": 7
+     "gochujang": 3,
+     "bulgogi": 5
     },
     {
      "bulgogi": 8
@@ -3118,10 +3129,11 @@
     "gochujang",
     "fried_egg"
    ],
-   "moves": 11,
+   "moves": 12,
    "orders": [
     {
-     "gochujang": 10
+     "gochujang": 3,
+     "fried_egg": 8
     },
     {
      "fried_egg": 7
@@ -3427,7 +3439,7 @@
     "gochujang",
     "fried_egg"
    ],
-   "moves": 23,
+   "moves": 20,
    "orders": [
     {
      "kimchi": 9,
@@ -3440,10 +3452,12 @@
      "gochujang": 8
     },
     {
-     "gochujang": 9
+     "gochujang": 3,
+     "fried_egg": 7
     },
     {
-     "gochujang": 8
+     "gochujang": 3,
+     "kimchi": 6
     },
     {
      "bulgogi": 8
@@ -4176,10 +4190,11 @@
     "gochujang",
     "fried_egg"
    ],
-   "moves": 19,
+   "moves": 18,
    "orders": [
     {
-     "gochujang": 7
+     "gochujang": 3,
+     "fried_egg": 5
     },
     {
      "bulgogi": 8

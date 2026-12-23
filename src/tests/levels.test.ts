@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { seedsFor, botPlay, targetRate, winRate } from './bot';
-import { freshBoard, LEVELS } from '../data/levels';
+import { freshBoard, isPlain, LEVELS } from '../data/levels';
 
 const levels = LEVELS;
 
@@ -18,6 +18,7 @@ describe('level data (10 countries)', () => {
     levels.forEach((l, i) => {
       expect(l.id).toBe(i + 1);
       expect(l.orders.length).toBeGreaterThan(0);
+      expect(l.orders.some(isPlain), `L${l.id} has a dish without a filling`).toBe(false);
       for (const o of l.orders) for (const ing of Object.keys(o)) expect(l.ingredients).toContain(ing);
     });
     expect(levels.some((l) => l.size === 5)).toBe(true);

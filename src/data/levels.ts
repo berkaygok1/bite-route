@@ -23,6 +23,17 @@ export function freshBoard(l: LevelData, lessonsDone: readonly string[]): LevelD
   return { ...l, layout: undefined, seed: 1 + Math.floor(Math.random() * 2 ** 31) };
 }
 
+/** what a dish already has by itself (bread, rice, noodles, acai...) or only a garnish/sauce: never a whole order */
+const PLAIN = new Set(['bun', 'rice', 'lavash', 'tortilla', 'crepe', 'noodles', 'naan', 'acai', 'parsley', 'lemon', 'chili', 'springonion', 'curry_leaf', 'pepper', 'gochujang']);
+export const isPlain = (r: Recipe) => Object.keys(r).every((k) => PLAIN.has(k));
+/** gives a plain order a real filling from `pool` (`n` picks which one) */
+export function withFilling(r: Recipe, pool: readonly string[], n: number): Recipe {
+  if (!isPlain(r)) return r;
+  const fillings = pool.filter((k) => !PLAIN.has(k)), filling = fillings[n % fillings.length], entries = Object.entries(r) as [string, number][];
+  if (entries.length === 1) return { [entries[0][0]]: 3, [filling]: Math.max(3, entries[0][1] - 2) };
+  return Object.fromEntries(entries.map(([k, v], i) => [i === entries.length - 1 ? filling : k, v]));
+}
+
 /** orders drawn only from `pool`: the ingredients that are actually on the board */
 function recipes(seed: number, n: number, lo: number, hi: number, pool: readonly string[] = BASE_INGREDIENTS): Recipe[] {
   const rng = new SeededRandom(seed);
@@ -30,7 +41,7 @@ function recipes(seed: number, n: number, lo: number, hi: number, pool: readonly
     const a = rng.pick(pool);
     const r: Recipe = { [a]: lo + rng.int(hi - lo + 1) };
     if (rng.next() < 0.5) { const b = rng.pick(pool.filter((x) => x !== a)); r[b] = lo + rng.int(hi - lo + 1); }
-    return r;
+    return withFilling(r, pool, rng.int(6));
   });
 }
 
