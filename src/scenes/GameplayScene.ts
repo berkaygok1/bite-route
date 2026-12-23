@@ -284,7 +284,7 @@ export class GameplayScene extends BaseScene {
   private makePiece(p: Piece): Phaser.GameObjects.Container {
     const c = this.add.container(0, 0);
     if (p.special || p.kind === 'gold') {
-      const g = this.add.image(0, 0, 'glow').setTint(p.kind === 'gold' ? 0xffd84a : p.special === 'cheese' ? 0x8fe6ff : 0xffffff).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.8).setScale(this.pitch / 210);
+      const g = this.add.image(0, 0, 'glow').setTint(p.kind === 'gold' ? 0xffd84a : p.special === 'cheese' ? 0xffe14d : 0xffffff).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.8).setScale(this.pitch / 210);
       c.add(g);
       this.tweens.add({ targets: g, alpha: 0.35, duration: 600, yoyo: true, repeat: -1 });
     }
@@ -298,7 +298,7 @@ export class GameplayScene extends BaseScene {
       const arrow = this.add.image(0, 0, 'shine').setAlpha(0.35).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(this.pitch * 0.9, 24).setAngle(p.special === 'cutter_v' ? 90 : 0);
       c.addAt(arrow, 0);
     }
-    if (p.special === 'cheese') c.add(this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'fx_salt').setScale(this.pieceScale('fx_salt') * 0.5));
+    if (p.special === 'cheese') c.add(this.add.image(this.pitch * 0.26, this.pitch * 0.24, 'ing_salt').setScale(this.pieceScale('ing_salt') * 0.5));
     if (p.kind === 'gold') {
       const s = this.add.image(this.pitch * 0.25, -this.pitch * 0.25, 'star');
       fit(s, this.pitch * 0.3);
@@ -821,6 +821,11 @@ export class GameplayScene extends BaseScene {
     } else {
       audio.play(kind === 'magnet' ? 'lock' : 'box');
       this.cameras.main.shake(save().data.settings.reducedFx ? 0 : 120, 0.004);
+      if (kind.startsWith('cheese')) { // the shaker turns over and shakes salt around
+        const salt = this.add.image(o.x, o.y, 'ing_salt').setDepth(51).setScale(this.pieceScale('ing_salt') * 1.5).setAngle(150);
+        this.tweens.add({ targets: salt, angle: 200, y: o.y - 24, duration: 80, yoyo: true, repeat: 2, onComplete: () => salt.destroy() });
+        this.burst(o.x, o.y, 0xffffff, 40, this.pitch * 1.6);
+      }
       const ring = this.add.image(o.x, o.y, 'glow').setTint(kind === 'magnet' ? 0xff4a4a : 0xffe14d).setBlendMode(Phaser.BlendModes.ADD).setDepth(50).setScale(0.3);
       this.tweens.add({ targets: ring, scale: kind === 'cheese' ? 2.4 : 4, alpha: 0, duration: 450, onComplete: () => ring.destroy() });
     }

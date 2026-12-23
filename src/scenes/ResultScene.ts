@@ -43,7 +43,7 @@ export class ResultScene extends BaseScene {
     tick.setScale(0).setAngle(-25);
     this.tweens.add({ targets: tick, scale: full, angle: 0, delay: 350, duration: 420, ease: 'Back.out', onStart: () => { audio.play('star', 2); this.burst(q0.x, q0.y, 0x7cff8a, 18, 160); } });
     p = this.P(280, 555);
-    valuePill(this, p.x, p.y, this.S(395), this.S(100), 'obs_box', d.rush ? t('orders_done', { n: d.progress }) : `${d.progress}/${d.total}`, { size: this.S(46) });
+    valuePill(this, p.x, p.y, this.S(395), this.S(100), (this.scene.get('Gameplay') as GameplayScene).art.pack, d.rush ? t('orders_done', { n: d.progress }) : `${d.progress}/${d.total}`, { size: this.S(46) });
     p = this.P(280, 693);
     const coinPill = valuePill(this, p.x, p.y, this.S(395), this.S(100), 'coin', '+0', { size: this.S(50) });
     const txt = coinPill.getData('text') as Phaser.GameObjects.Text;
@@ -99,7 +99,7 @@ export class ResultScene extends BaseScene {
     let p = this.P(278, 135);
     banner(this, p.x, p.y, this.S(470), timed || d.reason === 'time' ? t('time_up') : d.reason === 'vip' ? t('vip_left') : t('out_of_moves'), this.S(38));
     p = this.P(280, 548);
-    valuePill(this, p.x, p.y, this.S(395), this.S(112), 'obs_box', `${d.progress}/${d.total}`, { size: this.S(58) });
+    valuePill(this, p.x, p.y, this.S(395), this.S(112), (this.scene.get('Gameplay') as GameplayScene).art.pack, `${d.progress}/${d.total}`, { size: this.S(58) });
     if (d.mode !== 'vip') {
       // two ways to keep going: coins (each further pack in this attempt costs double) or a rewarded ad (once per attempt)
       const gp = this.scene.get('Gameplay') as GameplayScene;

@@ -267,7 +267,7 @@ export class LevelMapScene extends BaseScene {
 /** 06 Level introduction + 07 booster selection */
 export class LevelIntroScene extends BaseScene {
   constructor() { super('LevelIntro'); }
-  preload() { const d = this.sys.settings.data as { levelId: number }; this.loadLazy([`goal_${countryOf(d?.levelId ?? 1).id}`, countryOf(d?.levelId ?? 1).bg, `veh_${save().data.vehicles.selected}`]); }
+  preload() { const d = this.sys.settings.data as { levelId: number }; this.loadLazy([`goal_${countryOf(d?.levelId ?? 1).id}`, countryOf(d?.levelId ?? 1).bg, `veh_${save().data.vehicles.selected}`, `${save().data.couriers.selected}_ride`]); }
   create(data: { levelId: number }) {
     const level = getLevel(data.levelId);
     this.bg(countryOf(level.id).bg);

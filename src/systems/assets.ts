@@ -32,7 +32,7 @@ export const IMAGES: Record<string, string> = {
   bg_mexico: 'backgrounds/v2/countries/mexico.webp', bg_france: 'backgrounds/v2/countries/france.webp',
   bg_china: 'backgrounds/v2/countries/china.webp', bg_india: 'backgrounds/v2/countries/india.webp',
   bg_brazil: 'backgrounds/v2/countries/brazil.webp', bg_korea: 'backgrounds/v2/countries/korea.webp',
-  rest_interior: 'backgrounds/v2/restaurant_interior.webp', special_popcorn: 'specials/popcorn.webp', fx_salt: 'specials/saltburst.webp', bg_league: 'backgrounds/v2/league.webp', cup_gold: 'ui/cup_gold.webp', cup_silver: 'ui/cup_silver.webp', cup_bronze: 'ui/cup_bronze.webp', fx_kernel: 'fx/kernel.webp', heart_inf: 'ui/heart_inf.webp', dish_usa_base: 'food/usa/dish_base.webp',
+  rest_interior: 'backgrounds/v2/restaurant_interior.webp', special_popcorn: 'specials/popcorn.webp', bg_league: 'backgrounds/v2/league.webp', cup_gold: 'ui/cup_gold.webp', cup_silver: 'ui/cup_silver.webp', cup_bronze: 'ui/cup_bronze.webp', fx_kernel: 'fx/kernel.webp', heart_inf: 'ui/heart_inf.webp', dish_usa_base: 'food/usa/dish_base.webp',
 };
 // every courier has the same pose set: <id>_stand (also the portrait) / _happy / _sad / _ride
 for (const id of COURIER_IDS) for (const p of POSES) IMAGES[`${id}_${p}`] = `characters/${id}/${id}_${p}.webp`;
