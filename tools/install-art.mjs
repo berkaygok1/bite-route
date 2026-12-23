@@ -40,7 +40,8 @@ for (const c of ['usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india',
 // Codex replacements for the old code-drawn UI pieces: same pixel size as the drawn ones, so every existing scale stays right
 for (const [k, max] of [['check', 100], ['clip', 110], ['ice_crack', 200], ['arrow', 60], ['hand', 170], ['lock', 96], ['node_green', 180], ['node_gold', 180], ['node_gray', 180]]) jobs.push([`ui/${k}.png`, `ui/cx/${k}.png`, max, 'png']);
 for (const k of ['ad', 'medal_bronze', 'medal_silver', 'medal_gold', 'update']) jobs.push([`ui/${k}.png`, `ui/${k}.png`, 256, 'png']);
-for (const c of ['italy', 'usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india', 'brazil', 'korea']) jobs.push([`flags2/${c}.png`, `flags/${c}.png`, 200, 'png'], [`goals/${c}.png`, `food/${c === 'italy' ? 'pizza' : c}/goal.png`, 500, 'png']);
+for (const c of ['italy', 'usa', 'japan', 'turkey', 'mexico', 'france', 'china', 'india', 'brazil', 'korea']) jobs.push([`flags2/${c}.png`, `flags/${c}.png`, 200, 'png']);
+jobs.push(['goals/italy.png', 'food/pizza/goal.png', 500, 'png']); // the other countries: tools/compose-goals.mjs
 for (const k of ['wheel', 'wheel_stand']) jobs.push([`mini/${k}.png`, `mini/${k}.png`, 900, 'png']);
 for (const k of ['wheel_pointer', 'icon_wheel', 'icon_memory', 'card_back', 'card_front']) jobs.push([`mini/${k}.png`, `mini/${k}.png`, 400, 'png']);
 jobs.push(['backgrounds/mini.png', 'backgrounds/v2/mini.webp', 1080, 'webp']);

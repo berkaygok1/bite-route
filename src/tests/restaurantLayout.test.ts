@@ -36,7 +36,7 @@ describe('restaurant layout', () => {
 
   it('Italy inside: the eight pieces and the host keep clear of each other', async () => {
     const list = await Promise.all(Object.entries(INSIDE).map(([id, s]) => box(id, `interior/${id}`, s)));
-    list.push(await box('host', 'characters/gigi/gigi_idle', HOST));
+    list.push(await box('host', 'characters/gigi/gigi_stand', HOST));
     expect(clashes(list)).toEqual([]);
     expect(outOfView(list)).toEqual([]);
   });

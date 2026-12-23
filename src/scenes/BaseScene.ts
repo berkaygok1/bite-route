@@ -131,6 +131,7 @@ export class BaseScene extends Phaser.Scene {
 
   toast(text: string, color = '#FFFFFF') {
     const tt = label(this, this.W / 2, this.H * 0.45, text, 70, color).setDepth(1000).setAlpha(0).setScale(0.6);
+    if (tt.width > this.W - 60) tt.setFontSize(Math.floor((70 * (this.W - 60)) / tt.width)); // long hints stay on the screen
     this.tweens.add({ targets: tt, alpha: 1, scale: 1, duration: 200, ease: 'Back.out' });
     this.tweens.add({ targets: tt, alpha: 0, y: tt.y - 80, delay: 1000, duration: 350, onComplete: () => tt.destroy() });
   }

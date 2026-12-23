@@ -68,9 +68,9 @@ export class RestaurantScene extends BaseScene {
       const i = open.findIndex((c) => c.id === this.country);
       const go = (k: number) => this.scene.restart({ country: open[(i + k + open.length) % open.length].id });
       const y = this.H * 0.343; // over the walls, clear of the furniture and the customers
-      const l = new IconButton(this, 70, y, 110, 'arrow', () => go(-1), { color: 'blue', iconScale: 0.36 }).setDepth(45);
+      const l = new IconButton(this, 70, y, 110, 'arrow', () => go(-1), { color: 'blue', iconScale: 0.36 }).setDepth(51);
       (l.list[1] as Phaser.GameObjects.Image).setFlipX(true);
-      new IconButton(this, this.W - 70, y, 110, 'arrow', () => go(1), { color: 'blue', iconScale: 0.36 }).setDepth(45);
+      new IconButton(this, this.W - 70, y, 110, 'arrow', () => go(1), { color: 'blue', iconScale: 0.36 }).setDepth(51);
     }
     // compact task panel at the bottom: the next two open tasks (keeps the storefront and its props visible)
     const pw = this.W - 80, ph = PANEL_H;
