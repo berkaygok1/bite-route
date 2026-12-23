@@ -3,6 +3,7 @@ import { DAILY_REWARDS, ECONOMY, IAP_ENABLED, PACKS } from '../config/economyCon
 import { BoosterId } from '../core/types';
 import { ACH_TRACKS, achDone, achGoal, achReward, COUNTRIES, COUNTRY_INGREDIENTS, COUNTRY_PROPS, countryOf, COURIERS, INGREDIENT_TEX, INTERIOR, RENOVATION, VEHICLES } from '../data/gameData';
 import REST from '../data/restLayers.json';
+import { BEAM_Y, CHANDELIERS, COUNTRY, CUSTOMERS, GROUND_Y, HOST, INSIDE, LANTERNS, OUTSIDE, Spot, spotOf } from '../data/restaurantLayout';
 import { courierArt, CUSTOMER_IDS, IMAGES, PROP_TASKS, REST_LAYERS } from '../systems/assets';
 import { customerLevel, eventLevel, LAST_PLAYABLE } from '../data/levels';
 import { audio } from '../systems/AudioManager';
@@ -15,9 +16,9 @@ import { dot } from './MenuScenes';
 const starPill = (s: BaseScene, x: number, y: number) => valuePill(s, x, y, 230, 84, 'star', String(save().data.stars), { size: 44 });
 
 // ===================================================================== 29-32 Restaurant renovation
-type Spot = { x: number; y: number; h?: number; w?: number; origin?: number };
 /** repairs of the building itself, in drawing order: each one is a cut-out of the renovated storefront over the old one */
 const REPAIRS = ['clean', 'walls', 'door', 'windows', 'awning'] as const;
+const PANEL_H = 330; // task panel at the bottom
 
 export class RestaurantScene extends BaseScene {
   constructor() { super('Restaurant'); }
@@ -47,10 +48,12 @@ export class RestaurantScene extends BaseScene {
     this.room = italy ? data.room ?? (data.celebrate?.startsWith('in_') ? 'inside' : 'outside') : 'outside';
     const inside = italy && this.room === 'inside' && this.textures.exists('rest_interior');
     const art = this.bg(inside ? 'rest_interior' : italy ? 'rest_stage0' : `rest_${this.country}`);
+    // the pavement ends where the task panel begins: the art is drawn above it, and its last stones are mirrored behind the panel
+    const artH = Math.max(this.W * 1.5, this.H - this.safeBottom - PANEL_H - 16);
+    art.setY(artH).setScale(artH / art.height);
+    this.add.image(art.x, artH * 2 - 2, art.texture.key).setOrigin(0.5, 1).setScale(art.scale).setFlipY(true);
     this.props = {};
     if (inside) this.drawInterior(art); else if (italy) this.drawLayers(art); else this.drawCountry(art);
-    const host = italy ? this.actor(this.ck(REPAIRS.every((x) => d.renovation.done.includes(x)) ? 'happy' : 'idle'), 60, 612, 150) : null;
-    if (host && inside) host.setPosition(this.W / 2, art.y - 0.32 * art.displayHeight); // in the free aisle, not in front of the furniture
     this.addHud('menu');
     const rowY = this.safeTop + 220;
     this.backButton().setY(rowY);
@@ -58,19 +61,19 @@ export class RestaurantScene extends BaseScene {
     // outside (storefront) / inside (dining room): two stages to decorate (Italy's flagship restaurant)
     if (italy && this.textures.exists('rest_interior')) new Button(this, this.W - 170, rowY + 116, 300, 84, t(inside ? 'room_outside' : 'room_inside'), 'gold', () => this.scene.restart({ room: inside ? 'outside' : 'inside', country: 'italy' }), { size: 38 }).setDepth(50);
     new Button(this, this.W - 170, rowY, 260, 100, t('play'), 'green', () => this.go('LevelIntro', { levelId: Math.min(d.currentLevel, LAST_PLAYABLE) }), { size: 44 }).setDepth(50);
-    this.namePlate(rowY + 120);
+    this.namePlate(rowY + 108);
     // one restaurant per unlocked country: arrows switch between them
     const open = COUNTRIES.filter((c) => c.id === 'italy' || (d.countries.includes(c.id) && IMAGES[`rest_${c.id}`]));
     if (open.length > 1) {
       const i = open.findIndex((c) => c.id === this.country);
       const go = (k: number) => this.scene.restart({ country: open[(i + k + open.length) % open.length].id });
-      const y = this.H * 0.47;
+      const y = this.H * 0.343; // over the walls, clear of the furniture and the customers
       const l = new IconButton(this, 70, y, 110, 'arrow', () => go(-1), { color: 'blue', iconScale: 0.36 }).setDepth(45);
       (l.list[1] as Phaser.GameObjects.Image).setFlipX(true);
       new IconButton(this, this.W - 70, y, 110, 'arrow', () => go(1), { color: 'blue', iconScale: 0.36 }).setDepth(45);
     }
     // compact task panel at the bottom: the next two open tasks (keeps the storefront and its props visible)
-    const pw = this.W - 80, ph = 330;
+    const pw = this.W - 80, ph = PANEL_H;
     const panel = this.add.container(this.W / 2, this.H - this.safeBottom - ph / 2 - 16).setDepth(40);
     panel.add(nine(this, 0, 0, 'panel_ivory', pw, ph, 60));
     panel.add(ink(this, -pw / 2 + 60, -ph / 2 + 40, t('tasks'), 40).setOrigin(0, 0.5));
@@ -115,28 +118,23 @@ export class RestaurantScene extends BaseScene {
     });
   }
 
-  /** sidewalk spots for a country restaurant's six decorations: back row smaller, front row larger (perspective) */
-  private static CSPOT: Spot[] = [ // inside the part of the art every phone shows (x 0.22-0.78)
-    { x: 0.27, y: 0.665, h: 0.16 }, { x: 0.73, y: 0.665, h: 0.16 }, // back row, against the facade
-    { x: 0.4, y: 0.72, h: 0.15 }, { x: 0.6, y: 0.72, h: 0.15 },
-    { x: 0.29, y: 0.82, h: 0.2 }, { x: 0.71, y: 0.82, h: 0.2 }, // front row: closest to the camera, biggest
-  ];
+  /** a point of the restaurant art (fractions) on the screen */
+  private static at(art: Phaser.GameObjects.Image, fx: number, fy: number) { return { x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight }; }
+  /** one piece at its place in the plan; pieces that stand on the ground get a contact shadow, the lower ones on the screen are in front */
+  private put(art: Phaser.GameObjects.Image, tex: string, spot: Spot, tint = 0xffffff) {
+    const q = RestaurantScene.at(art, spot.x, spot.y), depth = 10 + spot.y * 10;
+    const img = this.add.image(q.x, q.y, tex).setOrigin(0.5, spot.origin ?? 1).setAngle(spot.angle ?? 0).setDepth(depth);
+    img.setScale(spot.w ? (art.displayWidth * spot.w) / img.width : (art.displayHeight * spot.h!) / img.height);
+    if (tint !== 0xffffff) img.setTint(tint);
+    if (spot.origin === undefined && spot.y > GROUND_Y) img.setData('ground', true), this.add.ellipse(q.x, q.y - 5, img.displayWidth * 0.86, img.displayWidth * 0.13, 0x1a0a00, 0.32).setDepth(depth - 0.01);
+    return img;
+  }
+  private static tintOf(id: string) { return RENOVATION.find((x) => x.id === id)!.options[save().data.renovation.choices[id] ?? 0].tint; }
   private drawCountry(art: Phaser.GameObjects.Image) {
-    const at = (fx: number, fy: number) => ({ x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight });
-    const d = save().data, list = (COUNTRY_PROPS as Record<string, string[]>)[this.country] ?? [];
-    list.forEach((k, i) => {
+    for (const [k, spot] of Object.entries(COUNTRY[this.country] ?? {})) {
       const id = `${this.country}_${k}`, tex = `cprop_${this.country}_${k}`;
-      if (!d.renovation.done.includes(id) || !this.textures.exists(tex)) return;
-      const spot = RestaurantScene.CSPOT[i], q = at(spot.x, spot.y);
-      const shadow = this.add.ellipse(q.x, q.y - 4, 10, 10, 0x000000, 0.25);
-      const img = this.add.image(q.x, q.y, tex).setOrigin(0.5, 1);
-      img.setScale((art.displayHeight * spot.h!) / img.height);
-      shadow.setSize(img.displayWidth * 0.8, img.displayWidth * 0.14).setDisplaySize(img.displayWidth * 0.8, img.displayWidth * 0.14);
-      const tint = RENOVATION.find((x) => x.id === id)!.options[d.renovation.choices[id] ?? 0].tint;
-      if (tint !== 0xffffff) img.setTint(tint);
-      img.setDepth(10 + spot.y * 10); // front row draws over the back row
-      this.props[id] = img;
-    });
+      if (save().data.renovation.done.includes(id) && this.textures.exists(tex)) this.props[id] = this.put(art, tex, spot, RestaurantScene.tintOf(id));
+    }
   }
 
   /** customers stroll in and wait with an order bubble; tapping one starts a quick timed order for them */
@@ -144,8 +142,7 @@ export class RestaurantScene extends BaseScene {
     const ids = CUSTOMER_IDS.filter((k) => this.textures.exists(`cust_${k}`));
     if (!ids.length) return;
     const pool = COUNTRY_INGREDIENTS[this.country] ?? COUNTRY_INGREDIENTS.italy;
-    const at = (fx: number, fy: number) => ({ x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight });
-    const spots = [at(0.45, 0.8), at(0.56, 0.81)]; // front centre, between the decorations
+    const spots = CUSTOMERS.spots.map((s) => RestaurantScene.at(art, s.x, s.y)); // in front of the door, where no piece ever stands
     const taken: boolean[] = [false, false];
     let n = 0;
     const spawn = () => {
@@ -153,10 +150,9 @@ export class RestaurantScene extends BaseScene {
       if (si < 0) return;
       taken[si] = true;
       const k = ids[(n++ + Math.floor(Date.now() / 60000)) % ids.length], q = spots[si];
-      const fromLeft = si === 0;
-      const sh = this.add.ellipse(fromLeft ? -120 : this.W + 120, q.y - 4, 120, 22, 0x000000, 0.28).setDepth(17);
+      const sh = this.add.ellipse(this.W + 140, q.y - 4, 120, 22, 0x000000, 0.28).setDepth(17); // the free lane starts at the right edge
       const c = this.add.image(sh.x, q.y, `cust_${k}`).setOrigin(0.5, 1).setDepth(18);
-      c.setScale((art.displayHeight * 0.17) / c.height).setFlipX(!fromLeft);
+      c.setScale((art.displayHeight * CUSTOMERS.h) / c.height).setFlipX(true);
       // walk in with a bobbing step
       const bob = this.tweens.add({ targets: c, y: q.y - 14, duration: 160, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       this.tweens.add({ targets: [c, sh], x: q.x, duration: 1500, ease: 'Sine.out', onComplete: () => {
@@ -164,7 +160,7 @@ export class RestaurantScene extends BaseScene {
         this.tweens.add({ targets: c, scaleY: c.scaleY * 1.03, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
         // order bubble with one of this country's dishes' ingredients
         const ing = pool[(n * 7) % pool.length];
-        const b = this.add.container(q.x + 60, q.y - c.displayHeight - 30).setDepth(19).setScale(0);
+        const b = this.add.container(q.x, q.y - c.displayHeight - 62).setDepth(30).setScale(0);
         b.add([nine(this, 0, 0, 'panel_ivory', 120, 110, 40), fit(this.add.image(0, -4, INGREDIENT_TEX[ing]), 70)]);
         this.tweens.add({ targets: b, scale: 1, duration: 300, ease: 'Back.out' });
         this.tweens.add({ targets: b, y: b.y - 10, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -190,82 +186,49 @@ export class RestaurantScene extends BaseScene {
     return 'nav_restaurant';
   }
 
-  /** where each prop stands in front of the storefront: (x, feet y) as fractions of the art, size by height or width */
-  private static PROP_SPOT: Record<string, Spot | Spot[]> = {
-    oven: { x: 0.2, y: 0.67, h: 0.19 },
-    fountain: { x: 0.3, y: 0.79, h: 0.17 },
-    tables: { x: 0.45, y: 0.74, h: 0.16 },
-    counter: { x: 0.62, y: 0.68, h: 0.13 },
-    garden: { x: 0.77, y: 0.66, h: 0.33 },
-    plants: { x: 0.8, y: 0.79, h: 0.17 },
-    kitchen: { x: 0.66, y: 0.8, h: 0.11 },
-    // options differ in shape, so each has its own spot
-    lights: [{ x: 0.62, y: 0.36, w: 0.62, origin: 0.5 }, { x: 0.47, y: 0.46, h: 0.1 }, { x: 0.53, y: 0.66, h: 0.3 }],
-    grand: [{ x: 0.5, y: 0.1, w: 0.95, origin: 0.5 }, { x: 0.12, y: 0.5, h: 0.2 }, { x: 0.6, y: 0.14, w: 0.6, origin: 0.5 }],
-  };
-
-  /** dining room props: (x, feet y) as fractions of the interior art; options recolour the prop */
-  private static INT_SPOT: Record<string, Spot> = {
-    // the closer to the camera (larger y), the bigger; the doorway in the middle stays free
-    painting: { x: 0.5, y: 0.275, h: 0.095 }, // over the kitchen door
-    chandelier: { x: 0.33, y: 0.1, w: 0.2, origin: 0 }, // a pair, left and right of the painting
-    piano: { x: 0.275, y: 0.575, h: 0.15 },
-    jukebox: { x: 0.735, y: 0.575, h: 0.165 },
-    aquarium: { x: 0.24, y: 0.7, h: 0.165 },
-    cakes: { x: 0.735, y: 0.705, h: 0.165 },
-    dining: { x: 0.33, y: 0.845, h: 0.185 },
-    bar: { x: 0.68, y: 0.85, h: 0.2 },
-  };
   private drawInterior(art: Phaser.GameObjects.Image) {
-    const at = (fx: number, fy: number) => ({ x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight });
     const d = save().data;
-    for (const k of Object.keys(RestaurantScene.INT_SPOT)) { // back to front
+    for (const [k, spot] of Object.entries(INSIDE)) {
       const id = `in_${k}`;
       if (!d.renovation.done.includes(id) || !this.textures.exists(`int_${k}`)) continue;
-      const spot = RestaurantScene.INT_SPOT[k], q = at(spot.x, spot.y);
-      const img = this.add.image(q.x, q.y, `int_${k}`).setOrigin(0.5, spot.origin ?? 1);
-      img.setScale(spot.w ? (art.displayWidth * spot.w) / img.width : (art.displayHeight * spot.h!) / img.height);
-      const tint = RENOVATION.find((x) => x.id === id)!.options[d.renovation.choices[id] ?? 0].tint;
-      if (tint !== 0xffffff) img.setTint(tint);
-      this.props[id] = img;
-      if (spot.y > 0.5) this.children.moveBelow(this.add.ellipse(q.x, q.y - 6, img.displayWidth * 0.92, img.displayHeight * 0.13, 0x3a1600, 0.35) as never, img as never);
-      const pair = k === 'chandelier' ? [img, this.add.image(at(1 - spot.x, 0).x, q.y, `int_${k}`).setOrigin(0.5, 0).setScale(img.scaleX).setTint(tint)] : [];
-      if (k === 'chandelier') this.tweens.add({ targets: pair, angle: { from: -1.2, to: 1.2 }, duration: 2200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      const tint = RestaurantScene.tintOf(id);
+      const img = this.props[id] = this.put(art, `int_${k}`, spot, tint);
+      if (k === 'chandelier') { // a pair, each on a chain from its ceiling beam
+        const pair = [img, this.put(art, 'int_chandelier', { ...spot, x: CHANDELIERS[1] }, tint)];
+        for (const c of pair) { const top = RestaurantScene.at(art, 0, BEAM_Y).y; this.add.rectangle(c.x, top, 7, c.y - top + 6, 0x6b4312).setOrigin(0.5, 0).setStrokeStyle(2, 0x2c1a06).setDepth(c.depth - 0.01); }
+        this.tweens.add({ targets: pair, angle: { from: -1.2, to: 1.2 }, duration: 2200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      }
       if (k === 'aquarium' || k === 'jukebox') this.tweens.add({ targets: img, alpha: 0.88, duration: 1100, yoyo: true, repeat: -1 });
     }
+    const host = this.put(art, this.ck(REPAIRS.every((x) => d.renovation.done.includes(x)) ? 'happy' : 'idle'), HOST); // in the free aisle
+    if (!d.settings.reducedFx) this.tweens.add({ targets: host, scaleY: host.scaleY * 1.025, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
 
   /** renovation layers placed relative to the restaurant art (fractions of the image) */
   private drawLayers(art: Phaser.GameObjects.Image) {
-    const at = (fx: number, fy: number) => ({ x: art.x + (fx - 0.5) * art.displayWidth, y: art.y - (1 - fy) * art.displayHeight });
     const d = save().data;
     const has = (id: string) => d.renovation.done.includes(id);
     const choice = (id: string) => d.renovation.choices[id] ?? 0;
     for (const id of REPAIRS) {
       if (!has(id)) continue;
-      const r = REST[id], q = at(r.x, r.y);
+      const r = REST[id], q = RestaurantScene.at(art, r.x, r.y);
       const lay = (key: string) => this.add.image(q.x, q.y, key).setOrigin(0).setDisplaySize(r.w * art.displayWidth, r.h * art.displayHeight);
       this.props[id] = lay(`rl_${id}_${choice(id)}`);
       if ((id === 'clean' || id === 'awning') && has('walls')) lay(`rl_${id}wall_${choice('walls')}`); // the wall behind it, in the chosen colour
     }
-    if (has('sign')) {
-      const q = at(0.19, 0.235); // hangs from the iron bracket on the left wall
-      const tex = RENOVATION.find((x) => x.id === 'sign')!.options[choice('sign')].texture!;
-      const sg = this.add.image(q.x, q.y, tex).setOrigin(0.5, 0);
-      sg.setScale((art.displayWidth * 0.27) / sg.width);
-      this.tweens.add({ targets: sg, angle: { from: -1.5, to: 1.5 }, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      this.props.sign = sg;
-    }
+    if (has('sign')) this.props.sign = this.put(art, RENOVATION.find((x) => x.id === 'sign')!.options[choice('sign')].texture!, OUTSIDE.sign as Spot);
     for (const id of PROP_TASKS) {
       if (!has(id)) continue;
-      const def = RestaurantScene.PROP_SPOT[id];
-      const spot = Array.isArray(def) ? def[choice(id)] : def;
-      const q = at(spot.x, spot.y);
-      const img = this.add.image(q.x, q.y, `prop_${id}_${choice(id)}`).setOrigin(0.5, spot.origin ?? 1);
-      img.setScale(spot.w ? (art.displayWidth * spot.w) / img.width : (art.displayHeight * spot.h!) / img.height);
-      this.props[id] = img;
-      if (id === 'lights') this.tweens.add({ targets: img, alpha: 0.8, duration: 900, yoyo: true, repeat: -1 });
-      if (id === 'grand') this.tweens.add({ targets: img, y: img.y + 6, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      const o = choice(id), tex = `prop_${id}_${o}`, spot = spotOf(OUTSIDE[id], o);
+      const img = this.props[id] = this.put(art, tex, spot);
+      const lit = [img];
+      if (id === 'lights' && o === 1) { // the picture holds two wall lanterns: each half goes to its own wall
+        const half = img.width / 2;
+        img.setCrop(0, 0, half, img.height).setX(RestaurantScene.at(art, LANTERNS[0], 0).x + img.displayWidth / 4);
+        lit.push(this.put(art, tex, spot).setCrop(half, 0, half, img.height).setX(RestaurantScene.at(art, LANTERNS[1], 0).x - img.displayWidth / 4));
+      }
+      if (id === 'lights') this.tweens.add({ targets: lit, alpha: 0.85, duration: 900, yoyo: true, repeat: -1 });
+      if (id === 'grand' && o === 1) this.tweens.add({ targets: img, angle: { from: -2, to: 2 }, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.inOut' }); // the balloons sway, their knot stays put
     }
   }
 
@@ -345,11 +308,13 @@ export class RestaurantScene extends BaseScene {
 
   /** 32 renovation complete: the new object is delivered and unpacked in place */
   private celebrate(taskId: string) {
-    const prop = this.props[taskId], repair = REPAIRS.includes(taskId as typeof REPAIRS[number]);
-    if (repair && prop) { // the old wall/door/window is painted over: the new one fades in under a shower of sparkles
+    const prop = this.props[taskId], repair = !!prop && !prop.getData('ground');
+    if (repair) { // part of the building (walls, sign, lights...): it fades in under a shower of sparkles, no crate in mid-air
+      this.tweens.killTweensOf(prop);
       prop.setAlpha(0);
+      const b = prop.getBounds();
       this.tweens.add({ targets: prop, alpha: 1, duration: 900, delay: 150 });
-      for (let i = 0; i < 6; i++) this.time.delayedCall(i * 140, () => { audio.play('land'); this.burst(prop.x + prop.displayWidth * (0.15 + Math.random() * 0.7), prop.y + prop.displayHeight * (0.2 + Math.random() * 0.6), 0xfff2a4, 16, 200); });
+      for (let i = 0; i < 6; i++) this.time.delayedCall(i * 140, () => { audio.play('land'); this.burst(b.x + b.width * (0.15 + Math.random() * 0.7), b.y + b.height * (0.2 + Math.random() * 0.6), 0xfff2a4, 16, 200); });
     } else if (prop) this.buildFx(prop); else audio.play('chest');
     this.time.delayedCall(prop ? (repair ? 1000 : 1700) : 0, () => { // the cheer waits until the piece has been unpacked
       this.confetti(60);
